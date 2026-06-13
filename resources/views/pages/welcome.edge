@@ -1,1 +1,70 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title || 'Bienvenue' }}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body 
+        {
+            font-family: 'Poppins', sans-serif;
+        }
+    </style>
 
+</head>
+<body class="bg-blue-900 opacity-75 text-white min-h-screen flex items-center justify-center p-6 md:p-20">
+
+    <main>
+        <div class="max-w-7xl w-full flex flex-col md:flex-row items-center gap-8 md:gap-16">
+
+            <!-- Logo -->
+            <div class="flex items-center justify-start sm:justify-center w-full">
+                <div class="w-20 h-20 sm:w-64 sm:h-64 md:w-72 md:h-72 bg-white rounded-2xl p-2 sm:p-4 shadow-lg flex 
+                items-center justify-center">
+                    <img src="images/logo-pnrst.jpg" alt="Logo PNRST RDC" class="w-full h-full object-contain">
+                </div>
+            </div>
+
+            <!-- Texte -->
+            <div class="space-y-6">
+
+                <!-- Badge -->
+                <div class="inline-block bg-[#6E69F4]/75 text-gray-200 text-sm px-5 py-2 rounded-2xl">
+                    <img src="images/multiple-users-silhouette.png" alt="" class="inline w-5 h-5 mr-2">
+                    Plateforme RH Moderne
+                </div>
+
+                <!-- Titre -->
+                <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold">
+                    Gestion des Fiches de Renseignement Individuel FRI
+                </h1>
+                <p class="text-gray-200 text-base sm:text-lg max-w-3xl leading-relaxed font-light">
+                    Une solution numérique permettant la collecte, la gestion et la consultation sécurisée des informations des agents
+                </p>
+
+                <!-- Boutons -->
+                <div class="flex flex-col md:flex-row items-center justify-center md:justify-start gap-4">
+                    <a href="signup.html" class="w-full md:w-56 lg:w-auto bg-white text-[#1906BE]/75 hover:bg-gray-200 transition-colors 
+                    duration-200 px-4 py-3 rounded-lg font-semibold flex items-center justify-center gap-3 shadow-md">
+                        <img src="images/user-plus.png" alt="" class="w-5 h-5">
+                        <span>Créer un compte</span>
+                        <img src="images/next.png" alt="" class="w-5 h-5 transition-transform duration-300 hover:translate-x-2">
+                    </a>
+
+                    <a href="login.html" class="w-full md:w-56 lg:w-auto border border-white text-white hover:bg-white/10 transition-colors 
+                    duration-200 px-6 py-3 rounded-lg font-medium flex items-center justify-center gap-3">
+                        <img src="images/login.png" alt="" class="w-5 h-5">
+                        <span>Se connecter</span>
+                    </a>
+                     
+                </div>
+           
+            </div>
+
+        </div>
+
+    </main>
+    
+</body>
+</html>
