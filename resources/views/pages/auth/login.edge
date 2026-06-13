@@ -1,32 +1,81 @@
-@layout()
-  <div class="form-container">
-    <div>
-      <h1>Login</h1>
-      <p>Enter your email and password below to log in</p>
-    </div>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title || 'Connexion' }}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    @vite('resources/js/login.js')
 
-    <div>
-      @form({ route: 'session.store', method: 'POST' })
-        <div>
-          @field.root({ name: 'email' })
-            @!field.label({ text: 'Email' })
-            @!input.control({ type: 'email' })
-            @!field.error()
-          @end
-        </div>
+    <style>
+        body 
+        {
+            font-family: 'Poppins', sans-serif;
+        }
+    </style>
+</head>
 
-        <div>
-          @field.root({ name: 'password' })
-            @!field.label({ text: 'Password' })
-            @!input.control({ type: 'password' })
-            @!field.error()
-          @end
-        </div>
+<body>
 
-        <div>
-          @!button({ text: 'Login', type: 'submit' })
-        </div>
-      @end
-    </div>
-  </div>
-@end
+    <main class="bg-[#010126] text-white flex flex-col items-center justify-center min-h-screen p-8">
+
+        <section class="bg-[#010126] p-6 sm:p-8 rounded-2xl shadow-lg w-full max-w-md relative">
+           <!-- Bouton Fermer -->
+            <a href="{{ route('welcome') }}"  class="absolute top-4 left-4 hover:opacity-75">
+                <img src="images/close.png" alt="logo fermer" class="w-8 h-8">
+            </a>
+            <div class="flex justify-center mb-4">
+                <!-- Logo PNRST -->
+                <img src="images/logo-pnrst.jpg" alt="logo PNRST" class="w-12 h-12 mb-2 rounded-lg"> 
+            </div>
+            <h1 class="text-2xl sm:text-4xl font-extrabold">Connectez-vous</h1>
+            <div class="h-1 w-12 bg-blue-600 rounded-full mt-1 mb-6"></div>
+
+            <!-- Formulaire de connexion -->
+            <form class="space-y-5" action="" method="get">
+                <!-- Téléphone / Email -->
+                <div class="space-y-2">
+                    <label for="email" class="block text-sm font-medium text-white" id="label-contact">E-mail ou téléphone</label>
+                    <div class="relative flex items-center">
+                        <img src="images/contact-us.png" alt="logo email" class="absolute left-4 w-7 h-7" id="icone-contact">
+                        <input type="texte" name="email" id="email" placeholder="Votre e-mail ou numéro de téléphone" class="w-full 
+                        rounded-lg bg-transparent border border-gray-600 placeholder-gray-500 focus:ring-1 focus:outline-none text-gray-400 
+                        focus:border-blue-500 py-4 pl-14 pr-4">
+                    </div>
+                </div>
+
+                <!-- Mot de passe -->
+                <div class="space-y-2">
+                    <label for="password" class="block text-sm font-medium text-white">Mot de passe</label>
+                    <div class="relative flex items-center">
+                        <img src="images/padlock.png" alt="logo password" class="absolute left-4 w-7 h-7">
+                        <input type="password" name="password" id="password" placeholder="Votre mot de passe" class="w-full rounded-lg bg-transparent border 
+                        border-gray-600 placeholder-gray-500 focus:ring-1 focus:outline-none text-gray-400 focus:border-blue-500 py-4 pl-14 pr-4">
+                        <button type="button" id="password-visibility" class="absolute right-4 text-gray-400 hover:text-white transition-colors">
+                            <img src="images/visible.png" alt="logo visibilité" class="w-7 h-7">
+                        </button>
+                    </div>
+                    <a href="verify_email_phone.html" class="text-sm text-blue-500 block text-right mt-2 hover:underline transition-all">
+                        Mot de passe oublié ?</a>
+                </div>
+
+                <div class="pt-4">
+                    <button type="submit" class="w-full bg-white text-black font-semibold text-base py-3 rounded-xl 
+                    flex items-center justify-center gap-8 shadow-md hover:bg-gray-300 transition-colors duration-200">
+                        <img src="images/login-noir.png" alt="" class="w-7 h-7">
+                        <span>Se connecter</span>
+                    </button>
+
+                </div>
+                <p class="text-center text-sm text-gray-200">
+                    Pas de compte ? <a href="{{ route('auth.signup') }}" class="text-blue-500 hover:underline ml-1">S'inscrire</a>
+                </p>
+                 
+            </form>
+
+        </section>
+
+    </main>
+
+</body>
+</html>
