@@ -1,48 +1,113 @@
-@layout()
-  <div class="form-container">
-    <div>
-      <h1>Signup</h1>
-      <p>Enter your details below to create your account</p>
-    </div>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title || "Inscription" }}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    @vite('resources/js/app.js')
 
-    <div>
-      @form({ route: 'new_account.store', method: 'POST' })
-        <div>
-          @field.root({ name: 'fullName' })
-            @!field.label({ text: 'Full name' })
-            @!input.control()
-            @!field.error()
-          @end
-        </div>
+    <style>
+        body 
+        {
+            font-family: 'Poppins', sans-serif;
+        }
+    </style>
+</head>
 
-        <div>
-          @field.root({ name: 'email' })
-            @!field.label({ text: 'Email' })
-            @!input.control({ type: 'email', autocomplete: 'email' })
-            @!field.error()
-          @end
-        </div>
+<body>
 
-        <div>
-          @field.root({ name: 'password' })
-            @!field.label({ text: 'Password' })
-            @!input.control({ type: 'password', autocomplete: 'new-password' })
-            @!field.error()
-          @end
-        </div>
+    <main class="bg-[#010126] text-white flex flex-col items-center justify-center min-h-screen p-8">
 
-        <div>
-          @field.root({ name: 'passwordConfirmation' })
-            @!field.label({ text: 'Confirm password' })
-            @!input.control({ type: 'password', autocomplete: 'new-password' })
-            @!field.error()
-          @end
-        </div>
+        <section class="bg-[#010126] p-6 sm:p-8 rounded-2xl shadow-lg w-full max-w-md relative">
+           <!-- Bouton Fermer -->
+            <a href="{{ route('welcome') }}" class="absolute top-4 left-4 hover:opacity-75">
+                <img src="/images/close.png" alt="logo fermer" class="w-8 h-8">
+            </a>
+            <div class="flex justify-center mb-4">
+                <!-- Logo PNRST -->
+                <img src="/images/logo-pnrst.jpg" alt="logo PNRST" class="w-12 h-12 mb-2 rounded-lg"> 
+            </div>
+            <h1 class="text-2xl sm:text-4xl font-extrabold">Créer votre compte</h1>
+            <div class="h-1 w-12 bg-blue-600 rounded-full mt-1 mb-6"></div>
 
-        <div>
-          @!button({ text: 'Sign up', type: 'submit' })
-        </div>
-      @end
-    </div>
-  </div>
-@end
+            <!-- Formulaire d'inscription -->
+            <form class="space-y-5" action="" method="get">
+                <!-- Conteneur nom et prénom et images -->
+                <div class="space-y-2">
+                    <label for="name" class="block text-sm font-medium text-white">Nom et Prénom</label>
+                    <div class="relative flex items-center">
+                        <img src="/images/user.png" alt="logo user" class="absolute left-4 w-7 h-7">
+                        <input type="text" name="name" id="name" placeholder="Nom et Prénom" class="w-full rounded-lg bg-transparent border 
+                        border-gray-600 placeholder-gray-500 focus:ring-1 focus:outline-none text-gray-400 
+                        focus:border-blue-500 py-4 pl-14 pr-4">
+                    </div>
+                </div>
+
+                <!-- Téléphone / Email -->
+                <div class="space-y-2">
+                    <label for="email" class="block text-sm font-medium text-white" id="label-contact">E-mail</label>
+                    <div class="relative flex items-center">
+                        <img src="/images/email.png" alt="logo email" class="absolute left-4 w-7 h-7" id="icone-contact">
+                        <input type="email" name="email" id="email" placeholder="E-mail" class="w-full rounded-lg bg-transparent border 
+                        border-gray-600 placeholder-gray-500 focus:ring-1 focus:outline-none text-gray-400 
+                        focus:border-blue-500 py-4 pl-14 pr-4">
+                    </div>
+                    <a href="#" id="toggle-contact" class="text-sm block text-right mt-2 text-gray-300 hover:underline transition-all">
+                        Utiliser un téléphone</a>
+                </div>
+
+                <!-- Mot de passe -->
+                <div class="space-y-2">
+                    <label for="password" class="block text-sm font-medium text-white">Mot de passe</label>
+                    <div class="relative flex items-center">
+                        <img src="/images/padlock.png" alt="logo password" class="absolute left-4 w-7 h-7">
+                        <input type="password" name="password" id="password" placeholder="Mot de passe" class="w-full rounded-lg 
+                        bg-transparent border border-gray-600 placeholder-gray-500 focus:ring-1 focus:outline-none text-gray-400 
+                        focus:border-blue-500 py-4 pl-14 pr-4">
+                        <!-- Icône afficher / masquer -->
+                        <button type="button" id="password-visibility" class="absolute right-4 text-gray-400 hover:text-white transition-colors">
+                            <img src="/images/visible.png" alt="logo visibilité" class="w-7 h-7">
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Rôle -->
+                <div class="space-y-2">
+                    <label for="role" class="block text-sm font-medium text-white">Rôle</label>
+                    <div class="relative flex items-center">
+                        <img src="/images/user-role.png" alt="logo password" class="absolute left-4 w-8 h-8">
+                        <select name="role" id="role" class="w-full rounded-lg bg-[#010126] border border-gray-600 focus:ring-1 
+                        focus:outline-none appearance-none text-gray-400 focus:border-blue-600 py-4 pl-14 pr-4 cursor-pointer">
+                        <option value="" disabled selected>Choisir un rôle</option>
+                        <option value="admin">Administrateur</option>
+                        <option value="user">Utilisateur</option>
+                        <option value="agent">Agent</option>
+                        </select>
+                        <img src="/images/down-arrow.png" alt="logo down arrow" class="absolute right-4 pointer-events-none w-7 h-7">
+                    </div>
+                </div>
+
+                <div class="pt-4">
+                    <button type="submit" class="w-full bg-white text-black font-semibold text-base py-3 rounded-xl 
+                    flex items-center justify-center gap-8 shadow-md hover:bg-gray-300 transition-colors duration-200">
+                        <img src="/images/user-plus-noir.png" alt="" class="w-7 h-7">
+                        <span>S'inscrire</span>
+                        <img src="/images/next-noir.png" alt="" class="w-7 h-7 transition-transform duration-300 hover:translate-x-2">
+                    </button>
+
+                </div>
+                <p class="text-center text-sm text-gray-200">
+                    Déjà un compte ? <a href="{{ route('auth.login') }}" class="text-blue-500 hover:underline ml-1">Se connecter</a>
+                </p>
+                 
+            </form>
+
+        </section>
+
+    </main>
+
+    <script src="/script.js"></script>
+
+</body>
+</html>

@@ -15,10 +15,10 @@ router.on('/').render('pages/welcome').as('welcome')
 
 router
   .group(() => {
-    router.get('signup', [controllers.NewAccount, 'create'])
+    router.get('signup', [controllers.NewAccount, 'create']).as('auth.signup')
     router.post('signup', [controllers.NewAccount, 'store'])
 
-    router.get('login', [controllers.Session, 'create'])
+    router.get('login', [controllers.Session, 'create']).as('auth.login')
     router.post('login', [controllers.Session, 'store'])
   })
   .use(middleware.guest())
