@@ -32,7 +32,7 @@
             <div class="h-1 w-12 bg-blue-600 rounded-full mt-1 mb-6"></div>
 
             <!-- Formulaire d'inscription -->
-            <form class="space-y-5" action="" method="get">
+            <form id="signup-form" class="space-y-5" action="" method="get">
                 <!-- Conteneur nom et prénom et images -->
                 <div class="space-y-2">
                     <label for="name" class="block text-sm font-medium text-white">Nom et Prénom</label>
@@ -42,6 +42,10 @@
                         border-gray-600 placeholder-gray-500 focus:ring-1 focus:outline-none text-gray-400 
                         focus:border-blue-500 py-4 pl-14 pr-4">
                     </div>
+
+                  <!-- Message d'erreur -->
+                  <p id="name-error" class="text-red-500 text-sm hidden"></p>
+                    
                 </div>
 
                 <!-- Téléphone / Email -->
@@ -53,7 +57,9 @@
                         border-gray-600 placeholder-gray-500 focus:ring-1 focus:outline-none text-gray-400 
                         focus:border-blue-500 py-4 pl-14 pr-4">
                     </div>
-                    <a href="#" id="toggle-contact" class="text-sm block text-right mt-2 text-gray-300 hover:underline transition-all">
+                    <!-- Message d'erreur -->
+                    <p id="contact-error" class="text-red-500 text-sm hidden"></p>
+                    <a href="#" id="toggle-contact" class="text-sm block text-right mt-1 text-gray-300 hover:underline transition-all">
                         Utiliser un téléphone</a>
                 </div>
 
@@ -70,6 +76,8 @@
                             <img src="/images/visible.png" alt="logo visibilité" class="w-7 h-7">
                         </button>
                     </div>
+                    <!-- Message d'erreur -->
+                    <p id="password-error" class="text-red-500 text-sm hidden"></p>
                 </div>
 
                 <!-- Rôle -->
@@ -86,6 +94,8 @@
                         </select>
                         <img src="/images/down-arrow.png" alt="logo down arrow" class="absolute right-4 pointer-events-none w-7 h-7">
                     </div>
+                    <!-- Message d'erreur -->
+                    <p id="role-error" class="text-red-500 text-sm"></p>
                 </div>
 
                 <div class="pt-4">
