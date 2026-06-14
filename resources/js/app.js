@@ -102,7 +102,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (inputName.value.trim() === '') 
     {
       // Affiche le message d'erreur
-      nameError.textContent = "Nom de l'utilisateur est obligatoire.";
+      nameError.textContent = "Le champ nom de l'utilisateur est obligatoire.";
 
       // Rend visible le message
       nameError.classList.remove('hidden');
@@ -122,13 +122,13 @@ document.addEventListener('DOMContentLoaded', () => {
       if (emailInput.type === 'email') 
       { 
         // Message pour email
-        contactError.textContent = "E-mail est obligatoire.";
+        contactError.textContent = "Le champ e-mail est obligatoire.";
 
       } 
       else 
       {
         // Message pour téléphone
-        contactError.textContent = "Numéro de téléphone est obligatoire.";
+        contactError.textContent = "Le champ numéro de téléphone est obligatoire.";
       }
 
         // Affiche le message
@@ -146,7 +146,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (inputPassword.value.trim() === '') 
     {
       // Message d'erreur
-      passwordError.textContent = "Le mot de passe est obligatoire.";
+      passwordError.textContent = "Le champ mot de passe est obligatoire.";
 
       // Affiche le message
       passwordError.classList.remove('hidden');
@@ -176,7 +176,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!inputRole.value) 
     {
       // Message d'erreur
-      roleError.textContent = "Le rôle est obligatoire.";
+      roleError.textContent = "Le champ rôle est obligatoire.";
 
       // Affiche le message
       roleError.classList.remove('hidden');

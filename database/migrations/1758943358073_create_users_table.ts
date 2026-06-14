@@ -6,7 +6,7 @@ export default class extends BaseSchema {
   async up() {
     this.schema.createTable(this.tableName, (table) => {
       table.increments('id').notNullable()
-      table.string('username', 50).nullable()
+      table.string('username', 50).notNullable()
       table.string('email', 254).nullable().unique()
       table.string('phone_number', 20).nullable().unique()
       table.string('password', 254).notNullable()
