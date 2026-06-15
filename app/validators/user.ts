@@ -13,7 +13,7 @@ export const signupValidator = vine.create
       return !user
     }).optional(),
 
-  phone_number: vine.string().trim().minLength(9).maxLength(20).unique(async (db, value) => 
+  phone_number: vine.string().trim().regex(/^\+?[0-9]{9,20}$/).minLength(9).maxLength(20).unique(async (db, value) => 
     {
       const user = await db.from('users').where('phone_number', value).first()
       return !user
@@ -39,7 +39,11 @@ signupValidator.messagesProvider = new SimpleMessagesProvider
 
   // Role
   'role.required': "Le rôle est obligatoire.",
+  'role.enum': "Le rôle sélectionné est invalide.",
 
   'email.required': "Le champ e-mail est obligatoire.",
+  
+   // Téléphone
   'phone_number.required': "Le champ numéro de téléphone est obligatoire.",
+  'phone_number.regex': "Veuillez saisir un numéro de téléphone valide (9 à 20 chiffres)."
 })
