@@ -40,8 +40,10 @@ const signupSchema = vine.object({
   }, { name: 'email_or_phone' })()
 )
 
+// Création du validateur
 export const signupValidator = vine.create(signupSchema)
 
+// Ajoute des messages d'erreur personnalisés
 signupValidator.messagesProvider = new SimpleMessagesProvider
 ({
     // Username
@@ -74,3 +76,8 @@ signupValidator.messagesProvider = new SimpleMessagesProvider
   // Téléphone ou E-mail
   'email_or_phone': 'Vous devez renseigner une adresse e-mail ou un numéro de téléphone.',
 })
+
+
+
+
+
