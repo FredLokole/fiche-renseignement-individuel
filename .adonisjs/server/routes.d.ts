@@ -6,6 +6,7 @@ export type ScannedRoutes = {
   ALL: {
     'welcome': { paramsTuple?: []; params?: {} }
     'auth.signup': { paramsTuple?: []; params?: {} }
+    'auth.signup.store': { paramsTuple?: []; params?: {} }
     'auth.login': { paramsTuple?: []; params?: {} }
   }
   GET: {
@@ -17,6 +18,9 @@ export type ScannedRoutes = {
     'welcome': { paramsTuple?: []; params?: {} }
     'auth.signup': { paramsTuple?: []; params?: {} }
     'auth.login': { paramsTuple?: []; params?: {} }
+  }
+  POST: {
+    'auth.signup.store': { paramsTuple?: []; params?: {} }
   }
 }
 declare module '@adonisjs/core/types/http' {
