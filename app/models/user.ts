@@ -1,24 +1,68 @@
+// Importe le schéma UserSchema qui contient les colonnes de la table users
 import { UserSchema } from '#database/schema'
+// Importe le service de hachage (hash) utilisé pour les mots de passe
 import hash from '@adonisjs/core/services/hash'
+// Importe la fonction compose qui permet de fusionner plusieurs classes en une seule
 import { compose } from '@adonisjs/core/helpers'
+// Importe le mixin qui ajoute les fonctionnalités d'authentification au modèle User
 import { withAuthFinder } from '@adonisjs/auth/mixins/lucid'
 
 /**
- * User model represents a user in the application.
- * It extends UserSchema and includes authentication capabilities
- * through the withAuthFinder mixin.
- */
+* Classe représentant un utilisateur.
+*
+* Elle hérite :
+* - de UserSchema (les colonnes de la base de données)
+* - des fonctionnalités d'authentification grâce à withAuthFinder(hash)
+*/
 export default class User extends compose(UserSchema, withAuthFinder(hash)) {
   /**
-   * Get the user's initials from their full name or email.
-   * Returns the first letter of first and last name if available,
-   * otherwise returns the first two characters of the email username.
-   */
-  get initials() {
-    const [first, last] = this.fullName ? this.fullName.split(' ') : this.email.split('@')
-    if (first && last) {
-      return `${first.charAt(0)}${last.charAt(0)}`.toUpperCase()
+  * Getter qui retourne les initiales de l'utilisateur.
+  *
+  * Exemples :
+  * Username : "Alain Mukolo" → AM
+  * Username : "Alain" → AL
+  * Email : "boniface@gmail.com" → BN
+  */
+  get initials() 
+  { 
+    // Vérifie si username existe
+    if (this.username) 
+    {
+      // Coupe le username au niveau des espaces
+      // Exemple : "Alain Mukolo" devient ["Alain", "Mukolo"]
+      const [first, last] = this.username.split(' ')
+      // Vérifie que le prénom et le nom existent
+      if (first && last) 
+      {
+        // Prend la première lettre du prénom
+        // +
+        // la première lettre du nom
+        // puis transforme le résultat en majuscule
+        return `${first.charAt(0)}${last.charAt(0)}`.toUpperCase()
+      }
+      // Si l'utilisateur possède seulement un prénom
+      // Exemple : Alain
+      // retourne les deux premières lettres
+      return `${first.slice(0, 2)}`.toUpperCase()
     }
-    return `${first.slice(0, 2)}`.toUpperCase()
+
+    // Si username est vide mais que l'email existe
+    if (this.email) 
+    {
+      // Coupe l'email au niveau du caractère "@"
+      // Exemple :
+      // boniface@gmail.com
+      // devient
+      // ["boniface", "gmail.com"]
+      const [first] = this.email.split('@')
+      // Retourne les deux premières lettres
+      // Exemple :
+      // boniface -> BN
+      return `${first.slice(0, 2)}`.toUpperCase()
+    }
+    
+    // Si username et email sont tous les deux vides,
+    // retourne une chaîne vide
+    return ''
   }
 }
