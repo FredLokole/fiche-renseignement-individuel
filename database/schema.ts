@@ -8,7 +8,7 @@ import { BaseModel, column } from '@adonisjs/lucid/orm'
 import { DateTime } from 'luxon'
 
 export class UserSchema extends BaseModel {
-  static $columns = ['createdAt', 'email', 'id', 'password', 'phoneNumber', 'role', 'updatedAt', 'username'] as const
+  static $columns = ['createdAt', 'email', 'id', 'isVerified', 'otpAttempts', 'otpCode', 'otpExpiresAt', 'otpLastSentAt', 'password', 'phoneNumber', 'role', 'updatedAt', 'username'] as const
   $columns = UserSchema.$columns
   @column.dateTime({ autoCreate: true })
   declare createdAt: DateTime
@@ -16,6 +16,16 @@ export class UserSchema extends BaseModel {
   declare email: string | null
   @column({ isPrimary: true })
   declare id: number
+  @column()
+  declare isVerified: boolean
+  @column()
+  declare otpAttempts: number
+  @column()
+  declare otpCode: string | null
+  @column.dateTime()
+  declare otpExpiresAt: DateTime | null
+  @column.dateTime()
+  declare otpLastSentAt: DateTime | null
   @column({ serializeAs: null })
   declare password: string
   @column()
