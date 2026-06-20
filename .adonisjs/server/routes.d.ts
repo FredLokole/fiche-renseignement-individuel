@@ -7,16 +7,19 @@ export type ScannedRoutes = {
     'welcome': { paramsTuple?: []; params?: {} }
     'auth.signup': { paramsTuple?: []; params?: {} }
     'auth.signup.store': { paramsTuple?: []; params?: {} }
+    'auth.confirm': { paramsTuple?: []; params?: {} }
     'auth.login': { paramsTuple?: []; params?: {} }
   }
   GET: {
     'welcome': { paramsTuple?: []; params?: {} }
     'auth.signup': { paramsTuple?: []; params?: {} }
+    'auth.confirm': { paramsTuple?: []; params?: {} }
     'auth.login': { paramsTuple?: []; params?: {} }
   }
   HEAD: {
     'welcome': { paramsTuple?: []; params?: {} }
     'auth.signup': { paramsTuple?: []; params?: {} }
+    'auth.confirm': { paramsTuple?: []; params?: {} }
     'auth.login': { paramsTuple?: []; params?: {} }
   }
   POST: {
