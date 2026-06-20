@@ -15,6 +15,56 @@ import { withAuthFinder } from '@adonisjs/auth/mixins/lucid'
 * - des fonctionnalités d'authentification grâce à withAuthFinder(hash)
 */
 export default class User extends compose(UserSchema, withAuthFinder(hash)) {
+
+  /**
+   * Vérifie si un OTP est valide (HASH sécurisé)
+   */
+  async verifyOtp(otp: string) 
+  {
+    if (!this.otpCode) 
+    {
+      return false
+    }
+
+    return await hash.verify(this.otpCode, otp)
+  }
+
+  /**
+   * Vérifie si l'OTP est expiré
+   */
+  isOtpExpired() 
+  {
+    if (!this.otpExpiresAt) 
+    {
+      return true
+    }
+
+    // Compare en millisecondes pour éviter la comparaison DateTime vs Date
+    return this.otpExpiresAt.toMillis() < Date.now()
+  }
+
+   /**
+   * Vérifie si l'utilisateur peut encore tenter un OTP
+   */
+  canAttemptOtp() 
+  {
+    return this.otpAttempts < 5
+  }
+
+  /**
+   * Réinitialise les données OTP après succès
+   */
+  async clearOtp() 
+  {
+    this.otpCode = null
+    this.otpExpiresAt = null
+    this.otpAttempts = 0
+    this.otpLastSentAt = null
+
+    await this.save()
+  }
+
+
   /**
   * Getter qui retourne les initiales de l'utilisateur.
   *
