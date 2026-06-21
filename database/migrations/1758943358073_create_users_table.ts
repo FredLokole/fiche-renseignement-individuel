@@ -30,7 +30,7 @@ export default class extends BaseSchema {
       // Stocke le code OTP (par exemple : 483921).
       // Maximum 6 caractères.
       // Champ facultatif.
-      table.string('otp_code', 6).nullable()
+      table.string('otp_code').nullable()
       // Date et heure d'expiration du code OTP.
       // Après cette date, le code devient invalide.
       table.timestamp('otp_expires_at').nullable()
