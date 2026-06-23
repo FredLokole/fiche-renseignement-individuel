@@ -71,7 +71,8 @@
     "edge.js": "^6.5.1",
     "luxon": "^3.7.2",
     "pg": "^8.21.0",
-    "reflect-metadata": "^0.2.2"
+    "reflect-metadata": "^0.2.2",
+    "twilio": "^6.0.2"
   },
   "hotHook": {
     "boundaries": [
