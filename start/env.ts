@@ -49,4 +49,9 @@ export default await Env.create(new URL('../', import.meta.url), {
   SMTP_SECURE: Env.schema.boolean(),
   SMTP_USERNAME: Env.schema.string(),
   SMTP_PASSWORD: Env.schema.string(),
+
+  // Twilio
+  TWILIO_ACCOUNT_SID: Env.schema.string(),
+  TWILIO_AUTH_TOKEN: Env.schema.string(),
+  TWILIO_VERIFY_SERVICE_SID: Env.schema.string(),
 })
