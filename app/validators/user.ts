@@ -76,8 +76,3 @@ signupValidator.messagesProvider = new SimpleMessagesProvider
   // Téléphone ou E-mail
   'email_or_phone': 'Vous devez renseigner une adresse e-mail ou un numéro de téléphone.',
 })
-
-
-
-
-
