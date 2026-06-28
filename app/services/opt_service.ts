@@ -7,7 +7,7 @@ import { DateTime } from "luxon"
  * Service centralisé pour gérer l’OTP (code de vérification)
  * Un "service" = une classe qui regroupe des fonctions réutilisables
 */
-export default class otpService
+export default class OtpService
 {
     /**
      * Génère un OTP à 6 chiffres
@@ -34,7 +34,7 @@ export default class otpService
      * Définit la durée de validité de l’OTP
      * Ici : 5 minutes à partir de maintenant
     */
-    static getExpiry()
+    static getExpiry(): DateTime
     {
         // DateTime.now() = heure actuelle
         // plus({minutes: 5}) = ajoute 5 minutes
@@ -63,6 +63,7 @@ export default class otpService
             expiresAt      // date limite de validité
         }
     }
+    
 
     /**
      * Vérifie si OTP est expiré
@@ -73,6 +74,6 @@ export default class otpService
         if (!expiresAt) return true
         // Compare la date d’expiration avec maintenant
         // Si expiresAt est dans le passé → OTP expiré
-        return expiresAt < DateTime.now()
+        return expiresAt.toMillis() < DateTime.now().toMillis()
     }
 }

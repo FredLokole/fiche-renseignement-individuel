@@ -21,6 +21,8 @@ export default class MailService
     {
       // On configure le message à envoyer.
       message
+        // Adresse email de l'expéditeur.
+        .from('welcome@example.com')
         // Adresse email du destinataire.
         .to(email)
         // Sujet qui apparaîtra dans la boîte de réception.

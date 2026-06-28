@@ -19,7 +19,7 @@ export default class User extends compose(UserSchema, withAuthFinder(hash)) {
   /**
    * Vérifie si un OTP est valide (HASH sécurisé)
    */
-  async verifyOtp(otp: string) 
+  async verifyOtp(otp: string): Promise<boolean>
   {
     if (!this.otpCode) 
     {
@@ -32,7 +32,7 @@ export default class User extends compose(UserSchema, withAuthFinder(hash)) {
   /**
    * Vérifie si l'OTP est expiré
    */
-  isOtpExpired() 
+  isOtpExpired(): boolean
   {
     if (!this.otpExpiresAt) 
     {

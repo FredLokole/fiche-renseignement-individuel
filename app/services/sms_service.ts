@@ -31,7 +31,7 @@ export default class SmsService
      * "async" : cette méthode effectue une opération
      * qui prend un peu de temps (appel vers Twilio).
     */
-    static async sendOtp(phoneNumber: string)
+    static async sendOtpPhone(phoneNumber: string): Promise<any>
     {
         // Utilise le client Twilio.
         return this.client.verify.v2
@@ -57,7 +57,7 @@ export default class SmsService
      * Promise<boolean> signifie que la méthode renverra
      * true ou false après avoir attendu la réponse de Twilio.
     */
-    static async verifyOtp(phoneNumber: string, code: string): Promise<boolean>
+    static async verifyOtpPhone(phoneNumber: string, code: string): Promise<boolean>
     {
         // Demande à Twilio de vérifier le code.
         const verification = await this.client.verify.v2
