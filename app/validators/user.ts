@@ -1,8 +1,9 @@
+// On importe VineJS et le fournisseur de messages personnalisés
 import vine, { SimpleMessagesProvider } from '@vinejs/vine'
 
 /**
- * Validation de la partie inscription (login)
- */
+ * Schéma de validation pour l'inscription (singup)
+*/
 const signupSchema = vine.object({
   username: vine.string().trim().minLength(3).maxLength(50).regex(/^[A-Za-zÀ-ÿ]+(?:\s[A-Za-zÀ-ÿ]+)*$/).transform((value) => {
     return value
@@ -24,19 +25,27 @@ const signupSchema = vine.object({
   role: vine.enum(['admin', 'user', 'agent']),
 })
 .use(
-  vine.createRule((value: any, _options, field) => 
+  // Création d'une règle personnalisée
+  vine.createRule((value: any, _options, field) => // value = toutes les données envoyées
   {
+    // Si aucun e-mail ET aucun téléphone
     if (!value.email && !value.phone_number) 
     {
+      // Retourne une erreur
       field.report
       (
+        // Message d'erreur
         'Vous devez renseigner une adresse e-mail ou un numéro de téléphone.',
+        // Nom de la règle
         'email_or_phone',
+        // Champ concerné
         field
       )
     }
 
+    // Retourne les données
     return value
+    // Nom de la règle
   }, { name: 'email_or_phone' })()
 )
 
@@ -73,6 +82,6 @@ signupValidator.messagesProvider = new SimpleMessagesProvider
   'phone_number.regex': "Le numéro de téléphone est invalide.",
   'phone_number.unique': "Ce numéro de téléphone est déjà utilisé.",
 
-  // Téléphone ou E-mail
+  // Règle personnalisée Téléphone ou E-mail
   'email_or_phone': 'Vous devez renseigner une adresse e-mail ou un numéro de téléphone.',
 })
