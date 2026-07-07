@@ -19,6 +19,7 @@ export default class OtpService
         // On le transforme pour obtenir un nombre entre 100000 et 999999
         return Math.floor(100000 + Math.random() * 900000).toString()
     }
+    
 
     /**
      * Hash l’OTP avant stockage en base de données
@@ -38,9 +39,9 @@ export default class OtpService
     {
         // DateTime.now() = heure actuelle
         // plus({minutes: 5}) = ajoute 5 minutes
-        return DateTime.now().plus({minutes: 5})
+        return DateTime.now().plus({ minutes: 5 })
     }
-
+    
     /**
      * Crée un OTP complet :
      * - génération
@@ -63,7 +64,6 @@ export default class OtpService
             expiresAt      // date limite de validité
         }
     }
-    
 
     /**
      * Vérifie si OTP est expiré

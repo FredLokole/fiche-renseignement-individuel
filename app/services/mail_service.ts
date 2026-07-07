@@ -1,6 +1,8 @@
 // On importe le service Mail d'AdonisJS.
 // C'est lui qui permet d'envoyer des emails.
+import env from '#start/env'
 import mail from '@adonisjs/mail/services/main'
+
 
 // On crée une classe appelée MailService.
 // Cette classe va contenir toutes les méthodes liées aux emails.
@@ -22,7 +24,7 @@ export default class MailService
       // On configure le message à envoyer.
       message
         // Adresse email de l'expéditeur.
-        .from('welcome@example.com')
+        .from(env.get('MAIL_FROM_ADDRESS'))
         // Adresse email du destinataire.
         .to(email)
         // Sujet qui apparaîtra dans la boîte de réception.

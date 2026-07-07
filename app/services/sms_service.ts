@@ -14,8 +14,7 @@ export default class SmsService
      * "private" : accessible uniquement à l'intérieur de cette classe.
      * "static" : appartient à la classe, pas besoin de créer un objet SmsService.
     */
-    private static client = twilio
-    (
+    private static client = twilio(
         // Account SID de ton compte Twilio.
         twilioConfig.accountSid,
         // Auth Token de ton compte Twilio.

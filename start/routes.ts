@@ -20,8 +20,8 @@ router
     router.post('signup', [controllers.NewAccount, 'store']).as('auth.signup.store')
 
     // Route de confirmation (confirm)
-    router.get('confirm', [controllers.VerifyOtps, 'confirmOtp']).as('auth.confirm')
-    //router.post('signup', [controllers.NewAccount, 'store']).as('auth.signup.store')
+    router.get('confirm', [controllers.VerifyOtp, 'confirmOtp']).as('auth.confirm')
+    //router.post('confirm', [controllers.VerifyOtp, 'verifyOtp']).as('auth.confirm.verify')
 
     router.get('login', [controllers.Session, 'create']).as('auth.login')
     //router.post('login', [controllers.Session, 'store'])

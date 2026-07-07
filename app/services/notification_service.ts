@@ -4,6 +4,8 @@ import User from "#models/user";
 import MailService from "./mail_service.ts";
 // Import du service qui gère l’envoi des SMS
 import SmsService from "./sms_service.ts";
+import OtpService from '#services/opt_service'
+import { DateTime } from 'luxon'
 
 /**
  * Service chargé d’envoyer les notifications (email ou SMS)
@@ -14,36 +16,53 @@ export default class NotificationService
     /**
      * Méthode pour envoyer un code OTP (One Time Password) par email ou par SMS à un utilisateur.
     */
-    static async sendOtp(user: User, otp?: string): Promise<void>
+    static async sendOtp(user: User): Promise<void>
     {
-        // Cas d'une inscription par e-mail
-        // Vérifie si l'utilisateur a une adresse email
-        if (user.email) 
+        /**
+         * Si l'utilisateur s'inscrit avec une adresse e-mail,
+         * on génère un OTP, on le sauvegarde puis on l'envoie.
+        */
+        if (user.email)
         {
-            // Si on veut envoyer un email, l’OTP est obligatoire
-            if (!otp) 
-            {
-                // On arrête le programme avec une erreur
-                throw new Error("Le code OTP est obligatoire pour un envoi par e-mail.")
-            }
+            // Génère un OTP sécurisé (One Time Password).
+            const { otp, hashedOtp, expiresAt } = await OtpService.createOtp();
+
+            // Sauvegarde le code OTP hashé et sa date d'expiration dans la base de données.
+            user.otpCode = hashedOtp
+            user.otpExpiresAt = expiresAt
+            user.otpAttempts = 0
+            user.otpLastSentAt = DateTime.now()
+
+            await user.save()
 
             // Envoi du code OTP par email via le MailService
             await MailService.sendOtpEmail(user.email, otp, user.username)
+
             // On arrête ici car l’email a été utilisé
             return
+
         }
 
-        // Cas d'une inscription par téléphone
-        // Si l'utilisateur n’a pas d’email mais a un numéro de téléphone
-        if (user.phoneNumber) 
+        /**
+         * Si l'utilisateur s'inscrit avec un numéro de téléphone,
+         * Twilio Verify génère et envoie automatiquement le code OTP.
+        */
+        else if (user.phoneNumber)
         {
             // Envoi du code OTP par SMS via le SmsService
             await SmsService.sendOtpPhone(user.phoneNumber)
+
+            // Sauvegarde les informations utiles.
+            user.otpAttempts = 0
+            user.otpLastSentAt = DateTime.now()
+
+            await user.save()
+
             // On arrête ici car le SMS a été utilisé
             return
         }
 
-        // Si aucun moyen de contact n’est disponible (ni email ni téléphone)
-        throw new Error("Impossible d'envoyer le code OTP: aucun email ni numéro de téléphone n'est disponible.")
+        // Si l'utilisateur n'a ni email ni numéro de téléphone, on lance une erreur.
+        throw new Error("Aucun email ou numéro de téléphone disponible pour envoyer l'OTP.")
     } 
 }
