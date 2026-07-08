@@ -55,7 +55,7 @@
 
         <!-- Téléphone / Email -->
         <div class="space-y-2">
-          <label for="email" class="block text-sm font-medium text-white" id="label-contact">E-mail</label>
+          <label for="contact" class="block text-sm font-medium text-white" id="label-contact">E-mail</label>
           <div class="relative flex items-center">
             <img src="/images/email.png" alt="logo email" class="absolute left-4 w-7 h-7" id="icone-contact">
             <input type="email" name="email" id="contact" placeholder="E-mail" class="w-full rounded-lg bg-transparent border 
@@ -87,10 +87,10 @@
 
         <!-- Mot de passe -->
         <div class="space-y-2">
-          <label for="password" class="block text-sm font-medium text-white">Mot de passe</label>
+          <label for="mtp" class="block text-sm font-medium text-white">Mot de passe</label>
           <div class="relative flex items-center">
             <img src="/images/padlock.png" alt="logo password" class="absolute left-4 w-7 h-7">
-            <input type="password" name="password" id="password" placeholder="Mot de passe" class="w-full rounded-lg bg-transparent 
+            <input type="password" name="password" id="mtp" placeholder="Mot de passe" class="w-full rounded-lg bg-transparent 
             border border-gray-600 placeholder-gray-500 focus:ring-1 focus:outline-none text-gray-400 focus:border-blue-500 py-4 pl-14 pr-4">
             <!-- Icône afficher / masquer -->
             <button type="button" id="password-visibility" class="absolute right-4 text-gray-400 hover:text-white transition-colors">
@@ -109,10 +109,10 @@
 
         <!-- Rôle -->
         <div class="space-y-2">
-          <label for="role" class="block text-sm font-medium text-white">Rôle</label>
+          <label for="role-select" class="block text-sm font-medium text-white">Rôle</label>
           <div class="relative flex items-center">
             <img src="/images/user-role.png" alt="logo password" class="absolute left-4 w-8 h-8">
-            <select name="role" id="role" class="w-full rounded-lg bg-[#010126] border border-gray-600 focus:ring-1 focus:outline-none 
+            <select name="role" id="role-select" class="w-full rounded-lg bg-[#010126] border border-gray-600 focus:ring-1 focus:outline-none 
             appearance-none text-gray-400 focus:border-blue-600 py-4 pl-14 pr-4 cursor-pointer">
                 <option value="" disabled selected>Choisir un rôle</option>
                 <option value="admin" {{ old('role') === 'admin' ? 'selected' : '' }}>Administrateur</option>

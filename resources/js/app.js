@@ -97,7 +97,7 @@ toggleContact.addEventListener('click', (e) => {
 
 // Afficher / masquer mot de passe
 const passwordVisibility = document.getElementById('password-visibility');
-const passwordInput = document.getElementById('password');
+const passwordInput = document.getElementById('mtp');
 
 passwordVisibility.addEventListener('click', () => {
     if (passwordInput.type === "password") 
