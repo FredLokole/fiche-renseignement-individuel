@@ -13,14 +13,14 @@ export default class NewAccountController {
  
   async store({ request, response, session }: HttpContext) 
   {
-
+   
     /**
-     * Validation des données du formulaire.
+    * Validation des données du formulaire.
     */
     const payload = await request.validateUsing(signupValidator)
-
+     
     /**
-     * Création d'un nouvel utilisateur avec les données validées.
+    * Création d'un nouvel utilisateur avec les données validées.
     */
     const user = await User.create({ 
       username: payload.username,
@@ -31,18 +31,18 @@ export default class NewAccountController {
     })
 
     /**
-     * Mémorise l'utilisateur dans la session
-     * pour la vérification OTP.
+    * Mémorise l'utilisateur dans la session
+    * pour la vérification OTP.
     */
-    session.put('otp_user_id', user.id)  
+    session.put('otp_user_id', user.id)
 
     // Envoi OTP (email ou SMS)
     await NotificationService.sendOtp(user)
-    
+      
     /**
-     * Redirection vers la page de confirmation du code OTP.
+    * Redirection vers la page de confirmation du code OTP.
     */
     return response.redirect().toRoute('auth.confirm')
-
+   
   }
 }
