@@ -10,10 +10,9 @@ export default class NewAccountController {
     return view.render('pages/auth/signup')
   }
 
- 
   async store({ request, response, session }: HttpContext) 
   {
-   
+
     /**
     * Validation des données du formulaire.
     */

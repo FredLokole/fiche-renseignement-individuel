@@ -11,105 +11,180 @@ const labelContact = document.getElementById('label-contact');
 // Icône du champ
 const iconContact = document.getElementById('icone-contact');
 
-// ===============================
-// Variables
-// ===============================
 
-// false = mode Email
-// true = mode Téléphone
-let usingPhone = false;
+// Vérifie dans le navigateur si l'utilisateur avait choisi le mode téléphone avant
+// Si la valeur sauvegardée est "phone", usingPhone devient true
+// Sinon, le mode par défaut est Email (false)
+let usingPhone = localStorage.getItem('contactMode') === 'phone';
 
-// Sauvegarde les valeurs saisies
+
+// Variable qui va stocker temporairement l'e-mail saisi par l'utilisateur
 let emailValue = '';
+// Variable qui va stocker temporairement le numéro de téléphone saisi par l'utilisateur
 let phoneValue = '';
 
 // ===============================
-// Bascule Email <-> Téléphone
+// Fonction qui met à jour l'affichage du champ contact
 // ===============================
 
-toggleContact.addEventListener('click', (e) => {
-
-  // Empêche le lien <a> de recharger la page
-  e.preventDefault();
-
+function updateContactMode() 
+{
   // ===============================
   // Passage en mode Téléphone
   // ===============================
+
+  // Vérifie si actuellement on est en mode Email
+  // Si false, cela signifie qu'on doit passer vers le mode Téléphone
   if (!usingPhone) 
   {
-
-    // Sauvegarde l'email saisi
+    // Sauvegarde la valeur actuelle du champ avant de la remplacer
     emailValue = inputContact.value;
-
-    // Change le label
+    // Change le texte du label au-dessus du champ
+    // Le label devient "Téléphone"
     labelContact.textContent = "Téléphone";
-    // Type du champ
+    // Change le type HTML du champ
+    // Ici on utilise text car les numéros peuvent contenir le symbole +
     inputContact.type = "text";
-    // Nom attendu par VineJS
+    // Change le nom envoyé au serveur
+    // VineJS récupérera maintenant cette valeur dans phone_number
     inputContact.name = "phone_number";
-    // Placeholder
+    // Change le texte d'aide affiché dans le champ
     inputContact.placeholder = "Numéro de téléphone";
-    // Icône
+    // Change l'image de l'icône
+    // Elle devient l'icône téléphone
     iconContact.src = "/images/telephone.png";
-
-    // Remet l'ancien téléphone s'il existe
-    inputContact.value = phoneValue;
-
-    // Texte du lien
+    // Change le texte du lien de bascule
+    // L'utilisateur pourra revenir vers l'e-mail
     toggleContact.textContent = "Utiliser un e-mail";
 
-    // On est maintenant en mode téléphone
-    usingPhone = true;
+    // Vérifie si un numéro avait déjà été saisi avant
+    if (phoneValue !== '') 
+    {
+      // Restaure l'ancien numéro dans le champ
+      inputContact.value = phoneValue;
+    }
   }
 
   // ===============================
   // Passage en mode Email
   // ===============================
+
+  // Sinon, cela signifie qu'on était en mode Téléphone
+  // On doit donc repasser en mode Email
   else
   {
-
-    // Sauvegarde le téléphone saisi
+    // Sauvegarde le numéro actuellement présent dans le champ
     phoneValue = inputContact.value;
-
-    // Change le label
+    // Change le texte du label
+    // Le champ redevient un champ Email
     labelContact.textContent = "E-mail";
-    // Type du champ
+    // Change le type du champ HTML
+    // Le navigateur fera une validation email automatique
     inputContact.type = "email";
-    // Nom attendu par VineJS
+    // Change le nom envoyé au backend
+    // VineJS récupérera maintenant la valeur dans email
     inputContact.name = "email";
-    // Placeholder
+    // Change le texte d'aide du champ
     inputContact.placeholder = "E-mail";
-    // Icône
+    // Change l'icône vers l'image email
     iconContact.src = "/images/email.png";
-    
-    // Remet l'ancien email
-    inputContact.value = emailValue;
-
-    // Texte du lien
+    // Change le texte du lien
     toggleContact.textContent = "Utiliser un téléphone";
 
-    // Retour au mode email
-    usingPhone = false;
+    // Vérifie si un ancien email existe
+    if (emailValue !== '') 
+    {
+      // Remet l'ancien email dans le champ
+      inputContact.value = emailValue;
+    }
   }
+
+  // Sauvegarde le choix actuel dans le navigateur
+  // Si usingPhone est true, on sauvegarde "phone"
+  // Sinon on sauvegarde "email"
+  localStorage.setItem('contactMode', usingPhone ? 'phone' : 'email');
+
+}
+
+// ===============================
+// Exécution automatique au chargement de la page
+// ===============================
+
+// Appelle la fonction dès que la page est chargée
+// Elle affiche directement le dernier mode choisi
+updateContactMode();
+
+// ===============================
+// Bascule Email <-> Téléphone, donc Gestion du clic sur le lien Email <-> Téléphone
+// ===============================
+
+// Ajoute un événement lorsqu'on clique sur le lien de changement
+toggleContact.addEventListener('click', (e) => {
+
+  // Empêche le lien <a> de recharger la page
+  // Sinon la page serait rechargée
+  e.preventDefault();
+
+  // Vérifie si l'utilisateur était en mode téléphone
+  if (usingPhone) 
+  {
+    // Sauvegarde le numéro avant de changer vers Email
+    phoneValue = inputContact.value;
+  } 
+
+  // Sinon l'utilisateur était en mode Email
+  else 
+  {
+    // Sauvegarde l'email avant de changer vers Téléphone
+    emailValue = inputContact.value;
+  }
+
+  // Inverse la valeur de usingPhone
+  // true devient false
+  // false devient true
+  usingPhone = !usingPhone;
+
+  // Recharge l'interface avec le nouveau mode
+  updateContactMode();
 
 });
 
-
+// ===============================
 // Afficher / masquer mot de passe
+// ===============================
+
+// Récupère l'élément HTML qui correspond au bouton ou à l'icône permettant
+// d'afficher ou de masquer le mot de passe
 const passwordVisibility = document.getElementById('password-visibility');
+// Récupère le champ input contenant le mot de passe grâce à son identifiant "mtp"
 const passwordInput = document.getElementById('mtp');
 
+// Ajoute un événement "click" sur l'icône œil
+// Cette fonction sera exécutée chaque fois que l'utilisateur clique dessus
 passwordVisibility.addEventListener('click', () => {
-    if (passwordInput.type === "password") 
-    {
-        passwordInput.type = "text";
-        passwordVisibility.querySelector('img').src = "images/visibility.png";
-    } 
-    else 
-    {
-        passwordInput.type = "password";
-        passwordVisibility.querySelector('img').src = "images/visible.png";
-    }     
+
+  // Vérifie le type actuel du champ mot de passe
+  // Si le type est "password", cela signifie que le mot de passe est caché
+  if (passwordInput.type === "password") 
+  {
+    // Change le type du champ de "password" vers "text"
+    // Le navigateur affiche alors le contenu du mot de passe en clair
+    passwordInput.type = "text";
+    // Recherche l'image (<img>) qui se trouve à l'intérieur de l'élément
+    // passwordVisibility et change son chemin vers l'image "visibility.png"
+    // Cette image représente généralement l'œil ouvert
+    passwordVisibility.querySelector('img').src = "images/visibility.png";
+  } 
+  else 
+  {
+    // Si le champ n'est pas de type "password",
+    // cela veut dire que le mot de passe est actuellement visible
+    // On le remet donc en mode caché
+    passwordInput.type = "password";
+    // Change l'image de l'œil vers "visible.png"
+    // Cette image représente généralement l'œil fermé ou masqué
+    passwordVisibility.querySelector('img').src = "images/visible.png";
+  }     
    
 });
 

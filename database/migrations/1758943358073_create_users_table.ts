@@ -21,7 +21,7 @@ export default class extends BaseSchema {
       // Crée une colonne "role".
       // Longueur maximale : 20 caractères.
       // Si aucune valeur n'est donnée, la valeur sera "user".
-      table.string('role', 20).notNullable().defaultTo('user')
+      table.string('role', 20).notNullable().defaultTo('Utilisateur')
 
       // =====================
       // Vérification par OTP
