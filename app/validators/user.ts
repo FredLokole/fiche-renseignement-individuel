@@ -1,6 +1,32 @@
 // On importe VineJS et le fournisseur de messages personnalisés
 import vine, { SimpleMessagesProvider } from '@vinejs/vine'
 
+// Création d'une règle de validation personnalisée appelée "emailOrPhoneRule"
+const emailOrPhoneRule = vine.createRule
+// Fonction qui sera exécutée pendant la validation
+((_, __, field) => 
+{
+  // Vérifie si le champ email ET le champ phone_number sont tous les deux absents
+  if (!field.parent.email && !field.parent.phone_number) 
+  {
+    // Signale une erreur de validation
+    field.report
+    (
+      // Message affiché à l'utilisateur
+      'Vous devez renseigner une adresse e-mail ou un numéro de téléphone.',
+      // Nom (identifiant) de cette erreur de validation
+      'email_or_phone',
+      // Indique à VineJS sur quel champ afficher cette erreur
+      field
+    )
+  }
+}, 
+// Options de la règle
+{ 
+  // La règle sera exécutée même si le champ est vide
+  implicit: true  
+})
+
 /**
  * Schéma de validation pour l'inscription (singup)
 */
@@ -21,7 +47,7 @@ const signupSchema = vine.object({
 
   // Numéro de téléphone (facultatif)
   phone_number: vine.string().trim().minLength(9).maxLength(20).regex(/^\+?[0-9]{9,20}$/).unique
-  ({table: 'users', column: 'phone_number',}).optional(),
+  ({table: 'users', column: 'phone_number',}).optional().use(emailOrPhoneRule()),
 
   // Mot de passe
   password: vine.string().minLength(8).maxLength(100).regex(/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).+$/),
@@ -56,11 +82,16 @@ signupValidator.messagesProvider = new SimpleMessagesProvider
     'email.email': "Veuillez saisir une adresse e-mail valide.",
     'email.maxLength': "L'adresse e-mail ne peut pas dépasser 254 caractères.",
     'email.unique': "Cette adresse e-mail est déjà utilisée.",
+    'email.database.unique': "Cette adresse e-mail est déjà utilisée.",
   
    // Téléphone
   'phone_number.minLength': "Le numéro de téléphone doit contenir au moins 9 chiffres.",
   'phone_number.maxLength': "Le numéro de téléphone ne peut pas dépasser 20 chiffres.",
   'phone_number.regex': "Le numéro de téléphone est invalide.",
   'phone_number.unique': "Ce numéro de téléphone est déjà utilisé.",
+  'phone_number.database.unique': "Ce numéro de téléphone est déjà utilisé.",
+
+  // Email ou téléphone
+  'email_or_phone': "Vous devez renseigner une adresse e-mail ou un numéro de téléphone.",
   
 })
