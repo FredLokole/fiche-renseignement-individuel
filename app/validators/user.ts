@@ -46,7 +46,7 @@ const signupSchema = vine.object({
   email: vine.string().trim().toLowerCase().email().maxLength(254).unique({table: 'users', column: 'email',}).optional(),
 
   // Numéro de téléphone (facultatif)
-  phone_number: vine.string().trim().minLength(9).maxLength(20).regex(/^\+?[0-9]{9,20}$/).unique
+  phone_number: vine.string().trim().minLength(9).maxLength(20).regex(/^(\+243|0)?(8|9)\d{8}$/).unique
   ({table: 'users', column: 'phone_number',}).optional().use(emailOrPhoneRule()),
 
   // Mot de passe
