@@ -45,7 +45,7 @@ export default class SmsService
                         ],
 
                         // Contenu du SMS envoyé au destinataire.
-                        text: `Votre code de vérification OTP est : ${otp}. Il expire dans 5 minutes. Si vous n'êtes pas à l'origine de cette demande, ignorez ce message.`
+                        text: `Votre code de vérification OTP est : ${otp}. Il expire dans 5 minutes.`
                     }
                 ]
             },

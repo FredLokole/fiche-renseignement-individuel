@@ -57,10 +57,6 @@ export default class MailService
 
         <p>Ce code expire dans <strong>5 minutes</strong>.</p>
 
-        <p style="margin-top:20px; font-size:12px; color:#aaa;">
-          Si vous n'êtes pas à l'origine de cette action, ignorez ce message.
-        </p>
-
       </div>
     `
   }
