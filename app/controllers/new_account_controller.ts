@@ -10,6 +10,7 @@ import type { HttpContext } from '@adonisjs/core/http'
 import OtpService from '#services/opt_service'
 // Gestion des dates
 import { DateTime } from 'luxon'
+import { normalizePhoneNumber } from '../utils/phone.ts'
 
 
 export default class NewAccountController 
@@ -28,31 +29,30 @@ export default class NewAccountController
   */
   async store({ request, response, session }: HttpContext) 
   {
+    // Récupère toutes les données envoyées par la requête HTTP (formulaire ou JSON)
+    // Exemple : username, email, phone_number, password...
+    const data = request.all()
+
+    // Vérifie si le champ "phone_number" existe et contient une valeur
+    // Cela évite d'exécuter la normalisation sur une valeur vide ou inexistante
+    if (data.phone_number) 
+    {
+      // Transforme le numéro de téléphone reçu dans un format standard
+      // Exemple :
+      // Entrée : 0871425300
+      // Résultat : +243871425300
+      //
+      // La fonction normalizePhoneNumber() supprime les espaces
+      // et ajoute automatiquement le préfixe +243 si nécessaire
+      data.phone_number = normalizePhoneNumber(data.phone_number)
+    }
 
     /**
     * Validation des données du formulaire.
     * Valide les données du formulaire.
     */
-    const payload = await request.validateUsing(signupValidator)
+    const payload = await request.validateUsing(signupValidator,{data})
      
-    let phoneNumber = payload.phone_number
-
-    if (phoneNumber) 
-    {
-      phoneNumber = phoneNumber.trim()
-
-      // Si le numéro commence par 0
-      if (phoneNumber.startsWith('0')) 
-      {
-        phoneNumber = '+243' + phoneNumber.slice(1)
-      }
-
-      // Si le numéro commence directement par 9 ou 8
-      else if (!phoneNumber.startsWith('+243') && /^\d+$/.test(phoneNumber)) 
-      {
-      phoneNumber = '+243' + phoneNumber
-      }
-    }
     /**
     * Création d'un nouvel utilisateur avec les données validées.
     * Crée le compte utilisateur.
@@ -60,9 +60,10 @@ export default class NewAccountController
     const user = await User.create({ 
       username: payload.username,
       password: payload.password,
-      email: payload.email,
-      phoneNumber,
-      role: payload.role
+      email: payload.email ?? null,
+      phoneNumber: payload.phone_number ?? null,
+      role: payload.role,
+      isVerified: false
     })
 
     /**
@@ -101,7 +102,7 @@ export default class NewAccountController
     /**
     * Redirection vers la page de confirmation du code OTP.
     */
-    return response.redirect().toRoute('auth.confirm')
+    return response.redirect().toRoute('auth.verify')
    
   }
 }

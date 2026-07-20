@@ -3,8 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ title || 'Confirmation - OTP'}}</title>
+    <title>{{ title || 'Vérification - OTP'}}</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    @vite('resources/js/verify.js')
 
     <style>
         body 
@@ -27,48 +28,73 @@
                 <!-- Logo PNRST -->
                 <img src="/images/logo-pnrst.jpg" alt="logo PNRST" class="w-12 h-12 mb-2 rounded-lg"> 
             </div>
-            <h2 class="text-sm sm:text-sm mb-4">Nous venons de vous envoyer un message !</h2>
-            <p class="text-sm sm:text-sm mb-4">Entrez le code de confirmation reçu</p>
+
+            <h1 class="text-1xl sm:text-3xl font-extrabold">Vérification du compte</h1>
+            <div class="h-1 w-12 bg-blue-600 rounded-full mt-1 mb-6"></div>
+            <p class="text-sm sm:text-sm mb-6"> Entrez le code à 6 chiffres reçu par email ou SMS.</p>
             
             <!-- Formulaire de confirmation -->
             <form class="space-y-5" action="{{route('auth.signup.store')}}" method="POST">
+
+                {{ csrfField() }}
                 <div class="grid grid-cols-6 gap-2 md:gap-3 w-full mb-8 px-2">
-                    <input type="text" maxlength="1" class="otp-input w-full aspect-square text-center text-xl md:text-2xl 
+                    <input type="password" maxlength="1" class="otp-input w-full aspect-square text-center text-xl md:text-2xl 
                     bg-transparent border border-gray-400 rounded-lg focus:outline-none focus:border-white focus:ring-1 
                     focus:ring-white text-white">
 
-                    <input type="text" maxlength="1" class="otp-input w-full aspect-square text-center text-xl md:text-2xl 
+                    <input type="password" maxlength="1" class="otp-input w-full aspect-square text-center text-xl md:text-2xl 
                     bg-transparent border border-gray-400 rounded-lg focus:outline-none focus:border-white focus:ring-1 
                     focus:ring-white text-white">
 
-                    <input type="text" maxlength="1" class="otp-input w-full aspect-square text-center text-xl md:text-2xl 
+                    <input type="password" maxlength="1" class="otp-input w-full aspect-square text-center text-xl md:text-2xl 
                     bg-transparent border border-gray-400 rounded-lg focus:outline-none focus:border-white focus:ring-1 
                     focus:ring-white text-white">
 
-                    <input type="text" maxlength="1" class="otp-input w-full aspect-square text-center text-xl md:text-2xl 
+                    <input type="password" maxlength="1" class="otp-input w-full aspect-square text-center text-xl md:text-2xl 
                     bg-transparent border border-gray-400 rounded-lg focus:outline-none focus:border-white focus:ring-1 
                     focus:ring-white text-white">
 
-                    <input type="text" maxlength="1" class="otp-input w-full aspect-square text-center text-xl md:text-2xl 
+                    <input type="password" maxlength="1" class="otp-input w-full aspect-square text-center text-xl md:text-2xl 
                     bg-transparent border border-gray-400 rounded-lg focus:outline-none focus:border-white focus:ring-1 
                     focus:ring-white text-white">
 
-                    <input type="text" maxlength="1" class="otp-input w-full aspect-square text-center text-xl md:text-2xl 
+                    <input type="password" maxlength="1" class="otp-input w-full aspect-square text-center text-xl md:text-2xl 
                     bg-transparent border border-gray-400 rounded-lg focus:outline-none focus:border-white focus:ring-1 
                     focus:ring-white text-white">
 
                 </div>
+
+                <!-- Message d'erreur -->
+                @inputError('email')
+                    @each(message in $messages)
+                        <p class="text-red-500 text-sm">
+                        {{ message }}</p>
+                    @end
+                @end
 
                 <div class="pt-2">
                     <button type="submit" class="w-full bg-white text-black font-semibold text-base py-3 rounded-xl 
                     flex items-center justify-center gap-3 shadow-md hover:bg-gray-300 transition-colors duration-200">
                         <img src="/images/checked.png" alt="" class="w-7 h-7">
-                        <span>Confirmer</span>
+                        <span>Vérifier le code</span>
                     </button>
 
                 </div>
                  
             </form>
+
+            <!-- Renvoyer le code -->
+            <div class="text-center mt-6">
+
+                <p class="text-sm text-gray-200"> Vous n'avez pas reçu le code ?</p>
+
+                <form action="{{ route('auth.resend.otp') }}" method="POST" class="mt-2">
+                    {{ csrfField() }}
+                    
+                    <button type="submit" class=" text-blue-500 hover:underline text-sm">Renvoyer le code</button>
+
+                </form>
+            </div>
 
         </section>
 

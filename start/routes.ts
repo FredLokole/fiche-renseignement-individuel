@@ -19,9 +19,9 @@ router
     router.get('signup', [controllers.NewAccount, 'create']).as('auth.signup')
     router.post('signup', [controllers.NewAccount, 'store']).as('auth.signup.store')
 
-    // Route de confirmation (confirm)
-    router.get('confirm', [controllers.VerifyOtp, 'confirmOtp']).as('auth.confirm')
-    //router.post('confirm', [controllers.VerifyOtp, 'verifyOtp']).as('auth.confirm.verify')
+    // Route de vérification otp (verify_otp)
+    router.get('verify_otp', [controllers.VerifyOtp, 'create']).as('auth.verify')
+    router.post('verify_otp', [controllers.VerifyOtp, 'store']).as('auth.verify.store')
 
     router.get('login', [controllers.Session, 'create']).as('auth.login')
     //router.post('login', [controllers.Session, 'store'])
