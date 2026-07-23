@@ -4,7 +4,9 @@
  */
 
 export const controllers = {
+  Dashboard: () => import('#controllers/dashboard_controller'),
   NewAccount: () => import('#controllers/new_account_controller'),
+  ResendOtp: () => import('#controllers/resend_otp_controller'),
   Session: () => import('#controllers/session_controller'),
   VerifyOtp: () => import('#controllers/verify_otp_controller'),
 }

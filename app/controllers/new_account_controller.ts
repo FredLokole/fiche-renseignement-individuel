@@ -82,9 +82,7 @@ export default class NewAccountController
 
     await user.save()
 
-    /**
-     * Envoie le code OTP par e-mail ou SMS.
-    */
+    // Envoie le code OTP par e-mail ou SMS.
     await NotificationService.sendOtp(user, otp)
 
     /**
@@ -92,16 +90,9 @@ export default class NewAccountController
     * dans la session afin de poursuivre
     * la vérification OTP.
     */
-    session.put('otp_user_id', user.id)
-
-    /**
-     * Message flash.
-    */
-    session.flash('success','Un code de vérification a été envoyé.')
+    session.put('pending_user_id', user.id)
  
-    /**
-    * Redirection vers la page de confirmation du code OTP.
-    */
+    // Redirection vers la page de confirmation du code OTP.
     return response.redirect().toRoute('auth.verify')
    
   }

@@ -1,17 +1,16 @@
-/*
-|--------------------------------------------------------------------------
-| Routes file
-|--------------------------------------------------------------------------
-|
-| The routes file is used for defining the HTTP routes.
-|
-*/
-
 import { middleware } from '#start/kernel'
 import { controllers } from '#generated/controllers'
 import router from '@adonisjs/core/services/router'
 
 router.on('/').render('pages/welcome').as('welcome')
+
+router
+  .group(() => {
+    // Route du tableau de bord (dashboard)
+    router.get('dashboard', [controllers.Dashboard, 'create']).as('dashboard')
+
+  })
+  .use(middleware.auth())
 
 router
   .group(() => {
@@ -23,10 +22,13 @@ router
     router.get('verify_otp', [controllers.VerifyOtp, 'create']).as('auth.verify')
     router.post('verify_otp', [controllers.VerifyOtp, 'store']).as('auth.verify.store')
 
+    // Renvoyer un OTP
+    router.post('verify_otp/resend', [controllers.ResendOtp, 'store']).as('auth.resend.otp')
+
+    // Route de Connexion (Login)
     router.get('login', [controllers.Session, 'create']).as('auth.login')
     //router.post('login', [controllers.Session, 'store'])
   })
-  .use(middleware.guest())
 
 router
   .group(() => {

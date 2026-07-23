@@ -5,20 +5,24 @@ type ParamValue = string | number | bigint | boolean
 export type ScannedRoutes = {
   ALL: {
     'welcome': { paramsTuple?: []; params?: {} }
+    'dashboard': { paramsTuple?: []; params?: {} }
     'auth.signup': { paramsTuple?: []; params?: {} }
     'auth.signup.store': { paramsTuple?: []; params?: {} }
     'auth.verify': { paramsTuple?: []; params?: {} }
     'auth.verify.store': { paramsTuple?: []; params?: {} }
+    'auth.resend.otp': { paramsTuple?: []; params?: {} }
     'auth.login': { paramsTuple?: []; params?: {} }
   }
   GET: {
     'welcome': { paramsTuple?: []; params?: {} }
+    'dashboard': { paramsTuple?: []; params?: {} }
     'auth.signup': { paramsTuple?: []; params?: {} }
     'auth.verify': { paramsTuple?: []; params?: {} }
     'auth.login': { paramsTuple?: []; params?: {} }
   }
   HEAD: {
     'welcome': { paramsTuple?: []; params?: {} }
+    'dashboard': { paramsTuple?: []; params?: {} }
     'auth.signup': { paramsTuple?: []; params?: {} }
     'auth.verify': { paramsTuple?: []; params?: {} }
     'auth.login': { paramsTuple?: []; params?: {} }
@@ -26,6 +30,7 @@ export type ScannedRoutes = {
   POST: {
     'auth.signup.store': { paramsTuple?: []; params?: {} }
     'auth.verify.store': { paramsTuple?: []; params?: {} }
+    'auth.resend.otp': { paramsTuple?: []; params?: {} }
   }
 }
 declare module '@adonisjs/core/types/http' {

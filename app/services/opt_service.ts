@@ -38,8 +38,8 @@ export default class OtpService
     static getExpiry(): DateTime
     {
         // DateTime.now() = heure actuelle
-        // plus({minutes: 5}) = ajoute 5 minutes
-        return DateTime.now().plus({ minutes: 5 })
+        // plus({minutes: 3}) = ajoute 3 minutes
+        return DateTime.now().plus({ minutes: 3 })
     }
     
     /**

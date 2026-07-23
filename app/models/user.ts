@@ -48,20 +48,49 @@ export default class User extends compose(UserSchema, withAuthFinder(hash)) {
    */
   canAttemptOtp() 
   {
-    return this.otpAttempts < 5
+    return this.otpAttempts < 4
   }
 
   /**
    * Réinitialise les données OTP après succès
-   */
-  async clearOtp() 
+  */
+  clearOtp() 
   {
     this.otpCode = null
     this.otpExpiresAt = null
     this.otpAttempts = 0
     this.otpLastSentAt = null
+  }
 
-    await this.save()
+
+  /**
+   * Vérifie le compte.
+   * Marque le compte comme vérifié
+   * puis supprime les informations OTP.
+  */
+  verify()
+  {
+    this.isVerified = true
+    this.clearOtp()
+  }
+
+  /**
+   * Vérifie si un nouvel OTP peut être renvoyé.
+   * Il faut attendre 60 secondes entre deux envois.
+  */
+  canResendOtp(): boolean
+  {
+    // Aucun envoi précédent
+    if (!this.otpLastSentAt)
+    {
+        return true
+    }
+
+    // Temps écoulé depuis le dernier envoi (en secondes)
+    const seconds = Date.now() - this.otpLastSentAt.toMillis()
+
+    // Autorise le renvoi après 60 secondes
+    return seconds >= 60 * 1000
   }
 
 
