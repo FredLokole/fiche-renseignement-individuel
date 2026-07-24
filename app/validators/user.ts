@@ -84,14 +84,14 @@ signupValidator.messagesProvider = new SimpleMessagesProvider
     'email.unique': "Cette adresse e-mail est déjà utilisée.",
     'email.database.unique': "Cette adresse e-mail est déjà utilisée.",
   
-   // Téléphone
-  'phone_number.minLength': "Le numéro de téléphone doit contenir au moins 9 chiffres.",
-  'phone_number.maxLength': "Le numéro de téléphone ne peut pas dépasser 20 chiffres.",
-  'phone_number.regex': "Le numéro de téléphone est invalide.",
-  'phone_number.unique': "Ce numéro de téléphone est déjà utilisé.",
-  'phone_number.database.unique': "Ce numéro de téléphone est déjà utilisé.",
+    // Téléphone
+    'phone_number.minLength': "Le numéro de téléphone doit contenir au moins 9 chiffres.",
+    'phone_number.maxLength': "Le numéro de téléphone ne peut pas dépasser 20 chiffres.",
+    'phone_number.regex': "Le numéro de téléphone est invalide.",
+    'phone_number.unique': "Ce numéro de téléphone est déjà utilisé.",
+    'phone_number.database.unique': "Ce numéro de téléphone est déjà utilisé.",
 
-  // Email ou téléphone
-  'email_or_phone': "Vous devez renseigner une adresse e-mail ou un numéro de téléphone.",
+    // Email ou téléphone
+    'email_or_phone': "Vous devez renseigner une adresse e-mail ou un numéro de téléphone.",
   
 })

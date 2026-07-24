@@ -47,10 +47,7 @@ export default class NewAccountController
       data.phone_number = normalizePhoneNumber(data.phone_number)
     }
 
-    /**
-    * Validation des données du formulaire.
-    * Valide les données du formulaire.
-    */
+    // Validation des données du formulaire.
     const payload = await request.validateUsing(signupValidator,{data})
      
     /**

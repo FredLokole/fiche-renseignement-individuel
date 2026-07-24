@@ -107,7 +107,7 @@ export default class VerifyOtpController
         await auth.use('web').login(user)
 
         // Message de succès.
-        session.flash('success', 'Votre compte a été vérifié avec succès. Connectez-vous.')
+        session.flash('success', 'Vous êtes connecté !!')
 
         // Redirige vers le tableau de bord.
         return response.redirect().toRoute('dashboard')

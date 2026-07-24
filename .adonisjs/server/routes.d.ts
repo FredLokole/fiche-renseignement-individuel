@@ -12,6 +12,8 @@ export type ScannedRoutes = {
     'auth.verify.store': { paramsTuple?: []; params?: {} }
     'auth.resend.otp': { paramsTuple?: []; params?: {} }
     'auth.login': { paramsTuple?: []; params?: {} }
+    'auth.login.store': { paramsTuple?: []; params?: {} }
+    'auth.logout': { paramsTuple?: []; params?: {} }
   }
   GET: {
     'welcome': { paramsTuple?: []; params?: {} }
@@ -31,6 +33,10 @@ export type ScannedRoutes = {
     'auth.signup.store': { paramsTuple?: []; params?: {} }
     'auth.verify.store': { paramsTuple?: []; params?: {} }
     'auth.resend.otp': { paramsTuple?: []; params?: {} }
+    'auth.login.store': { paramsTuple?: []; params?: {} }
+  }
+  DELETE: {
+    'auth.logout': { paramsTuple?: []; params?: {} }
   }
 }
 declare module '@adonisjs/core/types/http' {

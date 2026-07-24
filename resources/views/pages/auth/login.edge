@@ -32,16 +32,36 @@
             <div class="h-1 w-12 bg-blue-600 rounded-full mt-1 mb-6"></div>
 
             <!-- Formulaire de connexion -->
-            <form class="space-y-5" action="" method="get">
+            <form class="space-y-5" action="{{ route('auth.login.store') }}" method="POST">
+
+                {{ csrfField() }}
+                
                 <!-- Téléphone / Email -->
                 <div class="space-y-2">
-                    <label for="email" class="block text-sm font-medium text-white" id="label-contact">E-mail ou téléphone</label>
+                    <label for="contact" class="block text-sm font-medium text-white" id="label-contact">E-mail ou téléphone</label>
                     <div class="relative flex items-center">
-                        <img src="images/contact-us.png" alt="logo email" class="absolute left-4 w-7 h-7" id="icone-contact">
-                        <input type="texte" name="email" id="email" placeholder="Votre e-mail ou numéro de téléphone" class="w-full 
-                        rounded-lg bg-transparent border border-gray-600 placeholder-gray-500 focus:ring-1 focus:outline-none text-gray-400 
-                        focus:border-blue-500 py-4 pl-14 pr-4">
+                        <img src="images/contact-us.png" alt="logo email vs phone" class="absolute left-4 w-7 h-7" 
+                        id="icone-contact">
+                        <input type="texte" name="login" id="contact" placeholder="E-mail ou numéro de téléphone" class="w-full 
+                        rounded-lg bg-transparent border border-gray-600 placeholder-gray-500 focus:ring-1 focus:outline-none 
+                        text-gray-400 focus:border-blue-500 py-4 pl-14 pr-4">
                     </div>
+
+                    <!-- Message d'erreur -->
+                    @inputError('login')
+                        @each(message in $messages)
+                            <p class="text-red-500 text-sm">
+                            {{ message }}</p>
+                        @end
+                    @end
+
+                    <!-- Messages d'erreur -->
+                    @if(flashMessages.has('error'))
+                        <p class="text-red-500 text-sm">
+                            {{ flashMessages.get('error') }}
+                        </p>
+                    @end
+
                 </div>
 
                 <!-- Mot de passe -->
@@ -49,13 +69,32 @@
                     <label for="password" class="block text-sm font-medium text-white">Mot de passe</label>
                     <div class="relative flex items-center">
                         <img src="images/padlock.png" alt="logo password" class="absolute left-4 w-7 h-7">
-                        <input type="password" name="password" id="password" placeholder="Votre mot de passe" class="w-full rounded-lg bg-transparent border 
-                        border-gray-600 placeholder-gray-500 focus:ring-1 focus:outline-none text-gray-400 focus:border-blue-500 py-4 pl-14 pr-4">
-                        <button type="button" id="password-visibility" class="absolute right-4 text-gray-400 hover:text-white transition-colors">
+                        <input type="password" name="password" id="password" placeholder="Votre mot de passe" class="w-full 
+                        rounded-lg bg-transparent border border-gray-600 placeholder-gray-500 focus:ring-1 focus:outline-none 
+                        text-gray-400 focus:border-blue-500 py-4 pl-14 pr-4">
+                        <button type="button" id="password-visibility" class="absolute right-4 text-gray-400 hover:text-white 
+                        transition-colors">
                             <img src="images/visible.png" alt="logo visibilité" class="w-7 h-7">
                         </button>
                     </div>
-                    <a href="verify_email_phone.html" class="text-sm text-blue-500 block text-right mt-2 hover:underline transition-all">
+
+                    <!-- Message d'erreur -->
+                    @inputError('password')
+                        @each(message in $messages)
+                            <p class="text-red-500 text-sm">
+                            {{ message }}</p>
+                        @end
+                    @end
+
+                     <!-- Messages d'erreur -->
+                    @if(flashMessages.has('errormtp'))
+                        <p class="text-red-500 text-sm">
+                            {{ flashMessages.get('errormtp') }}
+                        </p>
+                    @end
+
+                    <a href="verify_email_phone.html" class="text-sm text-blue-500 block text-right mt-2 hover:underline 
+                    transition-all">
                         Mot de passe oublié ?</a>
                 </div>
 

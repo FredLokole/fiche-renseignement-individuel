@@ -32,8 +32,10 @@
       <div class="h-1 w-12 bg-blue-600 rounded-full mt-1 mb-6"></div>
 
       <!-- Formulaire d'inscription -->
-      <form class="space-y-5" action="{{route('auth.signup.store')}}" method="POST">
+      <form class="space-y-5" action="{{ route('auth.signup.store') }}" method="POST">
+        
         {{ csrfField() }}
+
         <!-- Conteneur nom et prénom et images -->
         <div class="space-y-2">
           <label for="name" class="block text-sm font-medium text-white">Nom et Prénom</label>
