@@ -1,14 +1,10 @@
 import type { HttpContext } from '@adonisjs/core/http'
 
-/**
- * SessionController handles user authentication and session management.
- * It provides methods for displaying the login page, authenticating users,
- * and logging out.
- */
-export default class SessionController {
+export default class SessionController 
+{
   /**
-   * Display the login page
-   */
+   * Affiche le formulaire d'inscription.
+  */
   async create({ view }: HttpContext) {
     return view.render('pages/auth/login')
   }

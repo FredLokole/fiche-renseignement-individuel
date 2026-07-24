@@ -7,6 +7,13 @@
 
 <body>
 
+    <!-- Messages de confirmation OTP -->
+    @if(flashMessages.has('success'))
+        <p class="text-red-500 text-sm">
+            {{ flashMessages.get('success') }}
+        </p>
+    @end
+    
     <h1>Bienvenue dans votre Dashboard</h1>
 
     <p>Votre compte est maintenant vérifié.</p>

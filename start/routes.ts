@@ -2,15 +2,13 @@ import { middleware } from '#start/kernel'
 import { controllers } from '#generated/controllers'
 import router from '@adonisjs/core/services/router'
 
+//router.on('/').render('pages/welcome').as('welcome')
+
 router.on('/').render('pages/welcome').as('welcome')
 
-router
-  .group(() => {
-    // Route du tableau de bord (dashboard)
-    router.get('dashboard', [controllers.Dashboard, 'create']).as('dashboard')
 
-  })
-  .use(middleware.auth())
+// Route du tableau de bord (dashboard)
+router.get('dashboard', [controllers.Dashboard, 'create']).as('dashboard').use(middleware.auth())
 
 router
   .group(() => {
