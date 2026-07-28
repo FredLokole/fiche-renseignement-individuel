@@ -18,6 +18,7 @@ const infobipConfig = {
     // C'est le nom qui sera utilisé comme expéditeur des messages SMS
     // Récupère le nom de l'expéditeur SMS
     sender: env.get('INFOBIP_SENDER'),
+    
 }
 
 // Exporte cette configuration afin qu'elle puisse être utilisée dans d'autres fichiers du projet

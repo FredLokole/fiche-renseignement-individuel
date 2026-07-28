@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title || 'Vérification - OTP'}}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    @vite('resources/js/verify.js')
+
+    <style>
+        body 
+        {
+            font-family: 'Poppins', sans-serif;
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="bg-[#010126] text-white flex flex-col items-center justify-center min-h-screen p-8">
+
+        <section class="bg-[#010126] p-6 sm:p-8 rounded-2xl shadow-lg w-full max-w-md relative">
+           <!-- Bouton Fermer -->
+            <a href="{{ route('auth.forgot') }}" class="absolute top-4 left-4 hover:opacity-75">
+                <img src="/images/close.png" alt="logo fermer" class="w-8 h-8">
+            </a>
+            <div class="flex justify-center mb-4">
+                <!-- Logo PNRST -->
+                <img src="/images/logo-pnrst.jpg" alt="logo PNRST" class="w-12 h-12 mb-2 rounded-lg"> 
+            </div>
+
+            <h1 class="text-sm sm:text-3xl font-bold">Réintialisation du compte</h1>
+            <div class="h-1 w-12 bg-blue-600 rounded-full mt-1 mb-6"></div>
+            <p class="text-sm sm:text-sm mb-6"> Entrez le code à 6 chiffres reçu par email ou SMS.</p>
+            
+            <!-- Formulaire de confirmation -->
+            <form class="space-y-5" action="{{route('auth.verify.reset.store')}}" method="POST">
+
+                {{ csrfField() }}
+
+                <!-- Champ caché contenant le code OTP complet -->
+                <input type="hidden" name="otp" id="otp">
+
+                <!-- Cases OTP -->
+                <div class="grid grid-cols-6 gap-2 md:gap-3 w-full mb-8 px-2">
+                    <input type="text" maxlength="1" inputmode="numeric" autocomplete="one-time-code" class="otp-input w-full 
+                    aspect-square text-center text-xl md:text-2xl bg-transparent border border-gray-400 rounded-lg 
+                    focus:outline-none focus:border-white focus:ring-1 focus:ring-white text-white">
+
+                    <input type="text" maxlength="1" inputmode="numeric" autocomplete="one-time-code"  class="otp-input w-full 
+                    aspect-square text-center text-xl md:text-2xl bg-transparent border border-gray-400 rounded-lg 
+                    focus:outline-none focus:border-white focus:ring-1 focus:ring-white text-white">
+
+                    <input type="text" maxlength="1" inputmode="numeric" autocomplete="one-time-code"  class="otp-input w-full 
+                    aspect-square text-center text-xl md:text-2xl bg-transparent border border-gray-400 rounded-lg 
+                    focus:outline-none focus:border-white focus:ring-1 focus:ring-white text-white">
+
+                    <input type="text" maxlength="1" inputmode="numeric" autocomplete="one-time-code"  class="otp-input w-full 
+                    aspect-square text-center text-xl md:text-2xl bg-transparent border border-gray-400 rounded-lg 
+                    focus:outline-none focus:border-white focus:ring-1 focus:ring-white text-white">
+
+                    <input type="text" maxlength="1" inputmode="numeric" autocomplete="one-time-code" class="otp-input w-full 
+                    aspect-square text-center text-xl md:text-2xl bg-transparent border border-gray-400 rounded-lg 
+                    focus:outline-none focus:border-white focus:ring-1 focus:ring-white text-white">
+
+                    <input type="text" maxlength="1" inputmode="numeric" autocomplete="one-time-code"  class="otp-input w-full 
+                    aspect-square text-center text-xl md:text-2xl bg-transparent border border-gray-400 rounded-lg 
+                    focus:outline-none focus:border-white focus:ring-1 focus:ring-white text-white">
+
+                </div>
+
+                <!-- Messages d'erreur OTP -->
+                @inputError('otp')
+                    @each(message in $messages)
+                        <p class="text-red-500 text-sm">
+                        {{ message }}</p>
+                    @end
+                @end
+
+                <!-- Messages d'erreur OTP -->
+                @if(flashMessages.has('error'))
+                    <p class="text-red-500 text-sm">
+                        {{ flashMessages.get('error') }}
+                    </p>
+                @end
+
+                <div class="pt-2">
+                    <button type="submit" class="w-full bg-white text-black font-semibold text-base py-3 rounded-xl 
+                    flex items-center justify-center gap-3 shadow-md hover:bg-gray-300 transition-colors duration-200">
+                        <img src="/images/checked.png" alt="" class="w-7 h-7">
+                        <span>Vérifier le code</span>
+                    </button>
+
+                </div>
+                 
+            </form>
+
+            <!-- Renvoyer le code -->
+            <div class="text-center mt-6">
+
+                <p id="countdown" class="text-sm text-gray-200">
+                    Vous pourrez demander un nouveau code dans
+                    <span id="timer" class="font-semibold text-white">60</span>
+                    secondes.
+                </p>
+
+                <form action="{{ route('auth.resend.reset') }}" method="POST" class="mt-2">
+                    {{ csrfField() }}
+                    
+                    <button type="submit" id="resend-btn" disabled class=" text-blue-500 hover:underline disabled:text-gray-500 
+                    disabled:no-underline disabled:cursor-not-allowed text-sm">Renvoyer le code</button>
+
+                </form>
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

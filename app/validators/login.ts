@@ -7,7 +7,7 @@ const loginSchema = vine.object({
     login: vine.string().trim().minLength(3),
 
     // Mot de passe
-    password: vine.string().minLength(8),
+    password: vine.string().trim().minLength(8),
 
 })
 

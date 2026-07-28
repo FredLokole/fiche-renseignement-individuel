@@ -38,10 +38,10 @@ export default class NotificationService
          * Si l'utilisateur possède un numéro de téléphone,
          * on envoie le code par SMS.
         */
-        else if (user.phoneNumber)
+        if (user.phoneNumber)
         {
             // Envoi du code OTP par SMS via le SmsService
-            await SmsService.sendOtpPhone(user.phoneNumber, otp)
+            await SmsService.sendOtpPhone(user.phoneNumber, otp, user.username)
             // On arrête ici car le SMS a été utilisé
             return
         }
@@ -49,4 +49,20 @@ export default class NotificationService
         // Si l'utilisateur n'a ni email ni numéro de téléphone, on lance une erreur.
         throw new Error("Impossible d'envoyer le code OTP : aucun email ni numéro de téléphone n'est disponible.")
     } 
+
+    static async sendPasswordReset(user: User, otp : string): Promise<void>
+    {
+
+        if (user.email) 
+        {
+            await MailService.sendPasswordResetEmail(user.email, otp, user.username)
+            return
+        }
+
+        if (user.phoneNumber) 
+        {
+            await SmsService.sendPasswordResetPhone(user.phoneNumber, otp, user.username)
+            return
+        }
+    }
 }

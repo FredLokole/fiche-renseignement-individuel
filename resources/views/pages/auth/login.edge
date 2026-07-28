@@ -47,7 +47,7 @@
                         text-gray-400 focus:border-blue-500 py-4 pl-14 pr-4">
                     </div>
 
-                    <!-- Message d'erreur -->
+                    <!-- Message d'erreur vine -->
                     @inputError('login')
                         @each(message in $messages)
                             <p class="text-red-500 text-sm">
@@ -55,7 +55,7 @@
                         @end
                     @end
 
-                    <!-- Messages d'erreur -->
+                    <!-- Messages d'erreur flash -->
                     @if(flashMessages.has('error'))
                         <p class="text-red-500 text-sm">
                             {{ flashMessages.get('error') }}
@@ -78,7 +78,7 @@
                         </button>
                     </div>
 
-                    <!-- Message d'erreur -->
+                    <!-- Message d'erreur vine -->
                     @inputError('password')
                         @each(message in $messages)
                             <p class="text-red-500 text-sm">
@@ -86,14 +86,14 @@
                         @end
                     @end
 
-                     <!-- Messages d'erreur -->
+                     <!-- Messages d'erreur flash -->
                     @if(flashMessages.has('errormtp'))
                         <p class="text-red-500 text-sm">
                             {{ flashMessages.get('errormtp') }}
                         </p>
                     @end
 
-                    <a href="verify_email_phone.html" class="text-sm text-blue-500 block text-right mt-2 hover:underline 
+                    <a href="{{ route('auth.forgot') }}" class="text-sm text-blue-500 block text-right mt-2 hover:underline 
                     transition-all">
                         Mot de passe oublié ?</a>
                 </div>

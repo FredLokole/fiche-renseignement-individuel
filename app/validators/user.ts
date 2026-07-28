@@ -50,7 +50,7 @@ const signupSchema = vine.object({
   ({table: 'users', column: 'phone_number',}).optional().use(emailOrPhoneRule()),
 
   // Mot de passe
-  password: vine.string().minLength(8).maxLength(100).regex(/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).+$/),
+  password: vine.string().trim().minLength(8).maxLength(100).regex(/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).+$/),
 
   // Rôle
   role: vine.enum(['Administrateur', 'Utilisateur', 'Agent']),

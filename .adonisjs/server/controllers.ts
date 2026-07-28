@@ -5,8 +5,12 @@
 
 export const controllers = {
   Dashboard: () => import('#controllers/dashboard_controller'),
+  ForgotPassword: () => import('#controllers/forgot_password_controller'),
   NewAccount: () => import('#controllers/new_account_controller'),
   ResendOtp: () => import('#controllers/resend_otp_controller'),
+  ResendResetOtp: () => import('#controllers/resend_reset_otp_controller'),
+  ResetPassword: () => import('#controllers/reset_password_controller'),
   Session: () => import('#controllers/session_controller'),
   VerifyOtp: () => import('#controllers/verify_otp_controller'),
+  VerifyResetOtp: () => import('#controllers/verify_reset_otp_controller'),
 }

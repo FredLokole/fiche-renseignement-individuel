@@ -48,7 +48,7 @@ export default class NewAccountController
     }
 
     // Validation des données du formulaire.
-    const payload = await request.validateUsing(signupValidator,{data})
+    const payload = await request.validateUsing(signupValidator, {data})
      
     /**
     * Création d'un nouvel utilisateur avec les données validées.

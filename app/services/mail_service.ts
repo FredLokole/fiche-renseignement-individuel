@@ -60,4 +60,44 @@ export default class MailService
       </div>
     `
   }
+
+
+  /**
+   * Envoie un email contenant le code OTP de réinitialisation du mot de passe.
+  */
+  static async sendPasswordResetEmail( email: string, otp: string, username: string ): Promise<void> 
+  {
+    await mail.send((message) => 
+    {
+      message
+        .from(env.get('MAIL_FROM_ADDRESS'))
+        .to(email)
+        .subject('Réinitialisation de votre mot de passe')
+        .html(this.passwordResetTemplate(username, otp))
+    })
+  }
+
+  /**
+   * Template HTML pour la réinitialisation du mot de passe.
+  */
+  private static passwordResetTemplate(username: string, otp: string): string 
+  {
+    // On retourne une chaîne HTML grâce aux backticks (`).
+    return `
+      <div style="font-family: Arial, sans-serif; padding: 20px; background-color:#0b0b2a; color:white; border-radius:10px;">
+        
+        <h2>Cher(e) ${username},</h2>
+
+        <p>Votre OTP pour réinitialiser votre mot de passe est :</p>
+
+        <div style="font-size:30px; font-weight:bold; letter-spacing:5px; margin:20px 0; color:#00bfff;">
+          ${otp}
+        </div>
+
+        <p>Ce code expire dans <strong>3 minutes</strong>.</p>
+
+      </div>
+    `
+  }
+
 }

@@ -13,6 +13,13 @@ export type ScannedRoutes = {
     'auth.resend.otp': { paramsTuple?: []; params?: {} }
     'auth.login': { paramsTuple?: []; params?: {} }
     'auth.login.store': { paramsTuple?: []; params?: {} }
+    'auth.forgot': { paramsTuple?: []; params?: {} }
+    'auth.forgot.store': { paramsTuple?: []; params?: {} }
+    'auth.verify.reset': { paramsTuple?: []; params?: {} }
+    'auth.verify.reset.store': { paramsTuple?: []; params?: {} }
+    'auth.resend.reset': { paramsTuple?: []; params?: {} }
+    'auth.reset': { paramsTuple?: []; params?: {} }
+    'auth.reset.store': { paramsTuple?: []; params?: {} }
     'auth.logout': { paramsTuple?: []; params?: {} }
   }
   GET: {
@@ -21,6 +28,9 @@ export type ScannedRoutes = {
     'auth.signup': { paramsTuple?: []; params?: {} }
     'auth.verify': { paramsTuple?: []; params?: {} }
     'auth.login': { paramsTuple?: []; params?: {} }
+    'auth.forgot': { paramsTuple?: []; params?: {} }
+    'auth.verify.reset': { paramsTuple?: []; params?: {} }
+    'auth.reset': { paramsTuple?: []; params?: {} }
   }
   HEAD: {
     'welcome': { paramsTuple?: []; params?: {} }
@@ -28,12 +38,19 @@ export type ScannedRoutes = {
     'auth.signup': { paramsTuple?: []; params?: {} }
     'auth.verify': { paramsTuple?: []; params?: {} }
     'auth.login': { paramsTuple?: []; params?: {} }
+    'auth.forgot': { paramsTuple?: []; params?: {} }
+    'auth.verify.reset': { paramsTuple?: []; params?: {} }
+    'auth.reset': { paramsTuple?: []; params?: {} }
   }
   POST: {
     'auth.signup.store': { paramsTuple?: []; params?: {} }
     'auth.verify.store': { paramsTuple?: []; params?: {} }
     'auth.resend.otp': { paramsTuple?: []; params?: {} }
     'auth.login.store': { paramsTuple?: []; params?: {} }
+    'auth.forgot.store': { paramsTuple?: []; params?: {} }
+    'auth.verify.reset.store': { paramsTuple?: []; params?: {} }
+    'auth.resend.reset': { paramsTuple?: []; params?: {} }
+    'auth.reset.store': { paramsTuple?: []; params?: {} }
   }
   DELETE: {
     'auth.logout': { paramsTuple?: []; params?: {} }
