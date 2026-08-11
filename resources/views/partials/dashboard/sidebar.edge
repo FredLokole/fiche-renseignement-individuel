@@ -1,0 +1,281 @@
+<!-- ================= SIDEBAR ================= -->
+<aside id="sidebar" class="fixed lg:relative inset-y-0 left-0 z-40 w-64 h-screen shrink-0 bg-white dark:bg-gray-800 border-r 
+border-gray-200 dark:border-gray-700 flex flex-col -translate-x-full lg:translate-x-0 transition-all duration-300">
+
+    <!-- Sidebar Header -->
+    <div class="h-16 shrink-0 flex items-center justify-between px-4 border-b border-gray-200 dark:border-gray-700">
+
+        <div class="flex items-center gap-3 overflow-hidden">
+
+            <div class="w-9 h-9 rounded-xl flex items-center justify-center text-white font-bold shrink-0">
+                <img src="images/database.png" alt="Logo database" class="w-8 h-8">
+            </div>
+
+            <span class="font-bold text-2xl text-blue-600 dark:text-white tracking-wide truncate sidebar-text">Fiche-Rens</span>
+
+        </div>
+
+        <button id="close-mobile-sidebar" class="lg:hidden text-gray-500 hover:text-gray-700 dark:text-gray-400 
+        dark:hover:text-white">
+            <img src="images/close-window.png" alt="logo fermer" class="w-9 h-9 menu-icon"> 
+        </button>
+
+    </div>
+
+
+    <!-- Sidebar Navigation -->
+    <!-- IMPORTANT : seul le menu de la sidebar peut défiler -->
+    <div class="flex-1 min-h-0 overflow-y-auto px-3 py-4 space-y-1">
+
+        <!-- Ton contenu actuel de sidebar ici -->
+
+        <p class="sidebar-title px-3 text-xs font-semibold uppercase tracking-wider text-gray-400 dark:text-gray-500 sidebar-text
+         mb-2">
+            Principal
+        </p>
+
+        <a href="#" data-title="Tableau de bord" class="sidebar-link active flex items-center gap-3 px-3 py-2.5 rounded-lg 
+        bg-brand-50 dark:bg-brand-900/30 text-brand-600 dark:text-brand-400 font-medium transition-colors">
+            <img src="images/pie-chart.png" alt="Logo Tableau de bord" class="w-5 h-5 text-center"> 
+            <span class="truncate sidebar-text dark:text-gray-300">Tableau de bord</span>
+        </a>
+
+        <!-- autres liens... -->
+        <div class="sidebar-divider"></div>
+
+        <p class="sidebar-title px-3 text-xs font-semibold uppercase tracking-wider text-gray-400 dark:text-gray-500 sidebar-text 
+        mt-6 mb-2">
+            Gestion Individuelle
+        </p>
+
+        <a href="#" data-title="Agents" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-600 
+        dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700/50 font-medium transition-colors">
+            <img src="images/multiple-users.png" alt="Logo Agents" class="w-5 h-5 text-center menu-icon"> 
+            <span class="truncate sidebar-text">Agents</span>
+        </a>
+
+        <a href="#" data-title="Parents" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-600 
+        dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700/50 font-medium transition-colors">
+            <img src="images/couple.png" alt="Logo Parents" class="w-5 h-5 text-center menu-icon"> 
+            <span class="truncate sidebar-text">Parents</span>
+        </a>
+                    
+        <a href="#" data-title="Conjoints" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-600 
+        dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700/50 font-medium transition-colors">
+            <img src="images/couple (1).png" alt="Logo Conjoints" class="w-6 h-6 text-center menu-icon"> 
+            <span class="truncate sidebar-text">Conjoints</span>
+        </a>
+
+        <a href="#" data-title="Enfants" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-600 
+        dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700/50 font-medium transition-colors">
+            <img src="images/sister-and-brother.png" alt="Logo Enfants" class="w-5 h-5 text-center menu-icon"> 
+            <span class="truncate sidebar-text">Enfants</span>
+        </a>
+
+        <div class="sidebar-divider"></div>
+
+        <p class="px-3 text-xs font-semibold uppercase tracking-wider text-gray-400 dark:text-gray-500 sidebar-text mt-6 mb-2">
+            Parcours & Carrière
+        </p>
+
+        <a href="#" data-title="Études" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-600 4
+        dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700/50 font-medium transition-colors">
+            <img src="images/student.png" alt="Logo Etudes" class="w-5 h-5 text-center menu-icon"> 
+            <span class="truncate sidebar-text">Études</span>
+        </a>
+
+        <a href="#" data-title="Formations continues" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg 
+        text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700/50 font-medium transition-colors">
+            <img src="images/graduation.png" alt="Logo Formations" class="w-6 h-6 text-center menu-icon"> 
+            <span class="truncate sidebar-text">Formations continues</span>
+        </a>
+
+        <a href="#" data-title="Catégories" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-600 
+        dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700/50 font-medium transition-colors">
+            <img src="images/categorization.png" alt="Logo Categorie" class="w-5 h-5 text-center menu-icon"> 
+            <span class="truncate sidebar-text">Catégories</span>
+        </a>
+
+        <a href="#" data-title="Suivre" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-600 
+        dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700/50 font-medium transition-colors">
+            <img src="images/follow.png" alt="Logo Suivre" class="w-6 h-6 text-center menu-icon"> 
+            <span class="truncate sidebar-text">Suivre</span>
+        </a>
+
+        <a href="#" data-title="Expériences professionnelles" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg 
+        text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700/50 font-medium transition-colors">
+            <img src="images/briefcase.png" alt="Logo Expériences" class="w-5 h-5 text-center menu-icon"> 
+            <span class="truncate sidebar-text">Expériences pro.</span>
+        </a>
+
+        <div class="sidebar-divider"></div>
+
+        <p class="px-3 text-xs font-semibold uppercase tracking-wider text-gray-400 dark:text-gray-500 sidebar-text mt-6 mb-2">
+            Organisation & Admin
+        </p>
+
+        <a href="#" data-title="Structures" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-600 
+        dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700/50 font-medium transition-colors">
+            <img src="images/hierarchical-structure.png" alt="Logo Structures" class="w-5 h-5 text-center menu-icon"> 
+            <span class="truncate sidebar-text">Structures</span>
+        </a>
+
+        <a href="#" data-title="Situations administratives" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg 
+        text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700/50 font-medium transition-colors">
+            <img src="images/id-card.png" alt="Logo Situations admin." class="w-5 h-5 text-center menu-icon">
+            <span class="truncate sidebar-text">Situations admin.</span>
+        </a>
+
+        <a href="#" data-title="Fonctions" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-600 
+        dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700/50 font-medium transition-colors">
+            <img src="images/employee.png" alt="Logo Fonctions" class="w-5 h-5 text-center menu-icon">
+            <span class="truncate sidebar-text">Fonctions</span>
+        </a>
+
+        <a href="#" data-title="Grades" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-600 
+        dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700/50 font-medium transition-colors">
+            <img src="images/ranking.png" alt="Logo Grades" class="w-5 h-5 text-center menu-icon">
+            <span class="truncate sidebar-text">Grades</span>
+        </a>
+
+        <a href="#" data-title="Supérieurs hierarchiques" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg 
+        text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700/50 font-medium transition-colors">
+            <img src="images/manager.png" alt="Logo Superieur hierarchique" class="w-5 h-5 text-center menu-icon">
+            <span class="truncate sidebar-text">Supérieurs hierarchiques</span>
+        </a>
+
+        <a href="#" data-title="Dossiers disciplinaires" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg 
+        text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700/50 font-medium transition-colors">
+            <img src="images/regulation.png" alt="Logo Dossiers disciplinaires" class="w-5 h-5 text-center menu-icon">
+            <span class="truncate sidebar-text">Dossiers disciplinaires</span>
+        </a>
+
+        <div class="sidebar-divider"></div>
+
+        <p class="px-3 text-xs font-semibold uppercase tracking-wider text-gray-400 dark:text-gray-500 sidebar-text mt-6 mb-2">
+            Évaluations & Missions
+        </p>
+
+        <a href="#" data-title="Périodes" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-600 
+        dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700/50 font-medium transition-colors">
+            <img src="images/calendar.png" alt="Logo Périodes" class="w-5 h-5 text-center menu-icon"> 
+            <span class="truncate sidebar-text">Périodes</span>
+        </a>
+
+        <a href="#" data-title="Lettres de mission" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg 
+        text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700/50 font-medium transition-colors">
+            <img src="images/paper.png" alt="Logo Lettres de mission" class="w-5 h-5 text-center menu-icon"> 
+            <span class="truncate sidebar-text">Lettres de mission</span>
+        </a>
+
+        <a href="#" data-title="Évaluations" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-600 
+        dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700/50 font-medium transition-colors">
+            <img src="images/evaluation.png" alt="Logo Evaluations" class="w-5 h-5 text-center menu-icon">
+            <span class="truncate sidebar-text">Évaluations</span>
+        </a>
+
+        <a href="#" data-title="Critères d'évaluation" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg 
+        text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700/50 font-medium transition-colors">
+            <img src="images/check-list.png" alt="Logo Critères d'évaluation" class="w-5 h-5 text-center menu-icon">
+            <span class="truncate sidebar-text">Critères d'évaluation</span>
+        </a>
+
+        <a href="#" data-title="Notes d'évaluation" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg 
+        text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700/50 font-medium transition-colors">
+            <img src="images/star.png" alt="Logo Notes d'évaluation" class="w-5 h-5 text-center menu-icon">
+            <span class="truncate sidebar-text">Notes d'évaluation</span>
+        </a>
+
+        <div class="sidebar-divider"></div>
+
+        <p class="px-3 text-xs font-semibold uppercase tracking-wider text-gray-400 dark:text-gray-500 sidebar-text mt-6 mb-2">
+            Compétences & Langues
+        </p>
+
+        <a href="#" data-title="Domaines d'expertise" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg 
+        text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700/50 font-medium transition-colors">
+            <img src="images/brain.png" alt="Logo Domaines d'expertise" class="w-5 h-5 text-center menu-icon">
+            <span class="truncate sidebar-text">Domaines d'expertise</span>
+        </a>
+
+        <a href="#" data-title="Maîtrises" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-600 
+        dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700/50 font-medium transition-colors">
+            <img src="images/check.png" alt="Logo Maîtrises" class="w-5 h-5 text-center menu-icon">
+            <span class="truncate sidebar-text">Maîtrises</span>
+        </a>
+
+        <a href="#" data-title="Langues" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-600 
+        dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700/50 font-medium transition-colors">
+            <img src="images/language.png" alt="Logo Langues" class="w-5 h-5 text-center menu-icon">
+            <span class="truncate sidebar-text">Langues</span>
+        </a>
+
+        <a href="#" data-title="Parler" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-600 
+        dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700/50 font-medium transition-colors">
+            <img src="images/speak.png" alt="Logo Parler" class="w-5 h-5 text-center menu-icon">
+            <span class="truncate sidebar-text">Parler</span>
+        </a>
+
+        <div class="sidebar-divider"></div>
+
+        <p class="px-3 text-xs font-semibold uppercase tracking-wider text-gray-400 dark:text-gray-500 sidebar-text mt-6 mb-2">
+            Missions & Géographie
+        </p>
+
+        <a href="#" data-title="Provinces" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-600 
+        dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700/50 font-medium transition-colors">
+            <img src="images/provinces.png" alt="Logo Provinces" class="w-5 h-5 text-center menu-icon">
+            <span class="truncate sidebar-text">Provinces</span>
+        </a>
+
+        <a href="#" data-title="Territoires" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-600 
+        dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700/50 font-medium transition-colors">
+            <img src="images/territories.png" alt="Logo Territoires" class="w-6 h-6 text-center menu-icon">
+            <span class="truncate sidebar-text">Territoires</span>
+        </a>
+
+        <a href="#" data-title="Secteurs" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-600 
+        dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700/50 font-medium transition-colors">
+            <img src="images/district.png" alt="Logo Secteurs" class="w-6 h-6 text-center menu-icon">
+            <span class="truncate sidebar-text">Secteurs</span>
+        </a>
+
+        <a href="#" data-title="Pays" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-600 
+        dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700/50 font-medium transition-colors">
+            <img src="images/country.png" alt="Logo PAYS" class="w-5 h-5 text-center menu-icon">
+            <span class="truncate sidebar-text">Pays</span>
+        </a>
+
+        <a href="#" data-title="Visites" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-600 
+        dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700/50 font-medium transition-colors">
+            <img src="images/visitor.png" alt="Logo Visites" class="w-5 h-5 text-center menu-icon">
+            <span class="truncate sidebar-text">Visites</span>
+        </a>
+
+        <a href="#" data-title="Continents" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-600 
+        dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700/50 font-medium transition-colors">
+            <img src="images/earth-with-continents.png" alt="Logo Continents" class="w-5 h-5 text-center menu-icon">
+            <span class="truncate sidebar-text">Continents</span>
+        </a>
+
+        <a href="#" data-title="Nationalités" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-600 
+        dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700/50 font-medium transition-colors">
+            <img src="images/citizenship.png" alt="Logo Nationalités" class="w-5 h-5 text-center menu-icon">
+            <span class="truncate sidebar-text">Nationalités</span>
+        </a> 
+
+        <div class="sidebar-divider"></div>
+
+        <p class="px-3 text-xs font-semibold uppercase tracking-wider text-gray-400 dark:text-gray-500 sidebar-text mt-6 mb-2">
+            Système
+        </p>
+
+        <a href="#" data-title="Études" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-600 4
+        dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700/50 font-medium transition-colors">
+            <img src="images/user-1.png" alt="Logo Etudes" class="w-4 h-4 text-center menu-icon"> 
+            <span class="truncate sidebar-text">Utilisateurs</span>
+        </a>  
+
+    </div>
+
+</aside>

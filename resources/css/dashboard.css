@@ -1,0 +1,315 @@
+/* =====================================================
+   POLICE DU SITE
+===================================================== */
+
+/* Applique la police Poppins à toute la page */
+body 
+{
+    /* Police principale */
+    font-family: 'Poppins', sans-serif;
+}
+
+
+/* =====================================================
+   SCROLLBAR PAGE PRINCIPALE (NAVIGATEUR)
+===================================================== */
+
+/* -----------------------------
+   Firefox (Mode clair)
+------------------------------ */
+
+/* Lorsque la balise <html> possède la classe "dark" */
+.dark html, html.dark 
+{
+    /* Définit une barre de défilement fine */
+    scrollbar-width: thin;
+    /* Couleur du curseur (#cbd5e1) et fond transparent */
+    scrollbar-color: #cbd5e1 transparent;
+}
+
+
+/* -----------------------------
+   Chrome, Edge et Safari
+------------------------------ */
+
+/* Personnalise toute la scrollbar de la page */
+html.dark::-webkit-scrollbar 
+{
+    /* Largeur de la scrollbar verticale */
+    width: 8px;
+    /* Hauteur de la scrollbar horizontale */
+    height: 8px;
+}
+
+
+/* Personnalise la piste (fond) de la scrollbar */
+html.dark::-webkit-scrollbar-track 
+{
+    /* Fond transparent */
+    background: transparent;
+}
+
+
+/* Personnalise le curseur (partie que l'on fait glisser) */
+html.dark::-webkit-scrollbar-thumb 
+{
+    /* Couleur du curseur */
+    background: #cbd5e1;
+    /* Arrondit complètement les extrémités */
+    border-radius: 9999px;
+}
+
+
+/* Lorsque la souris passe sur le curseur */
+html.dark::-webkit-scrollbar-thumb:hover 
+{
+    /* La couleur devient légèrement plus foncée */
+    background: #94a3b8;
+}
+
+
+/* =====================================================
+   SCROLLBAR EN MODE SOMBRE
+===================================================== */
+
+/* Lorsque le site est en mode sombre */
+.dark 
+{
+    /* Firefox : couleur du curseur plus foncée */
+    scrollbar-color: #475569 transparent;
+}
+
+
+/* Chrome, Edge et Safari : couleur du curseur */
+.dark::-webkit-scrollbar-thumb 
+{
+    /* Curseur gris foncé */
+    background: #475569;
+}
+
+
+/* =====================================================
+   SCROLLBAR DE LA SIDEBAR
+===================================================== */
+
+/* Sélectionne la zone défilable de la sidebar */
+#sidebar .overflow-y-auto 
+{
+    /* Firefox : scrollbar fine */
+    scrollbar-width: thin;
+    /* Firefox : couleur du curseur + fond transparent */
+    scrollbar-color: #cbd5e1 transparent;
+}
+
+
+/* Personnalise la scrollbar de la sidebar (Chrome, Edge, Safari) */
+#sidebar .overflow-y-auto::-webkit-scrollbar 
+{
+    /* Largeur de la scrollbar */
+    width: 6px;
+}
+
+
+/* Fond de la scrollbar */
+#sidebar .overflow-y-auto::-webkit-scrollbar-track 
+{
+    /* Fond transparent */
+    background: transparent;
+}
+
+
+/* Curseur de la scrollbar */
+#sidebar .overflow-y-auto::-webkit-scrollbar-thumb 
+{
+    /* Couleur du curseur */
+    background: #cbd5e1;
+    /* Bords totalement arrondis */
+    border-radius: 9999px;
+}
+
+
+/* Lorsque la souris survole le curseur */
+#sidebar .overflow-y-auto::-webkit-scrollbar-thumb:hover 
+{
+    /* La couleur devient un peu plus foncée */
+    background: #94a3b8;
+}
+
+
+/* =====================================================
+   SCROLLBAR SIDEBAR EN MODE SOMBRE
+===================================================== */
+
+/* Firefox : scrollbar de la sidebar en mode sombre */
+.dark #sidebar .overflow-y-auto 
+{
+    /* Curseur gris foncé */
+    scrollbar-color: #475569 transparent;
+}
+
+
+/* Chrome, Edge et Safari : curseur de la sidebar */
+.dark #sidebar .overflow-y-auto::-webkit-scrollbar-thumb 
+{
+    /* Couleur gris foncé */
+    background: #475569;
+}
+
+/* =====================================================
+   ICÔNES DU MENU
+===================================================== */
+
+/* Style de toutes les icônes du menu */
+.menu-icon 
+{
+    /* Anime les changements du filtre pendant 0.3 seconde */
+    transition: filter .3s ease;
+}
+
+/* Lorsque le mode sombre est actif */
+.dark .menu-icon 
+{
+    /* Rend les icônes blanches */
+    filter: brightness(0) invert(1);
+}
+
+
+/* =====================================================
+   SIDEBAR RÉDUITE
+===================================================== */
+
+/* Lorsque la sidebar est fermée */
+.sidebar-collapsed 
+{
+    /* Largeur fixe de 80 pixels */
+    width: 80px !important;
+}
+
+/* Cache le texte des menus */
+.sidebar-collapsed .sidebar-text,
+
+/* Cache également les titres */
+.sidebar-collapsed .sidebar-title 
+{
+    /* N'affiche plus ces éléments */
+    display: none;
+}
+
+/* Style des liens lorsque la sidebar est réduite */
+.sidebar-collapsed .sidebar-link 
+{
+    /* Centre horizontalement les icônes */
+    justify-content: center;
+    /* Supprime l'espace entre l'icône et le texte */
+    gap: 0;
+    /* Permet de positionner des éléments internes */
+    position: relative;
+}
+
+
+/* =====================================================
+   TOOLTIP
+===================================================== */
+
+/* Boîte qui affiche le nom du menu */
+.sidebar-tooltip 
+{
+    /* Position flottante par rapport à la fenêtre */
+    position: fixed;
+    /* Fond gris très foncé */
+    background: #111827;
+    /* Texte blanc */
+    color: #fff;
+    /* Espacement intérieur */
+    padding: 6px 12px;
+    /* Coins arrondis */
+    border-radius: 6px;
+    /* Taille du texte */
+    font-size: 14px;
+    /* Texte semi-gras */
+    font-weight: 500;
+    /* Empêche le texte d'aller à la ligne */
+    white-space: nowrap;
+    /* Invisible au départ */
+    opacity: 0;
+    /* Caché au départ */
+    visibility: hidden;
+    /* Ignore les clics de la souris */
+    pointer-events: none;
+    /* Passe au-dessus de tous les autres éléments */
+    z-index: 9999;
+}
+
+/* Affiche le tooltip */
+.sidebar-tooltip.show 
+{
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Crée une petite flèche à gauche du tooltip */
+.sidebar-tooltip::before 
+{
+    /* Génère un pseudo-élément */
+    content: "";
+    /* Position absolue dans le tooltip */
+    position: absolute;
+    /* Place la flèche à gauche */
+    left: -6px;
+    /* Centre verticalement */
+    top: 50%;
+    /* Ajuste parfaitement le centrage */
+    transform: translateY(-50%);
+    /* Bord supérieur transparent */
+    border-top: 6px solid transparent;
+    /* Bord inférieur transparent */
+    border-bottom: 6px solid transparent;
+    /* Bord droit coloré pour former la flèche */
+    border-right: 6px solid #111827;
+}
+
+
+/* =====================================================
+   ÉLÉMENT ACTIF
+===================================================== */
+
+/* Style du menu actuellement sélectionné */
+.sidebar-link.active 
+{
+    /* Fond bleu très clair */
+    background: rgb(239 246 255);
+    /* Texte bleu */
+    color: rgb(37 99 235);
+}
+
+/* Style en mode sombre */
+.dark .sidebar-link.active 
+{
+    /* Fond bleu transparent */
+    background: rgba(37,99,235,.25);
+    /* Texte bleu clair */
+    color: rgb(96 165 250);
+}
+
+
+/* =====================================================
+   SÉPARATEUR
+===================================================== */
+
+/* Ligne qui sépare les groupes de menus */
+.sidebar-divider 
+{
+    /* Épaisseur de la ligne */
+    height: 1px;
+    /* Espacement vertical et horizontal */
+    margin: 18px 10px;
+    /* Couleur gris clair */
+    background: #e5e7eb;
+}
+
+/* Couleur du séparateur en mode sombre */
+.dark .sidebar-divider 
+{
+    /* Gris foncé */
+    background: #374151;
+}
