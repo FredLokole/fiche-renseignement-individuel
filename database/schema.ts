@@ -7,6 +7,46 @@
 import { BaseModel, column } from '@adonisjs/lucid/orm'
 import { DateTime } from 'luxon'
 
+export class NationalitySchema extends BaseModel {
+  static $columns = ['createdAt', 'id', 'nameNationality', 'updatedAt'] as const
+  $columns = NationalitySchema.$columns
+  @column.dateTime({ autoCreate: true })
+  declare createdAt: DateTime | null
+  @column({ isPrimary: true })
+  declare id: number
+  @column()
+  declare nameNationality: string
+  @column.dateTime({ autoCreate: true, autoUpdate: true })
+  declare updatedAt: DateTime | null
+}
+
+export class ProfilSchema extends BaseModel {
+  static $columns = ['avatar', 'bio', 'createdAt', 'facebook', 'github', 'id', 'linkedin', 'name', 'updatedAt', 'userId', 'whatsapp'] as const
+  $columns = ProfilSchema.$columns
+  @column()
+  declare avatar: string | null
+  @column()
+  declare bio: string | null
+  @column.dateTime({ autoCreate: true })
+  declare createdAt: DateTime | null
+  @column()
+  declare facebook: string | null
+  @column()
+  declare github: string | null
+  @column({ isPrimary: true })
+  declare id: number
+  @column()
+  declare linkedin: string | null
+  @column()
+  declare name: string | null
+  @column.dateTime({ autoCreate: true, autoUpdate: true })
+  declare updatedAt: DateTime | null
+  @column()
+  declare userId: number
+  @column()
+  declare whatsapp: string | null
+}
+
 export class UserSchema extends BaseModel {
   static $columns = ['createdAt', 'email', 'id', 'isVerified', 'otpAttempts', 'otpCode', 'otpExpiresAt', 'otpLastSentAt', 'password', 'phoneNumber', 'role', 'updatedAt', 'username'] as const
   $columns = UserSchema.$columns

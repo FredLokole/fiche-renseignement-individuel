@@ -1,0 +1,288 @@
+@layouts.dashboard()
+
+    <!-- Conteneur principal -->
+    <section class="w-full max-w-7xl">
+
+        <!-- Titre de la page -->
+        <h1 class="text-3xl font-bold mb-8 sm:text-4xl dark:text-white">Mon profil</h1>
+        <!-- Carte de profil (Conteneur principal de la carte) -->
+        <div class="bg-white dark:bg-gray-800 p-6 md:p-8 rounded-xl border border-gray-200 dark:border-gray-700 shadow-sm">
+
+            <!-- Section d'en-tête (Photo, Infos, Bouton) -->
+            <div class="flex flex-col md:flex-row md:items-start md:justify-between mb-8 gap-6 md:gap-0">
+                
+                <!-- Partie gauche : Photo et Nom -->
+                <div class="flex flex-col sm:flex-row items-center sm:items-start gap-5">
+
+                    <!-- Photo de profil Avatar  -->
+                    <div class="w-32 h-32 rounded-full overflow-hidden border-2 border-gray-200 dark:border-gray-600 flex-shrink-0">
+                        
+                        @if(user.profil?.avatar)
+
+                            <img src="/uploads/avatars/{{ user.profil.avatar }}" alt="Photo de profil" 
+                            class="w-full h-full object-cover">
+
+                        @else
+
+                        <div class="w-full h-full flex items-center justify-center bg-blue-500 text-white text-3xl font-bold">
+                            {{ user.initials }}
+                        </div>
+
+                        @end
+
+                    </div>
+                    
+                    <!-- Texte Nom et Titre -->
+                    <div class="text-center sm:text-left mt-2 sm:mt-0 flex-grow">
+                        <h2 class="text-2xl font-bold text-gray-900 dark:text-white">
+                            {{ user.profil?.name || user.username }}
+                        </h2>
+                        <p class="text-2xl text-gray-500 dark:text-gray-400 mt-1"> {{ user.profil?.bio || 'Aucune bio' }}</p>
+                    </div>
+                </div>
+
+                <!-- Partie droite : Bouton d'édition (Se déplace pour le responsive) -->
+                <div class="flex justify-center md:justify-end flex-shrink-0">
+                    <button type="button" id="openModal" class="bg-blue-500 text-white font-semibold py-2 px-4 rounded-md flex 
+                    items-center gap-2  hover:bg-blue-700 transition duration-150">
+                        <img src="/images/pencil-1.png" alt="logo edit" class="w-5 h-5">
+                        <span>Modifier le profil</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Ligne de séparation optionnelle pour plus de clarté, comme dans l'image -->
+            <div class="border border-gray-200  dark:border-gray-700 mb-8"></div>
+
+            <!-- Section d'informations détaillées (Responsive) -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-y-6 gap-x-8">
+                
+                <!-- Bloc : Email / Telephone -->
+                <div>
+                    <h4 class="text-lg font-semibold text-gray-900 dark:text-white">Email ou téléphone</h4>
+                    <p class="text-lg text-gray-500 dark:text-gray-400 mt-1">
+                        {{ user.email || user.phoneNumber }}
+                    </p>
+                </div>
+
+                <!-- Bloc : Role -->
+                <div>
+                    <h4 class="text-lg font-semibold text-gray-900 dark:text-white">Role</h4>
+                    <p class="text-lg text-gray-500 dark:text-gray-400 mt-1">{{ user.role }}</p>
+                </div>
+
+                <!-- Bloc : Bio -->
+                <div class="sm:col-span-2 lg:col-span-1">
+                    <h4 class="text-lg font-semibold text-gray-900 dark:text-white">Bio</h4>
+                    <p class="text-lg text-gray-500 dark:text-gray-400 mt-1">{{ user.profil?.bio || 'Aucune bio' }}</p>
+                </div>
+
+                <!-- Bloc : Liens sociaux -->
+                <div class="flex flex-col sm:col-span-2 lg:col-span-1 lg:items-start">
+                    <h4 class="text-lg font-semibold text-gray-900 dark:text-white">Liens sociaux</h4>
+                    <div class="flex items-center gap-2 mt-2">
+                        <a href="{{ user.profil?.facebook }}" target="_blank">
+                            <img src="/images/facebook.png" alt="logo edit" class="w-5 h-5 menu-icon">
+                        </a>
+                        <a href="{{ user.profil?.whatsapp }}" target="_blank">
+                            <img src="/images/whatsapp.png" alt="logo edit" class="w-5 h-5 menu-icon">
+                        </a>
+                        <a href="{{ user.profil?.github }}" target="_blank">
+                            <img src="/images/github.png" alt="logo edit" class="w-5 h-5 menu-icon">
+                        </a>
+                        <a href="{{ user.profil?.linkedin }}" target="_blank">
+                            <img src="/images/linkedin-logo.png" alt="logo edit" class="w-5 h-5 menu-icon">
+                        </a>
+                    </div>  
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- MODAL -->
+    @include('pages/profil/edit')
+
+    <!-- JAVASCRIPT -->
+    <script>
+        // Attend que tout le HTML de la page soit complètement chargé
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // =====================================================
+            // ÉLÉMENTS DU DOM
+            // =====================================================
+
+            // Récupère le conteneur principal du modal grâce à son ID
+            const modal = document.getElementById('editModal')
+            // Récupère le bouton qui permet d'ouvrir le modal
+            const openModal = document.getElementById('openModal')
+            // Récupère le bouton X qui permet de fermer le modal
+            const closeModal = document.getElementById('closeModal')
+            // Récupère le bouton Fermer/Annuler du formulaire
+            const cancelBtn = document.getElementById('cancelBtn')
+
+            // Récupère le champ permettant de sélectionner un avatar
+            const avatarInput = document.getElementById('avatar')
+            // Récupère la zone dans laquelle l'avatar sera affiché en aperçu
+            const avatarPreview = document.getElementById('avatarPreview')
+
+            // Récupère le formulaire de modification du profi
+            const editProfileForm = document.getElementById('editProfileForm')
+
+            // =====================================================
+            // RÉOUVRIR LE MODAL EN CAS D'ERREUR VINE
+            // =====================================================
+
+            // Vérifie si AdonisJS a enregistré un sac d'erreurs de validation
+            @if(flashMessages.has('inputErrorsBag'))
+                // S'il existe des erreurs de validation, on crée une variable JavaScript qui vaut true
+                const hasValidationErrors = true
+            @else
+                // S'il n'y a aucune erreur de validation, la variable vaut false
+                const hasValidationErrors = false
+            @end
+
+            // Vérifie si la variable indique qu'il existe des erreurs
+            if (hasValidationErrors) 
+            {
+                // Retire la classe Tailwind "hidden"
+                // Le modal n'est donc plus caché
+                modal?.classList.remove('hidden')
+                // Ajoute la classe "flex"
+                // Cela permet au modal d'utiliser son affichage flex
+                // et notamment de rester correctement centré
+                modal?.classList.add('flex')
+                // Empêche le défilement de la page derrière le modal
+                // Le body reçoit donc la classe Tailwind "overflow-hidden"
+                document.body.classList.add('overflow-hidden')
+            }
+
+            // =====================================================
+            // OUVRIR LE MODAL
+            // =====================================================
+
+            // Vérifie que le bouton existe puis écoute le cli
+            openModal?.addEventListener('click', () => 
+            {
+                // Retire la classe Tailwind "hidden" pour afficher le modal
+                modal?.classList.remove('hidden')
+                // Ajoute la classe Tailwind "flex" pour afficher le modal en flexbox
+                modal?.classList.add('flex')
+
+                // Empêche le défilement de la page derrière le modal
+                document.body.classList.add('overflow-hidden')
+            })
+
+
+            // =====================================================
+            // FERMER LE MODAL
+            // =====================================================
+
+            // Crée une fonction réutilisable pour fermer le modal
+            function closeEditModal() 
+            {
+                // Ajoute "hidden" pour cacher le modal
+                modal?.classList.add('hidden')
+                // Retire "flex" du modal
+                modal?.classList.remove('flex')
+
+                // Autorise à nouveau le défilement de la page
+                document.body.classList.remove('overflow-hidden')
+            }
+
+            // Lorsque l'utilisateur clique sur X, ferme le modal
+            closeModal?.addEventListener('click', closeEditModal)
+
+            // Lorsque l'utilisateur clique sur Fermer, ferme le modal
+            cancelBtn?.addEventListener('click', closeEditModal)
+
+
+            // =====================================================
+            // FERMER EN CLIQUANT SUR L'ARRIÈRE-PLAN
+            // =====================================================
+
+            // Écoute les clics effectués sur le modal
+            modal?.addEventListener('click', (event) => 
+            {
+                // Vérifie que le clic a été effectué directement sur l'arrière-plan
+                if (event.target === modal) 
+                {
+                    // Ferme le modal
+                    closeEditModal()
+                }
+            })
+
+            // =====================================================
+            // FERMER AVEC ESCAPE
+            // =====================================================
+
+            // Écoute les touches du clavier
+            document.addEventListener('keydown', (event) => 
+            {
+                // Vérifie si la touche Escape est pressée et si le modal est actuellement visible
+                if (event.key === 'Escape' && !modal?.classList.contains('hidden')) 
+                {
+                    // Ferme le modal
+                    closeEditModal()
+                }
+            })
+
+            // =====================================================
+            // APERÇU DE L'IMAGE
+            // =====================================================
+
+            // Écoute le changement du champ avata
+            avatarInput?.addEventListener('change', function () 
+            {
+                // Récupère le premier fichier sélectionné
+                const file = this.files?.[0]
+
+                // Si aucun fichier ou aucune zone d'aperçu n'existe, on arrête la fonction
+                if (!file || !avatarPreview) 
+                {
+                    return
+                }
+
+                // =================================================
+                // LECTURE DU FICHIER
+                // =================================================
+
+                // Crée un lecteur permettant de lire le fichier image
+                const reader = new FileReader()
+
+                // Exécute cette fonction lorsque la lecture du fichier est terminée
+                reader.onload = (event) => 
+                {
+                    // Supprimer FL ou l'ancienne image
+                    // Supprime l'ancien contenu de la zone d'aperçu
+                    avatarPreview.innerHTML = ''
+
+                    // Créer la nouvelle image
+                    // Crée dynamiquement une nouvelle balise <img>
+                    const img = document.createElement('img')
+
+                    // Définit la source de l'image avec le résultat de FileReader
+                    img.src = event.target.result
+                    // Définit le texte alternatif de l'image
+                    img.alt = 'Nouvelle photo de profil'
+                    // Ajoute les classes TailwindCSS à l'image
+                    img.className = 'w-full h-full object-cover'
+
+                    // Ajoute l'image dans la zone d'aperçu
+                    avatarPreview.appendChild(img)
+                }
+
+                // Lit le fichier et le transforme en Data URL
+                reader.readAsDataURL(file)
+
+            })
+
+        })
+
+    </script>
+
+@end
+        
+ 

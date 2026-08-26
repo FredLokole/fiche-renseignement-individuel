@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title || 'Tableau de Bord / Fiche-Rens' }}</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- ApexCharts CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+    @vite(['resources/css/dashboard.css', 'resources/js/dashboard.js'])
+
+    <!-- Configuration personnalisée de Tailwind CSS -->
+    <script>
+        // Configuration globale de Tailwind CSS
+        tailwind.config = {
+            // Active le mode sombre en ajoutant la classe "dark" sur la balise <html>
+            darkMode: 'class',
+            // Personnalisation du thème de Tailwind
+            theme: {
+                // Permet d'ajouter de nouvelles valeurs sans remplacer celles par défaut
+                extend: {
+                    // Création de nouvelles couleurs personnalisées
+                    colors: {
+                        // Nom de la nouvelle palette de couleurs
+                        brand: {
+                            // Bleu très clair
+                            50: '#eff6ff',
+                            // Bleu clair
+                            100: '#dbeafe',
+                            // Bleu principal
+                            500: '#3b82f6',
+                            // Bleu un peu plus foncé
+                            600: '#2563eb',
+                            // Bleu foncé
+                            700: '#1d4ed8',
+                            // Bleu très foncé
+                            900: '#1e3a8a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+</head>
+
+
+<body class="bg-gray-50 dark:bg-gray-900 text-gray-800 dark:text-gray-100 font-sans antialiased overflow-hidden">
+
+    {{-- ALERTE GLOBALE --}}
+    @include('components/alert')
+    
+    <!-- BACKDROP MOBILE -->
+    <div id="sidebar-backdrop" class="fixed inset-0 bg-gray-900/50 backdrop-blur-sm z-30 hidden lg:hidden">
+
+    </div>
+
+    <!-- CONTENEUR PRINCIPAL -->
+    <div class="h-screen flex overflow-hidden">
+
+        {{-- SIDEBAR --}}
+        @include('partials/dashboard/sidebar')
+
+        <!-- ================= ZONE DROITE ================= -->
+        <div class="flex-1 min-w-0 h-screen flex flex-col overflow-hidden">
+
+            {{-- HEADER --}}
+            @include('partials/dashboard/header')
+
+            {{-- CONTENU DE LA PAGE --}}
+            <main class="flex-1 min-h-0 overflow-y-auto overflow-x-hidden p-4 lg:p-6">
+
+                {{{ await $slots.main() }}}
+
+            </main>
+            
+        </div>
+
+    </div>
+                    
+</body>
+
+</html>

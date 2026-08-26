@@ -1,99 +1,67 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ title || 'Tableau de Bord / Fiche-Rens' }}</title>
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    @vite(['resources/css/dashboard.css', 'resources/js/dashboard.js'])
+@layouts.dashboard()
+    
+    <!-- ===================================================== -->
+    <!-- TABLEAU DE BORD -->
+    <!-- ===================================================== -->
+    <div class="space-y-6">
 
-    <!-- Configuration personnalisée de Tailwind CSS -->
-    <script>
-        // Configuration globale de Tailwind CSS
-        tailwind.config = {
-            // Active le mode sombre en ajoutant la classe "dark" sur la balise <html>
-            darkMode: 'class',
-            // Personnalisation du thème de Tailwind
-            theme: {
-                // Permet d'ajouter de nouvelles valeurs sans remplacer celles par défaut
-                extend: {
-                    // Création de nouvelles couleurs personnalisées
-                    colors: {
-                        // Nom de la nouvelle palette de couleurs
-                        brand: {
-                            // Bleu très clair
-                            50: '#eff6ff',
-                            // Bleu clair
-                            100: '#dbeafe',
-                            // Bleu principal
-                            500: '#3b82f6',
-                            // Bleu un peu plus foncé
-                            600: '#2563eb',
-                            // Bleu foncé
-                            700: '#1d4ed8',
-                            // Bleu très foncé
-                            900: '#1e3a8a',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
+        <!-- BANNIÈRE DE BIENVENUE -->
+        <div class="relative overflow-hidden bg-gradient-to-r from-blue-600 via-blue-700 to-indigo-800 rounded-2xl p-6 text-white shadow-lg">
+            <div class="absolute -right-10 -bottom-10 w-64 h-64 bg-white/10 rounded-full blur-2xl pointer-events-none"></div>
+            <div class="absolute right-20 top-0 w-32 h-32 bg-blue-400/20 rounded-full blur-xl pointer-events-none"></div>
 
-</head>
-
-
-<body class="bg-gray-50 dark:bg-gray-900 text-gray-800 dark:text-gray-100 font-sans antialiased overflow-hidden">
-
-    <!-- BACKDROP MOBILE -->
-    <div id="sidebar-backdrop" class="fixed inset-0 bg-gray-900/50 backdrop-blur-sm z-30 hidden lg:hidden">
-
-    </div>
-
-    <!-- CONTENEUR PRINCIPAL -->
-    <div class="h-screen flex overflow-hidden">
-
-        {{-- SIDEBAR --}}
-        @include('partials/dashboard/sidebar')
-
-        <!-- ================= ZONE DROITE ================= -->
-        <div class="flex-1 min-w-0 h-screen flex flex-col overflow-hidden">
-
-            {{-- Header --}}
-            @include('partials/dashboard/header')
-
-            {{-- Contenu --}}
-            <main class="flex-1 min-h-0 overflow-y-auto overflow-x-hidden p-4 lg:p-6 space-y-6">
-
-                {{-- Actions rapides --}}
-                @include('partials/dashboard/main/quick_actions')
-
-                {{-- Statistiques --}}
-                @include('partials/dashboard/main/stats')
-
-                {{-- Graphiques --}}
-                @include('partials/dashboard/main/charts')
-
-                {{-- Activités + alertes --}}
-                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-
-                    @include('partials/dashboard/main/activities')
-
-                    @include('partials/dashboard/main/alerts')
-
+            <div class="relative z-10 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                <div>
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur-sm text-xs font-medium text-blue-100 mb-2">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                        Système Opérationnel &bull; FRI v2.0
+                    </div>
+                    <h1 class="text-2xl sm:text-3xl font-bold tracking-tight">
+                        Bonjour, {{ auth.user?.profil?.name || auth.user?.username }} 👋
+                    </h1>
+                    <p class="text-sm text-blue-100/90 mt-1 max-w-xl">
+                        Bienvenue sur la plateforme centrale de gestion des fiches individuelles, carrières et compétences.
+                    </p>
                 </div>
 
-                {{-- Tableau --}}
-                @include('partials/dashboard/main/tableau')
+                <div class="flex flex-wrap items-center gap-3">
+                    <div class="bg-white/10 backdrop-blur-md px-4 py-2.5 rounded-xl border border-white/15 text-center">
+                        <p class="text-[11px] text-blue-200 uppercase font-semibold tracking-wider">Agents Actifs</p>
+                        <p class="text-lg font-bold text-white">1,248</p>
+                    </div>
+                    <div class="bg-white/10 backdrop-blur-md px-4 py-2.5 rounded-xl border border-white/15 text-center">
+                        <p class="text-[11px] text-blue-200 uppercase font-semibold tracking-wider">Évaluations</p>
+                        <p class="text-lg font-bold text-white">892</p>
+                    </div>
+                    <div class="bg-white/10 backdrop-blur-md px-4 py-2.5 rounded-xl border border-white/15 text-center">
+                        <p class="text-[11px] text-blue-200 uppercase font-semibold tracking-wider">Structures</p>
+                        <p class="text-lg font-bold text-white">32</p>
+                    </div>
+                </div>
+            </div>
+        </div>
 
-            </main>
+        {{-- ACTIONS RAPIDES --}}
+        @include('partials/dashboard/main/quick_actions')
 
+        {{-- STATISTIQUES --}}
+        @include('partials/dashboard/main/stats')
+
+        {{-- GRAPHIQUES --}}
+        @include('partials/dashboard/main/charts')
+
+        {{-- ACTIVITÉS + ALERTES --}}
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+            @include('partials/dashboard/main/activities')
+
+            @include('partials/dashboard/main/alerts')
 
         </div>
 
-    </div>
-                    
-</body>
+        {{-- TABLEAU DERNIERS AGENTS --}}
+        @include('partials/dashboard/main/tableau')
 
-</html>
+    </div>
+
+@end

@@ -1,122 +1,157 @@
-<!-- SECTION GRAPHIQUES -->
-<!-- CHARTS PLACEHOLDERS GRID (9 emplacements) -->
-<section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+<!-- =====================================================
+     SECTION ANALYTIQUES & GRAPHIQUES (9 VISUALISATIONS)
+====================================================== -->
+<section class="space-y-4">
 
-    <!-- Chart 1 -->
-    <div class="bg-white dark:bg-gray-800 p-5 rounded-2xl border border-gray-100 dark:border-gray-700 shadow-sm">
-        <div class="flex items-center justify-between mb-4">
-            <h2 class="font-bold text-gray-900 dark:text-white">Répartition Homme / Femme</h2>
-            <i class="fa-solid fa-ellipsis-vertical text-gray-400"></i>
+    <!-- En-tête de section -->
+    <div class="flex items-center justify-between bg-white dark:bg-gray-800 p-4 rounded-2xl border border-gray-200/80 dark:border-gray-700/80 shadow-sm">
+        <div class="flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded-lg bg-blue-50 dark:bg-blue-900/40 text-blue-600 dark:text-blue-400 flex items-center justify-center">
+                <img src="/images/pie-chart.png" alt="Graphiques" class="w-4 h-4 menu-icon">
+            </div>
+            <div>
+                <h2 class="text-sm font-bold text-gray-900 dark:text-white uppercase tracking-wider">Analytique & Répartitions</h2>
+                <p class="text-[11px] text-gray-500 dark:text-gray-400">Visualisations graphiques en temps réel</p>
+            </div>
         </div>
-        <div class="h-48 rounded-xl bg-gray-50 dark:bg-gray-700/30 border border-dashed border-gray-200 dark:border-gray-600 
-        flex flex-col items-center justify-center text-gray-400">
-            <i class="fa-solid fa-chart-pie text-3xl mb-2 text-brand-500/50"></i>
-            <span class="text-xs font-medium">[ Graphique Camembert (Pie Chart) ]</span>
+
+        <div class="flex items-center gap-2">
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200/50 dark:border-emerald-800/40 text-emerald-600 dark:text-emerald-400 text-xs font-semibold">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                Interactif
+            </span>
         </div>
     </div>
 
-    <!-- Chart 2 -->
-    <div class="bg-white dark:bg-gray-800 p-5 rounded-2xl border border-gray-100 dark:border-gray-700 shadow-sm">
-        <div class="flex items-center justify-between mb-4">
-            <h2 class="font-bold text-gray-900 dark:text-white">Répartition des agents par structure</h2>
-                <i class="fa-solid fa-ellipsis-vertical text-gray-400"></i>
-        </div>
-        <div class="h-48 rounded-xl bg-gray-50 dark:bg-gray-700/30 border border-dashed border-gray-200 dark:border-gray-600 
-        flex flex-col items-center justify-center text-gray-400">
-            <i class="fa-solid fa-chart-column text-3xl mb-2 text-brand-500/50"></i>
-            <span class="text-xs font-medium">[ Graphique en Barres (Bar Chart Horizontal) ]</span>
-        </div>
-    </div>
+    <!-- Grille 3x3 des 9 graphiques -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
 
-    <!-- Chart 3 -->
-    <div class="bg-white dark:bg-gray-800 p-5 rounded-2xl border border-gray-100 dark:border-gray-700 shadow-sm">
-        <div class="flex items-center justify-between mb-4">
-            <h2 class="font-bold text-gray-900 dark:text-white">Répartition des agents par province</h2>
-            <i class="fa-solid fa-ellipsis-vertical text-gray-400"></i>
+        <!-- Chart 1 : Homme / Femme (Donut) -->
+        <div class="bg-white dark:bg-gray-800 p-5 rounded-2xl border border-gray-200/80 dark:border-gray-700/80 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
+            <div class="flex items-center justify-between mb-3">
+                <div>
+                    <h3 class="text-sm font-bold text-gray-900 dark:text-white">Genre & Parité</h3>
+                    <p class="text-[11px] text-gray-500 dark:text-gray-400">Répartition Homme / Femme</p>
+                </div>
+                <span class="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400">
+                    Total: 1,248
+                </span>
+            </div>
+            <div id="chart-gender" class="min-h-[220px] flex items-center justify-center"></div>
         </div>
-        <div class="h-48 rounded-xl bg-gray-50 dark:bg-gray-700/30 border border-dashed border-gray-200 dark:border-gray-600 
-        flex flex-col items-center justify-center text-gray-400">
-            <i class="fa-solid fa-chart-line text-3xl mb-2 text-brand-500/50"></i>
-            <span class="text-xs font-medium">[ Graphique Courbe (Bar Chart) ]</span>
-        </div>
-    </div>
 
-    <!-- Chart 4 -->
-    <div class="bg-white dark:bg-gray-800 p-5 rounded-2xl border border-gray-100 dark:border-gray-700 shadow-sm">
-        <div class="flex items-center justify-between mb-4">
-            <h2 class="font-bold text-gray-900 dark:text-white">Répartition des Évaluations</h2>
-            <i class="fa-solid fa-ellipsis-vertical text-gray-400"></i>
+        <!-- Chart 2 : Agents par Structure (Barres horizontales) -->
+        <div class="bg-white dark:bg-gray-800 p-5 rounded-2xl border border-gray-200/80 dark:border-gray-700/80 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
+            <div class="flex items-center justify-between mb-3">
+                <div>
+                    <h3 class="text-sm font-bold text-gray-900 dark:text-white">Agents par Structure</h3>
+                    <p class="text-[11px] text-gray-500 dark:text-gray-400">Top 5 directions et départements</p>
+                </div>
+                <span class="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-indigo-50 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400">
+                    32 Struct.
+                </span>
+            </div>
+            <div id="chart-structure" class="min-h-[220px] flex items-center justify-center"></div>
         </div>
-        <div class="h-48 rounded-xl bg-gray-50 dark:bg-gray-700/30 border border-dashed border-gray-200 dark:border-gray-600 
-        flex flex-col items-center justify-center text-gray-400">
-            <i class="fa-solid fa-chart-area text-3xl mb-2 text-brand-500/50"></i>
-            <span class="text-xs font-medium">[ Graphique Aire ]</span>
-        </div>
-    </div>
 
-    <!-- Chart 5 -->
-    <div class="bg-white dark:bg-gray-800 p-5 rounded-2xl border border-gray-100 dark:border-gray-700 shadow-sm">
-        <div class="flex items-center justify-between mb-4">
-            <h2 class="font-bold text-gray-900 dark:text-white">Répartition par Grade</h2>
-            <i class="fa-solid fa-ellipsis-vertical text-gray-400"></i>
+        <!-- Chart 3 : Agents par Province (Barres verticales) -->
+        <div class="bg-white dark:bg-gray-800 p-5 rounded-2xl border border-gray-200/80 dark:border-gray-700/80 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
+            <div class="flex items-center justify-between mb-3">
+                <div>
+                    <h3 class="text-sm font-bold text-gray-900 dark:text-white">Répartition Géographique</h3>
+                    <p class="text-[11px] text-gray-500 dark:text-gray-400">Effectifs par province RDC</p>
+                </div>
+                <span class="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-emerald-50 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400">
+                    26 Prov.
+                </span>
+            </div>
+            <div id="chart-province" class="min-h-[220px] flex items-center justify-center"></div>
         </div>
-        <div class="h-48 rounded-xl bg-gray-50 dark:bg-gray-700/30 border border-dashed border-gray-200 dark:border-gray-600 
-        flex flex-col items-center justify-center text-gray-400">
-                <i class="fa-solid fa-chart-line text-3xl mb-2 text-brand-500/50"></i>
-                <span class="text-xs font-medium">[ Graphique Courbe (Doughnut) ]</span>
-        </div>
-    </div>
 
-    <!-- Chart 6 -->
-    <div class="bg-white dark:bg-gray-800 p-5 rounded-2xl border border-gray-100 dark:border-gray-700 shadow-sm">
-        <div class="flex items-center justify-between mb-4">
-            <h2 class="font-bold text-gray-900 dark:text-white">Domaines d'Expertise</h2>
-            <i class="fa-solid fa-ellipsis-vertical text-gray-400"></i>
+        <!-- Chart 4 : Évolution des Évaluations (Courbe / Aire) -->
+        <div class="bg-white dark:bg-gray-800 p-5 rounded-2xl border border-gray-200/80 dark:border-gray-700/80 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
+            <div class="flex items-center justify-between mb-3">
+                <div>
+                    <h3 class="text-sm font-bold text-gray-900 dark:text-white">Progression des Évaluations</h3>
+                    <p class="text-[11px] text-gray-500 dark:text-gray-400">Évolution mensuelle annuelle</p>
+                </div>
+                <span class="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-purple-50 dark:bg-purple-900/30 text-purple-600 dark:text-purple-400">
+                    892 complètes
+                </span>
+            </div>
+            <div id="chart-evaluations" class="min-h-[220px] flex items-center justify-center"></div>
         </div>
-        <div class="h-48 rounded-xl bg-gray-50 dark:bg-gray-700/30 border border-dashed border-gray-200 dark:border-gray-600 
-        flex flex-col items-center justify-center text-gray-400">
-            <i class="fa-solid fa-chart-gantt text-3xl mb-2 text-brand-500/50"></i>
-            <span class="text-xs font-medium">[ Radar / domaine ]</span>
-        </div>
-    </div>
 
-    <!-- Chart 7 -->
-    <div class="bg-white dark:bg-gray-800 p-5 rounded-2xl border border-gray-100 dark:border-gray-700 shadow-sm">
-        <div class="flex items-center justify-between mb-4">
-            <h2 class="font-bold text-gray-900 dark:text-white">Langues</h2>
-            <i class="fa-solid fa-ellipsis-vertical text-gray-400"></i>
+        <!-- Chart 5 : Répartition par Grade (Donut) -->
+        <div class="bg-white dark:bg-gray-800 p-5 rounded-2xl border border-gray-200/80 dark:border-gray-700/80 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
+            <div class="flex items-center justify-between mb-3">
+                <div>
+                    <h3 class="text-sm font-bold text-gray-900 dark:text-white">Répartition par Grade</h3>
+                    <p class="text-[11px] text-gray-500 dark:text-gray-400">Catégories A1, A2, A3, B1, B2</p>
+                </div>
+                <span class="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-amber-50 dark:bg-amber-900/30 text-amber-600 dark:text-amber-400">
+                    5 Niveaux
+                </span>
+            </div>
+            <div id="chart-grades" class="min-h-[220px] flex items-center justify-center"></div>
         </div>
-        <div class="h-48 rounded-xl bg-gray-50 dark:bg-gray-700/30 border border-dashed border-gray-200 dark:border-gray-600 
-        flex flex-col items-center justify-center text-gray-400">
-            <i class="fa-solid fa-chart-gantt text-3xl mb-2 text-brand-500/50"></i>
-            <span class="text-xs font-medium">[ Radar / langue ]</span>
-        </div>
-    </div>
 
-    <!-- Chart 8 -->
-    <div class="bg-white dark:bg-gray-800 p-5 rounded-2xl border border-gray-100 dark:border-gray-700 shadow-sm">
-        <div class="flex items-center justify-between mb-4">
-            <h2 class="font-bold text-gray-900 dark:text-white">Voyages</h2>
-            <i class="fa-solid fa-ellipsis-vertical text-gray-400"></i>
+        <!-- Chart 6 : Domaines d'Expertise (Barres) -->
+        <div class="bg-white dark:bg-gray-800 p-5 rounded-2xl border border-gray-200/80 dark:border-gray-700/80 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
+            <div class="flex items-center justify-between mb-3">
+                <div>
+                    <h3 class="text-sm font-bold text-gray-900 dark:text-white">Domaines d'Expertise</h3>
+                    <p class="text-[11px] text-gray-500 dark:text-gray-400">Compétences clés recensées</p>
+                </div>
+                <span class="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-teal-50 dark:bg-teal-900/30 text-teal-600 dark:text-teal-400">
+                    28 Domaines
+                </span>
+            </div>
+            <div id="chart-expertise" class="min-h-[220px] flex items-center justify-center"></div>
         </div>
-        <div class="h-48 rounded-xl bg-gray-50 dark:bg-gray-700/30 border border-dashed border-gray-200 dark:border-gray-600 
-        flex flex-col items-center justify-center text-gray-400">
-            <i class="fa-solid fa-chart-gantt text-3xl mb-2 text-brand-500/50"></i>
-            <span class="text-xs font-medium">[ Radar / Voyages ]</span>
-        </div>
-    </div>
 
-    <!-- Chart 9 -->
-    <div class="bg-white dark:bg-gray-800 p-5 rounded-2xl border border-gray-100 dark:border-gray-700 shadow-sm">
-        <div class="flex items-center justify-between mb-4">
-            <h2 class="font-bold text-gray-900 dark:text-white">Formations</h2>
-            <i class="fa-solid fa-ellipsis-vertical text-gray-400"></i>
+        <!-- Chart 7 : Langues Parlées (Barres) -->
+        <div class="bg-white dark:bg-gray-800 p-5 rounded-2xl border border-gray-200/80 dark:border-gray-700/80 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
+            <div class="flex items-center justify-between mb-3">
+                <div>
+                    <h3 class="text-sm font-bold text-gray-900 dark:text-white">Langues les plus Pratiquées</h3>
+                    <p class="text-[11px] text-gray-500 dark:text-gray-400">Nationales et internationales</p>
+                </div>
+                <span class="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-sky-50 dark:bg-sky-900/30 text-sky-600 dark:text-sky-400">
+                    Polyglottes
+                </span>
+            </div>
+            <div id="chart-languages" class="min-h-[220px] flex items-center justify-center"></div>
         </div>
-        <div class="h-48 rounded-xl bg-gray-50 dark:bg-gray-700/30 border border-dashed border-gray-200 dark:border-gray-600 
-        flex flex-col items-center justify-center text-gray-400">
-            <i class="fa-solid fa-chart-gantt text-3xl mb-2 text-brand-500/50"></i>
-            <span class="text-xs font-medium">[ Radar / Formations ]</span>
+
+        <!-- Chart 8 : Missions & Voyages (Barres) -->
+        <div class="bg-white dark:bg-gray-800 p-5 rounded-2xl border border-gray-200/80 dark:border-gray-700/80 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
+            <div class="flex items-center justify-between mb-3">
+                <div>
+                    <h3 class="text-sm font-bold text-gray-900 dark:text-white">Missions & Destinations</h3>
+                    <p class="text-[11px] text-gray-500 dark:text-gray-400">Pays les plus visités</p>
+                </div>
+                <span class="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-rose-50 dark:bg-rose-900/30 text-rose-600 dark:text-rose-400">
+                    28 Pays
+                </span>
+            </div>
+            <div id="chart-travel" class="min-h-[220px] flex items-center justify-center"></div>
         </div>
+
+        <!-- Chart 9 : Formations Continues (Aire) -->
+        <div class="bg-white dark:bg-gray-800 p-5 rounded-2xl border border-gray-200/80 dark:border-gray-700/80 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
+            <div class="flex items-center justify-between mb-3">
+                <div>
+                    <h3 class="text-sm font-bold text-gray-900 dark:text-white">Formations Continues</h3>
+                    <p class="text-[11px] text-gray-500 dark:text-gray-400">Rythme des sessions de renforcement</p>
+                </div>
+                <span class="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-emerald-50 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400">
+                    156 Sessions
+                </span>
+            </div>
+            <div id="chart-trainings" class="min-h-[220px] flex items-center justify-center"></div>
+        </div>
+
     </div>
 
 </section>

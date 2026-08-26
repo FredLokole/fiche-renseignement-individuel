@@ -1,0 +1,251 @@
+<!-- =====================================================
+     MODAL MODIFICATION DU PROFIL
+====================================================== -->
+
+<div id="editModal"class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-sm p-3 sm:p-5">
+    <!-- Fenêtre du modal -->
+    <div class="w-full max-w-lg max-h-[90vh] flex flex-col bg-white dark:bg-gray-800 rounded-xl shadow-2xl overflow-hidden">
+
+        <!-- HEADER -->
+        <div class="flex items-center justify-between px-4 py-3 border-b border-gray-200 dark:border-gray-700 shrink-0">
+            <div>
+                <h2 class="text-base font-semibold text-gray-900 dark:text-white">
+                    Modifier mon profil
+                </h2>
+
+                <p class="text-[11px] text-gray-500 dark:text-gray-400">
+                    Modifiez vos informations personnelles.
+                </p>
+            </div>
+
+            <button type="button" id="closeModal" class="p-1.5 rounded-lg text-gray-500 hover:bg-gray-100 dark:text-gray-400 
+            dark:hover:bg-gray-700 transition">
+                <img src="/images/close-window.png" alt="logo fermer" class="w-5 h-5 menu-icon">
+            </button>
+        </div>
+
+
+        <!-- CONTENU SCROLLABLE -->
+        <div class="overflow-y-auto flex-1">
+
+            <form id="editProfileForm" action="{{ route('update.profil') }}?_method=PATCH" method="post" class="p-4 space-y-4" 
+            enctype="multipart/form-data">
+
+                {{ csrfField() }}
+
+                <!-- PHOTO -->
+                <div class="flex flex-col items-center">
+
+                    <div class="relative">
+
+                        <!-- Aperçu avatar / initiales -->
+                        <div id="avatarPreview" class="w-20 h-20 rounded-full overflow-hidden border-4 border-gray-100 
+                        dark:border-gray-700">
+
+                            <!-- Avatar existant -->
+                            @if(user.profil?.avatar)
+                                <img src="/uploads/avatars/{{ user.profil.avatar }}" alt="Photo de profil" 
+                                class="w-full h-full rounded-full object-cover">
+                            @else
+                                <!-- Initiales si aucune image -->
+                                <div class="w-full h-full rounded-full flex items-center justify-center bg-blue-600 text-white 
+                                text-xl font-semibold border-4 border-gray-100 dark:border-gray-700">
+                                    {{ user.initials }}
+                                </div>
+                            @end
+
+                        </div>
+                       
+                        <!-- Bouton caméra -->
+                        <label for="avatar" class="absolute bottom-0 right-0 w-7 h-7 flex items-center justify-center 
+                        rounded-full bg-blue-600 hover:bg-blue-700 text-white cursor-pointer">
+                           <img src="/images/camera-1.png" alt="logo appareil photo" class="w-5 h-5">
+                        </label>
+
+                        <!-- Fichier ( Sélection image )-->
+                        <input type="file" id="avatar" name="avatar" accept="image/jpg, image/jpeg, image/png, image/webp" 
+                        class="hidden">
+
+                    </div>
+
+                    <!-- Message d'erreur vine -->
+                    @inputError('avatar')
+                        @each(message in $messages)
+                            <p class="mt-1 text-[10px] text-red-500 text-center">{{ message }}</p>
+                        @end
+                    @end
+
+                </div>
+
+
+                <!-- INFORMATIONS PERSONNELLES -->
+                <div>
+
+                    <h3 class="text-xs font-semibold text-gray-900 dark:text-white mb-2">Informations personnelles</h3>
+
+                    <div class="space-y-2.5">
+
+                        <!-- Nom -->
+                        <div>
+                            <label for="name" class="block text-[11px] font-medium text-gray-700 dark:text-gray-300 mb-1">
+                                Nom complet
+                            </label>
+
+                            <input type="text" id="name" name="name" value="{{ user.profil?.name || user.username }}"
+                            placeholder="Votre nom complet" class="w-full h-9 px-3 text-xs rounded-md border border-gray-300 
+                            dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white outline-none 
+                            focus:ring-2 focus:ring-blue-500">
+                            
+                            <!-- Message d'erreur vine -->
+                            @inputError('name')
+                                @each(message in $messages)
+                                    <p class="text-[10px] text-red-500">{{ message }}</p>
+                                @end
+                            @end
+
+                        </div>
+
+                        <!-- Bio -->
+                        <div>
+                            <label for="bio" class="block text-[11px] font-medium text-gray-700 dark:text-gray-300 mb-1">
+                                Biographie
+                            </label>
+
+                            <textarea id="bio" name="bio" rows="3" maxlength="500" placeholder="Parlez-nous un peu de vous..."
+                                class="w-full px-3 py-2 text-xs rounded-md border border-gray-300 dark:border-gray-600 
+                                bg-white dark:bg-gray-700 text-gray-900 dark:text-white resize-none outline-none focus:ring-2 
+                                focus:ring-blue-500">{{ user.profil?.bio || '' }}</textarea>
+
+                            <!-- Message d'erreur vine -->
+                            @inputError('bio')
+                                @each(message in $messages)
+                                    <p class="text-[10px] text-red-500">{{ message }}</p>
+                                @end
+                            @end
+                            
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- RÉSEAUX SOCIAUX -->
+                <div>
+
+                    <h3 class="text-xs font-semibold text-gray-900 dark:text-white mb-2">
+                        Réseaux sociaux
+                    </h3>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+
+                        <!-- Facebook -->
+                        <div>
+                            <label for="facebook" class="block text-[11px] font-medium text-gray-700 dark:text-gray-300 mb-1">
+                                Facebook
+                            </label>
+
+                            <input type="text" id="facebook" value="{{ user.profil?.facebook || '' }}" name="facebook" 
+                            placeholder="https://facebook.com/..." class="w-full h-9 px-3 text-xs rounded-md border 
+                            border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white 
+                            outline-none focus:ring-2 focus:ring-blue-500">
+
+                            <!-- Message d'erreur vine -->
+                            @inputError('facebook')
+                                @each(message in $messages)
+                                    <p class="text-[10px] text-red-500">{{ message }}</p>
+                                @end
+                            @end
+
+                        </div>
+
+
+                        <!-- WhatsApp -->
+                        <div>
+                            <label for="whatsapp" class="block text-[11px] font-medium text-gray-700 dark:text-gray-300 mb-1">
+                                WhatsApp
+                            </label>
+
+                            <input type="text" id="whatsapp" value="{{ user.profil?.whatsapp || '' }}" name="whatsapp" 
+                            placeholder="https://whatsapp.com/..." class="w-full h-9 px-3 text-xs rounded-md border border-gray-300 
+                            dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white outline-none 
+                            focus:ring-2 focus:ring-blue-500">
+
+                            <!-- Message d'erreur vine -->
+                            @inputError('whatsapp')
+                                @each(message in $messages)
+                                    <p class="text-[10px] text-red-500">{{ message }}</p>
+                                @end
+                            @end
+
+                        </div>
+
+
+                        <!-- GitHub -->
+                        <div>
+                            <label for="github" class="block text-[11px] font-medium text-gray-700 dark:text-gray-300 mb-1">
+                                GitHub
+                            </label>
+
+                            <input type="text" id="github" value="{{ user.profil?.github || '' }}" name="github" 
+                            placeholder="https://github.com/..." class="w-full h-9 px-3 text-xs rounded-md border 
+                            border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white 
+                            outline-none focus:ring-2 focus:ring-blue-500">
+
+                            <!-- Message d'erreur vine -->
+                            @inputError('github')
+                                @each(message in $messages)
+                                    <p class="text-[10px] text-red-500">{{ message }}</p>
+                                @end
+                            @end
+
+                        </div>
+
+
+                        <!-- LinkedIn -->
+                        <div>
+                            <label for="linkedin" class="block text-[11px] font-medium text-gray-700 dark:text-gray-300 mb-1">
+                                LinkedIn
+                            </label>
+
+                            <input type="text" id="linkedin" value="{{ user.profil?.linkedin || '' }}" name="linkedin" 
+                            placeholder="https://linkedin.com/in/..." class="w-full h-9 px-3 text-xs rounded-md border 
+                            border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white 
+                            outline-none focus:ring-2 focus:ring-blue-500">
+
+                            <!-- Message d'erreur vine -->
+                            @inputError('linkedin')
+                                @each(message in $messages)
+                                    <p class="text-[10px] text-red-500">{{ message }}</p>
+                                @end
+                            @end
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </form>
+
+        </div>
+
+
+        <!-- FOOTER -->
+        <div class="flex items-center justify-end gap-2 px-4 py-3">
+
+            <button type="button" id="cancelBtn" class="flex-1 sm:flex-none px-4 py-2 text-xs rounded-md border border-gray-300 
+            dark:border-gray-600 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 transition">
+                Fermer
+            </button>
+
+            <button type="submit" form="editProfileForm" class="flex-1 sm:flex-none px-4 py-2 text-xs rounded-md bg-blue-600 hover:bg-blue-700 
+            text-white flex items-center justify-center gap-1.5 transition">
+                <img src="/images/save.png" alt="logo save" class="w-5 h-5">
+                Enregistrer
+            </button>
+
+        </div>
+
+    </div>
+</div>

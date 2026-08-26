@@ -79,7 +79,6 @@ export default class SessionController
     return response.redirect().toRoute('dashboard')
   }
 
-
   // Déconnexion
   async destroy({ auth, response, session }: HttpContext) 
   {

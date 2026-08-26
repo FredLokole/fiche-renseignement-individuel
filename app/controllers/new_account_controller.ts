@@ -15,7 +15,6 @@ import { normalizePhoneNumber } from '../utils/phone.ts'
 
 export default class NewAccountController 
 {
- 
   /**
    * Affiche le formulaire d'inscription.
   */

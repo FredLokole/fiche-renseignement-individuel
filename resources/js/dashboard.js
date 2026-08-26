@@ -484,4 +484,258 @@ document.addEventListener('DOMContentLoaded', () => {
 
     });
 
+    // =====================================================
+    // FILTRES DES STATISTIQUES PAR CATÉGORIE
+    // =====================================================
+    const statsTabs = document.querySelectorAll('.stats-tab');
+    const statCards = document.querySelectorAll('.stat-card');
+
+    statsTabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+            statsTabs.forEach(t => {
+                t.classList.remove('active', 'bg-[#007FFF]', 'text-white', 'shadow-sm');
+                t.classList.add('bg-gray-100', 'dark:bg-gray-700', 'text-gray-600', 'dark:text-gray-300');
+            });
+            tab.classList.add('active', 'bg-[#007FFF]', 'text-white', 'shadow-sm');
+            tab.classList.remove('bg-gray-100', 'dark:bg-gray-700', 'text-gray-600', 'dark:text-gray-300');
+
+            const filter = tab.dataset.filter;
+            statCards.forEach(card => {
+                if (filter === 'all' || card.dataset.category === filter) {
+                    card.style.display = '';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        });
+    });
+
+    // =====================================================
+    // FILTRE ET RECHERCHE EN DIRECT DANS LE TABLEAU
+    // =====================================================
+    const tableSearchInput = document.getElementById('agent-table-search');
+    const tableStructureFilter = document.getElementById('agent-table-structure-filter');
+    const tableRows = document.querySelectorAll('#dashboard-agents-table .agent-row');
+
+    function filterAgentTable() {
+        const query = (tableSearchInput?.value || '').toLowerCase().trim();
+        const selectedStructure = tableStructureFilter?.value || 'all';
+
+        tableRows.forEach(row => {
+            const name = (row.querySelector('.agent-name')?.textContent || '').toLowerCase();
+            const role = (row.querySelector('.agent-role')?.textContent || '').toLowerCase();
+            const structure = row.dataset.structure || '';
+
+            const matchesQuery = !query || name.includes(query) || role.includes(query);
+            const matchesStructure = selectedStructure === 'all' || structure === selectedStructure;
+
+            row.style.display = (matchesQuery && matchesStructure) ? '' : 'none';
+        });
+    }
+
+    tableSearchInput?.addEventListener('input', filterAgentTable);
+    tableStructureFilter?.addEventListener('change', filterAgentTable);
+
+    // =====================================================
+    // INITIALISATION DES GRAPHIQUES APEXCHARTS
+    // =====================================================
+    const chartInstances = [];
+
+    function initDashboardCharts() {
+        if (typeof ApexCharts === 'undefined') return;
+
+        const isDark = document.documentElement.classList.contains('dark');
+        const themeMode = isDark ? 'dark' : 'light';
+
+        const chartCommon = {
+            chart: {
+                background: 'transparent',
+                toolbar: { show: false },
+                fontFamily: 'Poppins, sans-serif'
+            },
+            theme: { mode: themeMode }
+        };
+
+        // 1. Genre (Donut)
+        const genderEl = document.getElementById('chart-gender');
+        if (genderEl) {
+            const chartGender = new ApexCharts(genderEl, {
+                ...chartCommon,
+                chart: { ...chartCommon.chart, type: 'donut', height: 220 },
+                series: [724, 524],
+                labels: ['Hommes (58%)', 'Femmes (42%)'],
+                colors: ['#007FFF', '#f43f5e'],
+                legend: { position: 'bottom', fontSize: '11px' },
+                dataLabels: { enabled: true, style: { fontSize: '11px' } },
+                stroke: { width: 0 }
+            });
+            chartGender.render();
+            chartInstances.push(chartGender);
+        }
+
+        // 2. Structure (Horizontal Bar)
+        const structureEl = document.getElementById('chart-structure');
+        if (structureEl) {
+            const chartStructure = new ApexCharts(structureEl, {
+                ...chartCommon,
+                chart: { ...chartCommon.chart, type: 'bar', height: 220 },
+                plotOptions: {
+                    bar: { horizontal: true, borderRadius: 6, barHeight: '55%' }
+                },
+                series: [{ name: 'Agents', data: [320, 245, 180, 140, 110] }],
+                xaxis: { categories: ['DSI', 'Finance', 'RH', 'Secrétariat', 'Comms'] },
+                colors: ['#6366f1'],
+                dataLabels: { enabled: false },
+                grid: { borderColor: isDark ? '#374151' : '#f1f5f9' }
+            });
+            chartStructure.render();
+            chartInstances.push(chartStructure);
+        }
+
+        // 3. Province (Bar)
+        const provinceEl = document.getElementById('chart-province');
+        if (provinceEl) {
+            const chartProvince = new ApexCharts(provinceEl, {
+                ...chartCommon,
+                chart: { ...chartCommon.chart, type: 'bar', height: 220 },
+                plotOptions: {
+                    bar: { borderRadius: 5, columnWidth: '50%' }
+                },
+                series: [{ name: 'Effectif', data: [480, 260, 190, 130, 95, 93] }],
+                xaxis: { categories: ['Kinshasa', 'H-Katanga', 'K-Central', 'N-Kivu', 'Tshopo', 'Lualaba'] },
+                colors: ['#10b981'],
+                dataLabels: { enabled: false },
+                grid: { borderColor: isDark ? '#374151' : '#f1f5f9' }
+            });
+            chartProvince.render();
+            chartInstances.push(chartProvince);
+        }
+
+        // 4. Evaluations Progression (Area)
+        const evalEl = document.getElementById('chart-evaluations');
+        if (evalEl) {
+            const chartEval = new ApexCharts(evalEl, {
+                ...chartCommon,
+                chart: { ...chartCommon.chart, type: 'area', height: 220 },
+                stroke: { curve: 'smooth', width: 2.5 },
+                fill: {
+                    type: 'gradient',
+                    gradient: { shadeIntensity: 1, opacityFrom: 0.45, opacityTo: 0.05, stops: [0, 90, 100] }
+                },
+                series: [{ name: 'Évaluations', data: [45, 82, 140, 220, 390, 560, 720, 892] }],
+                xaxis: { categories: ['Mai', 'Juin', 'Juil', 'Août', 'Sept', 'Oct', 'Nov', 'Déc'] },
+                colors: ['#8b5cf6'],
+                dataLabels: { enabled: false },
+                grid: { borderColor: isDark ? '#374151' : '#f1f5f9' }
+            });
+            chartEval.render();
+            chartInstances.push(chartEval);
+        }
+
+        // 5. Grades (Donut)
+        const gradeEl = document.getElementById('chart-grades');
+        if (gradeEl) {
+            const chartGrade = new ApexCharts(gradeEl, {
+                ...chartCommon,
+                chart: { ...chartCommon.chart, type: 'donut', height: 220 },
+                series: [120, 280, 390, 250, 208],
+                labels: ['Grade A1', 'Grade A2', 'Grade A3', 'Grade B1', 'Grade B2'],
+                colors: ['#3b82f6', '#10b981', '#f59e0b', '#8b5cf6', '#06b6d4'],
+                legend: { position: 'bottom', fontSize: '10px' },
+                dataLabels: { enabled: false },
+                stroke: { width: 0 }
+            });
+            chartGrade.render();
+            chartInstances.push(chartGrade);
+        }
+
+        // 6. Domaines d'Expertise (Bar)
+        const expertiseEl = document.getElementById('chart-expertise');
+        if (expertiseEl) {
+            const chartExpertise = new ApexCharts(expertiseEl, {
+                ...chartCommon,
+                chart: { ...chartCommon.chart, type: 'bar', height: 220 },
+                plotOptions: { bar: { horizontal: true, borderRadius: 5, barHeight: '50%' } },
+                series: [{ name: 'Experts', data: [94, 78, 62, 55, 48] }],
+                xaxis: { categories: ['Informatique', 'Gestion RH', 'Comptabilité', 'Droit', 'Logistique'] },
+                colors: ['#14b8a6'],
+                dataLabels: { enabled: false },
+                grid: { borderColor: isDark ? '#374151' : '#f1f5f9' }
+            });
+            chartExpertise.render();
+            chartInstances.push(chartExpertise);
+        }
+
+        // 7. Langues (Bar)
+        const langEl = document.getElementById('chart-languages');
+        if (langEl) {
+            const chartLang = new ApexCharts(langEl, {
+                ...chartCommon,
+                chart: { ...chartCommon.chart, type: 'bar', height: 220 },
+                plotOptions: { bar: { borderRadius: 5, columnWidth: '50%' } },
+                series: [{ name: 'Locuteurs', data: [1248, 980, 640, 410, 350] }],
+                xaxis: { categories: ['Français', 'Lingala', 'Swahili', 'Tshiluba', 'Anglais'] },
+                colors: ['#0ea5e9'],
+                dataLabels: { enabled: false },
+                grid: { borderColor: isDark ? '#374151' : '#f1f5f9' }
+            });
+            chartLang.render();
+            chartInstances.push(chartLang);
+        }
+
+        // 8. Missions & Voyages (Bar)
+        const travelEl = document.getElementById('chart-travel');
+        if (travelEl) {
+            const chartTravel = new ApexCharts(travelEl, {
+                ...chartCommon,
+                chart: { ...chartCommon.chart, type: 'bar', height: 220 },
+                plotOptions: { bar: { horizontal: true, borderRadius: 5, barHeight: '50%' } },
+                series: [{ name: 'Missions', data: [450, 85, 62, 48, 36] }],
+                xaxis: { categories: ['RDC (Int.)', 'France', 'Belgique', 'Afrique du Sud', 'Kenya'] },
+                colors: ['#f43f5e'],
+                dataLabels: { enabled: false },
+                grid: { borderColor: isDark ? '#374151' : '#f1f5f9' }
+            });
+            chartTravel.render();
+            chartInstances.push(chartTravel);
+        }
+
+        // 9. Formations Continues (Area)
+        const trainEl = document.getElementById('chart-trainings');
+        if (trainEl) {
+            const chartTrain = new ApexCharts(trainEl, {
+                ...chartCommon,
+                chart: { ...chartCommon.chart, type: 'area', height: 220 },
+                stroke: { curve: 'smooth', width: 2.5 },
+                fill: {
+                    type: 'gradient',
+                    gradient: { shadeIntensity: 1, opacityFrom: 0.45, opacityTo: 0.05, stops: [0, 90, 100] }
+                },
+                series: [{ name: 'Agents Formés', data: [12, 28, 45, 67, 98, 122, 140, 156] }],
+                xaxis: { categories: ['Jan', 'Fév', 'Mar', 'Avr', 'Mai', 'Juin', 'Juil', 'Août'] },
+                colors: ['#10b981'],
+                dataLabels: { enabled: false },
+                grid: { borderColor: isDark ? '#374151' : '#f1f5f9' }
+            });
+            chartTrain.render();
+            chartInstances.push(chartTrain);
+        }
+    }
+
+    // Synchronisation du thème sombre avec ApexCharts
+    themeToggle?.addEventListener('change', (e) => {
+        const isDark = e.target.checked;
+        chartInstances.forEach(chart => {
+            try {
+                chart.updateOptions({
+                    theme: { mode: isDark ? 'dark' : 'light' },
+                    grid: { borderColor: isDark ? '#374151' : '#f1f5f9' }
+                });
+            } catch (_) {}
+        });
+    });
+
+    // Lancement de l'initialisation des graphiques
+    initDashboardCharts();
+
 });

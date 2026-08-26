@@ -1,117 +1,257 @@
-<!-- TABLEAU DERNIERS AGENTS -->
-<section class="w-full min-w-0 max-w-full bg-white dark:bg-gray-800 rounded-xl sm:rounded-2xl border border-gray-100 
-dark:border-gray-700 shadow-sm overflow-hidden">
+<!-- =====================================================
+     TABLEAU DES DERNIERS AGENTS ENREGISTRÉS
+====================================================== -->
+<section class="w-full min-w-0 bg-white dark:bg-gray-800 rounded-2xl border border-gray-200/80 dark:border-gray-700/80 shadow-sm overflow-hidden">
 
-    <!-- En-tête -->
-    <div class="w-full min-w-0 p-3 sm:p-4 lg:p-5 border-b border-gray-100 dark:border-gray-700 flex items-center 
-    justify-between gap-3">
-        <h2 class="min-w-0 font-bold text-gray-900 dark:text-white flex items-center gap-2 text-sm sm:text-base">
-            <img src="images/multiple-users.png" alt="Logo phone" class="w-5 h-5 sm:w-6 sm:h-6 shrink-0">
-            Derniers Agents Enregistrés
-        </h2>
+    <!-- En-tête avec titre, recherche et filtre -->
+    <div class="p-4 sm:p-5 border-b border-gray-100 dark:border-gray-700 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div class="flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded-lg bg-blue-50 dark:bg-blue-900/40 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">
+                <img src="/images/multiple-users.png" alt="Agents" class="w-4 h-4 menu-icon">
+            </div>
+            <div>
+                <h2 class="text-sm sm:text-base font-bold text-gray-900 dark:text-white">Derniers Agents Enregistrés</h2>
+                <p class="text-[11px] text-gray-500 dark:text-gray-400">Liste des fiches récemment créées ou modifiées</p>
+            </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+            <!-- Recherche rapide dans le tableau -->
+            <div class="relative w-full sm:w-60">
+                <img src="/images/search.png" alt="Recherche" class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 menu-icon">
+                <input type="text" id="agent-table-search" placeholder="Filtrer les agents..." class="w-full pl-9 pr-3 py-1.5 bg-gray-50 dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-lg text-xs text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 transition">
+            </div>
+
+            <!-- Filtre de structure -->
+            <select id="agent-table-structure-filter" class="px-3 py-1.5 bg-gray-50 dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-lg text-xs text-gray-700 dark:text-gray-200 focus:outline-none focus:ring-2 focus:ring-blue-500 transition">
+                <option value="all">Toutes les structures</option>
+                <option value="Finance">Finance</option>
+                <option value="DSI">DSI</option>
+                <option value="Communication">Communication</option>
+                <option value="RH">Ressources Humaines</option>
+            </select>
+        </div>
     </div>
                             
     <!-- CONTENEUR SCROLLABLE -->
-    <div class="w-full min-w-0 max-w-full overflow-x-auto overflow-y-hidden overscroll-x-contain touch-pan-x">
+    <div class="w-full overflow-x-auto">
 
         <!-- TABLEAU -->
-        <table class="min-w-max w-full text-left border-collapse">
+        <table class="w-full text-left border-collapse" id="dashboard-agents-table">
                                     
             <thead>
-                <tr class="bg-gray-50 dark:bg-gray-700/50 font-semibold text-gray-500 uppercase tracking-wider text-[10px] 
-                sm:text-[11px]">
-                
-                    <th class="py-3 px-3 sm:px-4 whitespace-nowrap">Photo</th>
-                    <th class="py-3 px-3 sm:px-4 whitespace-nowrap">Nom complet</th>
-                    <th class="py-3 px-3 sm:px-4 whitespace-nowrap">Sexe</th>
-                    <th class="py-3 px-3 sm:px-4 whitespace-nowrap">Fonction</th>
-                    <th class="py-3 px-3 sm:px-4 whitespace-nowrap">Grade</th>
-                    <th class="py-3 px-3 sm:px-4 whitespace-nowrap">Téléphone</th>
-                    <th class="py-3 px-3 sm:px-4 whitespace-nowrap">Structure</th>
-                    <th class="py-3 px-3 sm:px-4 whitespace-nowrap">Supérieur hiérarchique</th>
-                    <th class="py-3 px-3 sm:px-4 whitespace-nowrap text-center">Actions</th>
-                
+                <tr class="bg-gray-50/80 dark:bg-gray-700/40 border-b border-gray-100 dark:border-gray-700 font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider text-[11px]">
+                    <th class="py-3 px-4 whitespace-nowrap">Agent</th>
+                    <th class="py-3 px-4 whitespace-nowrap">Sexe</th>
+                    <th class="py-3 px-4 whitespace-nowrap">Fonction</th>
+                    <th class="py-3 px-4 whitespace-nowrap">Grade</th>
+                    <th class="py-3 px-4 whitespace-nowrap">Structure</th>
+                    <th class="py-3 px-4 whitespace-nowrap">Téléphone</th>
+                    <th class="py-3 px-4 whitespace-nowrap">Statut</th>
+                    <th class="py-3 px-4 whitespace-nowrap">Supérieur N+1</th>
+                    <th class="py-3 px-4 whitespace-nowrap text-right">Actions</th>
                 </tr>
             </thead>
 
-            <tbody class="divide-y divide-gray-100 dark:divide-gray-700 text-[11px] sm:text-xs">
+            <tbody class="divide-y divide-gray-100 dark:divide-gray-700/60 text-xs">
 
-                <!-- Row 1 -->
-                <tr class="hover:bg-gray-50/50 dark:hover:bg-gray-700/30 transition-colors">
-
-                    <td class="py-3 px-4 sm:px-4 whitespace-nowrap flex items-center gap-3">
-                        <img src="images/fred.jpg" class="w-8 h-8 rounded-full object-cover">
-                                            
+                <!-- Ligne 1 -->
+                <tr class="agent-row hover:bg-blue-50/40 dark:hover:bg-gray-700/30 transition-colors" data-structure="Finance">
+                    <td class="py-3 px-4 whitespace-nowrap">
+                        <div class="flex items-center gap-3">
+                            <img src="/images/fred.jpg" alt="Marie Ilunga" class="w-9 h-9 rounded-full object-cover ring-2 ring-blue-500/20">
+                            <div>
+                                <p class="font-semibold text-gray-900 dark:text-white agent-name">Marie Ilunga</p>
+                                <p class="text-[11px] text-gray-400">ID: AGT-0042</p>
+                            </div>
+                        </div>
                     </td>
-                    <td class="py-3 px-4 sm:px-4 whitespace-nowrap text-gray-600 dark:text-gray-300">Marie Ilunga</td>
-                    <td class="py-3 px-4 sm:px-4 whitespace-nowrap text-gray-600 dark:text-gray-300">F</td>
-                    <td class="py-3 px-4 sm:px-4 whitespace-nowrap text-gray-600 dark:text-gray-300">Comptable</td>
-                    <td class="py-3 px-4 sm:px-4 whitespace-nowrap text-gray-600 dark:text-gray-300">A3</td>
-                    <td class="py-3 px-4 sm:px-4 whitespace-nowrap text-gray-600 dark:text-gray-300">0801230125</td>
-                    <td class="py-3 px-4 sm:px-4 whitespace-nowrap text-gray-600 dark:text-gray-300">Finance</td>
-                    <td class="py-3 px-4 sm:px-4 text-gray-600 dark:text-gray-300">Mme Rose Lema</td>
-                    <td class="py-3 px-4 sm:px-4 whitespace-nowrap">
-                        <div class="flex items-center justify-center gap-2 sm:gap-3 text-gray-400">
-                            <a href="#"><img src="images/view.png" alt="logo view" class="w-4 h-4"></a>
-                            <a href="#"><img src="images/pencil.png" alt="logo pencil" class="w-4 h-4"></a>
-                            <a href="#" type="submit"><img src="images/delete.png" alt="logo delete" class="w-4 h-4"></a>
+                    <td class="py-3 px-4 whitespace-nowrap">
+                        <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-medium bg-pink-50 dark:bg-pink-900/30 text-pink-700 dark:text-pink-300">
+                            Féminin
+                        </span>
+                    </td>
+                    <td class="py-3 px-4 whitespace-nowrap font-medium text-gray-700 dark:text-gray-200 agent-role">
+                        Comptable Principale
+                    </td>
+                    <td class="py-3 px-4 whitespace-nowrap">
+                        <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-bold bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-gray-200">
+                            A3
+                        </span>
+                    </td>
+                    <td class="py-3 px-4 whitespace-nowrap">
+                        <span class="inline-flex items-center gap-1.5 text-gray-700 dark:text-gray-300 agent-structure">
+                            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                            Finance
+                        </span>
+                    </td>
+                    <td class="py-3 px-4 whitespace-nowrap text-gray-600 dark:text-gray-300 font-mono text-[11px]">
+                        +243 80 123 0125
+                    </td>
+                    <td class="py-3 px-4 whitespace-nowrap">
+                        <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 border border-emerald-200/50 dark:border-emerald-800/40">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                            Actif
+                        </span>
+                    </td>
+                    <td class="py-3 px-4 whitespace-nowrap text-gray-600 dark:text-gray-300">
+                        Mme Rose Lema
+                    </td>
+                    <td class="py-3 px-4 whitespace-nowrap text-right">
+                        <div class="inline-flex items-center gap-1">
+                            <button type="button" title="Voir la fiche" class="w-8 h-8 rounded-lg hover:bg-blue-50 dark:hover:bg-blue-900/30 text-blue-600 flex items-center justify-center transition">
+                                <img src="/images/view.png" alt="Voir" class="w-4 h-4">
+                            </button>
+                            <button type="button" title="Modifier l'agent" class="w-8 h-8 rounded-lg hover:bg-amber-50 dark:hover:bg-amber-900/30 text-amber-600 flex items-center justify-center transition">
+                                <img src="/images/pencil.png" alt="Modifier" class="w-4 h-4">
+                            </button>
+                            <button type="button" title="Supprimer" class="w-8 h-8 rounded-lg hover:bg-red-50 dark:hover:bg-red-900/30 text-red-600 flex items-center justify-center transition">
+                                <img src="/images/delete.png" alt="Supprimer" class="w-4 h-4">
+                            </button>
                         </div>
                     </td>   
-
                 </tr>
 
-                <!-- Row 2 -->
-                <tr class="hover:bg-gray-50/50 dark:hover:bg-gray-700/30 transition-colors">
-
-                    <td class="py-3 px-4 sm:px-4 whitespace-nowrap flex items-center gap-3">
-                        <img src="images/fred.jpg" class="w-8 h-8 rounded-full object-cover">
-                                            
+                <!-- Ligne 2 -->
+                <tr class="agent-row hover:bg-blue-50/40 dark:hover:bg-gray-700/30 transition-colors" data-structure="DSI">
+                    <td class="py-3 px-4 whitespace-nowrap">
+                        <div class="flex items-center gap-3">
+                            <img src="/images/fred.jpg" alt="Freddy Lokole" class="w-9 h-9 rounded-full object-cover ring-2 ring-blue-500/20">
+                            <div>
+                                <p class="font-semibold text-gray-900 dark:text-white agent-name">Freddy Lokole</p>
+                                <p class="text-[11px] text-gray-400">ID: AGT-0089</p>
+                            </div>
+                        </div>
                     </td>
-                    <td class="py-3 px-4 sm:px-4 whitespace-nowrap text-gray-600 dark:text-gray-300">Freddy Lokole's</td>
-                    <td class="py-3 px-4 sm:px-4 whitespace-nowrap text-gray-600 dark:text-gray-300">M</td>
-                    <td class="py-3 px-4 sm:px-4 whitespace-nowrap text-gray-600 dark:text-gray-300">Analyste programmeur</td>
-                    <td class="py-3 px-4 sm:px-4 whitespace-nowrap text-gray-600 dark:text-gray-300">A2</td>
-                    <td class="py-3 px-4 sm:px-4 whitespace-nowrap text-gray-600 dark:text-gray-300">09004001258</td>
-                    <td class="py-3 px-4 sm:px-4 whitespace-nowrap text-gray-600 dark:text-gray-300">DSI</td>
-                    <td class="py-3 px-4 sm:px-4 text-gray-600 dark:text-gray-300">M. Kabila</td>
-                    <td class="py-3 px-4 sm:px-4 whitespace-nowrap">
-                        <div class="flex items-center justify-center gap-2 sm:gap-3 text-gray-400">
-                            <a href="#"><img src="images/view.png" alt="logo view" class="w-4 h-4"></a>
-                            <a href="#"><img src="images/pencil.png" alt="logo pencil" class="w-4 h-4"></a>
-                            <a href="#" type="submit"><img src="images/delete.png" alt="logo delete" class="w-4 h-4"></a>
+                    <td class="py-3 px-4 whitespace-nowrap">
+                        <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-medium bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300">
+                            Masculin
+                        </span>
+                    </td>
+                    <td class="py-3 px-4 whitespace-nowrap font-medium text-gray-700 dark:text-gray-200 agent-role">
+                        Analyste Programmeur
+                    </td>
+                    <td class="py-3 px-4 whitespace-nowrap">
+                        <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-bold bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-gray-200">
+                            A2
+                        </span>
+                    </td>
+                    <td class="py-3 px-4 whitespace-nowrap">
+                        <span class="inline-flex items-center gap-1.5 text-gray-700 dark:text-gray-300 agent-structure">
+                            <span class="w-2 h-2 rounded-full bg-blue-500"></span>
+                            DSI
+                        </span>
+                    </td>
+                    <td class="py-3 px-4 whitespace-nowrap text-gray-600 dark:text-gray-300 font-mono text-[11px]">
+                        +243 90 040 0125
+                    </td>
+                    <td class="py-3 px-4 whitespace-nowrap">
+                        <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400 border border-blue-200/50 dark:border-blue-800/40">
+                            <span class="w-1.5 h-1.5 rounded-full bg-blue-500"></span>
+                            En mission
+                        </span>
+                    </td>
+                    <td class="py-3 px-4 whitespace-nowrap text-gray-600 dark:text-gray-300">
+                        M. Alain Kabila
+                    </td>
+                    <td class="py-3 px-4 whitespace-nowrap text-right">
+                        <div class="inline-flex items-center gap-1">
+                            <button type="button" title="Voir la fiche" class="w-8 h-8 rounded-lg hover:bg-blue-50 dark:hover:bg-blue-900/30 text-blue-600 flex items-center justify-center transition">
+                                <img src="/images/view.png" alt="Voir" class="w-4 h-4">
+                            </button>
+                            <button type="button" title="Modifier l'agent" class="w-8 h-8 rounded-lg hover:bg-amber-50 dark:hover:bg-amber-900/30 text-amber-600 flex items-center justify-center transition">
+                                <img src="/images/pencil.png" alt="Modifier" class="w-4 h-4">
+                            </button>
+                            <button type="button" title="Supprimer" class="w-8 h-8 rounded-lg hover:bg-red-50 dark:hover:bg-red-900/30 text-red-600 flex items-center justify-center transition">
+                                <img src="/images/delete.png" alt="Supprimer" class="w-4 h-4">
+                            </button>
                         </div>
                     </td>   
-
                 </tr>
 
-                <!-- Row 3 -->
-                <tr class="hover:bg-gray-50/50 dark:hover:bg-gray-700/30 transition-colors">
-
-                    <td class="py-3 px-4 whitespace-nowrap flex items-center gap-3">
-                        <img src="images/fred.jpg" class="w-8 h-8 rounded-full object-cover">
-                                            
+                <!-- Ligne 3 -->
+                <tr class="agent-row hover:bg-blue-50/40 dark:hover:bg-gray-700/30 transition-colors" data-structure="Communication">
+                    <td class="py-3 px-4 whitespace-nowrap">
+                        <div class="flex items-center gap-3">
+                            <img src="/images/fred.jpg" alt="Claire Chazal" class="w-9 h-9 rounded-full object-cover ring-2 ring-blue-500/20">
+                            <div>
+                                <p class="font-semibold text-gray-900 dark:text-white agent-name">Claire Chazal</p>
+                                <p class="text-[11px] text-gray-400">ID: AGT-0112</p>
+                            </div>
+                        </div>
                     </td>
-                    <td class="py-3 px-4 sm:px-4 whitespace-nowrap text-gray-600 dark:text-gray-300">Claire Chazal</td>
-                    <td class="py-3 px-4 sm:px-4 whitespace-nowrap text-gray-600 dark:text-gray-300">F</td>
-                    <td class="py-3 px-4 sm:px-4 whitespace-nowrap text-gray-600 dark:text-gray-300">Chargée de Presse</td>
-                    <td class="py-3 px-4 sm:px-4 whitespace-nowrap text-gray-600 dark:text-gray-300">B2</td>
-                    <td class="py-3 px-4 sm:px-4 whitespace-nowrap text-gray-600 dark:text-gray-300">Communication</td>
-                    <td class="py-3 px-4 sm:px-4 whitespace-nowrap text-gray-600 dark:text-gray-300">M. Alain Banza</td>
-                    <td class="py-3 px-4 sm:px-4 whitespace-nowrap">
-                        <div class="flex items-center justify-center gap-2 sm:gap-3 text-gray-400">
-                            <a href="#"><img src="images/view.png" alt="logo view" class="w-4 h-4"></a>
-                            <a href="#"><img src="images/pencil.png" alt="logo pencil" class="w-4 h-4"></a>
-                            <a href="#" type="submit"><img src="images/delete.png" alt="logo delete" class="w-4 h-4"></a>
+                    <td class="py-3 px-4 whitespace-nowrap">
+                        <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-medium bg-pink-50 dark:bg-pink-900/30 text-pink-700 dark:text-pink-300">
+                            Féminin
+                        </span>
+                    </td>
+                    <td class="py-3 px-4 whitespace-nowrap font-medium text-gray-700 dark:text-gray-200 agent-role">
+                        Chargée de Presse
+                    </td>
+                    <td class="py-3 px-4 whitespace-nowrap">
+                        <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-bold bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-gray-200">
+                            B2
+                        </span>
+                    </td>
+                    <td class="py-3 px-4 whitespace-nowrap">
+                        <span class="inline-flex items-center gap-1.5 text-gray-700 dark:text-gray-300 agent-structure">
+                            <span class="w-2 h-2 rounded-full bg-purple-500"></span>
+                            Communication
+                        </span>
+                    </td>
+                    <td class="py-3 px-4 whitespace-nowrap text-gray-600 dark:text-gray-300 font-mono text-[11px]">
+                        +243 89 401 2356
+                    </td>
+                    <td class="py-3 px-4 whitespace-nowrap">
+                        <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 border border-emerald-200/50 dark:border-emerald-800/40">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                            Actif
+                        </span>
+                    </td>
+                    <td class="py-3 px-4 whitespace-nowrap text-gray-600 dark:text-gray-300">
+                        M. Alain Banza
+                    </td>
+                    <td class="py-3 px-4 whitespace-nowrap text-right">
+                        <div class="inline-flex items-center gap-1">
+                            <button type="button" title="Voir la fiche" class="w-8 h-8 rounded-lg hover:bg-blue-50 dark:hover:bg-blue-900/30 text-blue-600 flex items-center justify-center transition">
+                                <img src="/images/view.png" alt="Voir" class="w-4 h-4">
+                            </button>
+                            <button type="button" title="Modifier l'agent" class="w-8 h-8 rounded-lg hover:bg-amber-50 dark:hover:bg-amber-900/30 text-amber-600 flex items-center justify-center transition">
+                                <img src="/images/pencil.png" alt="Modifier" class="w-4 h-4">
+                            </button>
+                            <button type="button" title="Supprimer" class="w-8 h-8 rounded-lg hover:bg-red-50 dark:hover:bg-red-900/30 text-red-600 flex items-center justify-center transition">
+                                <img src="/images/delete.png" alt="Supprimer" class="w-4 h-4">
+                            </button>
                         </div>
                     </td>   
-
                 </tr>
 
             </tbody>
                                     
-
         </table>
 
+    </div>
+
+    <!-- Pied du tableau avec pagination et compteur -->
+    <div class="px-4 py-3 border-t border-gray-100 dark:border-gray-700 bg-gray-50/50 dark:bg-gray-800/80 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-gray-500 dark:text-gray-400">
+        <p>Affichage de <span class="font-semibold text-gray-800 dark:text-gray-200">1 à 3</span> sur <span class="font-semibold text-gray-800 dark:text-gray-200">1,248</span> agents enregistrés</p>
+        <div class="flex items-center gap-1">
+            <button type="button" class="px-3 py-1.5 rounded-lg border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-600 transition disabled:opacity-50" disabled>
+                Précédent
+            </button>
+            <button type="button" class="w-8 h-8 rounded-lg bg-[#007FFF] text-white font-semibold flex items-center justify-center">
+                1
+            </button>
+            <button type="button" class="w-8 h-8 rounded-lg border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-600 transition flex items-center justify-center">
+                2
+            </button>
+            <button type="button" class="w-8 h-8 rounded-lg border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-600 transition flex items-center justify-center">
+                3
+            </button>
+            <button type="button" class="px-3 py-1.5 rounded-lg border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-600 transition">
+                Suivant
+            </button>
+        </div>
     </div>
 
 </section>
