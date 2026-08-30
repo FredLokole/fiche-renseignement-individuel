@@ -27,6 +27,22 @@ export type ScannedRoutes = {
     'ajout.nationality': { paramsTuple?: []; params?: {} }
     'update.nationality': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'delete.nationality': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'show.supervisor': { paramsTuple?: []; params?: {} }
+    'add.supervisor': { paramsTuple?: []; params?: {} }
+    'update.supervisor': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'delete.supervisor': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'show.province': { paramsTuple?: []; params?: {} }
+    'add.province': { paramsTuple?: []; params?: {} }
+    'update.province': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'delete.province': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'show.territory': { paramsTuple?: []; params?: {} }
+    'add.territory': { paramsTuple?: []; params?: {} }
+    'update.territory': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'delete.territory': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'show.sector': { paramsTuple?: []; params?: {} }
+    'add.sector': { paramsTuple?: []; params?: {} }
+    'update.sector': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'delete.sector': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
   }
   GET: {
     'welcome': { paramsTuple?: []; params?: {} }
@@ -39,6 +55,10 @@ export type ScannedRoutes = {
     'dashboard': { paramsTuple?: []; params?: {} }
     'show.profil': { paramsTuple?: []; params?: {} }
     'show.nationality': { paramsTuple?: []; params?: {} }
+    'show.supervisor': { paramsTuple?: []; params?: {} }
+    'show.province': { paramsTuple?: []; params?: {} }
+    'show.territory': { paramsTuple?: []; params?: {} }
+    'show.sector': { paramsTuple?: []; params?: {} }
   }
   HEAD: {
     'welcome': { paramsTuple?: []; params?: {} }
@@ -51,6 +71,10 @@ export type ScannedRoutes = {
     'dashboard': { paramsTuple?: []; params?: {} }
     'show.profil': { paramsTuple?: []; params?: {} }
     'show.nationality': { paramsTuple?: []; params?: {} }
+    'show.supervisor': { paramsTuple?: []; params?: {} }
+    'show.province': { paramsTuple?: []; params?: {} }
+    'show.territory': { paramsTuple?: []; params?: {} }
+    'show.sector': { paramsTuple?: []; params?: {} }
   }
   POST: {
     'auth.signup.store': { paramsTuple?: []; params?: {} }
@@ -62,14 +86,26 @@ export type ScannedRoutes = {
     'auth.resend.reset': { paramsTuple?: []; params?: {} }
     'auth.reset.store': { paramsTuple?: []; params?: {} }
     'ajout.nationality': { paramsTuple?: []; params?: {} }
+    'add.supervisor': { paramsTuple?: []; params?: {} }
+    'add.province': { paramsTuple?: []; params?: {} }
+    'add.territory': { paramsTuple?: []; params?: {} }
+    'add.sector': { paramsTuple?: []; params?: {} }
   }
   DELETE: {
     'auth.logout': { paramsTuple?: []; params?: {} }
     'delete.nationality': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'delete.supervisor': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'delete.province': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'delete.territory': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'delete.sector': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
   }
   PATCH: {
     'update.profil': { paramsTuple?: []; params?: {} }
     'update.nationality': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'update.supervisor': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'update.province': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'update.territory': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'update.sector': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
   }
 }
 declare module '@adonisjs/core/types/http' {

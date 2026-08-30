@@ -1,0 +1,232 @@
+<!-- =====================================================
+    MODAL MODIFIE NATIONALITÉ
+====================================================== -->
+
+<div id="updateProvinceModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-sm p-4" 
+role="dialog" aria-modal="true" aria-labelledby="updateProvinceTitle">
+
+    <!-- Conteneur modal -->
+    <div id="updateProvinceContent" class="relative w-full max-w-md bg-white dark:bg-gray-800 rounded-2xl shadow-2xl border 
+    border-gray-200 dark:border-gray-700 overflow-hidden">
+
+        <!-- =====================================================
+            EN-TÊTE
+        ====================================================== -->
+
+        <div class="flex items-center justify-between px-5 sm:px-6 py-4 border-b border-gray-200 dark:border-gray-700">
+
+                <div>
+                    <h2 id="updateProvinceTitle" class="text-base sm:text-lg font-semibold text-gray-900 dark:text-white">
+                        Modifier la province
+                    </h2>
+
+                    <p class="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mt-0.5">
+                        Modifiez les informations de la province.
+                    </p>
+                </div>
+
+            <!-- Bouton fermer -->
+            <button type="button" id="closeUpdateProvinceModal" class="flex items-center justify-center w-9 h-9 rounded-lg 
+            text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 hover:text-gray-700 dark:hover:text-white 
+            transition">
+                <img src="/images/close-window.png" alt="logo fermer" class="w-5 h-5 menu-icon">
+            </button>
+
+        </div>
+
+        <!-- =====================================================
+             FORMULAIRE
+        ====================================================== -->
+
+        <form id="updateProvinceForm" action="" method="POST" class="p-5 sm:p-6">
+
+            {{ csrfField() }}
+
+            <input type="hidden" id="updateProvinceId" name="id">
+
+             <!-- Method PATCH -->
+            <input type="hidden" name="_method" value="PATCH">
+
+            <!-- Champ nationalité -->
+            <div class="mb-5">
+
+                <label for="updateProvinceName" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-2">
+                    Nom de la nationalité
+                </label>
+
+                <input type="text" id="updateProvinceName" name="name_province" autocomplete="off" class="w-full h-11 px-4 
+                bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg text-sm text-gray-900 
+                dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 
+                transition">
+
+                <!-- Message d'erreur vine -->
+                @inputError('name_province')
+                    @each(message in $messages)
+                        <p class="text-[10px] text-red-500 mt-1">{{ message }}</p>
+                    @end
+                @end
+
+            </div>
+
+            <!-- =====================================================
+                BOUTONS
+            ====================================================== -->
+
+            <div class="flex flex-row items-center justify-end gap-2 pt-2">
+
+                <!-- Annuler -->
+                <button type="button" id="cancelUpdateProvinceModal" class="flex-1 sm:flex-none inline-flex items-center 
+                justify-center h-10 px-4 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 
+                text-sm font-medium text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 transition">
+                    Annuler
+                </button>
+
+                <!-- Enregistrer -->
+                <button type="submit" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 h-10 px-5 
+                rounded-lg bg-[#007FFF] hover:bg-blue-700 text-white text-sm font-medium shadow-sm transition">
+                    <img src="images/pencil-1.png" alt="logo pencil" class="w-4 h-4">
+                    <span>Modifier</span>
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+</div>
+
+
+<!-- =====================================================
+     JAVASCRIPT MODAL
+====================================================== -->
+<script>
+    document.addEventListener('DOMContentLoaded', () => 
+    {
+        const modal = document.getElementById('updateProvinceModal')
+        const closeBtn = document.getElementById('closeUpdateProvinceModal')
+        const cancelBtn = document.getElementById('cancelUpdateProvinceModal')
+        const form = document.getElementById('updateProvinceForm')
+        const inputId = document.getElementById('updateProvinceId')
+        const inputName = document.getElementById('updateProvinceName')
+
+        // =====================================================
+        // OUVRIR LE MODAL
+        // =====================================================
+        window.openUpdateProvinceModal = function (id, name) {
+
+            // Vérification de sécurité
+            if (!modal || !form || !inputId || !inputName) {
+                return
+            }
+
+            // Mettre l'ID dans le champ caché
+            inputId.value = id
+
+            // Mettre le nom actuel dans l'input
+            inputName.value = name
+
+            // Définir dynamiquement l'action du formulaire
+            form.action = `/update/province/${id}?_method=PATCH`
+
+            // Afficher le modal
+            modal.classList.remove('hidden')
+            modal.classList.add('flex')
+
+            // Empêcher le scroll derrière le modal
+            document.body.classList.add('overflow-hidden')
+
+            // Mettre le curseur dans l'input
+            setTimeout(() => {
+                inputName.focus()
+            }, 100)
+        }
+
+        // =====================================================
+        // RÉOUVRIR LE MODAL EN CAS D'ERREUR VINE
+        // =====================================================
+
+        // Vérifie si AdonisJS a enregistré un sac d'erreurs de validation pour la modification
+        @if(flashMessages.has('inputErrorsBag') && flashMessages.has('id'))
+                const hasValidationErrors = true
+                const errorNationalityId = '{{ flashMessages.get('id') }}'
+                const errorNationalityName = '{{ flashMessages.get('name_nationality') || '' }}'
+        @else
+                const hasValidationErrors = false
+                const errorNationalityId = null
+                const errorNationalityName = null
+        @end
+
+        // Vérifie si la variable indique qu'il existe des erreurs
+        if (hasValidationErrors) 
+        {
+            if (errorNationalityId) {
+                inputId.value = errorNationalityId
+                inputName.value = errorNationalityName
+                form.action = `/update/province/${errorNationalityId}?_method=PATCH`
+            }
+
+            // Retire la classe Tailwind "hidden"
+            // Le modal n'est donc plus caché
+            modal?.classList.remove('hidden')
+            // Ajoute la classe "flex"
+            // Cela permet au modal d'utiliser son affichage flex
+            // et notamment de rester correctement centré
+            modal?.classList.add('flex')
+            // Empêche le défilement de la page derrière le modal
+            // Le body reçoit donc la classe Tailwind "overflow-hidden"
+            document.body.classList.add('overflow-hidden')
+        }
+
+        // =====================================================
+        // FERMER LE MODAL
+        // =====================================================
+        function closeUpdateProvinceModal() 
+        {
+            if (!modal) return
+            modal.classList.add('hidden')
+            modal.classList.remove('flex')
+            // Réactiver le scroll
+            document.body.classList.remove('overflow-hidden')
+            // Vider le formulaire
+            inputId.value = ''
+            inputName.value = ''
+            form.action = ''
+        }
+
+
+        // =====================================================
+        // BOUTON ×
+        // =====================================================
+        closeBtn?.addEventListener('click', closeUpdateProvinceModal)
+
+        // =====================================================
+        // BOUTON ANNULER
+        // =====================================================
+        cancelBtn?.addEventListener('click', closeUpdateProvinceModal)
+
+        // =====================================================
+        // CLIQUER SUR L'ARRIÈRE-PLAN
+        // =====================================================
+        modal?.addEventListener('click', (event) => 
+        {
+            if (event.target === modal) 
+            {
+                closeUpdateProvinceModal()
+            }
+
+        })
+
+        // =====================================================
+        // TOUCHE ÉCHAP
+        // =====================================================
+        document.addEventListener('keydown', (event) => 
+        {
+            if ( event.key === 'Escape' && !modal.classList.contains('hidden')) 
+            {
+                closeUpdateProvinceModal()
+            }
+
+        })
+
+    })
+</script>

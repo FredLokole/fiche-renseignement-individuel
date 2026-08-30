@@ -97,7 +97,6 @@ role="dialog" aria-modal="true"aria-labelledby="deleteNationalityTitle">
         // =====================================================
         // ÉLÉMENTS DU MODAL
         // =====================================================
-
         const modal = document.getElementById('deleteNationalityModal')
         const modalContent = document.getElementById('deleteNationalityModalContent')
 
@@ -107,11 +106,9 @@ role="dialog" aria-modal="true"aria-labelledby="deleteNationalityTitle">
         const nationalityName = document.getElementById('deleteNationalityName')
         const deleteForm = document.getElementById('deleteNationalityForm')
 
-
         // =====================================================
         // OUVRIR LE MODAL
         // =====================================================
-
         window.openDeleteNationalityModal = (id, name) => {
 
             // Afficher le nom de la nationalité
@@ -138,7 +135,6 @@ role="dialog" aria-modal="true"aria-labelledby="deleteNationalityTitle">
         // =====================================================
         // FERMER LE MODAL
         // =====================================================
-
         const closeModal = () => {
 
             // Animation de fermeture
@@ -151,12 +147,11 @@ role="dialog" aria-modal="true"aria-labelledby="deleteNationalityTitle">
                 // Réactiver le scroll
                 document.body.classList.remove('overflow-hidden')
                 // Nettoyer les informations
-                nationalityName.textContent = '---'
+                nationalityName.textContent = ''
                 deleteForm.action = ''
 
             }, 200)
         }
-
 
         // Bouton X
         closeBtn.addEventListener('click', closeModal)
@@ -168,7 +163,6 @@ role="dialog" aria-modal="true"aria-labelledby="deleteNationalityTitle">
         // =====================================================
         // FERMER EN CLIQUANT À L'EXTÉRIEUR
         // =====================================================
-
         modal.addEventListener('click', (event) => {
 
             if (event.target === modal) {
@@ -177,11 +171,9 @@ role="dialog" aria-modal="true"aria-labelledby="deleteNationalityTitle">
 
         })
 
-
         // =====================================================
         // FERMER AVEC LA TOUCHE ESC
         // =====================================================
-
         document.addEventListener('keydown', (event) => {
 
             if (event.key === 'Escape' && !modal.classList.contains('hidden')) {

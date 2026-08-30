@@ -59,10 +59,34 @@ router
     router.patch('profil/update', [controllers.Profil, 'update']).as('update.profil')
 
     // Gestion des Nationalités
-    router.get('nationality', [controllers.Nationalitie, 'show']).as('show.nationality')
+    router.get('table/nationality', [controllers.Nationalitie, 'show']).as('show.nationality')
     router.post('add/nationalty', [controllers.Nationalitie, 'store']).as('ajout.nationality')
     router.patch('update/nationality/:id', [controllers.Nationalitie, 'update']).as('update.nationality')
     router.delete('delete/nationality/:id', [controllers.Nationalitie, 'destroy']).as('delete.nationality')
+
+    // Gestion des Supérieur Hierarchique
+    router.get('table/supervisor', [controllers.HierarchicalSupervisor, 'show']).as('show.supervisor')
+    router.post('add/supervisor', [controllers.HierarchicalSupervisor, 'store']).as('add.supervisor')
+    router.patch('update/supervisor/:id', [controllers.HierarchicalSupervisor, 'update']).as('update.supervisor')
+    router.delete('delete/supervisor/:id', [controllers.HierarchicalSupervisor, 'destroy']).as('delete.supervisor')
+
+    // Gestion des Provinces
+    router.get('table/province', [controllers.Province, 'show']).as('show.province')
+    router.post('add/province', [controllers.Province, 'store']).as('add.province')
+    router.patch('update/province/:id', [controllers.Province, 'update']).as('update.province')
+    router.delete('delete/province/:id', [controllers.Province, 'destroy']).as('delete.province')
+
+    // Gestion des Territoires
+    router.get('table/territory', [controllers.Territorie, 'show']).as('show.territory')
+    router.post('add/territory', [controllers.Territorie, 'store']).as('add.territory')
+    router.patch('update/territory/:id', [controllers.Territorie, 'update']).as('update.territory')
+    router.delete('delete/territory/:id', [controllers.Territorie, 'destroy']).as('delete.territory')
+
+    // Gestion des Secteurrs
+    router.get('table/sector', [controllers.Territorie, 'show']).as('show.sector')
+    router.post('add/sector', [controllers.Territorie, 'store']).as('add.sector')
+    router.patch('update/sector/:id', [controllers.Territorie, 'update']).as('update.sector')
+    router.delete('delete/sector/:id', [controllers.Territorie, 'destroy']).as('delete.sector')
 
   })
   .use(middleware.auth())

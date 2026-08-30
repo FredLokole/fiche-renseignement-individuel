@@ -6,13 +6,16 @@
 export const controllers = {
   Dashboard: () => import('#controllers/dashboard_controller'),
   ForgotPassword: () => import('#controllers/forgot_password_controller'),
+  HierarchicalSupervisor: () => import('#controllers/hierarchical_supervisor_controller'),
   Nationalitie: () => import('#controllers/nationalitie_controller'),
   NewAccount: () => import('#controllers/new_account_controller'),
   Profil: () => import('#controllers/profil_controller'),
+  Province: () => import('#controllers/province_controller'),
   ResendOtp: () => import('#controllers/resend_otp_controller'),
   ResendResetOtp: () => import('#controllers/resend_reset_otp_controller'),
   ResetPassword: () => import('#controllers/reset_password_controller'),
   Session: () => import('#controllers/session_controller'),
+  Territorie: () => import('#controllers/territorie_controller'),
   VerifyOtp: () => import('#controllers/verify_otp_controller'),
   VerifyResetOtp: () => import('#controllers/verify_reset_otp_controller'),
 }

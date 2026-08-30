@@ -7,6 +7,21 @@
 import { BaseModel, column } from '@adonisjs/lucid/orm'
 import { DateTime } from 'luxon'
 
+export class HierarchicalSupervisorSchema extends BaseModel {
+  static $columns = ['createdAt', 'fullName', 'id', 'jobTitle', 'updatedAt'] as const
+  $columns = HierarchicalSupervisorSchema.$columns
+  @column.dateTime({ autoCreate: true })
+  declare createdAt: DateTime | null
+  @column()
+  declare fullName: string
+  @column({ isPrimary: true })
+  declare id: number
+  @column()
+  declare jobTitle: string
+  @column.dateTime({ autoCreate: true, autoUpdate: true })
+  declare updatedAt: DateTime | null
+}
+
 export class NationalitySchema extends BaseModel {
   static $columns = ['createdAt', 'id', 'nameNationality', 'updatedAt'] as const
   $columns = NationalitySchema.$columns
@@ -45,6 +60,34 @@ export class ProfilSchema extends BaseModel {
   declare userId: number
   @column()
   declare whatsapp: string | null
+}
+
+export class ProvinceSchema extends BaseModel {
+  static $columns = ['createdAt', 'id', 'nameProvince', 'updatedAt'] as const
+  $columns = ProvinceSchema.$columns
+  @column.dateTime({ autoCreate: true })
+  declare createdAt: DateTime | null
+  @column({ isPrimary: true })
+  declare id: number
+  @column()
+  declare nameProvince: string
+  @column.dateTime({ autoCreate: true, autoUpdate: true })
+  declare updatedAt: DateTime | null
+}
+
+export class TerritorySchema extends BaseModel {
+  static $columns = ['createdAt', 'id', 'nameTerritory', 'provinceId', 'updatedAt'] as const
+  $columns = TerritorySchema.$columns
+  @column.dateTime({ autoCreate: true })
+  declare createdAt: DateTime | null
+  @column({ isPrimary: true })
+  declare id: number
+  @column()
+  declare nameTerritory: string
+  @column()
+  declare provinceId: number
+  @column.dateTime({ autoCreate: true, autoUpdate: true })
+  declare updatedAt: DateTime | null
 }
 
 export class UserSchema extends BaseModel {

@@ -1,0 +1,216 @@
+<!-- =====================================================
+     MODAL SUPPRESSION D'UN SUPERVISEUR
+====================================================== -->
+<div id="deleteSupervisorModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-sm p-4"
+role="dialog" aria-modal="true" aria-labelledby="deleteSupervisorTitle">
+
+    <!-- Contenu du modal -->
+    <div id="deleteSupervisorModalContent" class="w-full max-w-md bg-white dark:bg-gray-800 rounded-2xl shadow-2xl 
+    overflow-hidden transform transition-all duration-300 scale-95 opacity-0">
+
+        <!-- =====================================================
+            EN-TÊTE
+        ====================================================== -->
+        <div class="flex items-center justify-between px-5 sm:px-6 py-4 border-b border-gray-100 dark:border-gray-700">
+
+            <h2 id="deleteSupervisorTitle" class="text-base sm:text-lg font-semibold text-gray-900 dark:text-white">
+                Supprimer un superviseur
+            </h2>
+
+
+            <!-- Bouton fermer -->
+            <button type="button" id="closeDeleteSupervisorModal" class="flex items-center justify-center w-9 h-9 rounded-lg
+            text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 
+            hover:text-gray-700 dark:hover:text-white transition">
+                <img src="/images/close-window.png" alt="logo fermer" class="w-5 h-5 menu-icon">
+            </button>
+
+        </div>
+
+        <!-- =====================================================
+            CONTENU
+        ====================================================== -->
+        <div class="px-5 sm:px-6 py-6">
+
+            <!-- Message -->
+            <h3 class="text-base sm:text-lg font-semibold text-gray-900 dark:text-white">
+             Voulez-vous supprimer ce superviseur ?
+            </h3>
+
+            <p class="mt-2 text-sm text-gray-500 dark:text-gray-400 leading-relaxed">
+                Cette action est définitive. Le superviseur sélectionné sera supprimé de la base de données.
+            </p>
+
+            <!-- Nom complet du superviseur -->
+            <div class="mt-4 px-4 py-3 bg-gray-50 dark:bg-gray-700/50 rounded-lg">
+
+                <p class="text-xs text-gray-500 dark:text-gray-400 mb-1">Superviseur sélectionné</p>
+                <p id="deleteSupervisorName" class="font-semibold text-gray-800 dark:text-gray-200 truncate"></p>
+
+            </div>
+
+        </div>
+
+
+        <!-- =====================================================
+            BOUTONS
+        ====================================================== -->
+        <div class="flex items-center justify-end gap-3 px-5 sm:px-6 py-4 bg-gray-50 dark:bg-gray-900/30 border-t 
+        border-gray-100 dark:border-gray-700">
+
+            <!-- Annuler -->
+            <button type="button" id="cancelDeleteSupervisorModal" class="h-10 px-4 rounded-lg text-sm font-medium
+            text-gray-700 dark:text-gray-200 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600
+            hover:bg-gray-100 dark:hover:bg-gray-600 transition">
+                Annuler
+            </button>
+
+
+            <!-- Confirmer -->
+            <form id="deleteSupervisorForm" action="" method="POST">
+
+                {{ csrfField() }}
+
+                <!-- Méthode DELETE -->
+                <input type="hidden" name="_method" value="DELETE">
+
+                <button type="submit" class="h-10 px-4 rounded-lg text-sm font-medium text-white bg-red-600 hover:bg-red-700
+                focus:ring-4 focus:ring-red-200 dark:focus:ring-red-900/40 transition">
+                    Oui, supprimer
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- =====================================================
+     JAVASCRIPT MODAL
+====================================================== -->
+<script>
+
+    document.addEventListener('DOMContentLoaded', () => {
+
+        // =====================================================
+        // ÉLÉMENTS DU MODAL
+        // =====================================================
+        const modal = document.getElementById('deleteSupervisorModal')
+        const modalContent = document.getElementById('deleteSupervisorModalContent')
+        const closeBtn = document.getElementById('closeDeleteSupervisorModal')
+        const cancelBtn = document.getElementById('cancelDeleteSupervisorModal')
+        const supervisorName = document.getElementById('deleteSupervisorName')
+        const deleteForm = document.getElementById('deleteSupervisorForm')
+
+        // =====================================================
+        // OUVRIR LE MODAL
+        // =====================================================
+        window.openDeleteSupervisorModal = (id, fullName) => {
+
+            // Vérification de sécurité
+            if (!modal || !modalContent || !supervisorName || !deleteForm) 
+            {
+                return
+            }
+
+            // Afficher le nom complet du superviseur
+            supervisorName.textContent = fullName
+
+            // Définir l'URL de suppression
+            deleteForm.action = `/delete/supervisor/${id}?_method=DELETE`
+
+            // Afficher le modal
+            modal.classList.remove('hidden')
+
+            modal.classList.add('flex')
+            
+            // Bloquer le scroll derrière le modal
+            document.body.classList.add('overflow-hidden')
+
+            // Animation d'ouverture
+            setTimeout(() => 
+            {
+                modalContent.classList.remove('scale-95', 'opacity-0')
+                modalContent.classList.add('scale-100', 'opacity-100')
+            }, 10)
+
+        }
+
+        // =====================================================
+        // FERMER LE MODAL
+        // =====================================================
+
+        const closeModal = () => 
+        {
+            // Vérification de sécurité
+            if (!modal || !modalContent) 
+            {
+                return
+            }
+
+            // Animation de fermeture
+            modalContent.classList.remove('scale-100', 'opacity-100')
+            modalContent.classList.add('scale-95', 'opacity-0')
+
+            setTimeout(() => 
+            {
+                // Cacher le modal
+                modal.classList.add('hidden')
+
+                modal.classList.remove('flex')
+
+                // Réactiver le scroll
+                document.body.classList.remove('overflow-hidden')
+
+                // Nettoyer les informations
+                if (supervisorName) 
+                {
+                    supervisorName.textContent = ''
+                }
+
+                if (deleteForm) 
+                {
+                    deleteForm.action = ''
+                }
+
+            }, 200)
+
+        }
+
+        // =====================================================
+        // BOUTON FERMER
+        // =====================================================
+        closeBtn?.addEventListener('click', closeModal)
+
+        // =====================================================
+        // BOUTON ANNULER
+        // =====================================================
+        cancelBtn?.addEventListener('click', closeModal)
+
+        // =====================================================
+        // FERMER EN CLIQUANT À L'EXTÉRIEUR
+        // =====================================================
+        modal?.addEventListener('click', (event) => 
+        {
+            if (event.target === modal) 
+            {
+                closeModal()
+            }
+        })
+
+        // =====================================================
+        // FERMER AVEC LA TOUCHE ESC
+        // =====================================================
+        document.addEventListener('keydown', (event) => 
+        {
+            if (event.key === 'Escape' && modal && !modal.classList.contains('hidden')) 
+            {
+                closeModal()
+            }
+        })
+
+    })
+
+</script>
