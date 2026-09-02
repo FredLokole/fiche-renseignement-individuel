@@ -1,15 +1,15 @@
 <!--
 =====================================================
 
-    MODAL SUPPRESSION D'UN TERRITOIRE
+    MODAL SUPPRESSION D'UN SECTEUR
 
 ======================================================
 -->
 
-<div id="deleteTerritoryModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-labelledby="deleteTerritoryTitle">
+<div id="deleteSectorModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-labelledby="deleteSectorTitle">
 
     <!-- Contenu du modal -->
-    <div id="deleteTerritoryModalContent" class="w-full max-w-md bg-white dark:bg-gray-800 rounded-2xl shadow-2xl overflow-hidden transform transition-all duration-300 scale-95 opacity-0">
+    <div id="deleteSectorModalContent" class="w-full max-w-md bg-white dark:bg-gray-800 rounded-2xl shadow-2xl overflow-hidden transform transition-all duration-300 scale-95 opacity-0">
 
         <!--
         =====================================================
@@ -18,12 +18,12 @@
         -->
         <div class="flex items-center justify-between px-5 sm:px-6 py-4 border-b border-gray-100 dark:border-gray-700">
 
-            <h2 id="deleteTerritoryTitle" class="text-base sm:text-lg font-semibold text-gray-900 dark:text-white">
-                Supprimer un territoire
+            <h2 id="deleteSectorTitle" class="text-base sm:text-lg font-semibold text-gray-900 dark:text-white">
+                Supprimer un secteur
             </h2>
 
             <!-- Bouton fermer -->
-            <button type="button" id="closeDeleteTerritoryModal" class="flex items-center justify-center w-9 h-9 rounded-lg text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 hover:text-gray-700 dark:hover:text-white transition">
+            <button type="button" id="closeDeleteSectorModal" class="flex items-center justify-center w-9 h-9 rounded-lg text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 hover:text-gray-700 dark:hover:text-white transition">
                 <img src="/images/close-window.png" alt="logo fermer" class="w-5 h-5 menu-icon">
             </button>
 
@@ -37,17 +37,17 @@
         <div class="px-5 sm:px-6 py-6">
 
             <h3 class="text-base sm:text-lg font-semibold text-gray-900 dark:text-white">
-                Voulez-vous supprimer ce territoire ?
+                Voulez-vous supprimer ce secteur ?
             </h3>
 
             <p class="mt-2 text-sm text-gray-500 dark:text-gray-400 leading-relaxed">
-                Cette action est définitive. Le territoire sélectionné sera supprimé de la base de données.
+                Cette action est définitive. Le secteur sélectionné sera supprimé de la base de données.
             </p>
 
-            <!-- Nom du territoire -->
+            <!-- Nom du secteur -->
             <div class="mt-4 px-4 py-3 bg-gray-50 dark:bg-gray-700/50 rounded-lg">
-                <p class="text-xs text-gray-500 dark:text-gray-400 mb-1">Territoire sélectionné</p>
-                <p id="deleteTerritoryName" class="font-semibold text-gray-800 dark:text-gray-200 truncate"></p>
+                <p class="text-xs text-gray-500 dark:text-gray-400 mb-1">Secteur sélectionné</p>
+                <p id="deleteSectorName" class="font-semibold text-gray-800 dark:text-gray-200 truncate"></p>
             </div>
 
         </div>
@@ -60,12 +60,12 @@
         <div class="flex items-center justify-end gap-3 px-5 sm:px-6 py-4 bg-gray-50 dark:bg-gray-900/30 border-t border-gray-100 dark:border-gray-700">
 
             <!-- Annuler -->
-            <button type="button" id="cancelDeleteTerritoryModal" class="h-10 px-4 rounded-lg text-sm font-medium text-gray-700 dark:text-gray-200 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-600 transition">
+            <button type="button" id="cancelDeleteSectorModal" class="h-10 px-4 rounded-lg text-sm font-medium text-gray-700 dark:text-gray-200 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-600 transition">
                 Annuler
             </button>
 
             <!-- Confirmer -->
-            <form id="deleteTerritoryForm" action="" method="POST">
+            <form id="deleteSectorForm" action="" method="POST">
                 {{ csrfField() }}
 
                 <input type="hidden" name="_method" value="DELETE">
@@ -87,25 +87,25 @@
         // =====================================================
         // ÉLÉMENTS DU MODAL
         // =====================================================
-        const modal = document.getElementById('deleteTerritoryModal')
-        const modalContent = document.getElementById('deleteTerritoryModalContent')
+        const modal = document.getElementById('deleteSectorModal')
+        const modalContent = document.getElementById('deleteSectorModalContent')
 
-        const closeBtn = document.getElementById('closeDeleteTerritoryModal')
-        const cancelBtn = document.getElementById('cancelDeleteTerritoryModal')
+        const closeBtn = document.getElementById('closeDeleteSectorModal')
+        const cancelBtn = document.getElementById('cancelDeleteSectorModal')
 
-        const territoryName = document.getElementById('deleteTerritoryName')
-        const deleteForm = document.getElementById('deleteTerritoryForm')
+        const sectorName = document.getElementById('deleteSectorName')
+        const deleteForm = document.getElementById('deleteSectorForm')
 
         // =====================================================
         // OUVRIR LE MODAL
         // =====================================================
-        window.openDeleteTerritoryModal = (id, name) => {
+        window.openDeleteSectorModal = (id, name) => {
 
-            // Afficher le nom du territoire
-            territoryName.textContent = name
+            // Afficher le nom du secteur
+            sectorName.textContent = name
 
             // Définir l'URL de suppression avec la méthode DELETE
-            deleteForm.action = `/delete/territoire/${id}?_method=DELETE`
+            deleteForm.action = `/delete/sector/${id}?_method=DELETE`
 
             // Afficher le modal
             modal.classList.remove('hidden')
@@ -138,7 +138,7 @@
                 document.body.classList.remove('overflow-hidden')
 
                 // Nettoyer les informations
-                territoryName.textContent = ''
+                sectorName.textContent = ''
                 deleteForm.action = ''
             }, 200)
         }

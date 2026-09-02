@@ -6,9 +6,9 @@
             EN-TÊTE
         ====================================================== -->
         <div class="mb-6">
-            <h1 class="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white">Territoires</h1>
+            <h1 class="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white">Secteurs</h1>
 
-            <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">La liste des territoires enregistrés dans la BDD.</p>
+            <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">La liste des secteurs enregistrés dans la BDD.</p>
         </div>
 
         <!-- =====================================================
@@ -19,7 +19,7 @@
             <!-- Recherche -->
             <div class="relative w-full sm:max-w-sm">
 
-                <form action="{{ route('show.territory') }}" method="get">
+                <form action="{{ route('show.sector') }}" method="get">
 
                     {{ csrfField() }}
 
@@ -34,10 +34,10 @@
             </div>
 
             <!-- Bouton ajouter -->
-            <button onclick="openTerritoryModal()" type="button" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 h-10 px-4 bg-[#007FFF]
+            <button onclick="openSectorModal()" type="button" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 h-10 px-4 bg-[#007FFF]
             hover:bg-blue-700 text-white text-sm font-medium rounded-lg shadow-sm transition duration-200">
                 <img src="/images/add.png" alt="logo plus" class="w-5 h-5">
-                <span>Ajouter un territoire</span>
+                <span>Ajouter un secteur</span>
             </button>
 
         </div>
@@ -55,8 +55,8 @@
                     <thead class="bg-[#007FFF] uppercase">
                         <tr>
                             <th class="px-4 sm:px-6 py-3 text-left font-semibold text-white">#</th>
-                            <th class="px-4 sm:px-6 py-3 text-left font-semibold text-white">Nom du territoire</th>
-                            <th class="px-4 sm:px-6 py-3 text-left font-semibold text-white">Province</th>
+                            <th class="px-4 sm:px-6 py-3 text-left font-semibold text-white">Nom du secteur</th>
+                            <th class="px-4 sm:px-6 py-3 text-left font-semibold text-white">Territoire</th>
                             <th class="px-4 sm:px-6 py-3 text-right font-semibold text-white">Actions</th>
                         </tr>
                     </thead>
@@ -64,21 +64,21 @@
                     <!-- Corps -->
                     <tbody class="divide-y divide-gray-100 dark:divide-gray-700">
 
-                        @each(territory in territories)
+                        @each(sector in sectors)
 
                             <tr class="bg-white dark:bg-gray-800 hover:bg-gray-50 dark:hover:bg-gray-700/60 transition">
 
                                 <!-- ID -->
-                                <td class="px-4 sm:px-6 py-4 text-gray-500 dark:text-gray-400">{{ territory.id }}</td>
+                                <td class="px-4 sm:px-6 py-4 text-gray-500 dark:text-gray-400">{{ sector.id }}</td>
 
                                 <!-- Nom du territoire -->
                                 <td class="px-4 sm:px-6 py-4 font-medium text-gray-700 dark:text-gray-200">
-                                    {{ territory.nameTerritory }}
+                                    {{ sector.nameSector }}
                                 </td>
 
                                 <!-- Province -->
                                 <td class="px-4 sm:px-6 py-4 text-gray-700 dark:text-gray-200">
-                                    {{ territory.province ? territory.province.nameProvince : 'N/A' }}
+                                    {{ sector.territorie ? sector.territorie.nameTerritory : 'N/A' }}
                                 </td>
 
                                 <td class="px-4 sm:px-6 py-4">
@@ -86,10 +86,10 @@
                                     <div class="flex items-center justify-end gap-2">
 
                                         <!-- Modifier -->
-                                        <button type="button" title="Modifier" data-id="{{ territory.id }}"
-                                        data-name="{{ territory.nameTerritory }}"
-                                        data-province-id="{{ territory.provinceId }}"
-                                        onclick="openUpdateTerritoryModal(this.dataset.id, this.dataset.name, this.dataset.provinceId)"
+                                        <button type="button" title="Modifier" data-id="{{ sector.id }}"
+                                        data-name="{{ sector.nameSector }}"
+                                        data-territory-id="{{ sector.territoryId }}"
+                                        onclick="openUpdateSectorModal(this.dataset.id, this.dataset.name, this.dataset.territoryId)"
                                         class="inline-flex items-center justify-center w-9 h-9 rounded-lg text-blue-600
                                         dark:text-blue-400 bg-blue-50 dark:bg-blue-900/30 hover:bg-blue-100
                                         dark:hover:bg-blue-900/50 transition">
@@ -99,9 +99,9 @@
                                         <!-- Supprimer -->
                                         <button type="button" title="Supprimer" class="inline-flex items-center justify-center w-9 h-9
                                         rounded-lg text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-900/30 hover:bg-red-100
-                                        dark:hover:bg-red-900/50 transition" data-id="{{ territory.id }}"
-                                        data-name="{{ territory.nameTerritory }}"
-                                        onclick="openDeleteTerritoryModal(this.dataset.id, this.dataset.name)">
+                                        dark:hover:bg-red-900/50 transition" data-id="{{ sector.id }}"
+                                        data-name="{{ sector.nameSector }}"
+                                        onclick="openDeleteSectorModal(this.dataset.id, this.dataset.name)">
                                             <img src="/images/delete-1.png" alt="logo delete" class="w-5 h-5">
                                         </button>
 
@@ -124,7 +124,7 @@
         <!-- =====================================================
             PAGINATION
         ====================================================== -->
-        @let(meta = territories.getMeta())
+        @let(meta = sectors.getMeta())
         @let(search = request.input('search', ''))
 
         @if(meta.total > 0)
@@ -146,7 +146,7 @@
                     <span class="font-medium text-gray-700 dark:text-gray-200">
                         {{ meta.total }}
                     </span>
-                    territoire{{ meta.total > 1 ? 's' : '' }}
+                    secteur{{ meta.total > 1 ? 's' : '' }}
                 </p>
 
                 <!-- Boutons de pagination -->
@@ -156,7 +156,7 @@
 
                         <!-- BOUTON PRÉCÉDENT -->
                         @if(meta.currentPage > 1)
-                            <a href="/territory?page={{ meta.currentPage - 1 }}&search={{ search }}" aria-label="Page précédente" class="w-9 h-9
+                            <a href="/sector?page={{ meta.currentPage - 1 }}&search={{ search }}" aria-label="Page précédente" class="w-9 h-9
                             flex items-center justify-center rounded-lg border border-gray-300 dark:border-gray-600
                             hover:bg-gray-100 dark:hover:bg-gray-700 transition">
                                 <img src="images/left.png" alt="Précédent" class="w-5 h-5 menu-icon">
@@ -169,8 +169,8 @@
                         @end
 
                         <!-- NUMÉROS DES PAGES -->
-                        @each(page in territories.getUrlsForRange(1, meta.lastPage))
-                            <a href="/territory?page={{ page.page }}&search={{ search }}" class="w-9 h-9 flex items-center justify-center rounded-lg text-sm
+                        @each(page in sectors.getUrlsForRange(1, meta.lastPage))
+                            <a href="/sector?page={{ page.page }}&search={{ search }}" class="w-9 h-9 flex items-center justify-center rounded-lg text-sm
                             font-medium transition {{ page.isActive ? 'bg-[#007FFF] text-white' :
                             'border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700' }}">
                                 {{ page.page }}
@@ -179,7 +179,7 @@
 
                         <!-- BOUTON SUIVANT -->
                         @if(meta.currentPage < meta.lastPage)
-                            <a href="/territory?page={{ meta.currentPage + 1 }}&search={{ search }}" aria-label="Page suivante" class="w-9 h-9 flex
+                            <a href="/sector?page={{ meta.currentPage + 1 }}&search={{ search }}" aria-label="Page suivante" class="w-9 h-9 flex
                             items-center justify-center rounded-lg border border-gray-300 dark:border-gray-600 hover:bg-gray-100
                             dark:hover:bg-gray-700 transition">
                                 <img src="images/next-1.png" alt="Suivant" class="w-5 h-5 menu-icon">
@@ -199,7 +199,7 @@
         @else
 
             <!-- Aucun résultat -->
-            <div class="px-6 py-8 text-center text-sm text-gray-500 dark:text-gray-400">Aucun territoire trouvé.</div>
+            <div class="px-6 py-8 text-center text-sm text-gray-500 dark:text-gray-400">Aucun secteur trouvé.</div>
 
         @end
 
@@ -218,11 +218,11 @@
         }
     </script>
 
-    <!-- Modal ajout territoire -->
-    @include('pages/territory/add_territory')
-    <!-- Modal modification territoire -->
-    @include('pages/territory/edit_territory')
-    <!-- Modal suppression territoire -->
-    @include('pages/territory/delete_territory')
+    <!-- Modal ajout secteur -->
+    @include('pages/sector/add_sector')
+    <!-- Modal modification secteur -->
+    @include('pages/sector/edit_sector')
+    <!-- Modal suppression secteur -->
+    @include('pages/sector/delete_sector')
 
 @end

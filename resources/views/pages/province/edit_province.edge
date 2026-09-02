@@ -148,21 +148,21 @@ role="dialog" aria-modal="true" aria-labelledby="updateProvinceTitle">
         // Vérifie si AdonisJS a enregistré un sac d'erreurs de validation pour la modification
         @if(flashMessages.has('inputErrorsBag') && flashMessages.has('id'))
                 const hasValidationErrors = true
-                const errorNationalityId = '{{ flashMessages.get('id') }}'
-                const errorNationalityName = '{{ flashMessages.get('name_nationality') || '' }}'
+                const errorProvinceId = '{{ flashMessages.get('id') }}'
+                const errorProvinceName = '{{ flashMessages.get('name_province') || '' }}'
         @else
                 const hasValidationErrors = false
-                const errorNationalityId = null
-                const errorNationalityName = null
+                const errorProvinceId = null
+                const errorProvinceName = null
         @end
 
         // Vérifie si la variable indique qu'il existe des erreurs
         if (hasValidationErrors) 
         {
-            if (errorNationalityId) {
-                inputId.value = errorNationalityId
-                inputName.value = errorNationalityName
-                form.action = `/update/province/${errorNationalityId}?_method=PATCH`
+            if (errorProvinceId) {
+                inputId.value = errorProvinceId
+                inputName.value = errorProvinceName
+                form.action = `/update/province/${errorProvinceId}?_method=PATCH`
             }
 
             // Retire la classe Tailwind "hidden"

@@ -7,6 +7,49 @@
 import { BaseModel, column } from '@adonisjs/lucid/orm'
 import { DateTime } from 'luxon'
 
+export class AgentSchema extends BaseModel {
+  static $columns = ['address', 'createdAt', 'createdBy', 'dateOfBirth', 'email', 'firstName', 'gender', 'id', 'lastName', 'maritalStatus', 'middleName', 'nationalityId', 'phoneNumber', 'photo', 'placeOfBirth', 'sectorId', 'supervisorId', 'updatedAt', 'updatedBy'] as const
+  $columns = AgentSchema.$columns
+  @column()
+  declare address: string | null
+  @column.dateTime({ autoCreate: true })
+  declare createdAt: DateTime | null
+  @column()
+  declare createdBy: number | null
+  @column.date()
+  declare dateOfBirth: DateTime
+  @column()
+  declare email: string | null
+  @column()
+  declare firstName: string
+  @column()
+  declare gender: string
+  @column({ isPrimary: true })
+  declare id: number
+  @column()
+  declare lastName: string
+  @column()
+  declare maritalStatus: string
+  @column()
+  declare middleName: string
+  @column()
+  declare nationalityId: number
+  @column()
+  declare phoneNumber: string | null
+  @column()
+  declare photo: string | null
+  @column()
+  declare placeOfBirth: string
+  @column()
+  declare sectorId: number
+  @column()
+  declare supervisorId: number | null
+  @column.dateTime({ autoCreate: true, autoUpdate: true })
+  declare updatedAt: DateTime | null
+  @column()
+  declare updatedBy: number | null
+}
+
 export class HierarchicalSupervisorSchema extends BaseModel {
   static $columns = ['createdAt', 'fullName', 'id', 'jobTitle', 'updatedAt'] as const
   $columns = HierarchicalSupervisorSchema.$columns
@@ -71,6 +114,21 @@ export class ProvinceSchema extends BaseModel {
   declare id: number
   @column()
   declare nameProvince: string
+  @column.dateTime({ autoCreate: true, autoUpdate: true })
+  declare updatedAt: DateTime | null
+}
+
+export class SectorSchema extends BaseModel {
+  static $columns = ['createdAt', 'id', 'nameSector', 'territoryId', 'updatedAt'] as const
+  $columns = SectorSchema.$columns
+  @column.dateTime({ autoCreate: true })
+  declare createdAt: DateTime | null
+  @column({ isPrimary: true })
+  declare id: number
+  @column()
+  declare nameSector: string
+  @column()
+  declare territoryId: number
   @column.dateTime({ autoCreate: true, autoUpdate: true })
   declare updatedAt: DateTime | null
 }

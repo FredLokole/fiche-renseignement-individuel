@@ -148,7 +148,7 @@ role="dialog" aria-modal="true" aria-labelledby="updateTerritoryTitle">
             inputProvince.value = provinceId
 
             // Définir dynamiquement l'action du formulaire
-            form.action = `/update/territoire/${id}?_method=PATCH`
+            form.action = `/update/territory/${id}?_method=PATCH`
 
             // Afficher le modal
             modal.classList.remove('hidden')
@@ -186,7 +186,7 @@ role="dialog" aria-modal="true" aria-labelledby="updateTerritoryTitle">
                 inputId.value = errorTerritoryId
                 inputName.value = errorTerritoryName
                 inputProvince.value = errorTerritoryProvinceId
-                form.action = `/update/territoire/${errorTerritoryId}?_method=PATCH`
+                form.action = `/update/territory/${errorTerritoryId}?_method=PATCH`
             }
 
             // Afficher le modal

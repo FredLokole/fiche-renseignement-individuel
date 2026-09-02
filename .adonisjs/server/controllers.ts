@@ -4,6 +4,7 @@
  */
 
 export const controllers = {
+  Agents: () => import('#controllers/agents_controller'),
   Dashboard: () => import('#controllers/dashboard_controller'),
   ForgotPassword: () => import('#controllers/forgot_password_controller'),
   HierarchicalSupervisor: () => import('#controllers/hierarchical_supervisor_controller'),
@@ -14,6 +15,7 @@ export const controllers = {
   ResendOtp: () => import('#controllers/resend_otp_controller'),
   ResendResetOtp: () => import('#controllers/resend_reset_otp_controller'),
   ResetPassword: () => import('#controllers/reset_password_controller'),
+  Sector: () => import('#controllers/sector_controller'),
   Session: () => import('#controllers/session_controller'),
   Territorie: () => import('#controllers/territorie_controller'),
   VerifyOtp: () => import('#controllers/verify_otp_controller'),

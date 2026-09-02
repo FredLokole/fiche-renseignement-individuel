@@ -43,6 +43,10 @@ export type ScannedRoutes = {
     'add.sector': { paramsTuple?: []; params?: {} }
     'update.sector': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'delete.sector': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'show.agent': { paramsTuple?: []; params?: {} }
+    'add.agent': { paramsTuple?: []; params?: {} }
+    'update.agent': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'delete.agent': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
   }
   GET: {
     'welcome': { paramsTuple?: []; params?: {} }
@@ -59,6 +63,7 @@ export type ScannedRoutes = {
     'show.province': { paramsTuple?: []; params?: {} }
     'show.territory': { paramsTuple?: []; params?: {} }
     'show.sector': { paramsTuple?: []; params?: {} }
+    'show.agent': { paramsTuple?: []; params?: {} }
   }
   HEAD: {
     'welcome': { paramsTuple?: []; params?: {} }
@@ -75,6 +80,7 @@ export type ScannedRoutes = {
     'show.province': { paramsTuple?: []; params?: {} }
     'show.territory': { paramsTuple?: []; params?: {} }
     'show.sector': { paramsTuple?: []; params?: {} }
+    'show.agent': { paramsTuple?: []; params?: {} }
   }
   POST: {
     'auth.signup.store': { paramsTuple?: []; params?: {} }
@@ -90,6 +96,7 @@ export type ScannedRoutes = {
     'add.province': { paramsTuple?: []; params?: {} }
     'add.territory': { paramsTuple?: []; params?: {} }
     'add.sector': { paramsTuple?: []; params?: {} }
+    'add.agent': { paramsTuple?: []; params?: {} }
   }
   DELETE: {
     'auth.logout': { paramsTuple?: []; params?: {} }
@@ -98,6 +105,7 @@ export type ScannedRoutes = {
     'delete.province': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'delete.territory': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'delete.sector': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'delete.agent': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
   }
   PATCH: {
     'update.profil': { paramsTuple?: []; params?: {} }
@@ -106,6 +114,7 @@ export type ScannedRoutes = {
     'update.province': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'update.territory': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'update.sector': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'update.agent': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
   }
 }
 declare module '@adonisjs/core/types/http' {

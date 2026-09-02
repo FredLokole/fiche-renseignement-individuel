@@ -6,9 +6,10 @@ import hash from '@adonisjs/core/services/hash'
 import { compose } from '@adonisjs/core/helpers'
 // Importe le mixin qui ajoute les fonctionnalités d'authentification au modèle User
 import { withAuthFinder } from '@adonisjs/auth/mixins/lucid'
-import { hasOne } from '@adonisjs/lucid/orm'
+import { hasMany, hasOne } from '@adonisjs/lucid/orm'
+import Agent from '#models/agent'
 import Profil from '#models/profil'
-import type { HasOne } from '@adonisjs/lucid/types/relations'
+import type { HasMany, HasOne } from '@adonisjs/lucid/types/relations'
 
 /**
 * Classe représentant un utilisateur.
@@ -152,4 +153,15 @@ export default class User extends compose(UserSchema, withAuthFinder(hash)) {
   @hasOne(() => Profil)
   declare profil: HasOne<typeof Profil>
 
+  // Agents créés par cet utilisateur
+  @hasMany(() => Agent, {
+    foreignKey: 'createdBy',
+  })
+  declare createdAgents: HasMany<typeof Agent>
+
+  // Agents modifiés par cet utilisateur
+  @hasMany(() => Agent, {
+    foreignKey: 'updatedBy',
+  })
+  declare updatedAgents: HasMany<typeof Agent>
 }
