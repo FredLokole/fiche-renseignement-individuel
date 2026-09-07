@@ -16,6 +16,8 @@
 </head>
 
 <body>
+    {{-- ALERTE GLOBALE --}}
+    @include('components/alert')
 
     <main class="bg-[#010126] text-white flex flex-col items-center justify-center min-h-screen p-8">
 
@@ -55,13 +57,6 @@
                         @end
                     @end
 
-                    <!-- Messages d'erreur flash -->
-                    @if(flashMessages.has('error'))
-                        <p class="text-red-500 text-sm">
-                            {{ flashMessages.get('error') }}
-                        </p>
-                    @end
-
                 </div>
 
                 <!-- Mot de passe -->
@@ -84,13 +79,6 @@
                             <p class="text-red-500 text-sm">
                             {{ message }}</p>
                         @end
-                    @end
-
-                     <!-- Messages d'erreur flash -->
-                    @if(flashMessages.has('errormtp'))
-                        <p class="text-red-500 text-sm">
-                            {{ flashMessages.get('errormtp') }}
-                        </p>
                     @end
 
                     <a href="{{ route('auth.forgot') }}" class="text-sm text-blue-500 block text-right mt-2 hover:underline 

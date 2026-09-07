@@ -63,7 +63,7 @@ export default class SessionController
     if (!passwordIsValid) 
     {
       // Enregistre un message d'erreur.
-      session.flash('errormtp', "Votre mot de passe incorrect.")
+      session.flash('error', "Votre mot de passe incorrect.")
       // Retour à la page précédente.
       return response.redirect().back()
     }

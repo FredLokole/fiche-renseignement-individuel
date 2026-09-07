@@ -1,0 +1,333 @@
+@layouts.dashboard()
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+        <!-- =====================================================
+            EN-TÊTE
+        ====================================================== -->
+        <div class="mb-6">
+            <h1 class="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white">Agents</h1>
+            <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">La liste des agents enregistrés dans la BDD.</p>
+        </div>
+
+        <!-- =====================================================
+            BARRE DE RECHERCHE + BOUTON AJOUTER
+        ====================================================== -->
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-5">
+
+            <!-- Recherche -->
+            <div class="relative w-full sm:max-w-sm">
+                <form action="{{ route('show.agent') }}" method="get">
+                    {{ csrfField() }}
+                    <img src="/images/search.png" alt="Logo recherche" class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 
+                    text-gray-400 menu-icon">
+                    <input type="text" name="search" value="{{ request.input('search', '') }}" autocomplete="off"
+                    placeholder="Rechercher un agent..." class="w-full h-10 pl-9 pr-4 py-2 bg-gray-100 dark:bg-gray-700
+                    border-none rounded-lg text-sm focus:ring-2 focus:ring-brand-500 text-gray-800 dark:text-white
+                    placeholder-gray-400 focus:outline-none focus:border-blue-500">
+                </form>
+            </div>
+
+            <!-- Bouton ajouter -->
+            <button onclick="openAgentModal()" type="button" class="w-full sm:w-auto inline-flex items-center justify-center 
+            gap-2 h-10 px-4 bg-[#007FFF] hover:bg-blue-700 text-white text-sm font-medium rounded-lg shadow-sm transition 
+            duration-200">
+                <img src="/images/add.png" alt="logo plus" class="w-5 h-5">
+                <span>Ajouter un agent</span>
+            </button>
+
+        </div>
+
+        <!-- =====================================================
+            TABLEAU DES AGENTS
+        ====================================================== -->
+        <div class="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl shadow-sm overflow-hidden">
+            
+            <div class="overflow-x-auto overscroll-x-contain touch-pan-x">
+
+                <table class="w-full min-w-[900px] text-[12px]">
+
+                    <!-- En-tête -->
+                    <thead class="bg-[#007FFF] uppercase">
+                        <tr>
+                            <th class="px-4 sm:px-6 py-3 text-left font-semibold text-white">#</th>
+                            <th class="px-4 sm:px-6 py-3 text-left font-semibold text-white">Agent</th>
+                            <th class="px-4 sm:px-6 py-3 text-left font-semibold text-white">Sexe / État Civil</th>
+                            <th class="px-4 sm:px-6 py-3 text-left font-semibold text-white">Contact</th>
+                            <th class="px-4 sm:px-6 py-3 text-left font-semibold text-white">Secteur</th>
+                            <th class="px-4 sm:px-6 py-3 text-left font-semibold text-white">Supérieur Hiérarchique</th>
+                            <th class="px-4 sm:px-6 py-3 text-left font-semibold text-white">Nationalité</th>
+                            <th class="px-4 sm:px-6 py-3 text-right font-semibold text-white">Actions</th>
+                        </tr>
+                    </thead>
+
+                    <!-- Corps -->
+                    <tbody class="divide-y divide-gray-100 dark:divide-gray-700">
+
+                        @each(agent in agents)
+
+                            <tr class="bg-white dark:bg-gray-800 hover:bg-gray-50 dark:hover:bg-gray-700/60 transition">
+
+                                <!-- ID -->
+                                <td class="px-4 sm:px-6 py-4 text-gray-500 dark:text-gray-400">
+                                    {{ agent.id }}
+                                </td>
+
+                                <!-- Agent (Photo + Noms) -->
+                                <td class="px-4 sm:px-6 py-4">
+                                    <div class="flex items-center gap-3">
+                                        @if(agent.photo)
+                                            <img src="/uploads/agents/{{ agent.photo }}" alt="Photo de {{ agent.firstName }}" class="w-10 h-10 rounded-full object-cover ring-2 ring-blue-500/20 shadow-sm shrink-0">
+                                        @else
+                                            <div class="w-10 h-10 rounded-full bg-blue-100 dark:bg-blue-900/40 text-[#007FFF] dark:text-blue-400 flex items-center justify-center font-bold text-xs uppercase ring-2 ring-blue-500/20 shrink-0">
+                                                {{ (agent.lastName ? agent.lastName.charAt(0) : '') + (agent.firstName ? agent.firstName.charAt(0) : '') }}
+                                            </div>
+                                        @end
+                                        <div>
+                                            <p class="font-semibold text-gray-800 dark:text-white leading-tight">
+                                                {{ agent.lastName }} {{ agent.middleName }} {{ agent.firstName }}
+                                            </p>
+                                        </div>
+                                    </div>
+                                </td>
+
+                                <!-- Sexe & État Civil -->
+                                <td class="px-4 sm:px-6 py-4">
+                                    <div class="flex flex-col gap-1">
+                                        @if(agent.gender === 'Féminin' || agent.gender === 'F')
+                                            <span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-medium bg-pink-50 dark:bg-pink-900/30 text-pink-700 dark:text-pink-300 w-fit">
+                                                Féminin
+                                            </span>
+                                        @else
+                                            <span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-medium bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 w-fit">
+                                                Masculin
+                                            </span>
+                                        @end
+                                        <span class="text-xs text-gray-500 dark:text-gray-400">
+                                            {{ agent.maritalStatus || 'Non précisé' }}
+                                        </span>
+                                    </div>
+                                </td>
+
+                                <!-- Contact (Téléphone / Email) -->
+                                <td class="px-4 sm:px-6 py-4">
+                                    <div class="text-xs space-y-0.5">
+                                        @if(agent.phoneNumber)
+                                            <p class="font-mono text-gray-700 dark:text-gray-200">
+                                                {{ agent.phoneNumber }}
+                                            </p>
+                                        @else
+                                            <span class="text-gray-400 italic">Pas de tél.</span>
+                                        @end
+
+                                        @if(agent.email)
+                                            <p class="text-gray-400 dark:text-gray-500 truncate max-w-[150px]">
+                                                {{ agent.email }}
+                                            </p>
+                                        @end
+                                    </div>
+                                </td>
+
+                                <!-- Secteur -->
+                                <td class="px-4 sm:px-6 py-4">
+                                    <p class="font-medium text-gray-700 dark:text-gray-200">
+                                        {{ agent.sector ? agent.sector.nameSector : 'N/A' }}
+                                    </p>
+                                    @if(agent.sector && agent.sector.territorie)
+                                        <p class="text-[11px] text-gray-400 dark:text-gray-500">
+                                            {{ agent.sector.territorie.nameTerritory }}
+                                        </p>
+                                    @end
+                                </td>
+
+                                <!-- Supérieur Hiérarchique -->
+                                <td class="px-4 sm:px-6 py-4 text-gray-700 dark:text-gray-200 text-xs">
+                                    @if(agent.supervisor)
+                                        <div class="flex items-center gap-1.5">
+                                            <span class="w-2 h-2 rounded-full bg-emerald-500 shrink-0"></span>
+                                            <span class="font-medium truncate max-w-[140px]">{{ agent.supervisor.fullName }}</span>
+                                        </div>
+                                    @else
+                                        <span class="text-gray-400 italic">Non assigné</span>
+                                    @end
+                                </td>
+
+                                <!-- Nationalité -->
+                                <td class="px-4 sm:px-6 py-4 text-gray-700 dark:text-gray-200 text-xs font-medium">
+                                    {{ agent.nationality ? agent.nationality.nameNationality : 'N/A' }}
+                                </td>
+
+                                <!-- Actions -->
+                                <td class="px-4 sm:px-6 py-4">
+                                    <div class="flex items-center justify-end gap-1.5">
+
+                                        <!-- Bouton Voir Détails -->
+                                        <a href="{{ route('details.agent', { id: agent.id }) }}" title="Voir les détails complets"
+                                        class="inline-flex items-center justify-center w-9 h-9 rounded-lg text-emerald-600
+                                        dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-900/30 hover:bg-emerald-100
+                                        dark:hover:bg-emerald-900/50 transition shadow-sm">
+                                            <img src="/images/view.png" alt="Voir" class="w-4 h-4">
+                                        </a>
+
+                                        <!-- Bouton Modifier -->
+                                        <button type="button" title="Modifier l'agent"
+                                        data-id="{{ agent.id }}"
+                                        data-last-name="{{ agent.lastName }}"
+                                        data-middle-name="{{ agent.middleName }}"
+                                        data-first-name="{{ agent.firstName }}"
+                                        data-gender="{{ agent.gender }}"
+                                        data-marital-status="{{ agent.maritalStatus }}"
+                                        data-place-of-birth="{{ agent.placeOfBirth }}"
+                                        data-date-of-birth="{{ agent.dateOfBirth }}"
+                                        data-phone-number="{{ agent.phoneNumber || '' }}"
+                                        data-email="{{ agent.email || '' }}"
+                                        data-address="{{ agent.address || '' }}"
+                                        data-photo="{{ agent.photo || '' }}"
+                                        data-supervisor-id="{{ agent.supervisorId || '' }}"
+                                        data-sector-id="{{ agent.sectorId || '' }}"
+                                        data-nationality-id="{{ agent.nationalityId || '' }}"
+                                        onclick="openUpdateAgentModal(this.dataset.id, this.dataset.lastName, 
+                                        this.dataset.middleName, this.dataset.firstName, this.dataset.gender, 
+                                        this.dataset.maritalStatus, this.dataset.placeOfBirth, this.dataset.dateOfBirth, 
+                                        this.dataset.phoneNumber, this.dataset.email, this.dataset.address, this.dataset.photo, 
+                                        this.dataset.supervisorId, this.dataset.sectorId, this.dataset.nationalityId)"
+                                        class="inline-flex items-center justify-center w-9 h-9 rounded-lg text-blue-600
+                                        dark:text-blue-400 bg-blue-50 dark:bg-blue-900/30 hover:bg-blue-100
+                                        dark:hover:bg-blue-900/50 transition shadow-sm">
+                                            <img src="/images/edit.png" alt="Modifier" class="w-4 h-4">
+                                        </button>
+
+                                        <!-- Bouton Supprimer -->
+                                        <button type="button" title="Supprimer l'agent" class="inline-flex items-center justify-center w-9 h-9
+                                        rounded-lg text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-900/30 hover:bg-red-100
+                                        dark:hover:bg-red-900/50 transition shadow-sm" data-id="{{ agent.id }}"
+                                        data-last-name="{{ agent.lastName }}"
+                                        data-middle-name="{{ agent.middleName }}"
+                                        data-first-name="{{ agent.firstName }}"
+                                        onclick="openDeleteAgentModal(this.dataset.id, this.dataset.lastName, this.dataset.middleName, this.dataset.firstName)">
+                                            <img src="/images/delete-1.png" alt="Supprimer" class="w-4 h-4">
+                                        </button>
+
+                                    </div>
+                                </td>
+
+                            </tr>
+
+                        @end
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+        <!-- =====================================================
+            PAGINATION
+        ====================================================== -->
+        @let(meta = agents.getMeta())
+        @let(search = request.input('search', ''))
+
+        @if(meta.total > 0)
+
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-3 px-4 sm:px-6 py-4 border-gray-200 dark:border-gray-700">
+
+                <!-- Informations sur les résultats -->
+                <p class="text-xs sm:text-sm text-gray-600 dark:text-gray-300">
+                    Affichage de
+                    <span class="font-medium text-gray-700 dark:text-gray-200">
+                        {{ ((meta.currentPage - 1) * meta.perPage) + 1 }}
+                    </span>
+                    à
+                    <span class="font-medium text-gray-700 dark:text-gray-200">
+                        {{ Math.min(meta.currentPage * meta.perPage, meta.total) }}
+                    </span>
+                    sur
+                    <span class="font-medium text-gray-700 dark:text-gray-200">
+                        {{ meta.total }}
+                    </span>
+                    agent{{ meta.total > 1 ? 's' : '' }}
+                </p>
+
+                <!-- Boutons de pagination -->
+                @if(meta.lastPage > 1)
+
+                    <div class="flex items-center gap-1">
+
+                        <!-- BOUTON PRÉCÉDENT -->
+                        @if(meta.currentPage > 1)
+                            <a href="/agent?page={{ meta.currentPage - 1 }}&search={{ search }}" aria-label="Page précédente" class="w-9 h-9
+                            flex items-center justify-center rounded-lg border border-gray-300 dark:border-gray-600
+                            hover:bg-gray-100 dark:hover:bg-gray-700 transition">
+                                <img src="/images/left.png" alt="Précédent" class="w-4 h-4 menu-icon">
+                            </a>
+                        @else
+                            <span class="w-9 h-9 flex items-center justify-center rounded-lg border border-gray-300
+                                dark:border-gray-600 opacity-50 cursor-not-allowed" aria-disabled="true">
+                                <img src="/images/left.png" alt="Précédent" class="w-4 h-4 menu-icon">
+                            </span>
+                        @end
+
+                        <!-- NUMÉROS DES PAGES -->
+                        @each(page in agents.getUrlsForRange(1, meta.lastPage))
+                            <a href="/agent?page={{ page.page }}&search={{ search }}" class="w-9 h-9 flex items-center justify-center rounded-lg text-sm
+                            font-medium transition {{ page.isActive ? 'bg-[#007FFF] text-white font-semibold shadow-sm' :
+                            'border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700' }}">
+                                {{ page.page }}
+                            </a>
+                        @end
+
+                        <!-- BOUTON SUIVANT -->
+                        @if(meta.currentPage < meta.lastPage)
+                            <a href="/agent?page={{ meta.currentPage + 1 }}&search={{ search }}" aria-label="Page suivante" class="w-9 h-9 flex
+                            items-center justify-center rounded-lg border border-gray-300 dark:border-gray-600 hover:bg-gray-100
+                            dark:hover:bg-gray-700 transition">
+                                <img src="/images/next-1.png" alt="Suivant" class="w-4 h-4 menu-icon">
+                            </a>
+                        @else
+                            <span class="w-9 h-9 flex items-center justify-center rounded-lg border border-gray-300
+                            dark:border-gray-600 opacity-50 cursor-not-allowed" aria-disabled="true">
+                                <img src="/images/next-1.png" alt="Suivant" class="w-4 h-4 menu-icon">
+                            </span>
+                        @end
+
+                    </div>
+
+                @end
+
+            </div>
+        @else
+
+            <!-- Aucun résultat -->
+            <div class="px-6 py-12 text-center text-sm text-gray-500 dark:text-gray-400">
+                <img src="/images/multiple-users.png" alt="Aucun agent" class="w-12 h-12 mx-auto mb-3 opacity-70 menu-icon">
+                <p class="font-medium text-gray-700 dark:text-gray-300">Aucun agent trouvé.</p>
+                <p class="text-xs text-gray-400 mt-1">Essayez un autre mot-clé ou ajoutez un nouvel agent.</p>
+            </div>
+
+        @end
+
+    </div>
+
+    <script>
+        let searchTimeout
+        const searchInput = document.querySelector('input[name="search"]')
+        if (searchInput) {
+            searchInput.addEventListener('input', function () {
+                clearTimeout(searchTimeout)
+                searchTimeout = setTimeout(() => {
+                    this.form.submit()
+                }, 500)
+            })
+        }
+    </script>
+
+    <!-- Modal ajout agent -->
+    @include('pages/agent/add_agent')
+    <!-- Modal modification agent -->
+    @include('pages/agent/edit_agent')
+     <!-- Modal suppression agent -->
+    @include('pages/agent/delete_agent')  
+
+@end

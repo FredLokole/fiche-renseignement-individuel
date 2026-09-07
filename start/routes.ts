@@ -90,6 +90,7 @@ router
 
     // Gestion des Agents
     router.get('agent', [controllers.Agents, 'show']).as('show.agent')
+    router.get('agent/details/:id', [controllers.Agents, 'details']).as('details.agent')
     router.post('add/agent', [controllers.Agents, 'store']).as('add.agent')
     router.patch('update/agent/:id', [controllers.Agents, 'update']).as('update.agent')
     router.delete('delete/agent/:id', [controllers.Agents, 'destroy']).as('delete.agent')

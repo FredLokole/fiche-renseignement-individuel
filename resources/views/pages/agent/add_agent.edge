@@ -1,0 +1,607 @@
+<!--
+=====================================================
+
+    MODAL AJOUT AGENT
+
+======================================================
+-->
+<div id="addAgentModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-sm p-4"
+role="dialog" aria-modal="true" aria-labelledby="addAgentTitle">
+
+    <!--
+    =====================================================
+        CONTENEUR MODAL
+    ======================================================
+    -->
+    <div id="addAgentContent" class="relative w-full max-w-2xl h-[95vh] bg-white dark:bg-gray-800 rounded-2xl shadow-2xl
+    border border-gray-200 dark:border-gray-700 verflow-hidden flex flex-col">
+
+
+        <!--
+        =====================================================
+            EN-TÊTE FIXE
+        ======================================================
+        -->
+        <div class="flex items-center justify-between px-5 sm:px-6 py-4 border-b border-gray-200 dark:border-gray-700 shrink-0">
+
+            <div>
+                <p class="text-[13px] font-semibold uppercase tracking-[0.18em] text-[#007FFF]">Nouvel enregistrement</p>
+                <h2 id="addAgentTitle" class="mt-1 text-base font-semibold text-gray-900 dark:text-white">
+                    Ajouter un agent
+                </h2>
+                <p class="ext-[12px] text-gray-500 dark:text-gray-400 mt-1">
+                    Renseignez les informations professionnelles et personnelles de l'agent.
+                </p>
+            </div>
+
+            <!-- Bouton fermer -->
+            <button type="button" id="closeAgentModal" class="flex items-center justify-center w-9 h-9 rounded-lg 
+            text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 hover:text-gray-700 
+            dark:hover:text-white transition">
+                <img src="/images/close-window.png" alt="Fermer" class="w-5 h-5 menu-icon">
+            </button>
+
+        </div>
+
+        <!--
+        =====================================================
+            FORMULAIRE
+        ======================================================
+        -->
+        <form id="addAgentForm" action="{{ route('add.agent') }}" method="POST" enctype="multipart/form-data" 
+        class="flex flex-col flex-1 min-h-0">
+
+            {{ csrfField() }}
+
+            <!--
+            =====================================================
+                ZONE SCROLLABLE
+            ======================================================
+            -->
+            <div class="flex-1 overflow-y-auto p-5 sm:p-6">
+
+                <!--
+                =====================================================
+                    IDENTITÉ
+                ======================================================
+                -->
+                <div class="mb-6">
+
+                    <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-4">Identité de l'agent</h3>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+                        <!-- Nom -->
+                        <div>
+
+                            <label for="last_name" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-2">
+                                Nom
+                            </label>
+
+                            <input type="text" id="last_name" name="last_name" placeholder="Nom" autocomplete="off" 
+                            class="w-full h-11 px-4 bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600
+                            rounded-lg text-sm text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2
+                            focus:ring-blue-500 focus:border-blue-500 transition" value="{{ old('last_name') || '' }}">
+
+                            @inputError('last_name')
+                                @each(message in $messages)
+                                    <p class="text-[10px] text-red-500 mt-1">
+                                        {{ message }}
+                                    </p>
+                                @end
+                            @end
+
+                        </div>
+
+
+                        <!-- Post-nom -->
+                        <div>
+
+                            <label for="middle_name" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-2">
+                                Post-nom
+                            </label>
+
+                            <input type="text" id="middle_name" name="middle_name" placeholder="Post-nom" autocomplete="off"
+                            class="w-full h-11 px-4 bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600
+                            rounded-lg text-sm text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2
+                            focus:ring-blue-500 focus:border-blue-500 transition" value="{{ old('middle_name') || '' }}">
+
+                            @inputError('middle_name')
+                                @each(message in $messages)
+                                    <p class="text-[10px] text-red-500 mt-1">
+                                        {{ message }}
+                                    </p>
+                                @end
+                            @end
+
+                        </div>
+
+                        <!-- Prénom -->
+                        <div>
+
+                            <label for="first_name" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-2">
+                                Prénom
+                            </label>
+
+                            <input type="text" id="first_name" name="first_name" placeholder="Prénom" autocomplete="off"
+                            class="w-full h-11 px-4 bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600
+                            rounded-lg text-sm text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2
+                            focus:ring-blue-500 focus:border-blue-500 transition" value="{{ old('first_name') || '' }}">
+
+                            @inputError('first_name')
+                                @each(message in $messages)
+                                    <p class="text-[10px] text-red-500 mt-1">
+                                        {{ message }}
+                                    </p>
+                                @end
+                            @end
+
+                        </div>
+
+                        <!-- Photo -->
+                        <div>
+
+                            <label for="photo" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-2">
+                                Photo
+                            </label>
+
+                            <input type="file" id="photo" name="photo" accept="image/jpeg,image/png,image/webp" 
+                            class="w-full h-11 px-3 py-2 bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 
+                            rounded-lg text-sm text-gray-700 dark:text-gray-200 focus:outline-none focus:ring-2 
+                            focus:ring-blue-500 file:mr-3 file:border-0 file:bg-blue-50 file:px-2 file:py-1 file:text-sm 
+                            file:text-blue-700">
+
+                            @inputError('photo')
+                                @each(message in $messages)
+                                    <p class="text-[10px] text-red-500 mt-1">
+                                        {{ message }}
+                                    </p>
+                                @end
+                            @end
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!--
+                =====================================================
+                    ÉTAT CIVIL
+                ======================================================
+                -->
+                <div class="mb-6">
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+                        <!-- Lieu de naissance -->
+                        <div>
+
+                            <label for="place_of_birth" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-2">
+                                Lieu de naissance
+                            </label>
+
+                            <input type="text" id="place_of_birth" name="place_of_birth" placeholder="Lieu de naissance"
+                            autocomplete="off" class="w-full h-11 px-4 bg-gray-50 dark:bg-gray-700 border border-gray-300 
+                            dark:border-gray-600 rounded-lg text-sm text-gray-900 dark:text-white placeholder-gray-400
+                            focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition" 
+                            value="{{ old('place_of_birth') || '' }}">
+
+                            @inputError('place_of_birth')
+                                @each(message in $messages)
+                                    <p class="text-[10px] text-red-500 mt-1">
+                                        {{ message }}
+                                    </p>
+                                @end
+                            @end
+
+                        </div>
+
+                        <!-- Date de naissance -->
+                        <div>
+
+                            <label for="date_of_birth" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-2">
+                                Date de naissance
+                            </label>
+
+                            <input type="date" id="date_of_birth" name="date_of_birth" class="w-full h-11 px-4
+                            bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg
+                            text-sm text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500
+                            focus:border-blue-500 transition" value="{{ old('date_of_birth') || '' }}">
+
+                            @inputError('date_of_birth')
+                                @each(message in $messages)
+                                    <p class="text-[10px] text-red-500 mt-1">
+                                        {{ message }}
+                                    </p>
+                                @end
+                            @end
+
+                        </div>
+
+                        <!-- Genre -->
+                        <div>
+
+                            <label for="gender" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-2">
+                                Sexe
+                            </label>
+
+                            <select id="gender" name="gender" class="w-full h-11 px-3 bg-gray-50 dark:bg-gray-700
+                            border border-gray-300 dark:border-gray-600 rounded-lg text-sm text-gray-900 dark:text-white
+                            focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition">
+
+                                <option value="" disabled selected>-- Choisir le sexe --</option>
+                                <option value="Masculin">Masculin</option>
+                                <option value="Féminin">Féminin</option>
+
+                            </select>
+
+                            @inputError('gender')
+                                @each(message in $messages)
+                                    <p class="text-[10px] text-red-500 mt-1">
+                                        {{ message }}
+                                    </p>
+                                @end
+                            @end
+
+                        </div>
+
+                        <!-- État civil -->
+                        <div>
+
+                            <label for="marital_status" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-2">
+                                État civil
+                            </label>
+
+                            <select id="marital_status" name="marital_status" class="w-full h-11 px-3 bg-gray-50 dark:bg-gray-700
+                            border border-gray-300 dark:border-gray-600 rounded-lg text-sm text-gray-900 dark:text-white
+                            focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition">
+
+                                <option value="" disabled selected>-- Choisir l'état civil --</option>
+                                <option value="Célibataire">Célibataire</option>
+                                <option value="Marié(e)">Marié(e)</option>
+                                <option value="Divorcé(e)">Divorcé(e)</option>
+                                <option value="Veuf(ve)">Veuf(ve)</option>
+
+                            </select>
+
+
+                            @inputError('marital_status')
+                                @each(message in $messages)
+                                    <p class="text-[10px] text-red-500 mt-1">
+                                        {{ message }}
+                                    </p>
+                                @end
+                            @end
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!--
+                =====================================================
+                    COORDONNÉES
+                ======================================================
+                -->
+                <div class="mb-6">
+
+                    <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-4">Coordonnées</h3>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+                        <!-- Téléphone -->
+                        <div>
+
+                            <label for="phone_number" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-2">
+                                Numéro de téléphone
+                            </label>
+
+                            <input type="tel" id="phone_number" name="phone_number" placeholder="+243 ..." autocomplete="off"
+                            class="w-full h-11 px-4 bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600
+                            rounded-lg text-sm text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2
+                            focus:ring-blue-500 focus:border-blue-500 transition" value="{{ old('phone_number') || '' }}">
+
+                            @inputError('phone_number')
+                                @each(message in $messages)
+                                    <p class="text-[10px] text-red-500 mt-1">
+                                        {{ message }}
+                                    </p>
+                                @end
+
+                            @end
+
+                        </div>
+
+                        <!-- Email -->
+                        <div>
+
+                            <label for="email" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-2">
+                                Adresse e-mail
+                            </label>
+
+                            <input type="email" id="email" name="email" placeholder="agent@example.com" autocomplete="off"
+                            class="w-full h-11 px-4 bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600
+                            rounded-lg text-sm text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2
+                            focus:ring-blue-500 focus:border-blue-500 transition" value="{{ old('email') || '' }}">
+
+                            @inputError('email')
+                                @each(message in $messages)
+                                    <p class="text-[10px] text-red-500 mt-1">
+                                        {{ message }}
+                                    </p>
+                                @end
+                            @end
+
+                        </div>
+
+                        <!-- Adresse -->
+                        <div class="sm:col-span-2">
+
+                            <label for="address" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-2">
+                                Adresse complète
+                            </label>
+
+                            <input type="text" id="address" name="address" placeholder="Adresse complète" autocomplete="off"
+                            class="w-full h-11 px-4 bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600
+                            rounded-lg text-sm text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2
+                            focus:ring-blue-500 focus:border-blue-500 transition" value="{{ old('address') || '' }}">
+
+                            @inputError('address')
+                                @each(message in $messages)
+                                    <p class="text-[10px] text-red-500 mt-1">
+                                        {{ message }}
+                                    </p>
+                                @end
+                            @end
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!--
+                =====================================================
+                    AFFECTATION
+                ======================================================
+                -->
+                <div class="mb-2">
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+                        <!-- Superviseur -->
+                        <div>
+
+                            <label for="supervisor_id" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-2">
+                                Superviseur hiérarchique
+                            </label>
+
+                            <select id="supervisor_id" name="supervisor_id" class="w-full h-11 px-3 bg-gray-50 dark:bg-gray-700
+                            border border-gray-300 dark:border-gray-600 rounded-lg text-sm text-gray-900 dark:text-white
+                            focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition">
+
+                                <option value="" disabled selected>-- Sélectionnez un superviseur --</option>
+
+                                @each(supervisor in supervisors)
+                                    <option value="{{ supervisor.id }}">
+                                        {{ supervisor.fullName }}
+                                    </option>
+                                @end
+
+                            </select>
+
+                            @inputError('supervisor_id')
+                                @each(message in $messages)
+                                    <p class="text-[10px] text-red-500 mt-1">
+                                        {{ message }}
+                                    </p>
+                                @end
+                            @end
+
+                        </div>
+
+
+                        <!-- Secteur -->
+                        <div>
+
+                            <label for="sector_id" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-2">
+                                Secteur
+                            </label>
+
+                            <select id="sector_id" name="sector_id" class="w-full h-11 px-3 bg-gray-50 dark:bg-gray-700 border 
+                            border-gray-300 dark:border-gray-600 rounded-lg text-sm text-gray-900 dark:text-white 
+                            focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition">
+
+                                <option value="" disabled selected>-- Sélectionnez un secteur --</option>
+
+                                @each(sector in sectors)
+                                    <option value="{{ sector.id }}">
+                                        {{ sector.nameSector }}
+                                    </option>
+                                @end
+
+                            </select>
+
+                            @inputError('sector_id')
+                                @each(message in $messages)
+                                    <p class="text-[10px] text-red-500 mt-1">
+                                        {{ message }}
+                                    </p>
+                                @end
+                            @end
+
+                        </div>
+
+                        <!-- Nationalité -->
+                        <div class="sm:col-span-2">
+
+                            <label for="nationality_id" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-2">
+                                Nationalité
+                            </label>
+
+                            <select id="nationality_id" name="nationality_id" class="w-full h-11 px-3 bg-gray-50 dark:bg-gray-700
+                            border border-gray-300 dark:border-gray-600 rounded-lg text-sm text-gray-900 dark:text-white
+                            focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition">
+
+                                <option value="" disabled selected>-- Sélectionnez une nationalité --</option>
+
+                                @each(nationality in nationalities)
+                                    <option value="{{ nationality.id }}">
+                                        {{ nationality.nameNationality }}
+                                    </option>
+                                @end
+
+                            </select>
+
+                            @inputError('nationality_id')
+                                @each(message in $messages)
+                                    <p class="text-[10px] text-red-500 mt-1">
+                                        {{ message }}
+                                    </p>
+                                @end
+                            @end
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+            <!-- FIN ZONE SCROLLABLE -->
+
+
+            <!--
+            =====================================================
+                BOUTONS FIXES
+            ======================================================
+            -->
+            <div class="flex flex-row items-center justify-end gap-2 px-5 sm:px-6 py-4 border-t border-gray-200 
+            dark:border-gray-700 bg-white dark:bg-gray-800 shrink-0">
+
+                <!-- Annuler -->
+                <button type="button" id="cancelAgentModal" class="flex-1 sm:flex-none inline-flex items-center justify-center
+                h-10 px-4 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-sm font-medium
+                text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 transition">
+                    Annuler
+                </button>
+
+                <!-- Enregistrer -->
+                <button type="submit" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 h-10 px-5
+                rounded-lg bg-[#007FFF] hover:bg-blue-700 text-white text-sm font-medium shadow-sm transition">
+                    <img src="/images/add.png" alt="logo add" class="w-4 h-4">
+                    <span>Enregistrer</span>
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!--
+=====================================================
+
+    JAVASCRIPT MODAL
+
+======================================================
+-->
+<script>
+
+    document.addEventListener('DOMContentLoaded', () => {
+
+        const modal = document.getElementById('addAgentModal')
+        const closeBtn = document.getElementById('closeAgentModal')
+        const cancelBtn = document.getElementById('cancelAgentModal')
+        const form = document.getElementById('addAgentForm')
+        const lastNameInput = document.getElementById('last_name')
+
+        // =====================================================
+        // OUVRIR LE MODAL
+        // =====================================================
+        window.openAgentModal = function () 
+        {
+            modal.classList.remove('hidden')
+            modal.classList.add('flex')
+            document.body.classList.add('overflow-hidden')
+            // Mettre le curseur directement dans le champ Nom
+            setTimeout(() => 
+            {
+                lastNameInput?.focus()
+            }, 100)
+        }
+
+        // =====================================================
+        // RÉOUVRIR LE MODAL EN CAS D'ERREUR VINE
+        // =====================================================
+        @if(flashMessages.has('inputErrorsBag') && !flashMessages.has('id'))
+            const hasValidationErrors = true
+        @else
+            const hasValidationErrors = false
+        @end
+
+        if (hasValidationErrors) 
+        {
+            modal?.classList.remove('hidden')
+            modal?.classList.add('flex')
+            document.body.classList.add('overflow-hidden')
+        }
+
+        // =====================================================
+        // FERMER LE MODAL
+        // =====================================================
+        function closeAgentModal() 
+        {
+            // Réinitialiser tous les champs avant de fermer le modal
+            form?.reset()
+            // Masquer le modal et réactiver le défilement de la page
+            modal.classList.add('hidden')
+            modal.classList.remove('flex')
+            document.body.classList.remove('overflow-hidden')
+        }
+
+
+        // =====================================================
+        // BOUTON FERMER
+        // =====================================================
+        closeBtn?.addEventListener('click', closeAgentModal)
+
+        // =====================================================
+        // BOUTON ANNULER
+        // =====================================================
+        cancelBtn?.addEventListener('click', closeAgentModal)
+
+
+        // =====================================================
+        // CLIQUER SUR L'ARRIÈRE-PLAN
+        // =====================================================
+        modal?.addEventListener('click', (event) => 
+        {
+            if (event.target === modal) 
+            {
+                closeAgentModal()
+            }
+        })
+
+
+        // =====================================================
+        // TOUCHE ÉCHAP
+        // =====================================================
+        document.addEventListener('keydown', (event) => 
+        {
+            if (event.key === 'Escape' && !modal.classList.contains('hidden')) 
+            {
+                closeAgentModal()
+            }
+        })
+
+    })
+
+</script>

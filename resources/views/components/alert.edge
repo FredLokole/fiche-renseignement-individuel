@@ -31,32 +31,64 @@
 
 @endif
 
+@if(flashMessages.has('error'))
+
+    <!-- MESSAGE D'ERREUR -->
+    <div id="errorMessage" class="fixed top-24 right-5 z-[100] w-full max-w-sm overflow-hidden bg-white rounded-lg
+        shadow-lg dark:bg-gray-800 border border-gray-200 dark:border-gray-700">
+
+        <!-- Contenu -->
+        <div class="flex">
+
+            <!-- Icône -->
+            <div class="flex items-center justify-center w-12 bg-red-500 shrink-0">
+                <svg class="w-6 h-6 text-white fill-current" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M20 3.36667C10.8167 3.36667 3.3667 10.8167 3.3667 20C3.3667 29.1833 10.8167 36.6333 20 36.6333C29.1834 36.6333 36.6334 29.1833 36.6334 20C36.6334 10.8167 29.1834 3.36667 20 3.36667ZM19.1334 33.3333V22.9H13.3334L21.6667 6.66667V17.1H27.25L19.1334 33.3333Z" />
+                </svg>
+            </div>
+
+            <!-- Texte -->
+            <div class="px-4 py-3">
+                <span class="font-semibold text-red-500 dark:text-red-400">Erreur</span>
+                <p class="text-sm text-gray-600 dark:text-gray-200">{{ flashMessages.get('error') }}</p>
+            </div>
+        </div>
+
+        <!-- Barre de progression -->
+        <div class="w-full h-1 bg-red-100 dark:bg-gray-700">
+            <div id="errorProgress" class="h-full bg-red-500" style="width: 100%;"></div>
+        </div>
+
+    </div>
+
+@endif
+
 <!-- =====================================================
      JAVASCRIPT MODAL
 ====================================================== -->
-
 <script>
-    document.addEventListener('DOMContentLoaded', () => 
-    {
-        // =====================================================
-        // MESSAGE DE SUCCÈS + BARRE DE PROGRESSION
-        // =====================================================
+    document.addEventListener('DOMContentLoaded', () => {
+        const duration = 5000
+        const alerts = [
+            {
+                message: document.getElementById('successMessage'),
+                progress: document.getElementById('successProgress'),
+            },
+            {
+                message: document.getElementById('errorMessage'),
+                progress: document.getElementById('errorProgress'),
+            },
+        ]
 
-        const successMessage = document.getElementById('successMessage')
-        const successProgress = document.getElementById('successProgress')
+        alerts.forEach(({ message, progress }) => {
+            if (!message || !progress) {
+                return
+            }
 
-        if (successMessage && successProgress) 
-        {
-            // Durée totale : 3 secondes
-            const duration = 4000
+            progress.style.transition = `width ${duration}ms linear`
+            progress.style.width = '0%'
 
-            // Animation de la barre
-            successProgress.style.transition = `width ${duration}ms linear`
-            successProgress.style.width = '0%'
-
-            // Après 15 secondes, masquer le message
-            setTimeout(() => {successMessage.classList.add('hidden')}, duration)
-        } 
-
+            setTimeout(() => message.classList.add('hidden'), duration)
+        })
     })
 </script>

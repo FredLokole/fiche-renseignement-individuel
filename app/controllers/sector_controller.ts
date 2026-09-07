@@ -71,7 +71,7 @@ export default class SectorController
     }
 
     // Méthode qui traite le formulaire de modification du secteur.
-     async update({ request, response, params, session }: HttpContext)
+    async update({ request, response, params, session }: HttpContext)
     {
         // Recherche dans la base de données le secteur dont l'ID se trouve dans l'URL (params.id).
         // Si aucun secteur n'est trouvé, AdonisJS retourne automatiquement une erreur 404.

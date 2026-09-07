@@ -16,6 +16,8 @@
 </head>
 
 <body>
+    {{-- ALERTE GLOBALE --}}
+    @include('components/alert')
 
     <main class="bg-[#010126] text-white flex flex-col items-center justify-center min-h-screen p-8">
 
@@ -75,13 +77,6 @@
                         <p class="text-red-500 text-sm">
                         {{ message }}</p>
                     @end
-                @end
-
-                <!-- Messages d'erreur OTP -->
-                @if(flashMessages.has('error'))
-                    <p class="text-red-500 text-sm">
-                        {{ flashMessages.get('error') }}
-                    </p>
                 @end
 
                 <div class="pt-2">

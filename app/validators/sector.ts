@@ -3,7 +3,7 @@ import vine, { SimpleMessagesProvider } from '@vinejs/vine'
 
 /**
  * =====================================================
- * VALIDATEUR AJOUT TERRITOIRE
+ * VALIDATEUR AJOUT SECTEUR
  * =====================================================
 */
 
@@ -50,7 +50,7 @@ sectorValidator.messagesProvider = new SimpleMessagesProvider
 
 /**
  * =====================================================
- * VALIDATEUR MODIFICATION TERRITOIRE
+ * VALIDATEUR MODIFICATION SECTEUR
  * =====================================================
 */
 

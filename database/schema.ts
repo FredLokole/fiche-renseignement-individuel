@@ -11,7 +11,7 @@ export class AgentSchema extends BaseModel {
   static $columns = ['address', 'createdAt', 'createdBy', 'dateOfBirth', 'email', 'firstName', 'gender', 'id', 'lastName', 'maritalStatus', 'middleName', 'nationalityId', 'phoneNumber', 'photo', 'placeOfBirth', 'sectorId', 'supervisorId', 'updatedAt', 'updatedBy'] as const
   $columns = AgentSchema.$columns
   @column()
-  declare address: string | null
+  declare address: string
   @column.dateTime({ autoCreate: true })
   declare createdAt: DateTime | null
   @column()
@@ -35,7 +35,7 @@ export class AgentSchema extends BaseModel {
   @column()
   declare nationalityId: number
   @column()
-  declare phoneNumber: string | null
+  declare phoneNumber: string
   @column()
   declare photo: string | null
   @column()

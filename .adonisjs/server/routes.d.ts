@@ -44,6 +44,7 @@ export type ScannedRoutes = {
     'update.sector': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'delete.sector': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'show.agent': { paramsTuple?: []; params?: {} }
+    'details.agent': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'add.agent': { paramsTuple?: []; params?: {} }
     'update.agent': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'delete.agent': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
@@ -64,6 +65,7 @@ export type ScannedRoutes = {
     'show.territory': { paramsTuple?: []; params?: {} }
     'show.sector': { paramsTuple?: []; params?: {} }
     'show.agent': { paramsTuple?: []; params?: {} }
+    'details.agent': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
   }
   HEAD: {
     'welcome': { paramsTuple?: []; params?: {} }
@@ -81,6 +83,7 @@ export type ScannedRoutes = {
     'show.territory': { paramsTuple?: []; params?: {} }
     'show.sector': { paramsTuple?: []; params?: {} }
     'show.agent': { paramsTuple?: []; params?: {} }
+    'details.agent': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
   }
   POST: {
     'auth.signup.store': { paramsTuple?: []; params?: {} }

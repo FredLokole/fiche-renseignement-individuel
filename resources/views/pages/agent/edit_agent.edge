@@ -1,0 +1,530 @@
+<!-- =====================================================
+	 MODAL MODIFICATION D'UN AGENT
+====================================================== -->
+
+<div id="updateAgentModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-sm p-3 sm:p-5"
+	role="dialog" aria-modal="true" aria-labelledby="updateAgentTitle">
+
+	<div class="w-full max-w-3xl max-h-[92vh] flex flex-col bg-white dark:bg-gray-800 rounded-xl shadow-2xl overflow-hidden">
+
+		<!-- EN-TÊTE -->
+		<div class="flex items-center justify-between px-4 py-3 border-b border-gray-200 dark:border-gray-700 shrink-0">
+			<div>
+				<p class="text-[13px] font-semibold uppercase tracking-[0.18em] text-blue-500 dark:text-blue-400">
+				    Modification
+				</p>
+				<h2 id="updateAgentTitle" class="text-base font-semibold text-gray-900 dark:text-white">
+					Modifier l'agent
+				</h2>
+				<p class="text-[12px] text-gray-500 dark:text-gray-400">
+					Mettez à jour les informations personnelles et professionnelles.
+				</p>
+			</div>
+
+			<button type="button" id="closeUpdateAgentModal" aria-label="Fermer" class="p-1.5 rounded-lg text-gray-500 
+            hover:bg-gray-100 dark:text-gray-400 dark:hover:bg-gray-700 transition">
+				<img src="/images/close-window.png" alt="Fermer" class="w-5 h-5 menu-icon">
+			</button>
+		</div>
+
+		<!-- CONTENU SCROLLABLE -->
+		<div class="overflow-y-auto flex-1">
+			<form id="updateAgentForm" action="" method="POST" enctype="multipart/form-data" class="p-4 space-y-5">
+				{{ csrfField() }}
+				<input type="hidden" id="updateAgentId" name="id">
+				<input type="hidden" name="_method" value="PATCH">
+
+				<!-- PHOTO ET IDENTITE -->
+				<section>
+					<div class="flex flex-col sm:flex-row items-center sm:items-start gap-4 mb-4">
+						<div class="relative shrink-0">
+							<div id="agentPhotoPreview" class="w-20 h-20 rounded-full overflow-hidden border-4 border-gray-100 
+                            dark:border-gray-700">
+								<div class="w-full h-full flex items-center justify-center bg-blue-600 text-white text-xl 
+                                font-semibold">
+									AG
+								</div>
+							</div>
+							<label for="updateAgentPhoto" class="absolute bottom-0 right-0 w-7 h-7 flex items-center 
+                            justify-center rounded-full
+							bg-blue-600 hover:bg-blue-700 text-white cursor-pointer">
+								<img src="/images/camera-1.png" alt="Changer la photo" class="w-5 h-5">
+							</label>
+							<input type="file" id="updateAgentPhoto" name="photo" accept="image/jpeg,image/png,image/webp" 
+                            class="hidden">
+						</div>
+
+						<div class="text-center sm:text-left mt-1 sm:mt-2">
+							<h3 id="updateAgentDisplayName" class="text-lg font-semibold text-gray-900 dark:text-white">Agent</h3>
+							<p id="updateAgentCurrentPhoto" class="text-[11px] text-gray-500 dark:text-gray-400 mt-1">
+								Sélectionnez une nouvelle photo si nécessaire.
+							</p>
+						</div>
+					</div>
+
+					@inputError('photo')
+						@each(message in $messages)
+							<p class="mt-1 text-[10px] text-red-500 text-center sm:text-left">{{ message }}</p>
+						@end
+					@end
+
+					<h3 class="text-xs font-semibold text-gray-900 dark:text-white mb-2">Informations personnelles</h3>
+					<div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+						<div>
+							<label for="updateAgentLastName" class="block mb-1 text-[11px] font-medium text-gray-700 
+                            dark:text-gray-300">Nom</label>
+							<input type="text" id="updateAgentLastName" name="last_name" autocomplete="off" class="w-full h-9 px-3 text-xs rounded-md border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white outline-none focus:ring-2 focus:ring-blue-500">
+							@inputError('last_name')
+								@each(message in $messages)
+									<p class="mt-1 text-[10px] text-red-500">{{ message }}</p>
+								@end
+							@end
+						</div>
+						<div>
+							<label for="updateAgentMiddleName" class="block mb-1 text-[11px] font-medium text-gray-700 
+                            dark:text-gray-300">Post-nom</label>
+							<input type="text" id="updateAgentMiddleName" name="middle_name" autocomplete="off" class="w-full h-9 px-3 text-xs rounded-md border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white outline-none focus:ring-2 focus:ring-blue-500">
+							@inputError('middle_name')
+								@each(message in $messages)
+									<p class="mt-1 text-[10px] text-red-500">{{ message }}</p>
+								@end
+							@end
+						</div>
+						<div>
+							<label for="updateAgentFirstName" class="block mb-1 text-[11px] font-medium text-gray-700 
+                            dark:text-gray-300">Prénom</label>
+							<input type="text" id="updateAgentFirstName" name="first_name" autocomplete="off" class="w-full h-9 px-3 text-xs rounded-md border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white outline-none focus:ring-2 focus:ring-blue-500">
+							@inputError('first_name')
+								@each(message in $messages)
+									<p class="mt-1 text-[10px] text-red-500">{{ message }}</p>
+								@end
+							@end
+						</div>
+					</div>
+				</section>
+
+				<!-- ETAT CIVIL -->
+				<section>
+					<h3 class="text-xs font-semibold text-gray-900 dark:text-white mb-2">Etat civil</h3>
+					<div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+						<div>
+							<label for="updateAgentPlaceOfBirth" class="block mb-1 text-[11px] font-medium text-gray-700 
+                            dark:text-gray-300">Lieu de naissance</label>
+							<input type="text" id="updateAgentPlaceOfBirth" name="place_of_birth" autocomplete="off" class="w-full h-9 px-3 text-xs rounded-md border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white outline-none focus:ring-2 focus:ring-blue-500">
+							@inputError('place_of_birth')
+								@each(message in $messages)
+									<p class="mt-1 text-[10px] text-red-500">{{ message }}</p>
+								@end
+							@end
+						</div>
+						<div>
+							<label for="updateAgentDateOfBirth" class="block mb-1 text-[11px] font-medium text-gray-700 
+                            dark:text-gray-300">Date de naissance</label>
+							<input type="date" id="updateAgentDateOfBirth" name="date_of_birth" class="w-full h-9 px-3 text-xs rounded-md border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white outline-none focus:ring-2 focus:ring-blue-500">
+							@inputError('date_of_birth')
+								@each(message in $messages)
+									<p class="mt-1 text-[10px] text-red-500">{{ message }}</p>
+								@end
+							@end
+						</div>
+						<div>
+							<label for="updateAgentGender" class="block mb-1 text-[11px] font-medium text-gray-700 
+                            dark:text-gray-300">Sexe</label>
+							<select id="updateAgentGender" name="gender" class="w-full h-9 px-3 text-xs rounded-md border 
+                            border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white 
+                            outline-none focus:ring-2 focus:ring-blue-500">
+								<option value="">-- Choisir le sexe --</option>
+								<option value="Masculin">Masculin</option>
+								<option value="Féminin">Féminin</option>
+							</select>
+							@inputError('gender')
+								@each(message in $messages)
+									<p class="mt-1 text-[10px] text-red-500">{{ message }}</p>
+								@end
+							@end
+						</div>
+						<div>
+							<label for="updateAgentMaritalStatus" class="block mb-1 text-[11px] font-medium text-gray-700 
+                            dark:text-gray-300">Etat civil</label>
+							<select id="updateAgentMaritalStatus" name="marital_status" class="w-full h-9 px-3 text-xs rounded-md border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white outline-none focus:ring-2 focus:ring-blue-500">
+								<option value="">-- Choisir l'état civil --</option>
+								<option value="Célibataire">Célibataire</option>
+								<option value="Marié(e)">Marié(e)</option>
+								<option value="Divorcé(e)">Divorcé(e)</option>
+								<option value="Veuf(ve)">Veuf(ve)</option>
+							</select>
+							@inputError('marital_status')
+								@each(message in $messages)
+									<p class="mt-1 text-[10px] text-red-500">{{ message }}</p>
+								@end
+							@end
+						</div>
+					</div>
+				</section>
+
+				<!-- COORDONNEES -->
+				<section>
+					<h3 class="text-xs font-semibold text-gray-900 dark:text-white mb-2">Coordonnées</h3>
+					<div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+						<div>
+							<label for="updateAgentPhoneNumber" class="block mb-1 text-[11px] font-medium text-gray-700 
+                            dark:text-gray-300">Numéro de téléphone</label>
+							<input type="tel" id="updateAgentPhoneNumber" name="phone_number" autocomplete="off" class="w-full h-9 px-3 text-xs rounded-md border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white outline-none focus:ring-2 focus:ring-blue-500">
+							@inputError('phone_number')
+								@each(message in $messages)
+									<p class="mt-1 text-[10px] text-red-500">{{ message }}</p>
+								@end
+							@end
+						</div>
+						<div>
+							<label for="updateAgentEmail" class="block mb-1 text-[11px] font-medium text-gray-700 
+                            dark:text-gray-300">Adresse e-mail</label>
+							<input type="email" id="updateAgentEmail" name="email" autocomplete="off" class="w-full h-9 px-3 text-xs rounded-md border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white outline-none focus:ring-2 focus:ring-blue-500">
+							@inputError('email')
+								@each(message in $messages)
+									<p class="mt-1 text-[10px] text-red-500">{{ message }}</p>
+								@end
+							@end
+						</div>
+						<div class="sm:col-span-2">
+							<label for="updateAgentAddress" class="block mb-1 text-[11px] font-medium text-gray-700 
+                            dark:text-gray-300">Adresse complète</label>
+							<input type="text" id="updateAgentAddress" name="address" autocomplete="off" class="w-full h-9 px-3 text-xs rounded-md border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white outline-none focus:ring-2 focus:ring-blue-500">
+							@inputError('address')
+								@each(message in $messages)
+									<p class="mt-1 text-[10px] text-red-500">{{ message }}</p>
+								@end
+							@end
+						</div>
+					</div>
+				</section>
+
+				<!-- AFFECTATION PROFESSIONNELLE -->
+				<section>
+					<h3 class="text-xs font-semibold text-gray-900 dark:text-white mb-2">Affectation professionnelle</h3>
+					<div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+						<div>
+							<label for="updateAgentSupervisorId" class="block mb-1 text-[11px] font-medium text-gray-700 
+                            dark:text-gray-300">Superviseur hiérarchique</label>
+							<select id="updateAgentSupervisorId" name="supervisor_id" class="w-full h-9 px-3 text-xs rounded-md border 
+                            border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white 
+                            outline-none focus:ring-2 focus:ring-blue-500">
+								<option value="" disabled selected>-- Aucun superviseur --</option>
+								@each(supervisor in supervisors)
+									<option value="{{ supervisor.id }}">{{ supervisor.fullName }}</option>
+								@end
+							</select>
+							@inputError('supervisor_id')
+								@each(message in $messages)
+									<p class="mt-1 text-[10px] text-red-500">{{ message }}</p>
+								@end
+							@end
+						</div>
+						<div>
+							<label for="updateAgentSectorId" class="block mb-1 text-[11px] font-medium text-gray-700 
+                            dark:text-gray-300">Secteur</label>
+							<select id="updateAgentSectorId" name="sector_id" class="w-full h-9 px-3 text-xs rounded-md border 
+                            border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white 
+                            outline-none focus:ring-2 focus:ring-blue-500">
+								<option value="" disabled selected>-- Sélectionnez un secteur --</option>
+								@each(sector in sectors)
+									<option value="{{ sector.id }}">{{ sector.nameSector }}</option>
+								@end
+							</select>
+							@inputError('sector_id')
+								@each(message in $messages)
+									<p class="mt-1 text-[10px] text-red-500">{{ message }}</p>
+								@end
+							@end
+						</div>
+						<div>
+							<label for="updateAgentNationalityId" class="block mb-1 text-[11px] font-medium text-gray-700 
+                            dark:text-gray-300">Nationalité</label>
+							<select id="updateAgentNationalityId" name="nationality_id" class="w-full h-9 px-3 text-xs rounded-md border 
+                            border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white 
+                            outline-none focus:ring-2 focus:ring-blue-500">
+								<option value="" disabled selected>-- Sélectionnez une nationalité --</option>
+								@each(nationality in nationalities)
+									<option value="{{ nationality.id }}">{{ nationality.nameNationality }}</option>
+								@end
+							</select>
+							@inputError('nationality_id')
+								@each(message in $messages)
+									<p class="mt-1 text-[10px] text-red-500">{{ message }}</p>
+								@end
+							@end
+						</div>
+					</div>
+				</section>
+			</form>
+		</div>
+
+		<!-- PIED DE MODAL -->
+		<div class="flex items-center justify-end gap-2 px-4 py-3 border-t border-gray-200 dark:border-gray-700">
+			<button type="button" id="cancelUpdateAgentModal" class="flex-1 sm:flex-none px-4 py-2 text-xs rounded-md border 
+            border-gray-300
+			dark:border-gray-600 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 transition">
+				Annuler
+			</button>
+			<button type="submit" form="updateAgentForm" class="flex-1 sm:flex-none px-4 py-2 text-xs rounded-md bg-blue-600 
+            hover:bg-blue-700
+			text-white flex items-center justify-center gap-1.5 transition">
+				<img src="/images/pencil-1.png" alt="Modifier" class="w-4 h-4">
+				Modifier
+			</button>
+		</div>
+	</div>
+</div>
+
+<script>
+	// Attend que le DOM complet soit disponible avant d'accéder aux éléments du modal.
+	document.addEventListener('DOMContentLoaded', () => {
+		// Récupère le conteneur principal du modal.
+		const modal = document.getElementById('updateAgentModal')
+		// Récupère le formulaire de modification de l'agent.
+		const form = document.getElementById('updateAgentForm')
+		// Récupère le bouton de fermeture situé dans l'en-tête.
+		const closeBtn = document.getElementById('closeUpdateAgentModal')
+		// Récupère le bouton d'annulation situé dans le pied du modal.
+		const cancelBtn = document.getElementById('cancelUpdateAgentModal')
+		// Récupère le champ fichier utilisé pour remplacer la photo.
+		const photoInput = document.getElementById('updateAgentPhoto')
+		// Récupère la zone d'affichage de la photo ou des initiales.
+		const photoPreview = document.getElementById('agentPhotoPreview')
+		// Récupère la zone affichant le nom complet de l'agent.
+		const displayName = document.getElementById('updateAgentDisplayName')
+		// Récupère le texte indiquant la photo actuellement enregistrée.
+		const currentPhoto = document.getElementById('updateAgentCurrentPhoto')
+
+		// Regroupe tous les champs afin de pouvoir les remplir depuis une seule fonction.
+		const fields = {
+			// Référence le champ caché contenant l'identifiant de l'agent.
+			id: document.getElementById('updateAgentId'),
+			// Référence le champ du nom de famille.
+			lastName: document.getElementById('updateAgentLastName'),
+			// Référence le champ du post-nom.
+			middleName: document.getElementById('updateAgentMiddleName'),
+			// Référence le champ du prénom.
+			firstName: document.getElementById('updateAgentFirstName'),
+			// Référence le champ du lieu de naissance.
+			placeOfBirth: document.getElementById('updateAgentPlaceOfBirth'),
+			// Référence le champ de la date de naissance.
+			dateOfBirth: document.getElementById('updateAgentDateOfBirth'),
+			// Référence la liste déroulante du sexe.
+			gender: document.getElementById('updateAgentGender'),
+			// Référence la liste déroulante de l'état civil.
+			maritalStatus: document.getElementById('updateAgentMaritalStatus'),
+			// Référence le champ du numéro de téléphone.
+			phoneNumber: document.getElementById('updateAgentPhoneNumber'),
+			// Référence le champ de l'adresse e-mail.
+			email: document.getElementById('updateAgentEmail'),
+			// Référence le champ de l'adresse physique.
+			address: document.getElementById('updateAgentAddress'),
+			// Référence la liste du superviseur hiérarchique.
+			supervisorId: document.getElementById('updateAgentSupervisorId'),
+			// Référence la liste du secteur.
+			sectorId: document.getElementById('updateAgentSectorId'),
+			// Référence la liste de la nationalité.
+			nationalityId: document.getElementById('updateAgentNationalityId'),
+		}
+
+		// Affiche la photo actuelle ou les initiales de l'agent dans le modal.
+		function setPhotoPreview(photo, firstName, lastName) {
+			// Construit les initiales à utiliser lorsqu'aucune photo n'existe.
+			const initials = `${lastName?.charAt(0) || ''}${firstName?.charAt(0) || ''}`.toUpperCase() || 'AG'
+			// Affiche l'image enregistrée si un nom de fichier est fourni.
+			photoPreview.innerHTML = photo
+				// Définit le rendu HTML de la photo existante.
+				? `<img src="/uploads/agents/${photo}" alt="Photo de l'agent" class="w-full h-full object-cover">`
+				// Sinon, affiche un avatar contenant les initiales de l'agent.
+				: `<div class="w-full h-full flex items-center justify-center bg-blue-600 text-white text-xl font-semibold">${initials}</div>`
+			// Informe l'utilisateur de la photo actuellement utilisée.
+			currentPhoto.textContent = photo ? `Photo actuelle : ${photo}` : 'Aucune photo enregistrée.'
+		}
+
+		// Injecte les valeurs existantes dans le formulaire avant une modification.
+		function setAgentValues(values) {
+			// Remplit l'identifiant caché de l'agent.
+			fields.id.value = values.id || ''
+			// Remplit le nom de famille.
+			fields.lastName.value = values.lastName || ''
+			// Remplit le post-nom.
+			fields.middleName.value = values.middleName || ''
+			// Remplit le prénom.
+			fields.firstName.value = values.firstName || ''
+			// Remplit le lieu de naissance.
+			fields.placeOfBirth.value = values.placeOfBirth || ''
+			// Remplit la date après conversion au format HTML attendu.
+			fields.dateOfBirth.value = normalizeDate(values.dateOfBirth)
+			// Sélectionne le sexe de l'agent.
+			fields.gender.value = values.gender || ''
+			// Sélectionne l'état civil de l'agent.
+			fields.maritalStatus.value = values.maritalStatus || ''
+			// Remplit le numéro de téléphone.
+			fields.phoneNumber.value = values.phoneNumber || ''
+			// Remplit l'adresse e-mail.
+			fields.email.value = values.email || ''
+			// Remplit l'adresse physique.
+			fields.address.value = values.address || ''
+			// Sélectionne le superviseur correspondant.
+			selectValue(fields.supervisorId, values.supervisorId)
+			// Sélectionne le secteur correspondant.
+			selectValue(fields.sectorId, values.sectorId)
+			// Sélectionne la nationalité correspondante.
+			selectValue(fields.nationalityId, values.nationalityId)
+
+			// Assemble les différentes parties du nom pour l'en-tête du modal.
+			const fullName = `${values.lastName || ''} ${values.middleName || ''} ${values.firstName || ''}`.trim()
+			// Affiche le nom complet ou un libellé par défaut.
+			displayName.textContent = fullName || 'Agent'
+			// Actualise l'aperçu photo avec les nouvelles valeurs.
+			setPhotoPreview(values.photo, values.firstName, values.lastName)
+		}
+
+		// Sélectionne une option d'une liste à partir de son identifiant.
+		function selectValue(select, value) {
+			// Convertit l'identifiant en chaîne pour correspondre à la valeur HTML de l'option.
+			const selectedValue = value === null || value === undefined ? '' : String(value)
+			// Tente de sélectionner directement l'option correspondante.
+			select.value = selectedValue
+
+			// Vérifie si le navigateur n'a trouvé aucune option correspondante.
+			if (select.value !== selectedValue) {
+				// Parcourt les options disponibles pour trouver une valeur identique.
+				const option = Array.from(select.options).find((item) => item.value === selectedValue)
+				// Force la sélection de l'option trouvée en solution de secours.
+				if (option) option.selected = true
+			}
+		}
+
+		// Transforme une date éventuelle en valeur acceptée par un champ HTML de type date.
+		function normalizeDate(value) {
+			// Retourne une chaîne vide lorsqu'aucune date n'est disponible.
+			if (!value) return ''
+			// Convertit la valeur reçue en chaîne de caractères.
+			const date = String(value)
+			// Recherche uniquement la partie AAAA-MM-JJ de la date.
+			const isoDate = date.match(/^\d{4}-\d{2}-\d{2}/)
+			// Retourne la date normalisée ou une chaîne vide si le format est invalide.
+			return isoDate ? isoDate[0] : ''
+		}
+
+		// Ouvre le modal depuis le bouton Modifier de la liste des agents.
+		window.openUpdateAgentModal = function (id, lastName, middleName, firstName, gender, maritalStatus,
+			placeOfBirth, dateOfBirth, phoneNumber, email, address, photo, supervisorId, sectorId, nationalityId) {
+			// Transmet toutes les valeurs de la ligne sélectionnée au formulaire.
+			setAgentValues({ id, lastName, middleName, firstName, gender, maritalStatus, placeOfBirth,
+				dateOfBirth, phoneNumber, email, address,
+				photo, supervisorId, sectorId, nationalityId })
+			// Définit la route PATCH correspondant à l'agent sélectionné.
+			form.action = `/update/agent/${id}?_method=PATCH`
+			// Retire la classe qui masque le modal.
+			modal.classList.remove('hidden')
+			// Ajoute la classe qui affiche le modal en flexbox.
+			modal.classList.add('flex')
+			// Bloque le défilement de la page située derrière le modal.
+			document.body.classList.add('overflow-hidden')
+			// Place le curseur dans le champ du nom après l'ouverture.
+			setTimeout(() => fields.lastName.focus(), 100)
+		}
+
+		// Restaure le formulaire après une erreur de validation côté serveur.
+		function openAfterValidationError() {
+			// Vérifie qu'un sac d'erreurs et l'identifiant de l'agent sont disponibles.
+			@if(flashMessages.has('inputErrorsBag') && flashMessages.has('id'))
+				// Remplit le formulaire avec les valeurs envoyées avant l'erreur.
+				setAgentValues({
+					// Restaure l'identifiant de l'agent concerné.
+					id: '{{ flashMessages.get('id') }}',
+					// Restaure le nom de famille saisi.
+					lastName: '{{ flashMessages.get('last_name') || '' }}',
+					// Restaure le post-nom saisi.
+					middleName: '{{ flashMessages.get('middle_name') || '' }}',
+					// Restaure le prénom saisi.
+					firstName: '{{ flashMessages.get('first_name') || '' }}',
+					// Restaure le sexe sélectionné.
+					gender: '{{ flashMessages.get('gender') || '' }}',
+					// Restaure l'état civil sélectionné.
+					maritalStatus: '{{ flashMessages.get('marital_status') || '' }}',
+					// Restaure le lieu de naissance saisi.
+					placeOfBirth: '{{ flashMessages.get('place_of_birth') || '' }}',
+					// Restaure la date de naissance saisie.
+					dateOfBirth: '{{ flashMessages.get('date_of_birth') || '' }}',
+					// Restaure le numéro de téléphone saisi.
+					phoneNumber: '{{ flashMessages.get('phone_number') || '' }}',
+					// Restaure l'adresse e-mail saisie.
+					email: '{{ flashMessages.get('email') || '' }}',
+					// Restaure l'adresse saisie.
+					address: '{{ flashMessages.get('address') || '' }}',
+					// Restaure le superviseur sélectionné.
+					supervisorId: '{{ flashMessages.get('supervisor_id') || '' }}',
+					// Restaure le secteur sélectionné.
+					sectorId: '{{ flashMessages.get('sector_id') || '' }}',
+					// Restaure la nationalité sélectionnée.
+					nationalityId: '{{ flashMessages.get('nationality_id') || '' }}',
+				})
+				// Reconfigure l'action du formulaire pour le même agent.
+				form.action = `/update/agent/{{ flashMessages.get('id') }}?_method=PATCH`
+				// Réaffiche le modal après le retour de validation.
+				modal.classList.remove('hidden')
+				// Restaure l'affichage flex du modal.
+				modal.classList.add('flex')
+				// Empêche le défilement de la page derrière le modal.
+				document.body.classList.add('overflow-hidden')
+			@end
+		}
+
+		// Ferme le modal et réinitialise le formulaire.
+		function closeUpdateAgentModal() {
+			// Masque le modal.
+			modal.classList.add('hidden')
+			// Retire son affichage flex.
+			modal.classList.remove('flex')
+			// Réactive le défilement de la page.
+			document.body.classList.remove('overflow-hidden')
+			// Efface les valeurs du formulaire.
+			form.reset()
+			// Réinitialise l'action du formulaire.
+			form.action = ''
+		}
+
+		// Affiche immédiatement l'aperçu de la nouvelle photo choisie.
+		photoInput?.addEventListener('change', () => {
+			// Récupère le premier fichier sélectionné.
+			const file = photoInput.files?.[0]
+			// Arrête le traitement si aucun fichier n'a été sélectionné.
+			if (!file) return
+
+			// Crée un lecteur pour afficher l'image sans l'envoyer au serveur.
+			const reader = new FileReader()
+			// Met à jour l'aperçu lorsque la lecture du fichier est terminée.
+			reader.onload = (event) => {
+				// Affiche la nouvelle image sélectionnée.
+				photoPreview.innerHTML = `<img src="${event.target.result}" alt="Nouvelle photo" class="w-full h-full object-cover">`
+				// Indique que l'image affichée est une nouvelle sélection.
+				currentPhoto.textContent = 'Nouvelle photo sélectionnée.'
+			}
+			// Lance la lecture du fichier sous forme de Data URL.
+			reader.readAsDataURL(file)
+		})
+
+		// Fermer avec les boutons, un clic sur l'arrière-plan ou la touche Échap.
+		// Ferme le modal lorsque l'utilisateur clique sur le bouton X.
+		closeBtn?.addEventListener('click', closeUpdateAgentModal)
+		// Ferme le modal lorsque l'utilisateur clique sur Annuler.
+		cancelBtn?.addEventListener('click', closeUpdateAgentModal)
+		// Écoute les clics effectués sur l'arrière-plan du modal.
+		modal?.addEventListener('click', (event) => {
+			// Ferme le modal uniquement si le clic concerne l'arrière-plan lui-même.
+			if (event.target === modal) closeUpdateAgentModal()
+		})
+		// Écoute les touches du clavier sur toute la page.
+		document.addEventListener('keydown', (event) => {
+			// Ferme le modal avec Échap lorsqu'il est actuellement visible.
+			if (event.key === 'Escape' && !modal.classList.contains('hidden')) closeUpdateAgentModal()
+		})
+
+		// Réouvre le modal si la dernière soumission contient des erreurs de validation.
+		openAfterValidationError()
+	})
+</script>
