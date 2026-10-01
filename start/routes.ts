@@ -95,6 +95,84 @@ router
     router.patch('update/agent/:id', [controllers.Agents, 'update']).as('update.agent')
     router.delete('delete/agent/:id', [controllers.Agents, 'destroy']).as('delete.agent')
 
+    // Gestion des Parents
+    router.get('parent', [controllers.Parent, 'show']).as('show.parent')
+    router.post('add/parent', [controllers.Parent, 'store']).as('add.parent')
+    router.patch('update/parent/:id', [controllers.Parent, 'update']).as('update.parent')
+    router.delete('delete/parent/:id', [controllers.Parent, 'destroy']).as('delete.parent')
+
+    // Gestion des Enfants
+    router.get('child', [controllers.Child, 'show']).as('show.child')
+    router.post('add/child', [controllers.Child, 'store']).as('add.child')
+    router.patch('update/child/:id', [controllers.Child, 'update']).as('update.child')
+    router.delete('delete/child/:id', [controllers.Child, 'destroy']).as('delete.child')
+
+    // Gestion des Conjoint(e)s
+    router.get('spouse', [controllers.Spouse, 'show']).as('show.spouse')
+    router.post('add/spouse', [controllers.Spouse, 'store']).as('add.spouse')
+    router.patch('update/spouse/:id', [controllers.Spouse, 'update']).as('update.spouse')
+    router.delete('delete/spouse/:id', [controllers.Spouse, 'destroy']).as('delete.spouse')
+
+    // Gestion des Experiences pro
+    router.get('experience', [controllers.Experience, 'show']).as('show.experience')
+    router.post('add/experience', [controllers.Experience, 'store']).as('add.experience')
+    router.patch('update/experience/:id', [controllers.Experience, 'update']).as('update.experience')
+    router.delete('delete/experience/:id', [controllers.Experience, 'destroy']).as('delete.experience')
+
+    // Gestion des Etudes Faites
+    router.get('study', [controllers.Study, 'show']).as('show.study')
+    router.post('add/study', [controllers.Study, 'store']).as('add.study')
+    router.patch('update/study/:id', [controllers.Study, 'update']).as('update.study')
+    router.delete('delete/study/:id', [controllers.Study, 'destroy']).as('delete.study')
+
+    // Gestion des Dossiers Disciplinaire
+    router.get('disciplinary', [controllers.Disciplinary, 'show']).as('show.disciplinary')
+    router.post('add/disciplinary', [controllers.Disciplinary, 'store']).as('add.disciplinary')
+    router.patch('update/disciplinary/:id', [controllers.Disciplinary, 'update']).as('update.disciplinary')
+    router.delete('delete/disciplinary/:id', [controllers.Disciplinary, 'destroy']).as('delete.disciplinary')
+
+    // Gestion des Fonctions
+    router.get('function', [controllers.Function, 'show']).as('show.function')
+    router.post('add/function', [controllers.Function, 'store']).as('add.function')
+    router.patch('update/function/:id', [controllers.Function, 'update']).as('update.function')
+    router.delete('delete/function/:id', [controllers.Function, 'destroy']).as('delete.function')
+
+    // Gestion des Grades
+    router.get('grade', [controllers.Grade, 'show']).as('show.grade')
+    router.post('add/grade', [controllers.Grade, 'store']).as('add.grade')
+    router.patch('update/grade/:id', [controllers.Grade, 'update']).as('update.grade')
+    router.delete('delete/grade/:id', [controllers.Grade, 'destroy']).as('delete.grade')
+
+    // Gestion des Structures
+    router.get('structure', [controllers.Structure, 'show']).as('show.structure')
+    router.post('add/structure', [controllers.Structure, 'store']).as('add.structure')
+    router.patch('update/structure/:id', [controllers.Structure, 'update']).as('update.structure')
+    router.delete('delete/structure/:id', [controllers.Structure, 'destroy']).as('delete.structure')
+
+    // Gestion des Situations Administratives
+    router.get('situation', [controllers.Situation, 'show']).as('show.situation')
+    router.post('add/situation', [controllers.Situation, 'store']).as('add.situation')
+    router.patch('update/situation/:id', [controllers.Situation, 'update']).as('update.situation')
+    router.delete('delete/situation/:id', [controllers.Situation, 'destroy']).as('delete.situation')
+
+    // Gestion des Formations continues
+    router.get('training', [controllers.Training, 'show']).as('show.training')
+    router.post('add/training', [controllers.Training, 'store']).as('add.training')
+    router.patch('update/training/:id', [controllers.Training, 'update']).as('update.training')
+    router.delete('delete/training/:id', [controllers.Training, 'destroy']).as('delete.training')
+
+    // Gestion des Agents Formations
+    router.get('agent_training', [controllers.AgentTraining, 'show']).as('show.agent.training')
+    router.post('add/agent_training', [controllers.AgentTraining, 'store']).as('add.agent.training')
+    router.patch('update/agent_training/:id', [controllers.AgentTraining, 'update']).as('update.agent.training')
+    router.delete('delete/agent_training/:id', [controllers.AgentTraining, 'destroy']).as('delete.agent.training')
+
+    // Gestion des Langues
+    router.get('language', [controllers.Language, 'show']).as('show.language')
+    router.post('add/language', [controllers.Language, 'store']).as('add.language')
+    router.patch('update/language/:id', [controllers.Language, 'update']).as('update.language')
+    router.delete('delete/language/:id', [controllers.Language, 'destroy']).as('delete.language')
+   
   })
   .use(middleware.auth())
 

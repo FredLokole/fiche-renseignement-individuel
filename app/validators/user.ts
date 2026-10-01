@@ -32,13 +32,12 @@ const emailOrPhoneRule = vine.createRule
 */
 const signupSchema = vine.object({
   // Nom et prénom
-  username: vine.string().trim().minLength(3).maxLength(50).regex(/^[A-Za-zÀ-ÿ]+(?:\s[A-Za-zÀ-ÿ]+)*$/).transform((value) => {
+  username: vine.string().trim().minLength(3).maxLength(50).regex(/^[A-Za-zÀ-ÿ]+(?:\s[A-Za-zÀ-ÿ]+)*$/)
+  .transform((value) => {
     return value
       .toLowerCase()
       .split(' ')
-      .map(
-        (mot) => mot.charAt(0).toUpperCase() + mot.slice(1)
-      )
+      .map((mot) => mot.charAt(0).toUpperCase() + mot.slice(1))
       .join(' ')
   }),
 

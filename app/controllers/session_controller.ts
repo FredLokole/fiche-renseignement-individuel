@@ -85,7 +85,7 @@ export default class SessionController
     // Supprime la session de l'utilisateur connecté.
     await auth.use('web').logout()
     // Message de confirmation.
-    session.flash("success", "Déonnexion OK !!")
+    session.flash("success", "Vous êtes déconnecté !!")
     // Redirige vers la page de connexion.
     return response.redirect().toRoute('auth.login')
   }

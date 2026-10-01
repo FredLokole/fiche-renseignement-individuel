@@ -31,12 +31,10 @@ export default class extends BaseSchema {
       .onUpdate('CASCADE')
       
       // SECTEUR D'ORIGINE
-      table.integer('sector_id').unsigned().notNullable().references('id').inTable('sectors').onDelete('RESTRICT')
-      .onUpdate('CASCADE')
+      table.integer('sector_id').unsigned().notNullable().references('id').inTable('sectors').onDelete('RESTRICT').onUpdate('CASCADE')
 
       // NATIONALITÉ
-      table.integer('nationality_id').unsigned().notNullable().references('nationalities.id').onDelete('RESTRICT')
-      .onUpdate('CASCADE')
+      table.integer('nationality_id').unsigned().notNullable().references('nationalities.id').onDelete('RESTRICT').onUpdate('CASCADE')
 
       // Traçabilité (Créé par / Modifié par)
       table.integer('created_by').unsigned().nullable().references('id').inTable('users').onDelete('SET NULL').onUpdate('CASCADE')

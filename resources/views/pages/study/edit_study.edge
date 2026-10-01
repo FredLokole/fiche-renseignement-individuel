@@ -1,0 +1,283 @@
+<!-- =====================================================
+	MODAL MODIFIER ÉTUDE FAITE
+====================================================== -->
+
+<div id="updateStudyModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-sm p-4"
+	role="dialog" aria-modal="true" aria-labelledby="updateStudyTitle">
+
+	<div id="updateStudyContent" class="relative w-full max-w-lg bg-white dark:bg-gray-800 rounded-2xl shadow-2xl border
+		border-gray-200 dark:border-gray-700 overflow-hidden max-h-[90vh] flex flex-col">
+
+		<!-- En-tête -->
+		<div class="flex items-center justify-between px-5 sm:px-6 py-4 border-b border-gray-200 dark:border-gray-700 shrink-0">
+			<div>
+				<h2 id="updateStudyTitle" class="text-base sm:text-lg font-semibold text-gray-900 dark:text-white">
+					Modifier l'étude
+				</h2>
+				<p class="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mt-0.5">
+					Modifiez les détails de l'étude ou formation.
+				</p>
+			</div>
+
+			<button type="button" id="closeUpdateStudyModal" aria-label="Fermer" class="flex items-center justify-center w-9 h-9 rounded-lg
+				text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 hover:text-gray-700 dark:hover:text-white transition">
+				<img src="/images/close-window.png" alt="Fermer" class="w-5 h-5 menu-icon">
+			</button>
+		</div>
+
+		<!-- Formulaire -->
+		<form id="updateStudyForm" action="" method="POST" class="p-5 sm:p-6 overflow-y-auto space-y-4">
+			{{ csrfField() }}
+			<input type="hidden" id="updateStudyId" name="id">
+			<input type="hidden" name="_method" value="PATCH">
+
+			<!-- Domaine d'études & Niveau (2 colonnes) -->
+			<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+				<div>
+					<label for="updateStudyField" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1.5">
+						Domaine d'études
+					</label>
+					<input type="text" id="updateStudyField" name="field_of_study" autocomplete="off"
+						class="w-full h-10 px-3 bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg
+						text-sm text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500
+						focus:border-blue-500 transition">
+
+					@inputError('field_of_study')
+						@each(message in $messages)
+							<p class="text-[11px] text-red-500 mt-1">{{ message }}</p>
+						@end
+					@end
+				</div>
+
+				<div>
+					<label for="updateStudyLevel" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1.5">
+						Niveau d'études
+					</label>
+					<select id="updateStudyLevel" name="level" class="w-full h-10 px-3 bg-gray-50 dark:bg-gray-700 border 
+					border-gray-300 dark:border-gray-600 rounded-lg text-sm text-gray-900 dark:text-white placeholder-gray-400 
+					focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition">
+						<option value="">Sélectionner un niveau</option>
+                    	<option value="Primaire"> Primaire</option>
+                    	<option value="Secondaire">Secondaire</option>
+                    	<option value="Graduat">Graduat</option>
+                    	<option value="Licence">Licence</option>
+                    	<option value="Master">Master</option>
+                    	<option value="Doctorat">Doctorat</option>
+					</select>
+
+					@inputError('level')
+						@each(message in $messages)
+							<p class="text-[11px] text-red-500 mt-1">{{ message }}</p>
+						@end
+					@end
+				</div>
+			</div>
+
+			<!-- Établissement -->
+			<div>
+				<label for="updateStudyInstitution" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1.5">
+					Établissement / Université / Institut
+				</label>
+				<input type="text" id="updateStudyInstitution" name="institution_name" autocomplete="off"
+					class="w-full h-10 px-3 bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg
+					text-sm text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500
+					focus:border-blue-500 transition">
+
+				@inputError('institution_name')
+					@each(message in $messages)
+						<p class="text-[11px] text-red-500 mt-1">{{ message }}</p>
+					@end
+				@end
+			</div>
+
+			<!-- Localisation & Année (2 colonnes) -->
+			<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+				<div>
+					<label for="updateStudyLocation" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1.5">
+						Localisation / Ville
+					</label>
+					<input type="text" id="updateStudyLocation" name="location_study" autocomplete="off"
+						class="w-full h-10 px-3 bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg
+						text-sm text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500
+						focus:border-blue-500 transition">
+
+					@inputError('location_study')
+						@each(message in $messages)
+							<p class="text-[11px] text-red-500 mt-1">{{ message }}</p>
+						@end
+					@end
+				</div>
+
+				<div>
+					<label for="updateStudyYear" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1.5">
+						Année d'obtention
+					</label>
+					<select id="updateStudyYear" name="year_study" class="w-full h-10 px-3 bg-gray-50 dark:bg-gray-700 border 
+					border-gray-300 dark:border-gray-600 rounded-lg text-sm text-gray-900 dark:text-white focus:outline-none 
+					focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition">
+						<option value="">Sélectionner une année</option>
+                        @each(year in years)
+                            <option value="{{ year }}">{{ year }}</option>
+                        @end
+					</select>
+
+					@inputError('year_study')
+						@each(message in $messages)
+							<p class="text-[11px] text-red-500 mt-1">{{ message }}</p>
+						@end
+					@end
+				</div>
+			</div>
+
+			<!-- Titre ou diplôme obtenu -->
+			<div>
+				<label for="updateStudyTitleObtained" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1.5">
+					Titre ou diplôme obtenu
+				</label>
+				<input type="text" id="updateStudyTitleObtained" name="title_obtained" autocomplete="off"
+					class="w-full h-10 px-3 bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg
+					text-sm text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500
+					focus:border-blue-500 transition">
+
+				@inputError('title_obtained')
+					@each(message in $messages)
+						<p class="text-[11px] text-red-500 mt-1">{{ message }}</p>
+					@end
+				@end
+			</div>
+
+			<!-- Agent associé -->
+			<div>
+				<label for="updateStudyAgent" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1.5">
+					Agent associé
+				</label>
+				<select id="updateStudyAgent" name="agent_id" class="w-full h-10 px-3 bg-gray-50 dark:bg-gray-700 border border-gray-300
+					dark:border-gray-600 rounded-lg text-sm text-gray-900 dark:text-white focus:outline-none focus:ring-2
+					focus:ring-blue-500 focus:border-blue-500 transition">
+					<option value="">-- Sélectionnez un agent --</option>
+					@each(agent in agents)
+						<option value="{{ agent.id }}">{{ agent.lastName }} {{ agent.middleName }} {{ agent.firstName }}</option>
+					@end
+				</select>
+
+				@inputError('agent_id')
+					@each(message in $messages)
+						<p class="text-[11px] text-red-500 mt-1">{{ message }}</p>
+					@end
+				@end
+			</div>
+
+			<!-- Boutons -->
+			<div class="flex flex-row items-center justify-end gap-2 pt-3 border-t border-gray-100 dark:border-gray-700">
+				<button type="button" id="cancelUpdateStudyModal" class="flex-1 sm:flex-none inline-flex items-center justify-center h-10 px-4
+					rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-sm font-medium
+					text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 transition">
+					Annuler
+				</button>
+				<button type="submit" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 h-10 px-5 rounded-lg
+					bg-[#007FFF] hover:bg-blue-700 text-white text-sm font-medium shadow-sm transition">
+					<img src="/images/pencil-1.png" alt="Modifier" class="w-4 h-4">
+					<span>Modifier</span>
+				</button>
+			</div>
+		</form>
+	</div>
+</div>
+
+<script>
+	document.addEventListener('DOMContentLoaded', () => {
+		const modal = document.getElementById('updateStudyModal')
+		const closeBtn = document.getElementById('closeUpdateStudyModal')
+		const cancelBtn = document.getElementById('cancelUpdateStudyModal')
+		const form = document.getElementById('updateStudyForm')
+		const inputId = document.getElementById('updateStudyId')
+		const inputField = document.getElementById('updateStudyField')
+		const inputLevel = document.getElementById('updateStudyLevel')
+		const inputInstitution = document.getElementById('updateStudyInstitution')
+		const inputLocation = document.getElementById('updateStudyLocation')
+		const inputTitle = document.getElementById('updateStudyTitleObtained')
+		const inputYear = document.getElementById('updateStudyYear')
+		const inputAgent = document.getElementById('updateStudyAgent')
+
+		// Ouvre le modal et présélectionne les valeurs de l'étude choisie
+		window.openUpdateStudyModal = function (id, field, level, institution, location, title, year, agentId) {
+			if (!modal || !form) return
+
+			inputId.value = id || ''
+			inputField.value = field || ''
+			inputLevel.value = level || ''
+			inputInstitution.value = institution || ''
+			inputLocation.value = location || ''
+			inputTitle.value = title || ''
+			inputYear.value = year || ''
+			inputAgent.value = agentId || ''
+			form.action = `/update/study/${id}?_method=PATCH`
+
+			modal.classList.remove('hidden')
+			modal.classList.add('flex')
+			document.body.classList.add('overflow-hidden')
+			setTimeout(() => inputField.focus(), 100)
+		}
+
+		// Réouvre le modal avec les données saisies après une erreur Vine
+		@if(flashMessages.has('inputErrorsBag') && flashMessages.has('id'))
+			const hasValidationErrors = true
+			const errorStudyId = '{{ flashMessages.get('id') }}'
+			const errorStudyField = '{{ flashMessages.get('field_of_study') || '' }}'
+			const errorStudyLevel = '{{ flashMessages.get('level') || '' }}'
+			const errorStudyInstitution = '{{ flashMessages.get('institution_name') || '' }}'
+			const errorStudyLocation = '{{ flashMessages.get('location_study') || '' }}'
+			const errorStudyTitle = '{{ flashMessages.get('title_obtained') || '' }}'
+			const errorStudyYear = '{{ flashMessages.get('year_study') || '' }}'
+			const errorStudyAgentId = '{{ flashMessages.get('agent_id') || '' }}'
+		@else
+			const hasValidationErrors = false
+			const errorStudyId = null
+			const errorStudyField = null
+			const errorStudyLevel = null
+			const errorStudyInstitution = null
+			const errorStudyLocation = null
+			const errorStudyTitle = null
+			const errorStudyYear = null
+			const errorStudyAgentId = null
+		@end
+
+		if (hasValidationErrors && errorStudyId) {
+			inputId.value = errorStudyId
+			inputField.value = errorStudyField
+			inputLevel.value = errorStudyLevel
+			inputInstitution.value = errorStudyInstitution
+			inputLocation.value = errorStudyLocation
+			inputTitle.value = errorStudyTitle
+			inputYear.value = errorStudyYear
+			inputAgent.value = errorStudyAgentId
+			form.action = `/update/study/${errorStudyId}?_method=PATCH`
+			modal.classList.remove('hidden')
+			modal.classList.add('flex')
+			document.body.classList.add('overflow-hidden')
+		}
+
+		// Ferme le modal et réinitialise ses champs
+		function closeUpdateStudyModal() {
+			modal?.classList.add('hidden')
+			modal?.classList.remove('flex')
+			document.body.classList.remove('overflow-hidden')
+			form?.reset()
+			if (form) form.action = ''
+		}
+
+		// Événements de fermeture
+		closeBtn?.addEventListener('click', closeUpdateStudyModal)
+		cancelBtn?.addEventListener('click', closeUpdateStudyModal)
+
+		modal?.addEventListener('click', (event) => {
+			if (event.target === modal) closeUpdateStudyModal()
+		})
+
+		document.addEventListener('keydown', (event) => {
+			if (event.key === 'Escape' && !modal?.classList.contains('hidden')) {
+				closeUpdateStudyModal()
+			}
+		})
+	})
+</script>

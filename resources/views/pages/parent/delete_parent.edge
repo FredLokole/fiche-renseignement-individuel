@@ -1,0 +1,120 @@
+<!-- =====================================================
+    MODAL SUPPRESSION D'UN PARENT
+====================================================== -->
+
+<div id="deleteParentModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-sm p-4"
+    role="dialog" aria-modal="true" aria-labelledby="deleteParentTitle">
+
+    <!-- Contenu du modal -->
+    <div id="deleteParentModalContent" class="w-full max-w-md bg-white dark:bg-gray-800 rounded-2xl shadow-2xl overflow-hidden
+        transform transition-all duration-300 scale-95 opacity-0">
+
+        <!-- En-tête -->
+        <div class="flex items-center justify-between px-5 sm:px-6 py-4 border-b border-gray-100 dark:border-gray-700">
+            <h2 id="deleteParentTitle" class="text-base sm:text-lg font-semibold text-gray-900 dark:text-white">
+                Supprimer un parent
+            </h2>
+
+            <button type="button" id="closeDeleteParentModal" aria-label="Fermer" class="flex items-center justify-center w-9 h-9 rounded-lg
+                text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 hover:text-gray-700 dark:hover:text-white transition">
+                <img src="/images/close-window.png" alt="Fermer" class="w-5 h-5 menu-icon">
+            </button>
+        </div>
+
+        <!-- Contenu -->
+        <div class="px-5 sm:px-6 py-6">
+            <h3 class="text-base sm:text-lg font-semibold text-gray-900 dark:text-white">
+                Voulez-vous supprimer ce parent ?
+            </h3>
+
+            <p class="mt-2 text-sm text-gray-500 dark:text-gray-400 leading-relaxed">
+                Cette action est définitive. Le parent sélectionné sera supprimé de la base de données.
+            </p>
+
+            <!-- Parent sélectionné -->
+            <div class="mt-4 px-4 py-3 bg-gray-50 dark:bg-gray-700/50 rounded-lg">
+                <p class="text-xs text-gray-500 dark:text-gray-400 mb-1">Parent sélectionné</p>
+                <p id="deleteParentName" class="font-semibold text-gray-800 dark:text-gray-200 truncate"></p>
+            </div>
+        </div>
+
+        <!-- Boutons -->
+        <div class="flex items-center justify-end gap-3 px-5 sm:px-6 py-4 bg-gray-50 dark:bg-gray-900/30
+            border-t border-gray-100 dark:border-gray-700">
+            <button type="button" id="cancelDeleteParentModal" class="h-10 px-4 rounded-lg text-sm font-medium text-gray-700
+                dark:text-gray-200 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 hover:bg-gray-100
+                dark:hover:bg-gray-600 transition">
+                Annuler
+            </button>
+
+            <form id="deleteParentForm" action="" method="POST">
+                {{ csrfField() }}
+                <input type="hidden" name="_method" value="DELETE">
+                <button type="submit" class="h-10 px-4 rounded-lg text-sm font-medium text-white bg-red-600 hover:bg-red-700
+                    focus:ring-4 focus:ring-red-200 dark:focus:ring-red-900/40 transition">
+                    Oui, supprimer
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        // Récupère les éléments nécessaires au fonctionnement du modal.
+        const modal = document.getElementById('deleteParentModal')
+        const modalContent = document.getElementById('deleteParentModalContent')
+        const closeBtn = document.getElementById('closeDeleteParentModal')
+        const cancelBtn = document.getElementById('cancelDeleteParentModal')
+        const parentName = document.getElementById('deleteParentName')
+        const deleteForm = document.getElementById('deleteParentForm')
+
+        // Ouvre le modal et prépare l'action de suppression du parent sélectionné.
+        window.openDeleteParentModal = (id, name) => {
+            // Affiche le nom du parent dans la confirmation.
+            parentName.textContent = name || ''
+
+            // Définit l'URL de suppression avec la méthode DELETE.
+            deleteForm.action = `/delete/parent/${id}?_method=DELETE`
+
+            // Affiche le modal et bloque le défilement de la page.
+            modal.classList.remove('hidden')
+            modal.classList.add('flex')
+            document.body.classList.add('overflow-hidden')
+
+            // Lance l'animation d'ouverture après l'affichage du modal.
+            setTimeout(() => {
+                modalContent.classList.remove('scale-95', 'opacity-0')
+                modalContent.classList.add('scale-100', 'opacity-100')
+            }, 10)
+        }
+
+        // Ferme le modal avec une animation et nettoie ses valeurs.
+        const closeModal = () => {
+            modalContent.classList.remove('scale-100', 'opacity-100')
+            modalContent.classList.add('scale-95', 'opacity-0')
+
+            setTimeout(() => {
+                modal.classList.add('hidden')
+                modal.classList.remove('flex')
+                document.body.classList.remove('overflow-hidden')
+                parentName.textContent = ''
+                deleteForm.action = ''
+            }, 200)
+        }
+
+        // Ferme le modal avec le bouton X ou le bouton Annuler.
+        closeBtn.addEventListener('click', closeModal)
+        cancelBtn.addEventListener('click', closeModal)
+
+        // Ferme le modal lorsque l'utilisateur clique sur l'arrière-plan.
+        modal.addEventListener('click', (event) => {
+            if (event.target === modal) closeModal()
+        })
+
+        // Ferme le modal lorsque l'utilisateur appuie sur Échap.
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && !modal.classList.contains('hidden')) closeModal()
+        })
+    })
+</script>

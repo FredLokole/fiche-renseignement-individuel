@@ -10,6 +10,15 @@ import { hasMany, hasOne } from '@adonisjs/lucid/orm'
 import Agent from '#models/agent'
 import Profil from '#models/profil'
 import type { HasMany, HasOne } from '@adonisjs/lucid/types/relations'
+import Parent from '#models/parent'
+import Child from '#models/child'
+import Spouse from '#models/spouse'
+import ProfessionalExperience from '#models/professional_experience'
+import Study from '#models/study'
+import DisciplinaryFile from '#models/disciplinary_file'
+import Structure from '#models/structure'
+import SituationAdministrative from '#models/situation_administrative'
+import TrainingContinuou from '#models/training_continuou'
 
 /**
 * Classe représentant un utilisateur.
@@ -164,4 +173,113 @@ export default class User extends compose(UserSchema, withAuthFinder(hash)) {
     foreignKey: 'updatedBy',
   })
   declare updatedAgents: HasMany<typeof Agent>
+
+  // Parents créés par cet utilisateur
+  @hasMany(() => Parent, {
+    foreignKey: 'createdBy',
+  })
+  declare createdParents: HasMany<typeof Parent>
+
+  // Parents modifiés par cet utilisateur
+  @hasMany(() => Parent, {
+    foreignKey: 'updatedBy',
+  })
+  declare updatedParents: HasMany<typeof Parent>
+
+  // Enfants créés par cet utilisateur
+  @hasMany(() => Child, {
+    foreignKey: 'createdBy',
+  })
+  declare createdChildren: HasMany<typeof Child>
+
+  // Enfants modifiés par cet utilisateur
+  @hasMany(() => Child, {
+    foreignKey: 'updatedBy',
+  })
+  declare updatedChildren: HasMany<typeof Child>
+
+  // Conjoints créés par cet utilisateur
+  @hasMany(() => Spouse, {
+    foreignKey: 'createdBy',
+  })
+  declare createdSpouses: HasMany<typeof Spouse>
+
+  // Conjoints modifiés par cet utilisateur
+  @hasMany(() => Spouse, {
+    foreignKey: 'updatedBy',
+  })
+  declare updatedSpouses: HasMany<typeof Spouse>
+
+  // Experience pro créés par cet utilisateur
+  @hasMany(() => ProfessionalExperience, {
+    foreignKey: 'createdBy',
+  })
+  declare createdExperiences: HasMany<typeof ProfessionalExperience>
+
+  // Experience pro modifiés par cet utilisateur
+  @hasMany(() => ProfessionalExperience, {
+    foreignKey: 'updatedBy',
+  })
+  declare updatedExperiences: HasMany<typeof ProfessionalExperience>
+
+  // Etudes créés par cet utilisateur
+  @hasMany(() => Study, {
+    foreignKey: 'createdBy',
+  })
+  declare createdStudies: HasMany<typeof Study>
+
+  // Etudes modifiés par cet utilisateur
+  @hasMany(() => Study, {
+    foreignKey: 'updatedBy',
+  })
+  declare updatedStudies: HasMany<typeof Study>
+
+  // Dossiers créés par cet utilisateur
+  @hasMany(() => DisciplinaryFile, {
+    foreignKey: 'createdBy',
+  })
+  declare createdDisciplinary: HasMany<typeof DisciplinaryFile>
+
+  // Dossiers modifiés par cet utilisateur
+  @hasMany(() => DisciplinaryFile, {
+    foreignKey: 'updatedBy',
+  })
+  declare updatedDisciplinary: HasMany<typeof DisciplinaryFile>
+
+  // Structure créés par cet utilisateur
+  @hasMany(() => Structure, {
+    foreignKey: 'createdBy',
+  })
+  declare createdStructures: HasMany<typeof Structure>
+
+  // Structure modifiés par cet utilisateur
+  @hasMany(() => Structure, {
+    foreignKey: 'updatedBy',
+  })
+  declare updatedStructures: HasMany<typeof Structure>
+
+  // Situations administratives créées par cet utilisateur
+  @hasMany(() => SituationAdministrative, {
+    foreignKey: 'createdBy',
+  })
+  declare createdSituationsAdministratives: HasMany<typeof SituationAdministrative>
+
+  // Situations administratives modifiées par cet utilisateur
+  @hasMany(() => SituationAdministrative, {
+    foreignKey: 'updatedBy',
+  })
+  declare updatedSituationsAdministratives: HasMany<typeof SituationAdministrative>
+
+  // Formation continue créées par cet utilisateur
+  @hasMany(() => TrainingContinuou, {
+    foreignKey: 'createdBy',
+  })
+  declare createdTrainingContinuous: HasMany<typeof TrainingContinuou>
+
+  // Formation continue modifiées par cet utilisateur
+  @hasMany(() => TrainingContinuou, {
+    foreignKey: 'updatedBy',
+  })
+  declare updatedTrainingContinuous: HasMany<typeof TrainingContinuou>
+
 }

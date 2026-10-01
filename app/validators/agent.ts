@@ -218,7 +218,14 @@ export const updateAgentValidator = vine
 				},
 		}).optional(),
 
-		address: vine.string().trim().minLength(5).maxLength(150),
+		address: vine.string().trim().minLength(5).maxLength(150).transform((value) => {
+			return value
+				.toLowerCase()
+				.replace(/(^|[\s-])([a-zà-ÿ])/g, (_, separateur, lettre) => {
+					return separateur + lettre.toUpperCase()
+				})
+		}),
+		
 		photo: vine.file({size: '5mb', extnames: ['jpg', 'jpeg', 'png', 'webp'],}).optional(),
 
 		supervisor_id: vine.number().positive().exists({

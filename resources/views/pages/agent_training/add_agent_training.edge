@@ -1,0 +1,192 @@
+<!-- =====================================================
+    MODAL AJOUT FORMATION SUIVIE
+====================================================== -->
+
+<div id="addAgentTrainingModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-sm p-4"
+    role="dialog" aria-modal="true" aria-labelledby="addAgentTrainingTitle">
+
+    <!-- Conteneur du modal -->
+    <div id="addAgentTrainingContent" class="relative w-full max-w-lg bg-white dark:bg-gray-800 rounded-2xl shadow-2xl border
+        border-gray-200 dark:border-gray-700 overflow-hidden max-h-[90vh] flex flex-col">
+
+        <!-- En-tête -->
+        <div class="flex items-center justify-between px-5 sm:px-6 py-4 border-b border-gray-200 dark:border-gray-700 shrink-0">
+            <div>
+                <h2 id="addAgentTrainingTitle" class="text-base sm:text-lg font-semibold text-gray-900 dark:text-white">
+                    Ajouter une formation suivie
+                </h2>
+                <p class="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mt-0.5">
+                    Associez une formation continue suivie à un agent.
+                </p>
+            </div>
+
+            <button type="button" id="closeAgentTrainingModal" aria-label="Fermer" class="flex items-center justify-center w-9 h-9 rounded-lg
+                text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 hover:text-gray-700 dark:hover:text-white transition">
+                <img src="/images/close-window.png" alt="Fermer" class="w-5 h-5 menu-icon">
+            </button>
+        </div>
+
+        <!-- Formulaire -->
+        <form id="addAgentTrainingForm" action="{{ route('add.agent.training') }}" method="POST" class="p-5 sm:p-6 overflow-y-auto space-y-4">
+            {{ csrfField() }}
+
+            <!-- Agent associé -->
+            <div>
+                <label for="agent_id" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1.5">
+                    Agent associé <span class="text-red-500">*</span>
+                </label>
+                <select id="agent_id" name="agent_id" class="w-full h-10 px-3 bg-gray-50 dark:bg-gray-700 border border-gray-300
+                    dark:border-gray-600 rounded-lg text-sm text-gray-900 dark:text-white focus:outline-none focus:ring-2
+                    focus:ring-blue-500 focus:border-blue-500 transition">
+                    <option value="" disabled selected>-- Sélectionnez un agent --</option>
+                    @each(agent in agents)
+                        <option value="{{ agent.id }}" {{ String(flashMessages.get('agent_id')) === String(agent.id) ? 'selected' : '' }}>
+                            {{ agent.lastName }} {{ agent.firstName }}
+                        </option>
+                    @end
+                </select>
+
+                @inputError('agent_id')
+                    @each(message in $messages)
+                        <p class="text-[11px] text-red-500 mt-1">{{ message }}</p>
+                    @end
+                @end
+            </div>
+
+            <!-- Formation continue -->
+            <div>
+                <label for="training_id" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1.5">
+                    Formation continue <span class="text-red-500">*</span>
+                </label>
+                <select id="training_id" name="training_id" class="w-full h-10 px-3 bg-gray-50 dark:bg-gray-700 border border-gray-300
+                    dark:border-gray-600 rounded-lg text-sm text-gray-900 dark:text-white focus:outline-none focus:ring-2
+                    focus:ring-blue-500 focus:border-blue-500 transition">
+                    <option value="" disabled selected>-- Sélectionnez une formation --</option>
+                    @each(tr in trainings)
+                        <option value="{{ tr.id }}" {{ String(flashMessages.get('training_id')) === String(tr.id) ? 'selected' : '' }}>
+                            {{ tr.title }} ({{ tr.typeTraining }} - {{ tr.organization }})
+                        </option>
+                    @end
+                </select>
+
+                @inputError('training_id')
+                    @each(message in $messages)
+                        <p class="text-[11px] text-red-500 mt-1">{{ message }}</p>
+                    @end
+                @end
+            </div>
+
+            <!-- Année & Certificat (2 colonnes) -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                    <label for="year_training" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1.5">
+                        Année de la formation <span class="text-red-500">*</span>
+                    </label>
+                    <input type="number" id="year_training" name="year_training" placeholder="Ex: 2024" min="1950" max="{{ new Date().getFullYear() + 1 }}"
+                        value="{{ flashMessages.get('year_training') || '' }}"
+                        class="w-full h-10 px-3 bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg
+                        text-sm text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500
+                        focus:border-blue-500 transition">
+
+                    @inputError('year_training')
+                        @each(message in $messages)
+                            <p class="text-[11px] text-red-500 mt-1">{{ message }}</p>
+                        @end
+                    @end
+                </div>
+
+                <div>
+                    <label for="certificate_obtained" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1.5">
+                        Certificat / Attestation
+                    </label>
+                    <select id="certificate_obtained" name="certificate_obtained" class="w-full h-10 px-3 bg-gray-50 dark:bg-gray-700 border border-gray-300
+                        dark:border-gray-600 rounded-lg text-sm text-gray-900 dark:text-white focus:outline-none focus:ring-2
+                        focus:ring-blue-500 focus:border-blue-500 transition">
+                        <option value="0" {{ String(flashMessages.get('certificate_obtained')) === '0' ? 'selected' : '' }}>Non obtenu</option>
+                        <option value="1" {{ String(flashMessages.get('certificate_obtained')) === '1' ? 'selected' : '' }}>Oui, obtenu</option>
+                    </select>
+
+                    @inputError('certificate_obtained')
+                        @each(message in $messages)
+                            <p class="text-[11px] text-red-500 mt-1">{{ message }}</p>
+                        @end
+                    @end
+                </div>
+            </div>
+
+            <!-- Boutons -->
+            <div class="flex flex-row items-center justify-end gap-2 pt-3 border-t border-gray-100 dark:border-gray-700">
+                <button type="button" id="cancelAgentTrainingModal" class="flex-1 sm:flex-none inline-flex items-center justify-center h-10 px-4
+                    rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-sm font-medium
+                    text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 transition">
+                    Annuler
+                </button>
+
+                <button type="submit" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 h-10 px-5 rounded-lg
+                    bg-[#007FFF] hover:bg-blue-700 text-white text-sm font-medium shadow-sm transition">
+                    <img src="/images/add.png" alt="Ajouter" class="w-4 h-4">
+                    <span>Enregistrer</span>
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const modal = document.getElementById('addAgentTrainingModal')
+        const closeBtn = document.getElementById('closeAgentTrainingModal')
+        const cancelBtn = document.getElementById('cancelAgentTrainingModal')
+        const form = document.getElementById('addAgentTrainingForm')
+        const agentSelect = document.getElementById('agent_id')
+
+        // Ouvre le modal d'ajout et place le curseur sur le select agent
+        window.openAgentTrainingModal = function () {
+            modal?.classList.remove('hidden')
+            modal?.classList.add('flex')
+            document.body.classList.add('overflow-hidden')
+            setTimeout(() => agentSelect?.focus(), 100)
+        }
+
+        // Réouvre le modal après une erreur de validation Vine
+        @if(flashMessages.has('inputErrorsBag') && !flashMessages.has('id'))
+            const hasValidationErrors = true
+        @else
+            const hasValidationErrors = false
+        @end
+
+        if (hasValidationErrors) {
+            modal?.classList.remove('hidden')
+            modal?.classList.add('flex')
+            document.body.classList.add('overflow-hidden')
+        }
+
+        // Réinitialise les champs avant de fermer le modal
+        function resetForm() {
+            form?.reset()
+            if (agentSelect) agentSelect.value = ''
+        }
+
+        // Ferme le modal et réactive le défilement de la page
+        function closeAgentTrainingModal() {
+            resetForm()
+            modal?.classList.add('hidden')
+            modal?.classList.remove('flex')
+            document.body.classList.remove('overflow-hidden')
+        }
+
+        // Événements de fermeture
+        closeBtn?.addEventListener('click', closeAgentTrainingModal)
+        cancelBtn?.addEventListener('click', closeAgentTrainingModal)
+
+        modal?.addEventListener('click', (event) => {
+            if (event.target === modal) closeAgentTrainingModal()
+        })
+
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && !modal?.classList.contains('hidden')) {
+                closeAgentTrainingModal()
+            }
+        })
+    })
+</script>

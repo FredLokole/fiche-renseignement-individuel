@@ -4,12 +4,20 @@
  */
 
 export const controllers = {
+  AgentTraining: () => import('#controllers/agent_training_controller'),
   Agents: () => import('#controllers/agents_controller'),
+  Child: () => import('#controllers/child_controller'),
   Dashboard: () => import('#controllers/dashboard_controller'),
+  Disciplinary: () => import('#controllers/disciplinary_controller'),
+  Experience: () => import('#controllers/experience_controller'),
   ForgotPassword: () => import('#controllers/forgot_password_controller'),
+  Function: () => import('#controllers/function_controller'),
+  Grade: () => import('#controllers/grade_controller'),
   HierarchicalSupervisor: () => import('#controllers/hierarchical_supervisor_controller'),
+  Language: () => import('#controllers/language_controller'),
   Nationalitie: () => import('#controllers/nationalitie_controller'),
   NewAccount: () => import('#controllers/new_account_controller'),
+  Parent: () => import('#controllers/parent_controller'),
   Profil: () => import('#controllers/profil_controller'),
   Province: () => import('#controllers/province_controller'),
   ResendOtp: () => import('#controllers/resend_otp_controller'),
@@ -17,7 +25,12 @@ export const controllers = {
   ResetPassword: () => import('#controllers/reset_password_controller'),
   Sector: () => import('#controllers/sector_controller'),
   Session: () => import('#controllers/session_controller'),
+  Situation: () => import('#controllers/situation_controller'),
+  Spouse: () => import('#controllers/spouse_controller'),
+  Structure: () => import('#controllers/structure_controller'),
+  Study: () => import('#controllers/study_controller'),
   Territorie: () => import('#controllers/territorie_controller'),
+  Training: () => import('#controllers/training_controller'),
   VerifyOtp: () => import('#controllers/verify_otp_controller'),
   VerifyResetOtp: () => import('#controllers/verify_reset_otp_controller'),
 }

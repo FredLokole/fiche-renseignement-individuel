@@ -1,0 +1,293 @@
+<!-- =====================================================
+	MODAL MODIFIER SITUATION ADMINISTRATIVE
+====================================================== -->
+
+<div id="updateSituationModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-sm p-4"
+	role="dialog" aria-modal="true" aria-labelledby="updateSituationTitle">
+
+	<div id="updateSituationContent" class="relative w-full max-w-lg bg-white dark:bg-gray-800 rounded-2xl shadow-2xl border
+		border-gray-200 dark:border-gray-700 overflow-hidden max-h-[90vh] flex flex-col">
+
+		<!-- En-tête -->
+		<div class="flex items-center justify-between px-5 sm:px-6 py-4 border-b border-gray-200 dark:border-gray-700 shrink-0">
+			<div>
+				<h2 id="updateSituationTitle" class="text-base sm:text-lg font-semibold text-gray-900 dark:text-white">
+					Modifier la situation administrative
+				</h2>
+				<p class="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mt-0.5">
+					Modifiez les informations de la situation administrative.
+				</p>
+			</div>
+
+			<button type="button" id="closeUpdateSituationModal" aria-label="Fermer" class="flex items-center justify-center w-9 h-9 rounded-lg
+				text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 hover:text-gray-700 dark:hover:text-white transition">
+				<img src="/images/close-window.png" alt="Fermer" class="w-5 h-5 menu-icon">
+			</button>
+		</div>
+
+		<!-- Formulaire -->
+		<form id="updateSituationForm" action="" method="POST" class="p-5 sm:p-6 overflow-y-auto space-y-4">
+			{{ csrfField() }}
+			<input type="hidden" id="updateSituationId" name="id">
+			<input type="hidden" name="_method" value="PATCH">
+
+			<!-- Agent associé -->
+			<div>
+				<label for="updateSituationAgentId" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1.5">
+					Agent associé <span class="text-red-500">*</span>
+				</label>
+				<select id="updateSituationAgentId" name="agent_id" class="w-full h-10 px-3 bg-gray-50 dark:bg-gray-700 border border-gray-300
+					dark:border-gray-600 rounded-lg text-sm text-gray-900 dark:text-white focus:outline-none focus:ring-2
+					focus:ring-blue-500 focus:border-blue-500 transition">
+					<option value="" disabled selected>-- Sélectionnez un agent --</option>
+					@each(agent in agents)
+						<option value="{{ agent.id }}">
+							{{ agent.lastName }} {{ agent.firstName }}
+						</option>
+					@end
+				</select>
+
+				@inputError('agent_id')
+					@each(message in $messages)
+						<p class="text-[11px] text-red-500 mt-1">{{ message }}</p>
+					@end
+				@end
+			</div>
+
+			<!-- Type de situation & Référence (2 colonnes) -->
+			<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+				<div>
+					<label for="updateSituationType" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1.5">
+						Type de situation <span class="text-red-500">*</span>
+					</label>
+					<input type="text" id="updateSituationType" name="type_situation" placeholder="Ex: Affectation, Nomination..." autocomplete="off"
+						class="w-full h-10 px-3 bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg
+						text-sm text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500
+						focus:border-blue-500 transition">
+
+					@inputError('type_situation')
+						@each(message in $messages)
+							<p class="text-[11px] text-red-500 mt-1">{{ message }}</p>
+						@end
+					@end
+				</div>
+
+				<div>
+					<label for="updateSituationReference" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1.5">
+						Référence de l'acte <span class="text-red-500">*</span>
+					</label>
+					<input type="text" id="updateSituationReference" name="reference" placeholder="Ex: Arrêté N° 045/2024" autocomplete="off"
+						class="w-full h-10 px-3 bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg
+						text-sm text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500
+						focus:border-blue-500 transition">
+
+					@inputError('reference')
+						@each(message in $messages)
+							<p class="text-[11px] text-red-500 mt-1">{{ message }}</p>
+						@end
+					@end
+				</div>
+			</div>
+
+			<!-- Date de l'acte -->
+			<div>
+				<label for="updateSituationActeDate" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1.5">
+					Date de l'acte <span class="text-red-500">*</span>
+				</label>
+				<input type="date" id="updateSituationActeDate" name="acte_date"
+					class="w-full h-10 px-3 bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg
+					text-sm text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500
+					focus:border-blue-500 transition">
+
+				@inputError('acte_date')
+					@each(message in $messages)
+						<p class="text-[11px] text-red-500 mt-1">{{ message }}</p>
+					@end
+				@end
+			</div>
+
+			<!-- Structure concernée -->
+			<div>
+				<label for="updateSituationStructureId" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1.5">
+					Structure <span class="text-red-500">*</span>
+				</label>
+				<select id="updateSituationStructureId" name="structure_id" class="w-full h-10 px-3 bg-gray-50 dark:bg-gray-700 border border-gray-300
+					dark:border-gray-600 rounded-lg text-sm text-gray-900 dark:text-white focus:outline-none focus:ring-2
+					focus:ring-blue-500 focus:border-blue-500 transition">
+					<option value="" disabled selected>-- Sélectionnez une structure --</option>
+					@each(structure in structures)
+						<option value="{{ structure.id }}">
+							{{ structure.nameStructure }} ({{ structure.typeStructure }})
+						</option>
+					@end
+				</select>
+
+				@inputError('structure_id')
+					@each(message in $messages)
+						<p class="text-[11px] text-red-500 mt-1">{{ message }}</p>
+					@end
+				@end
+			</div>
+
+			<!-- Fonction & Grade (2 colonnes) -->
+			<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+				<div>
+					<label for="updateSituationFunctionId" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1.5">
+						Fonction exercée <span class="text-red-500">*</span>
+					</label>
+					<select id="updateSituationFunctionId" name="function_id" class="w-full h-10 px-3 bg-gray-50 dark:bg-gray-700 border border-gray-300
+						dark:border-gray-600 rounded-lg text-sm text-gray-900 dark:text-white focus:outline-none focus:ring-2
+						focus:ring-blue-500 focus:border-blue-500 transition">
+						<option value="" disabled selected>-- Fonction --</option>
+						@each(func in functions)
+							<option value="{{ func.id }}">
+								{{ func.nameFunction }}
+							</option>
+						@end
+					</select>
+
+					@inputError('function_id')
+						@each(message in $messages)
+							<p class="text-[11px] text-red-500 mt-1">{{ message }}</p>
+						@end
+					@end
+				</div>
+
+				<div>
+					<label for="updateSituationGradeId" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1.5">
+						Grade de l'agent <span class="text-red-500">*</span>
+					</label>
+					<select id="updateSituationGradeId" name="grade_id" class="w-full h-10 px-3 bg-gray-50 dark:bg-gray-700 border border-gray-300
+						dark:border-gray-600 rounded-lg text-sm text-gray-900 dark:text-white focus:outline-none focus:ring-2
+						focus:ring-blue-500 focus:border-blue-500 transition">
+						<option value="" disabled selected>-- Grade --</option>
+						@each(grade in grades)
+							<option value="{{ grade.id }}">
+								{{ grade.nameGrade }}
+							</option>
+						@end
+					</select>
+
+					@inputError('grade_id')
+						@each(message in $messages)
+							<p class="text-[11px] text-red-500 mt-1">{{ message }}</p>
+						@end
+					@end
+				</div>
+			</div>
+
+			<!-- Boutons -->
+			<div class="flex flex-row items-center justify-end gap-2 pt-3 border-t border-gray-100 dark:border-gray-700">
+				<button type="button" id="cancelUpdateSituationModal" class="flex-1 sm:flex-none inline-flex items-center justify-center h-10 px-4
+					rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-sm font-medium
+					text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 transition">
+					Annuler
+				</button>
+				<button type="submit" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 h-10 px-5 rounded-lg
+					bg-[#007FFF] hover:bg-blue-700 text-white text-sm font-medium shadow-sm transition">
+					<img src="/images/pencil-1.png" alt="Modifier" class="w-4 h-4">
+					<span>Modifier</span>
+				</button>
+			</div>
+		</form>
+	</div>
+</div>
+
+<script>
+	document.addEventListener('DOMContentLoaded', () => {
+		const modal = document.getElementById('updateSituationModal')
+		const closeBtn = document.getElementById('closeUpdateSituationModal')
+		const cancelBtn = document.getElementById('cancelUpdateSituationModal')
+		const form = document.getElementById('updateSituationForm')
+		const inputId = document.getElementById('updateSituationId')
+		const selectAgent = document.getElementById('updateSituationAgentId')
+		const inputType = document.getElementById('updateSituationType')
+		const inputReference = document.getElementById('updateSituationReference')
+		const inputActeDate = document.getElementById('updateSituationActeDate')
+		const selectStructure = document.getElementById('updateSituationStructureId')
+		const selectFunction = document.getElementById('updateSituationFunctionId')
+		const selectGrade = document.getElementById('updateSituationGradeId')
+
+		// Ouvre le modal et présélectionne les valeurs de la situation choisie
+		window.openUpdateSituationModal = function (id, typeSituation, reference, acteDate, agentId, structureId, functionId, gradeId) {
+			if (!modal || !form) return
+
+			inputId.value = id || ''
+			selectAgent.value = agentId || ''
+			inputType.value = typeSituation || ''
+			inputReference.value = reference || ''
+			inputActeDate.value = acteDate || ''
+			selectStructure.value = structureId || ''
+			selectFunction.value = functionId || ''
+			selectGrade.value = gradeId || ''
+			form.action = `/update/situation/${id}?_method=PATCH`
+
+			modal.classList.remove('hidden')
+			modal.classList.add('flex')
+			document.body.classList.add('overflow-hidden')
+			setTimeout(() => inputType.focus(), 100)
+		}
+
+		// Réouvre le modal après une erreur Vine
+		@if(flashMessages.has('inputErrorsBag') && flashMessages.has('id'))
+			const hasValidationErrors = true
+			const errorSitId = '{{ flashMessages.get('id') }}'
+			const errorSitAgentId = '{{ flashMessages.get('agent_id') || '' }}'
+			const errorSitType = '{{ flashMessages.get('type_situation') || '' }}'
+			const errorSitReference = '{{ flashMessages.get('reference') || '' }}'
+			const errorSitActeDate = '{{ flashMessages.get('acte_date') || '' }}'
+			const errorSitStructureId = '{{ flashMessages.get('structure_id') || '' }}'
+			const errorSitFunctionId = '{{ flashMessages.get('function_id') || '' }}'
+			const errorSitGradeId = '{{ flashMessages.get('grade_id') || '' }}'
+		@else
+			const hasValidationErrors = false
+			const errorSitId = null
+			const errorSitAgentId = null
+			const errorSitType = null
+			const errorSitReference = null
+			const errorSitActeDate = null
+			const errorSitStructureId = null
+			const errorSitFunctionId = null
+			const errorSitGradeId = null
+		@end
+
+		if (hasValidationErrors && errorSitId) {
+			inputId.value = errorSitId
+			selectAgent.value = errorSitAgentId
+			inputType.value = errorSitType
+			inputReference.value = errorSitReference
+			inputActeDate.value = errorSitActeDate
+			selectStructure.value = errorSitStructureId
+			selectFunction.value = errorSitFunctionId
+			selectGrade.value = errorSitGradeId
+			form.action = `/update/situation/${errorSitId}?_method=PATCH`
+
+			modal.classList.remove('hidden')
+			modal.classList.add('flex')
+			document.body.classList.add('overflow-hidden')
+		}
+
+		// Ferme le modal et réinitialise ses champs
+		function closeUpdateSituationModal() {
+			modal?.classList.add('hidden')
+			modal?.classList.remove('flex')
+			document.body.classList.remove('overflow-hidden')
+			form?.reset()
+			if (form) form.action = ''
+		}
+
+		// Événements de fermeture
+		closeBtn?.addEventListener('click', closeUpdateSituationModal)
+		cancelBtn?.addEventListener('click', closeUpdateSituationModal)
+
+		modal?.addEventListener('click', (event) => {
+			if (event.target === modal) closeUpdateSituationModal()
+		})
+
+		document.addEventListener('keydown', (event) => {
+			if (event.key === 'Escape' && !modal?.classList.contains('hidden')) {
+				closeUpdateSituationModal()
+			}
+		})
+	})
+</script>

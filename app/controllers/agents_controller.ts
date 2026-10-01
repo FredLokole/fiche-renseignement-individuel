@@ -169,7 +169,7 @@ export default class AgentsController
         const user = auth.user!
 
         // Récupère toutes les données envoyées par la requête HTTP (formulaire ou JSON)
-            const data = request.all()
+        const data = request.all()
         
         // Vérifie si le champ "phone_number" existe et contient une valeur
         // Cela évite d'exécuter la normalisation sur une valeur vide ou inexistante
@@ -187,7 +187,7 @@ export default class AgentsController
         }
 
         // Validation des données du formulaire.
-        const payload = await request.validateUsing(agentValidator)
+        const payload = await request.validateUsing(agentValidator, {data})
 
         /**
          * Prépare le nom de la photo avant son déplacement dans le dossier public.
@@ -284,7 +284,7 @@ export default class AgentsController
                 meta: {
                     // Convertit l'identifiant URL en nombre pour la requête d'exclusion.
                     agentId: Number(agent.id),
-                },
+                }, data
             })
 
             // Conserve le nom de l'ancienne photo avant toute modification.

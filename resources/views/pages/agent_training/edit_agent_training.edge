@@ -1,0 +1,216 @@
+<!-- =====================================================
+	MODAL MODIFIER FORMATION SUIVIE
+====================================================== -->
+
+<div id="updateAgentTrainingModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-sm p-4"
+	role="dialog" aria-modal="true" aria-labelledby="updateAgentTrainingTitle">
+
+	<div id="updateAgentTrainingContent" class="relative w-full max-w-lg bg-white dark:bg-gray-800 rounded-2xl shadow-2xl border
+		border-gray-200 dark:border-gray-700 overflow-hidden max-h-[90vh] flex flex-col">
+
+		<!-- En-tête -->
+		<div class="flex items-center justify-between px-5 sm:px-6 py-4 border-b border-gray-200 dark:border-gray-700 shrink-0">
+			<div>
+				<h2 id="updateAgentTrainingTitle" class="text-base sm:text-lg font-semibold text-gray-900 dark:text-white">
+					Modifier la formation suivie
+				</h2>
+				<p class="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mt-0.5">
+					Modifiez les informations de la formation suivie par l'agent.
+				</p>
+			</div>
+
+			<button type="button" id="closeUpdateAgentTrainingModal" aria-label="Fermer" class="flex items-center justify-center w-9 h-9 rounded-lg
+				text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 hover:text-gray-700 dark:hover:text-white transition">
+				<img src="/images/close-window.png" alt="Fermer" class="w-5 h-5 menu-icon">
+			</button>
+		</div>
+
+		<!-- Formulaire -->
+		<form id="updateAgentTrainingForm" action="" method="POST" class="p-5 sm:p-6 overflow-y-auto space-y-4">
+			{{ csrfField() }}
+			<input type="hidden" id="updateAgentTrainingId" name="id">
+			<input type="hidden" name="_method" value="PATCH">
+
+			<!-- Agent associé -->
+			<div>
+				<label for="updateAgentTrainingAgentId" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1.5">
+					Agent associé <span class="text-red-500">*</span>
+				</label>
+				<select id="updateAgentTrainingAgentId" name="agent_id" class="w-full h-10 px-3 bg-gray-50 dark:bg-gray-700 border border-gray-300
+					dark:border-gray-600 rounded-lg text-sm text-gray-900 dark:text-white focus:outline-none focus:ring-2
+					focus:ring-blue-500 focus:border-blue-500 transition">
+					<option value="" disabled selected>-- Sélectionnez un agent --</option>
+					@each(agent in agents)
+						<option value="{{ agent.id }}">
+							{{ agent.lastName }} {{ agent.firstName }}
+						</option>
+					@end
+				</select>
+
+				@inputError('agent_id')
+					@each(message in $messages)
+						<p class="text-[11px] text-red-500 mt-1">{{ message }}</p>
+					@end
+				@end
+			</div>
+
+			<!-- Formation continue -->
+			<div>
+				<label for="updateAgentTrainingTrainingId" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1.5">
+					Formation continue <span class="text-red-500">*</span>
+				</label>
+				<select id="updateAgentTrainingTrainingId" name="training_id" class="w-full h-10 px-3 bg-gray-50 dark:bg-gray-700 border border-gray-300
+					dark:border-gray-600 rounded-lg text-sm text-gray-900 dark:text-white focus:outline-none focus:ring-2
+					focus:ring-blue-500 focus:border-blue-500 transition">
+					<option value="" disabled selected>-- Sélectionnez une formation --</option>
+					@each(tr in trainings)
+						<option value="{{ tr.id }}">
+							{{ tr.title }} ({{ tr.typeTraining }} - {{ tr.organization }})
+						</option>
+					@end
+				</select>
+
+				@inputError('training_id')
+					@each(message in $messages)
+						<p class="text-[11px] text-red-500 mt-1">{{ message }}</p>
+					@end
+				@end
+			</div>
+
+			<!-- Année & Certificat (2 colonnes) -->
+			<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+				<div>
+					<label for="updateAgentTrainingYear" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1.5">
+						Année de la formation <span class="text-red-500">*</span>
+					</label>
+					<input type="number" id="updateAgentTrainingYear" name="year_training" placeholder="Ex: 2024" min="1950" max="{{ new Date().getFullYear() + 1 }}"
+						class="w-full h-10 px-3 bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg
+						text-sm text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500
+						focus:border-blue-500 transition">
+
+					@inputError('year_training')
+						@each(message in $messages)
+							<p class="text-[11px] text-red-500 mt-1">{{ message }}</p>
+						@end
+					@end
+				</div>
+
+				<div>
+					<label for="updateAgentTrainingCertificate" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1.5">
+						Certificat / Attestation
+					</label>
+					<select id="updateAgentTrainingCertificate" name="certificate_obtained" class="w-full h-10 px-3 bg-gray-50 dark:bg-gray-700 border border-gray-300
+						dark:border-gray-600 rounded-lg text-sm text-gray-900 dark:text-white focus:outline-none focus:ring-2
+						focus:ring-blue-500 focus:border-blue-500 transition">
+						<option value="0">Non obtenu</option>
+						<option value="1">Oui, obtenu</option>
+					</select>
+
+					@inputError('certificate_obtained')
+						@each(message in $messages)
+							<p class="text-[11px] text-red-500 mt-1">{{ message }}</p>
+						@end
+					@end
+				</div>
+			</div>
+
+			<!-- Boutons -->
+			<div class="flex flex-row items-center justify-end gap-2 pt-3 border-t border-gray-100 dark:border-gray-700">
+				<button type="button" id="cancelUpdateAgentTrainingModal" class="flex-1 sm:flex-none inline-flex items-center justify-center h-10 px-4
+					rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-sm font-medium
+					text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 transition">
+					Annuler
+				</button>
+				<button type="submit" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 h-10 px-5 rounded-lg
+					bg-[#007FFF] hover:bg-blue-700 text-white text-sm font-medium shadow-sm transition">
+					<img src="/images/pencil-1.png" alt="Modifier" class="w-4 h-4">
+					<span>Modifier</span>
+				</button>
+			</div>
+		</form>
+	</div>
+</div>
+
+<script>
+	document.addEventListener('DOMContentLoaded', () => {
+		const modal = document.getElementById('updateAgentTrainingModal')
+		const closeBtn = document.getElementById('closeUpdateAgentTrainingModal')
+		const cancelBtn = document.getElementById('cancelUpdateAgentTrainingModal')
+		const form = document.getElementById('updateAgentTrainingForm')
+		const inputId = document.getElementById('updateAgentTrainingId')
+		const selectAgent = document.getElementById('updateAgentTrainingAgentId')
+		const selectTraining = document.getElementById('updateAgentTrainingTrainingId')
+		const inputYear = document.getElementById('updateAgentTrainingYear')
+		const selectCertificate = document.getElementById('updateAgentTrainingCertificate')
+
+		// Ouvre le modal et présélectionne les valeurs
+		window.openUpdateAgentTrainingModal = function (id, agentId, trainingId, yearTraining, certificateObtained) {
+			if (!modal || !form) return
+
+			inputId.value = id || ''
+			selectAgent.value = agentId || ''
+			selectTraining.value = trainingId || ''
+			inputYear.value = yearTraining || ''
+			selectCertificate.value = (certificateObtained === '1' || certificateObtained === true || certificateObtained === 1) ? '1' : '0'
+			form.action = `/update/agent_training/${id}?_method=PATCH`
+
+			modal.classList.remove('hidden')
+			modal.classList.add('flex')
+			document.body.classList.add('overflow-hidden')
+			setTimeout(() => selectAgent.focus(), 100)
+		}
+
+		// Réouvre le modal après une erreur Vine
+		@if(flashMessages.has('inputErrorsBag') && flashMessages.has('id'))
+			const hasValidationErrors = true
+			const errorAtId = '{{ flashMessages.get('id') }}'
+			const errorAtAgentId = '{{ flashMessages.get('agent_id') || '' }}'
+			const errorAtTrainingId = '{{ flashMessages.get('training_id') || '' }}'
+			const errorAtYear = '{{ flashMessages.get('year_training') || '' }}'
+			const errorAtCert = '{{ flashMessages.get('certificate_obtained') || '0' }}'
+		@else
+			const hasValidationErrors = false
+			const errorAtId = null
+			const errorAtAgentId = null
+			const errorAtTrainingId = null
+			const errorAtYear = null
+			const errorAtCert = null
+		@end
+
+		if (hasValidationErrors && errorAtId) {
+			inputId.value = errorAtId
+			selectAgent.value = errorAtAgentId
+			selectTraining.value = errorAtTrainingId
+			inputYear.value = errorAtYear
+			selectCertificate.value = errorAtCert
+			form.action = `/update/agent_training/${errorAtId}?_method=PATCH`
+
+			modal.classList.remove('hidden')
+			modal.classList.add('flex')
+			document.body.classList.add('overflow-hidden')
+		}
+
+		// Ferme le modal et réinitialise ses champs
+		function closeUpdateAgentTrainingModal() {
+			modal?.classList.add('hidden')
+			modal?.classList.remove('flex')
+			document.body.classList.remove('overflow-hidden')
+			form?.reset()
+			if (form) form.action = ''
+		}
+
+		// Événements de fermeture
+		closeBtn?.addEventListener('click', closeUpdateAgentTrainingModal)
+		cancelBtn?.addEventListener('click', closeUpdateAgentTrainingModal)
+
+		modal?.addEventListener('click', (event) => {
+			if (event.target === modal) closeUpdateAgentTrainingModal()
+		})
+
+		document.addEventListener('keydown', (event) => {
+			if (event.key === 'Escape' && !modal?.classList.contains('hidden')) {
+				closeUpdateAgentTrainingModal()
+			}
+		})
+	})
+</script>

@@ -1,0 +1,272 @@
+<!-- =====================================================
+	MODAL MODIFIER EXPÉRIENCE PROFESSIONNELLE
+====================================================== -->
+
+<div id="updateExperienceModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-sm p-4"
+	role="dialog" aria-modal="true" aria-labelledby="updateExperienceTitle">
+
+	<div id="updateExperienceContent" class="relative w-full max-w-lg bg-white dark:bg-gray-800 rounded-2xl shadow-2xl border
+		border-gray-200 dark:border-gray-700 overflow-hidden max-h-[90vh] flex flex-col">
+
+		<!-- En-tête -->
+		<div class="flex items-center justify-between px-5 sm:px-6 py-4 border-b border-gray-200 dark:border-gray-700 shrink-0">
+			<div>
+				<h2 id="updateExperienceTitle" class="text-base sm:text-lg font-semibold text-gray-900 dark:text-white">
+					Modifier l'expérience
+				</h2>
+				<p class="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mt-0.5">
+					Modifiez les détails de l'expérience professionnelle.
+				</p>
+			</div>
+
+			<button type="button" id="closeUpdateExperienceModal" aria-label="Fermer" class="flex items-center justify-center w-9 h-9 rounded-lg
+				text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 hover:text-gray-700 dark:hover:text-white transition">
+				<img src="/images/close-window.png" alt="Fermer" class="w-5 h-5 menu-icon">
+			</button>
+		</div>
+
+		<!-- Formulaire -->
+		<form id="updateExperienceForm" action="" method="POST" class="p-5 sm:p-6 overflow-y-auto space-y-4">
+			{{ csrfField() }}
+			<input type="hidden" id="updateExperienceId" name="id">
+			<input type="hidden" name="_method" value="PATCH">
+
+			<!-- Institution précédente -->
+			<div>
+				<label for="updateExperienceInstitution" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1.5">
+					Institution / Entreprise précédente
+				</label>
+				<input type="text" id="updateExperienceInstitution" name="institution_previous" autocomplete="off"
+					class="w-full h-10 px-3 bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg
+					text-sm text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500
+					focus:border-blue-500 transition">
+
+				@inputError('institution_previous')
+					@each(message in $messages)
+						<p class="text-[11px] text-red-500 mt-1">{{ message }}</p>
+					@end
+				@end
+			</div>
+
+			<!-- Fonction occupée & Localisation (2 colonnes) -->
+			<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+				<div>
+					<label for="updateExperiencePosition" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1.5">
+						Fonction / Poste occupé
+					</label>
+					<input type="text" id="updateExperiencePosition" name="position_held" autocomplete="off"
+						class="w-full h-10 px-3 bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg
+						text-sm text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500
+						focus:border-blue-500 transition">
+
+					@inputError('position_held')
+						@each(message in $messages)
+							<p class="text-[11px] text-red-500 mt-1">{{ message }}</p>
+						@end
+					@end
+				</div>
+
+				<div>
+					<label for="updateExperienceLocalization" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1.5">
+						Localisation / Ville
+					</label>
+					<input type="text" id="updateExperienceLocalization" name="localization_previous" autocomplete="off"
+						class="w-full h-10 px-3 bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg
+						text-sm text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500
+						focus:border-blue-500 transition">
+
+					@inputError('localization_previous')
+						@each(message in $messages)
+							<p class="text-[11px] text-red-500 mt-1">{{ message }}</p>
+						@end
+					@end
+				</div>
+			</div>
+
+			<!-- Dates (Début & Fin) -->
+			<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+				<div>
+					<label for="updateExperienceStartDate" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1.5">
+						Date de début
+					</label>
+					<input type="date" id="updateExperienceStartDate" name="start_date"
+						class="w-full h-10 px-3 bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg
+						text-sm text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500
+						focus:border-blue-500 transition">
+
+					@inputError('start_date')
+						@each(message in $messages)
+							<p class="text-[11px] text-red-500 mt-1">{{ message }}</p>
+						@end
+					@end
+				</div>
+
+				<div>
+					<label for="updateExperienceEndDate" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1.5">
+						Date de fin
+					</label>
+					<input type="date" id="updateExperienceEndDate" name="end_date"
+						class="w-full h-10 px-3 bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg
+						text-sm text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500
+						focus:border-blue-500 transition">
+
+					@inputError('end_date')
+						@each(message in $messages)
+							<p class="text-[11px] text-red-500 mt-1">{{ message }}</p>
+						@end
+					@end
+				</div>
+			</div>
+
+			<!-- Motif de départ -->
+			<div>
+				<label for="updateExperienceReason" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1.5">
+					Motif de départ
+				</label>
+				<input type="text" id="updateExperienceReason" name="reason_for_leaving" autocomplete="off"
+					class="w-full h-10 px-3 bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg
+					text-sm text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500
+					focus:border-blue-500 transition">
+
+				@inputError('reason_for_leaving')
+					@each(message in $messages)
+						<p class="text-[11px] text-red-500 mt-1">{{ message }}</p>
+					@end
+				@end
+			</div>
+
+			<!-- Agent associé -->
+			<div>
+				<label for="updateExperienceAgent" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1.5">
+					Agent associé
+				</label>
+				<select id="updateExperienceAgent" name="agent_id" class="w-full h-10 px-3 bg-gray-50 dark:bg-gray-700 border border-gray-300
+					dark:border-gray-600 rounded-lg text-sm text-gray-900 dark:text-white focus:outline-none focus:ring-2
+					focus:ring-blue-500 focus:border-blue-500 transition">
+					<option value="">-- Sélectionnez un agent --</option>
+					@each(agent in agents)
+						<option value="{{ agent.id }}">{{ agent.lastName }} {{ agent.middleName }} {{ agent.firstName }}</option>
+					@end
+				</select>
+
+				@inputError('agent_id')
+					@each(message in $messages)
+						<p class="text-[11px] text-red-500 mt-1">{{ message }}</p>
+					@end
+				@end
+			</div>
+
+			<!-- Boutons -->
+			<div class="flex flex-row items-center justify-end gap-2 pt-3 border-t border-gray-100 dark:border-gray-700">
+				<button type="button" id="cancelUpdateExperienceModal" class="flex-1 sm:flex-none inline-flex items-center justify-center h-10 px-4
+					rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-sm font-medium
+					text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 transition">
+					Annuler
+				</button>
+				<button type="submit" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 h-10 px-5 rounded-lg
+					bg-[#007FFF] hover:bg-blue-700 text-white text-sm font-medium shadow-sm transition">
+					<img src="/images/pencil-1.png" alt="Modifier" class="w-4 h-4">
+					<span>Modifier</span>
+				</button>
+			</div>
+		</form>
+	</div>
+</div>
+
+<script>
+	document.addEventListener('DOMContentLoaded', () => {
+		const modal = document.getElementById('updateExperienceModal')
+		const closeBtn = document.getElementById('closeUpdateExperienceModal')
+		const cancelBtn = document.getElementById('cancelUpdateExperienceModal')
+		const form = document.getElementById('updateExperienceForm')
+		const inputId = document.getElementById('updateExperienceId')
+		const inputInstitution = document.getElementById('updateExperienceInstitution')
+		const inputPosition = document.getElementById('updateExperiencePosition')
+		const inputLocalization = document.getElementById('updateExperienceLocalization')
+		const inputStartDate = document.getElementById('updateExperienceStartDate')
+		const inputEndDate = document.getElementById('updateExperienceEndDate')
+		const inputReason = document.getElementById('updateExperienceReason')
+		const inputAgent = document.getElementById('updateExperienceAgent')
+
+		// Ouvre le modal et présélectionne les valeurs de l'expérience choisie
+		window.openUpdateExperienceModal = function (id, institution, position, localization, startDate, endDate, reason, agentId) {
+			if (!modal || !form) return
+
+			inputId.value = id || ''
+			inputInstitution.value = institution || ''
+			inputPosition.value = position || ''
+			inputLocalization.value = localization || ''
+			inputStartDate.value = startDate || ''
+			inputEndDate.value = endDate || ''
+			inputReason.value = reason || ''
+			inputAgent.value = agentId || ''
+			form.action = `/update/experience/${id}?_method=PATCH`
+
+			modal.classList.remove('hidden')
+			modal.classList.add('flex')
+			document.body.classList.add('overflow-hidden')
+			setTimeout(() => inputInstitution.focus(), 100)
+		}
+
+		// Réouvre le modal avec les données saisies après une erreur Vine
+		@if(flashMessages.has('inputErrorsBag') && flashMessages.has('id'))
+			const hasValidationErrors = true
+			const errorExpId = '{{ flashMessages.get('id') }}'
+			const errorExpInstitution = '{{ flashMessages.get('institution_previous') || '' }}'
+			const errorExpPosition = '{{ flashMessages.get('position_held') || '' }}'
+			const errorExpLocalization = '{{ flashMessages.get('localization_previous') || '' }}'
+			const errorExpStartDate = '{{ flashMessages.get('start_date') || '' }}'
+			const errorExpEndDate = '{{ flashMessages.get('end_date') || '' }}'
+			const errorExpReason = '{{ flashMessages.get('reason_for_leaving') || '' }}'
+			const errorExpAgentId = '{{ flashMessages.get('agent_id') || '' }}'
+		@else
+			const hasValidationErrors = false
+			const errorExpId = null
+			const errorExpInstitution = null
+			const errorExpPosition = null
+			const errorExpLocalization = null
+			const errorExpStartDate = null
+			const errorExpEndDate = null
+			const errorExpReason = null
+			const errorExpAgentId = null
+		@end
+
+		if (hasValidationErrors && errorExpId) {
+			inputId.value = errorExpId
+			inputInstitution.value = errorExpInstitution
+			inputPosition.value = errorExpPosition
+			inputLocalization.value = errorExpLocalization
+			inputStartDate.value = errorExpStartDate
+			inputEndDate.value = errorExpEndDate
+			inputReason.value = errorExpReason
+			inputAgent.value = errorExpAgentId
+			form.action = `/update/experience/${errorExpId}?_method=PATCH`
+			modal.classList.remove('hidden')
+			modal.classList.add('flex')
+			document.body.classList.add('overflow-hidden')
+		}
+
+		// Ferme le modal et réinitialise ses champs
+		function closeUpdateExperienceModal() {
+			modal?.classList.add('hidden')
+			modal?.classList.remove('flex')
+			document.body.classList.remove('overflow-hidden')
+			form?.reset()
+			if (form) form.action = ''
+		}
+
+		// Événements de fermeture
+		closeBtn?.addEventListener('click', closeUpdateExperienceModal)
+		cancelBtn?.addEventListener('click', closeUpdateExperienceModal)
+
+		modal?.addEventListener('click', (event) => {
+			if (event.target === modal) closeUpdateExperienceModal()
+		})
+
+		document.addEventListener('keydown', (event) => {
+			if (event.key === 'Escape' && !modal?.classList.contains('hidden')) {
+				closeUpdateExperienceModal()
+			}
+		})
+	})
+</script>

@@ -1,0 +1,161 @@
+<!-- =====================================================
+	MODAL MODIFIER LANGUE
+====================================================== -->
+
+<div id="updateLanguageModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-sm p-4"
+	role="dialog" aria-modal="true" aria-labelledby="updateLanguageTitle">
+
+	<div id="updateLanguageContent" class="relative w-full max-w-md bg-white dark:bg-gray-800 rounded-2xl shadow-2xl border
+		border-gray-200 dark:border-gray-700 overflow-hidden">
+
+		<!-- En-tête -->
+		<div class="flex items-center justify-between px-5 sm:px-6 py-4 border-b border-gray-200 dark:border-gray-700">
+			<div>
+				<h2 id="updateLanguageTitle" class="text-base sm:text-lg font-semibold text-gray-900 dark:text-white">
+					Modifier la langue
+				</h2>
+				<p class="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mt-0.5">
+					Modifiez les informations de la langue sélectionnée.
+				</p>
+			</div>
+
+			<button type="button" id="closeUpdateLanguageModal" aria-label="Fermer" class="flex items-center justify-center w-9 h-9 rounded-lg
+				text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 hover:text-gray-700 dark:hover:text-white transition">
+				<img src="/images/close-window.png" alt="Fermer" class="w-5 h-5 menu-icon">
+			</button>
+		</div>
+
+		<!-- Formulaire -->
+		<form id="updateLanguageForm" action="" method="POST" class="p-5 sm:p-6 space-y-4">
+			{{ csrfField() }}
+			<input type="hidden" id="updateLanguageId" name="id">
+			<input type="hidden" name="_method" value="PATCH">
+
+			<!-- Nom de la langue -->
+			<div>
+				<label for="updateLanguageName" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1.5">
+					Nom de la langue <span class="text-red-500">*</span>
+				</label>
+				<input type="text" id="updateLanguageName" name="name_language" placeholder="Ex: Français, Lingala, Anglais..." 
+				autocomplete="off" class="w-full h-10 px-3 bg-gray-50 dark:bg-gray-700 border border-gray-300 
+				dark:border-gray-600 rounded-lg text-sm text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none 
+				focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition">
+
+				@inputError('name_language')
+					@each(message in $messages)
+						<p class="text-[11px] text-red-500 mt-1">{{ message }}</p>
+					@end
+				@end
+			</div>
+
+			<!-- Type de langue -->
+			<div>
+				<label for="updateLanguageType" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1.5">
+					Type de langue <span class="text-red-500">*</span>
+				</label>
+				<select type="text" id="updateLanguageType" name="type_language" class="w-full h-10 px-3 bg-gray-50 
+				dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg text-sm text-gray-900 dark:text-white 
+				focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition">
+ 					<option value="">-- Sélectionnez type langue --</option>
+                    <option value="Locale">Locale</option>
+                    <option value="Nationale">Nationale</option>
+                    <option value="Internationale">Internationale</option>
+				</select>
+
+				@inputError('type_language')
+					@each(message in $messages)
+						<p class="text-[11px] text-red-500 mt-1">{{ message }}</p>
+					@end
+				@end
+			</div>
+
+			<!-- Boutons -->
+			<div class="flex flex-row items-center justify-end gap-2 pt-3 border-t border-gray-100 dark:border-gray-700">
+				<button type="button" id="cancelUpdateLanguageModal" class="flex-1 sm:flex-none inline-flex items-center justify-center h-10 px-4
+					rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-sm font-medium
+					text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 transition">
+					Annuler
+				</button>
+				<button type="submit" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 h-10 px-5 rounded-lg
+					bg-[#007FFF] hover:bg-blue-700 text-white text-sm font-medium shadow-sm transition">
+					<img src="/images/pencil-1.png" alt="Modifier" class="w-4 h-4">
+					<span>Modifier</span>
+				</button>
+			</div>
+		</form>
+	</div>
+</div>
+
+<script>
+	document.addEventListener('DOMContentLoaded', () => {
+		const modal = document.getElementById('updateLanguageModal')
+		const closeBtn = document.getElementById('closeUpdateLanguageModal')
+		const cancelBtn = document.getElementById('cancelUpdateLanguageModal')
+		const form = document.getElementById('updateLanguageForm')
+		const inputId = document.getElementById('updateLanguageId')
+		const inputName = document.getElementById('updateLanguageName')
+		const inputType = document.getElementById('updateLanguageType')
+
+		// Ouvre le modal et présélectionne les valeurs
+		window.openUpdateLanguageModal = function (id, name, type) {
+			if (!modal || !form) return
+
+			inputId.value = id || ''
+			inputName.value = name || ''
+			inputType.value = type || ''
+			form.action = `/update/language/${id}?_method=PATCH`
+
+			modal.classList.remove('hidden')
+			modal.classList.add('flex')
+			document.body.classList.add('overflow-hidden')
+			setTimeout(() => inputName.focus(), 100)
+		}
+
+		// Réouvre le modal après une erreur Vine
+		@if(flashMessages.has('inputErrorsBag') && flashMessages.has('id'))
+			const hasValidationErrors = true
+			const errorLangId = '{{ flashMessages.get('id') }}'
+			const errorLangName = '{{ flashMessages.get('name_language') || '' }}'
+			const errorLangType = '{{ flashMessages.get('type_language') || '' }}'
+		@else
+			const hasValidationErrors = false
+			const errorLangId = null
+			const errorLangName = null
+			const errorLangType = null
+		@end
+
+		if (hasValidationErrors && errorLangId) {
+			inputId.value = errorLangId
+			inputName.value = errorLangName
+			inputType.value = errorLangType
+			form.action = `/update/language/${errorLangId}?_method=PATCH`
+
+			modal.classList.remove('hidden')
+			modal.classList.add('flex')
+			document.body.classList.add('overflow-hidden')
+		}
+
+		// Ferme le modal et réinitialise ses champs
+		function closeUpdateLanguageModal() {
+			modal?.classList.add('hidden')
+			modal?.classList.remove('flex')
+			document.body.classList.remove('overflow-hidden')
+			form?.reset()
+			if (form) form.action = ''
+		}
+
+		// Événements de fermeture
+		closeBtn?.addEventListener('click', closeUpdateLanguageModal)
+		cancelBtn?.addEventListener('click', closeUpdateLanguageModal)
+
+		modal?.addEventListener('click', (event) => {
+			if (event.target === modal) closeUpdateLanguageModal()
+		})
+
+		document.addEventListener('keydown', (event) => {
+			if (event.key === 'Escape' && !modal?.classList.contains('hidden')) {
+				closeUpdateLanguageModal()
+			}
+		})
+	})
+</script>

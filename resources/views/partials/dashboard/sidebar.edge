@@ -45,7 +45,7 @@ border-gray-200 dark:border-gray-700 flex flex-col -translate-x-full lg:translat
 
         <p class="sidebar-title px-3 text-xs font-semibold uppercase tracking-wider text-gray-400 dark:text-gray-500 sidebar-text 
         mt-6 mb-2">
-            Gestion Individuelle
+            Identité & Situation familiale
         </p>
 
         <a href="{{ route('show.agent') }}" data-title="Agents" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-600 
@@ -54,19 +54,19 @@ border-gray-200 dark:border-gray-700 flex flex-col -translate-x-full lg:translat
             <span class="truncate sidebar-text">Agents</span>
         </a>
 
-        <a href="#" data-title="Parents" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-600 
+        <a href="{{ route('show.parent') }}" data-title="Parents" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-600 
         dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700/50 font-medium transition-colors">
             <img src="/images/couple.png" alt="Logo Parents" class="w-5 h-5 text-center menu-icon"> 
             <span class="truncate sidebar-text">Parents</span>
         </a>
-                    
-        <a href="#" data-title="Conjoints" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-600 
+                   
+        <a href="{{ route('show.spouse') }}" data-title="Conjoints" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-600 
         dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700/50 font-medium transition-colors">
             <img src="/images/couple (1).png" alt="Logo Conjoints" class="w-6 h-6 text-center menu-icon"> 
             <span class="truncate sidebar-text">Conjoints</span>
         </a>
 
-        <a href="#" data-title="Enfants" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-600 
+        <a href="{{ route('show.child') }}" data-title="Enfants" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-600 
         dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700/50 font-medium transition-colors">
             <img src="/images/sister-and-brother.png" alt="Logo Enfants" class="w-5 h-5 text-center menu-icon"> 
             <span class="truncate sidebar-text">Enfants</span>
@@ -78,31 +78,25 @@ border-gray-200 dark:border-gray-700 flex flex-col -translate-x-full lg:translat
             Parcours & Carrière
         </p>
 
-        <a href="#" data-title="Études" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-600 4
+        <a href="{{ route('show.study') }}" data-title="Études" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-600 
         dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700/50 font-medium transition-colors">
             <img src="/images/student.png" alt="Logo Etudes" class="w-5 h-5 text-center menu-icon"> 
             <span class="truncate sidebar-text">Études</span>
         </a>
 
-        <a href="#" data-title="Formations continues" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg 
+        <a href="{{ route('show.training') }}" data-title="Formations continues" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg 
         text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700/50 font-medium transition-colors">
             <img src="/images/graduation.png" alt="Logo Formations" class="w-6 h-6 text-center menu-icon"> 
             <span class="truncate sidebar-text">Formations continues</span>
         </a>
 
-        <a href="#" data-title="Catégories" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-600 
-        dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700/50 font-medium transition-colors">
-            <img src="/images/categorization.png" alt="Logo Categorie" class="w-5 h-5 text-center menu-icon"> 
-            <span class="truncate sidebar-text">Catégories</span>
-        </a>
-
-        <a href="#" data-title="Suivre" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-600 
+        <a href="{{ route('show.agent.training') }}" data-title="Suivre" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-600 
         dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700/50 font-medium transition-colors">
             <img src="/images/follow.png" alt="Logo Suivre" class="w-6 h-6 text-center menu-icon"> 
-            <span class="truncate sidebar-text">Suivre</span>
+            <span class="truncate sidebar-text">Formations suivies</span>
         </a>
 
-        <a href="#" data-title="Expériences professionnelles" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg 
+        <a href="{{ route('show.experience') }}" data-title="Expériences professionnelles" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg 
         text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700/50 font-medium transition-colors">
             <img src="/images/briefcase.png" alt="Logo Expériences" class="w-5 h-5 text-center menu-icon"> 
             <span class="truncate sidebar-text">Expériences pro.</span>
@@ -114,25 +108,25 @@ border-gray-200 dark:border-gray-700 flex flex-col -translate-x-full lg:translat
             Organisation & Admin
         </p>
 
-        <a href="#" data-title="Structures" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-600 
+        <a href="{{ route('show.structure') }}" data-title="Structures" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-600 
         dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700/50 font-medium transition-colors">
             <img src="/images/hierarchical-structure.png" alt="Logo Structures" class="w-5 h-5 text-center menu-icon"> 
             <span class="truncate sidebar-text">Structures</span>
         </a>
 
-        <a href="#" data-title="Situations administratives" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg 
+        <a href="{{ route('show.situation') }}" data-title="Situations administratives" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg 
         text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700/50 font-medium transition-colors">
             <img src="/images/id-card.png" alt="Logo Situations admin." class="w-5 h-5 text-center menu-icon">
             <span class="truncate sidebar-text">Situations admin.</span>
         </a>
 
-        <a href="#" data-title="Fonctions" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-600 
+        <a href="{{ route('show.function') }}" data-title="Fonctions" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-600 
         dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700/50 font-medium transition-colors">
             <img src="/images/employee.png" alt="Logo Fonctions" class="w-5 h-5 text-center menu-icon">
             <span class="truncate sidebar-text">Fonctions</span>
         </a>
 
-        <a href="#" data-title="Grades" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-600 
+        <a href="{{ route('show.grade') }}" data-title="Grades" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-600 
         dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700/50 font-medium transition-colors">
             <img src="/images/ranking.png" alt="Logo Grades" class="w-5 h-5 text-center menu-icon">
             <span class="truncate sidebar-text">Grades</span>
@@ -144,7 +138,7 @@ border-gray-200 dark:border-gray-700 flex flex-col -translate-x-full lg:translat
             <span class="truncate sidebar-text">Supérieurs hierarchiques</span>
         </a>
 
-        <a href="#" data-title="Dossiers disciplinaires" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg 
+        <a href="{{ route('show.disciplinary') }}" data-title="Dossiers disciplinaires" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg 
         text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700/50 font-medium transition-colors">
             <img src="/images/regulation.png" alt="Logo Dossiers disciplinaires" class="w-5 h-5 text-center menu-icon">
             <span class="truncate sidebar-text">Dossiers disciplinaires</span>
@@ -204,7 +198,7 @@ border-gray-200 dark:border-gray-700 flex flex-col -translate-x-full lg:translat
             <span class="truncate sidebar-text">Maîtrises</span>
         </a>
 
-        <a href="#" data-title="Langues" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-600 
+        <a href="{{ route('show.language') }}" data-title="Langues" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-600 
         dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700/50 font-medium transition-colors">
             <img src="/images/language.png" alt="Logo Langues" class="w-5 h-5 text-center menu-icon">
             <span class="truncate sidebar-text">Langues</span>

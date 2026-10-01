@@ -26,8 +26,8 @@
 
                 <div class="flex flex-wrap items-center gap-3">
                     <div class="bg-white/10 backdrop-blur-md px-4 py-2.5 rounded-xl border border-white/15 text-center">
-                        <p class="text-[11px] text-blue-200 uppercase font-semibold tracking-wider">Agents Actifs</p>
-                        <p class="text-lg font-bold text-white">1,248</p>
+                        <p class="text-[11px] text-blue-200 uppercase font-semibold tracking-wider">Total Agents</p>
+                        <p class="text-lg font-bold text-white">{{ totalAgents.toLocaleString() }}</p>
                     </div>
                     <div class="bg-white/10 backdrop-blur-md px-4 py-2.5 rounded-xl border border-white/15 text-center">
                         <p class="text-[11px] text-blue-200 uppercase font-semibold tracking-wider">Évaluations</p>
@@ -35,7 +35,7 @@
                     </div>
                     <div class="bg-white/10 backdrop-blur-md px-4 py-2.5 rounded-xl border border-white/15 text-center">
                         <p class="text-[11px] text-blue-200 uppercase font-semibold tracking-wider">Structures</p>
-                        <p class="text-lg font-bold text-white">32</p>
+                        <p class="text-lg font-bold text-white">{{ totalStructures.toLocaleString() }}</p>
                     </div>
                 </div>
             </div>

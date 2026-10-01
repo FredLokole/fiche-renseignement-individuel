@@ -1,0 +1,157 @@
+<!-- =====================================================
+    MODAL MODIFIER GRADE
+====================================================== -->
+
+<div id="updateGradeModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-sm p-4" 
+    role="dialog" aria-modal="true" aria-labelledby="updateGradeTitle">
+
+    <!-- Conteneur modal -->
+    <div id="updateGradeContent" class="relative w-full max-w-md bg-white dark:bg-gray-800 rounded-2xl shadow-2xl border 
+        border-gray-200 dark:border-gray-700 overflow-hidden">
+
+        <!-- =====================================================
+            EN-TÊTE
+        ====================================================== -->
+        <div class="flex items-center justify-between px-5 sm:px-6 py-4 border-b border-gray-200 dark:border-gray-700">
+            <div>
+                <h2 id="updateGradeTitle" class="text-base sm:text-lg font-semibold text-gray-900 dark:text-white">
+                    Modifier le grade
+                </h2>
+                <p class="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mt-0.5">
+                    Modifiez le nom du grade.
+                </p>
+            </div>
+
+            <!-- Bouton fermer -->
+            <button type="button" id="closeUpdateGradeModal" aria-label="Fermer" class="flex items-center justify-center w-9 h-9 rounded-lg 
+                text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 hover:text-gray-700 dark:hover:text-white 
+                transition">
+                <img src="/images/close-window.png" alt="Fermer" class="w-5 h-5 menu-icon">
+            </button>
+        </div>
+
+        <!-- =====================================================
+             FORMULAIRE
+        ====================================================== -->
+        <form id="updateGradeForm" action="" method="POST" class="p-5 sm:p-6">
+            {{ csrfField() }}
+            <input type="hidden" id="updateGradeId" name="id">
+            <input type="hidden" name="_method" value="PATCH">
+
+            <!-- Champ grade -->
+            <div class="mb-5">
+                <label for="updateGradeName" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-2">
+                    Nom du grade <span class="text-red-500">*</span>
+                </label>
+
+                <input type="text" id="updateGradeName" name="name_grade" autocomplete="off" class="w-full h-11 px-4 
+                    bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg text-sm text-gray-900 
+                    dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 
+                    transition">
+
+                <!-- Message d'erreur vine -->
+                @inputError('name_grade')
+                    @each(message in $messages)
+                        <p class="text-[11px] text-red-500 mt-1">{{ message }}</p>
+                    @end
+                @end
+            </div>
+
+            <!-- =====================================================
+                BOUTONS
+            ====================================================== -->
+            <div class="flex flex-row items-center justify-end gap-2 pt-2">
+                <!-- Annuler -->
+                <button type="button" id="cancelUpdateGradeModal" class="flex-1 sm:flex-none inline-flex items-center 
+                    justify-center h-10 px-4 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 
+                    text-sm font-medium text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 transition">
+                    Annuler
+                </button>
+
+                <!-- Enregistrer -->
+                <button type="submit" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 h-10 px-5 
+                    rounded-lg bg-[#007FFF] hover:bg-blue-700 text-white text-sm font-medium shadow-sm transition">
+                    <img src="/images/pencil-1.png" alt="Modifier" class="w-4 h-4">
+                    <span>Modifier</span>
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- =====================================================
+     JAVASCRIPT MODAL
+====================================================== -->
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const modal = document.getElementById('updateGradeModal')
+        const closeBtn = document.getElementById('closeUpdateGradeModal')
+        const cancelBtn = document.getElementById('cancelUpdateGradeModal')
+        const form = document.getElementById('updateGradeForm')
+        const inputId = document.getElementById('updateGradeId')
+        const inputName = document.getElementById('updateGradeName')
+
+        // Ouvrir le modal
+        window.openUpdateGradeModal = function (id, name) {
+            if (!modal || !form || !inputId || !inputName) return
+
+            inputId.value = id || ''
+            inputName.value = name || ''
+            form.action = `/update/grade/${id}?_method=PATCH`
+
+            modal.classList.remove('hidden')
+            modal.classList.add('flex')
+            document.body.classList.add('overflow-hidden')
+
+            setTimeout(() => {
+                inputName.focus()
+            }, 100)
+        }
+
+        // Réouvrir en cas d'erreur de validation Vine
+        @if(flashMessages.has('inputErrorsBag') && flashMessages.has('id'))
+            const hasValidationErrors = true
+            const errorGradeId = '{{ flashMessages.get('id') }}'
+            const errorGradeName = '{{ flashMessages.get('name_grade') || '' }}'
+        @else
+            const hasValidationErrors = false
+            const errorGradeId = null
+            const errorGradeName = null
+        @end
+
+        if (hasValidationErrors && errorGradeId) {
+            inputId.value = errorGradeId
+            inputName.value = errorGradeName
+            form.action = `/update/grade/${errorGradeId}?_method=PATCH`
+            modal?.classList.remove('hidden')
+            modal?.classList.add('flex')
+            document.body.classList.add('overflow-hidden')
+        }
+
+        // Fermer le modal
+        function closeUpdateGradeModal() {
+            if (!modal) return
+            modal.classList.add('hidden')
+            modal.classList.remove('flex')
+            document.body.classList.remove('overflow-hidden')
+            if (inputId) inputId.value = ''
+            if (inputName) inputName.value = ''
+            if (form) form.action = ''
+        }
+
+        closeBtn?.addEventListener('click', closeUpdateGradeModal)
+        cancelBtn?.addEventListener('click', closeUpdateGradeModal)
+
+        modal?.addEventListener('click', (event) => {
+            if (event.target === modal) {
+                closeUpdateGradeModal()
+            }
+        })
+
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && !modal?.classList.contains('hidden')) {
+                closeUpdateGradeModal()
+            }
+        })
+    })
+</script>

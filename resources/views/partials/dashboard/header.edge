@@ -11,14 +11,18 @@ justify-between px-4 lg:px-6 z-30 shadow-sm">
             <img src="/images/burger-bar.png" alt="Logo burger" class="w-7 h-7 menu-icon">
         </button>
 
-        <!-- Search Bar -->
-        <div class="relative hidden sm:block w-64 md:w-80">
-            <img src="/images/search.png" alt="Logo recherche" class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 
-            w-4 h-4 menu-icon">
-            <input type="text" placeholder="Rechercher..." class="w-full pl-9 pr-4 py-2 bg-gray-100 dark:bg-gray-700 border-none
-             rounded-lg text-sm focus:ring-2 focus:ring-brand-500 text-gray-800 dark:text-white placeholder-gray-400 
-             focus:outline-none focus:border-blue-500 ">
-        </div>
+        @if (request.url().startsWith('/dashboard'))
+
+            <!-- Search Bar -->
+            <div class="relative hidden sm:block w-64 md:w-80">
+                <img src="/images/search.png" alt="Logo recherche" class="absolute left-3 top-1/2 -translate-y-1/2 
+                text-gray-400 w-4 h-4 menu-icon">
+                <input type="text" placeholder="Rechercher..." class="w-full pl-9 pr-4 py-2 bg-gray-100 dark:bg-gray-700 
+                border-none rounded-lg text-sm focus:ring-2 focus:ring-brand-500 text-gray-800 dark:text-white 
+                placeholder-gray-400 focus:outline-none focus:border-blue-500">
+            </div>
+
+        @endif
 
     </div>
    

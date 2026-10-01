@@ -1,0 +1,217 @@
+<!-- =====================================================
+    MODAL AJOUT FORMATION CONTINUE
+====================================================== -->
+
+<div id="addTrainingModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-sm p-4"
+    role="dialog" aria-modal="true" aria-labelledby="addTrainingTitle">
+
+    <!-- Conteneur du modal -->
+    <div id="addTrainingContent" class="relative w-full max-w-lg bg-white dark:bg-gray-800 rounded-2xl shadow-2xl border
+        border-gray-200 dark:border-gray-700 overflow-hidden max-h-[90vh] flex flex-col">
+
+        <!-- En-tête -->
+        <div class="flex items-center justify-between px-5 sm:px-6 py-4 border-b border-gray-200 dark:border-gray-700 shrink-0">
+            <div>
+                <h2 id="addTrainingTitle" class="text-base sm:text-lg font-semibold text-gray-900 dark:text-white">
+                    Ajouter une formation continue
+                </h2>
+                <p class="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mt-0.5">
+                    Enregistrez les informations relatives à la formation continue.
+                </p>
+            </div>
+
+            <button type="button" id="closeTrainingModal" aria-label="Fermer" class="flex items-center justify-center w-9 h-9 rounded-lg
+                text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 hover:text-gray-700 dark:hover:text-white transition">
+                <img src="/images/close-window.png" alt="Fermer" class="w-5 h-5 menu-icon">
+            </button>
+        </div>
+
+        <!-- Formulaire -->
+        <form id="addTrainingForm" action="{{ route('add.training') }}" method="POST" class="p-5 sm:p-6 overflow-y-auto space-y-4">
+            {{ csrfField() }}
+
+            <!-- Catégorie & Type de formation (2 colonnes) -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                    <label for="category" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1.5">
+                        Catégorie <span class="text-red-500">*</span>
+                    </label>
+                    <input type="text" id="category" name="category" placeholder="Ex: Informatique, Management..." autocomplete="off"
+                        value="{{ flashMessages.get('category') || '' }}"
+                        class="w-full h-10 px-3 bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg
+                        text-sm text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500
+                        focus:border-blue-500 transition">
+
+                    @inputError('category')
+                        @each(message in $messages)
+                            <p class="text-[11px] text-red-500 mt-1">{{ message }}</p>
+                        @end
+                    @end
+                </div>
+
+                <div>
+                    <label for="type_training" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1.5">
+                        Type de formation <span class="text-red-500">*</span>
+                    </label>
+                    <input type="text" id="type_training" name="type_training" placeholder="Ex: Séminaire, Atelier..." autocomplete="off"
+                        value="{{ flashMessages.get('type_training') || '' }}"
+                        class="w-full h-10 px-3 bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg
+                        text-sm text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500
+                        focus:border-blue-500 transition">
+
+                    @inputError('type_training')
+                        @each(message in $messages)
+                            <p class="text-[11px] text-red-500 mt-1">{{ message }}</p>
+                        @end
+                    @end
+                </div>
+            </div>
+
+            <!-- Intitulé de la formation -->
+            <div>
+                <label for="title" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1.5">
+                    Intitulé de la formation <span class="text-red-500">*</span>
+                </label>
+                <input type="text" id="title" name="title" placeholder="Ex: Gestion de projet et Leadership" autocomplete="off"
+                    value="{{ flashMessages.get('title') || '' }}"
+                    class="w-full h-10 px-3 bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg
+                    text-sm text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500
+                    focus:border-blue-500 transition">
+
+                @inputError('title')
+                    @each(message in $messages)
+                        <p class="text-[11px] text-red-500 mt-1">{{ message }}</p>
+                    @end
+                @end
+            </div>
+
+            <!-- Thème abordé -->
+            <div>
+                <label for="theme" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1.5">
+                    Thème abordé <span class="text-xs text-gray-400 font-normal">(facultatif)</span>
+                </label>
+                <input type="text" id="theme" name="theme" placeholder="Ex: Méthodologie Agile Scrum" autocomplete="off"
+                    value="{{ flashMessages.get('theme') || '' }}"
+                    class="w-full h-10 px-3 bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg
+                    text-sm text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500
+                    focus:border-blue-500 transition">
+
+                @inputError('theme')
+                    @each(message in $messages)
+                        <p class="text-[11px] text-red-500 mt-1">{{ message }}</p>
+                    @end
+                @end
+            </div>
+
+            <!-- Organisme & Lieu (2 colonnes) -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                    <label for="organization" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1.5">
+                        Organisme <span class="text-red-500">*</span>
+                    </label>
+                    <input type="text" id="organization" name="organization" placeholder="Ex: Cabinet Excellence, ENA..." autocomplete="off"
+                        value="{{ flashMessages.get('organization') || '' }}"
+                        class="w-full h-10 px-3 bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg
+                        text-sm text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500
+                        focus:border-blue-500 transition">
+
+                    @inputError('organization')
+                        @each(message in $messages)
+                            <p class="text-[11px] text-red-500 mt-1">{{ message }}</p>
+                        @end
+                    @end
+                </div>
+
+                <div>
+                    <label for="localization_training" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1.5">
+                        Lieu de formation <span class="text-red-500">*</span>
+                    </label>
+                    <input type="text" id="localization_training" name="localization_training" placeholder="Ex: Kinshasa, En ligne..." autocomplete="off"
+                        value="{{ flashMessages.get('localization_training') || '' }}"
+                        class="w-full h-10 px-3 bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg
+                        text-sm text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500
+                        focus:border-blue-500 transition">
+
+                    @inputError('localization_training')
+                        @each(message in $messages)
+                            <p class="text-[11px] text-red-500 mt-1">{{ message }}</p>
+                        @end
+                    @end
+                </div>
+            </div>
+
+            <!-- Boutons -->
+            <div class="flex flex-row items-center justify-end gap-2 pt-3 border-t border-gray-100 dark:border-gray-700">
+                <button type="button" id="cancelTrainingModal" class="flex-1 sm:flex-none inline-flex items-center justify-center h-10 px-4
+                    rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-sm font-medium
+                    text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 transition">
+                    Annuler
+                </button>
+
+                <button type="submit" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 h-10 px-5 rounded-lg
+                    bg-[#007FFF] hover:bg-blue-700 text-white text-sm font-medium shadow-sm transition">
+                    <img src="/images/add.png" alt="Ajouter" class="w-4 h-4">
+                    <span>Enregistrer</span>
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const modal = document.getElementById('addTrainingModal')
+        const closeBtn = document.getElementById('closeTrainingModal')
+        const cancelBtn = document.getElementById('cancelTrainingModal')
+        const form = document.getElementById('addTrainingForm')
+        const categoryInput = document.getElementById('category')
+
+        // Ouvre le modal d'ajout et place le curseur sur le champ catégorie
+        window.openTrainingModal = function () {
+            modal?.classList.remove('hidden')
+            modal?.classList.add('flex')
+            document.body.classList.add('overflow-hidden')
+            setTimeout(() => categoryInput?.focus(), 100)
+        }
+
+        // Réouvre le modal après une erreur de validation Vine
+        @if(flashMessages.has('inputErrorsBag') && !flashMessages.has('id'))
+            const hasValidationErrors = true
+        @else
+            const hasValidationErrors = false
+        @end
+
+        if (hasValidationErrors) {
+            modal?.classList.remove('hidden')
+            modal?.classList.add('flex')
+            document.body.classList.add('overflow-hidden')
+        }
+
+        // Réinitialise les champs avant de fermer le modal
+        function resetForm() {
+            form?.reset()
+        }
+
+        // Ferme le modal et réactive le défilement de la page
+        function closeTrainingModal() {
+            resetForm()
+            modal?.classList.add('hidden')
+            modal?.classList.remove('flex')
+            document.body.classList.remove('overflow-hidden')
+        }
+
+        // Événements de fermeture
+        closeBtn?.addEventListener('click', closeTrainingModal)
+        cancelBtn?.addEventListener('click', closeTrainingModal)
+
+        modal?.addEventListener('click', (event) => {
+            if (event.target === modal) closeTrainingModal()
+        })
+
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && !modal?.classList.contains('hidden')) {
+                closeTrainingModal()
+            }
+        })
+    })
+</script>
