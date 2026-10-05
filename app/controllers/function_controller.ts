@@ -30,10 +30,7 @@ export default class FunctionController
         // Pagination
         const functions = await query.paginate(page, limit)
 
-        return view.render('pages/function/function', {
-            user,
-            functions,
-        })
+        return view.render('pages/function/function', {user, functions})
     }
 
     /**
@@ -45,9 +42,7 @@ export default class FunctionController
         const payload = await request.validateUsing(functionValidator)
 
         // Enregistre la fonction
-        await Function.create({
-            nameFunction: payload.name_function,
-        })
+        await Function.create({nameFunction: payload.name_function})
 
         session.flash('success', 'La fonction a été ajoutée avec succès.')
         return response.redirect().toRoute('show.function')

@@ -1,0 +1,282 @@
+<!-- =====================================================
+    MODAL MODIFIER PAYS
+====================================================== -->
+
+<div id="updateCountryModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-sm p-4"
+role="dialog" aria-modal="true" aria-labelledby="updateCountryTitle">
+
+    <!-- Conteneur modal -->
+    <div id="updateCountryContent" class="relative w-full max-w-md bg-white dark:bg-gray-800 rounded-2xl shadow-2xl border
+    border-gray-200 dark:border-gray-700 overflow-hidden">
+
+        <!-- =====================================================
+            EN-TÊTE
+        ====================================================== -->
+
+        <div class="flex items-center justify-between px-5 sm:px-6 py-4 border-b border-gray-200 dark:border-gray-700">
+
+            <div>
+                <h2 id="updateCountryTitle" class="text-base sm:text-lg font-semibold text-gray-900 dark:text-white">
+                    Modifier le pays
+                </h2>
+
+                <p class="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mt-0.5">
+                    Modifiez le nom du pays ou son continent.
+                </p>
+            </div>
+
+            <!-- Bouton fermer -->
+            <button type="button" id="closeUpdateCountryModal" class="flex items-center justify-center w-9 h-9 rounded-lg
+            text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 hover:text-gray-700 dark:hover:text-white
+            transition">
+                <img src="/images/close-window.png" alt="logo fermer" class="w-5 h-5 menu-icon">
+            </button>
+
+        </div>
+
+        <!-- =====================================================
+             FORMULAIRE
+        ====================================================== -->
+
+        <form id="updateCountryForm" action="" method="POST" class="p-5 sm:p-6">
+
+            {{ csrfField() }}
+
+            <input type="hidden" id="updateCountryId" name="id">
+
+            <!-- Method PATCH -->
+            <input type="hidden" name="_method" value="PATCH">
+
+            <!-- Nom du pays -->
+            <div class="mb-5">
+
+                <label for="updateCountryName" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-2">
+                    Nom du pays
+                </label>
+
+                <select id="updateCountryName" name="name_country" class="w-full h-11 px-4 bg-gray-50 dark:bg-gray-700 border
+                border-gray-300 dark:border-gray-600 rounded-lg text-sm text-gray-900 dark:text-white focus:outline-none 
+                focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition">
+                    <option value="" disabled>-- Sélectionnez un pays --</option>
+                    @each(country in apiCountries)
+                        @if(country && country.name)
+                            <option value="{{ country.name }}" data-continent="{{ country.continent }}">
+                                {{ country.name }}
+                            </option>
+                        @end
+                    @end
+                </select>
+
+                @inputError('name_country')
+                    @each(message in $messages)
+                        <p class="text-[10px] text-red-500 mt-1">{{ message }}</p>
+                    @end
+                @end
+
+            </div>
+
+            <!-- Continent -->
+            <div class="mb-5">
+
+                <label for="updateCountryContinentId" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-2">
+                    Continent
+                </label>
+
+                <select id="updateCountryContinentId" name="continent_id" class="w-full h-11 px-3 bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600
+                rounded-lg text-sm text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition">
+                    <option value="" disabled selected>-- Sélectionnez un continent --</option>
+                    @each(continent in continents)
+                        <option value="{{ continent.id }}" data-continent-name="{{ continent.nameContinent }}">
+                            {{ continent.nameContinent }}
+                        </option>
+                    @end
+                </select>
+
+                @inputError('continent_id')
+                    @each(message in $messages)
+                        <p class="text-[10px] text-red-500 mt-1">{{ message }}</p>
+                    @end
+                @end
+
+            </div>
+
+            <!-- =====================================================
+                BOUTONS
+            ====================================================== -->
+
+            <div class="flex flex-row items-center justify-end gap-2 pt-2">
+
+                <!-- Annuler -->
+                <button type="button" id="cancelUpdateCountryModal" class="flex-1 sm:flex-none inline-flex items-center
+                justify-center h-10 px-4 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800
+                text-sm font-medium text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 transition">
+                    Annuler
+                </button>
+
+                <!-- Enregistrer -->
+                <button type="submit" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 h-10 px-5
+                rounded-lg bg-[#007FFF] hover:bg-blue-700 text-white text-sm font-medium shadow-sm transition">
+                    <img src="/images/pencil-1.png" alt="logo pencil" class="w-4 h-4">
+                    <span>Modifier</span>
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+</div>
+
+<!-- =====================================================
+     JAVASCRIPT MODAL
+====================================================== -->
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const modal = document.getElementById('updateCountryModal')
+        const closeBtn = document.getElementById('closeUpdateCountryModal')
+        const cancelBtn = document.getElementById('cancelUpdateCountryModal')
+        const form = document.getElementById('updateCountryForm')
+        const inputId = document.getElementById('updateCountryId')
+        const countrySelect = document.getElementById('updateCountryName')
+        const inputContinent = document.getElementById('updateCountryContinentId')
+
+
+        // =====================================================
+        // SÉLECTION AUTOMATIQUE DU CONTINENT
+        // =====================================================
+
+        countrySelect?.addEventListener('change', function () {
+
+            // Récupérer le pays sélectionné
+            const selectedOption = countrySelect.options[countrySelect.selectedIndex]
+
+            // Le continent est déjà traduit par CountryService.
+            // Exemple :
+            // "Afrique"
+            const countryContinent = selectedOption.dataset.continent
+
+            // Parcourir les continents disponibles
+            Array.from(inputContinent.options).forEach((option) => {
+
+                // Comparer :
+                // Pays : "Afrique"
+                // Base : "Afrique"
+                if (option.dataset.continentName === countryContinent) 
+                {
+                    // Sélectionner automatiquement le continent correspondant
+                    inputContinent.value = option.value
+                }
+            })
+        })
+
+        // =====================================================
+        // OUVRIR LE MODAL
+        // =====================================================
+        window.openUpdateCountryModal = function (id, name, continentId) {
+            // Vérification de sécurité
+            if (!modal || !form || !inputId || !countrySelect || !inputContinent) {
+                return
+            }
+
+            // Mettre l'ID dans le champ caché
+            inputId.value = id
+            // Mettre le nom actuel dans l'input
+            countrySelect.value = name
+            // Sélectionner le continent actuel
+            inputContinent.value = continentId
+
+            // Définir dynamiquement l'action du formulaire
+            form.action = `/update/country/${id}?_method=PATCH`
+
+            // Afficher le modal
+            modal.classList.remove('hidden')
+            modal.classList.add('flex')
+            // Empêcher le scroll derrière le modal
+            document.body.classList.add('overflow-hidden')
+
+            // Mettre le curseur dans l'input
+            setTimeout(() => {
+                countrySelect.focus()
+            }, 100)
+        }
+
+        // =====================================================
+        // RÉOUVRIR LE MODAL EN CAS D'ERREUR VINE
+        // =====================================================
+        @if(flashMessages.has('inputErrorsBag') && flashMessages.has('id'))
+            const hasValidationErrors = true
+            const errorCountryId = '{{ flashMessages.get('id') }}'
+            const errorCountryName = '{{ flashMessages.get('name_country') || '' }}'
+            const errorCountryContinentId = '{{ flashMessages.get('continent_id') || '' }}'
+        @else
+            const hasValidationErrors = false
+            const errorCountryId = null
+            const errorCountryName = null
+            const errorCountryContinentId = null
+        @end
+
+
+        // =====================================================
+        // AFFICHER LE MODAL EN CAS D'ERREUR
+        // =====================================================
+        if (hasValidationErrors) {
+            if (errorCountryId) {
+                inputId.value = errorCountryId
+                countrySelect.value = errorCountryName
+                inputContinent.value = errorCountryContinentId
+                form.action = `/update/country/${errorCountryId}?_method=PATCH`
+            }
+
+            // Afficher le modal
+            modal?.classList.remove('hidden')
+            modal?.classList.add('flex')
+            // Empêcher le scroll derrière le modal
+            document.body.classList.add('overflow-hidden')
+        }
+
+        // =====================================================
+        // FERMER LE MODAL
+        // =====================================================
+        function closeUpdateCountryModal() {
+            if (!modal) return
+            // Cacher le modal
+            modal.classList.add('hidden')
+            modal.classList.remove('flex')
+            // Réactiver le scroll
+            document.body.classList.remove('overflow-hidden')
+
+            // Vider le formulaire
+            inputId.value = ''
+            countrySelect.value = ''
+            inputContinent.value = ''
+            form.action = ''
+        }
+
+        // =====================================================
+        // BOUTON ×
+        // =====================================================
+        closeBtn?.addEventListener('click', closeUpdateCountryModal)
+        // =====================================================
+        // BOUTON ANNULER
+        // =====================================================
+        cancelBtn?.addEventListener('click', closeUpdateCountryModal)
+
+        // =====================================================
+        // CLIQUER SUR L'ARRIÈRE-PLAN
+        // =====================================================
+        modal?.addEventListener('click', (event) => {
+            if (event.target === modal) {
+                closeUpdateCountryModal()
+            }
+        })
+
+        // =====================================================
+        // TOUCHE ÉCHAP
+        // =====================================================
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && !modal.classList.contains('hidden')) {
+                closeUpdateCountryModal()
+            }
+        })
+    })
+</script>

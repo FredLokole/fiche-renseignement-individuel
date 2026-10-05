@@ -4,11 +4,17 @@
  */
 
 export const controllers = {
+  AgentCountry: () => import('#controllers/agent_country_controller'),
+  AgentExpertise: () => import('#controllers/agent_expertise_controller'),
+  AgentLanguage: () => import('#controllers/agent_language_controller'),
   AgentTraining: () => import('#controllers/agent_training_controller'),
   Agents: () => import('#controllers/agents_controller'),
   Child: () => import('#controllers/child_controller'),
+  Continent: () => import('#controllers/continent_controller'),
+  Country: () => import('#controllers/country_controller'),
   Dashboard: () => import('#controllers/dashboard_controller'),
   Disciplinary: () => import('#controllers/disciplinary_controller'),
+  Domain: () => import('#controllers/domain_controller'),
   Experience: () => import('#controllers/experience_controller'),
   ForgotPassword: () => import('#controllers/forgot_password_controller'),
   Function: () => import('#controllers/function_controller'),

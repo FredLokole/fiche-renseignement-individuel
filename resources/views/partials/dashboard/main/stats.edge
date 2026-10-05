@@ -67,7 +67,7 @@
                             <span class="text-gray-500 dark:text-gray-400">&rarr; 0%</span>
                         @end
                         
-                        <span class="text-gray-500 dark:text-gray-300 font-normal">ce mois</span>
+                        <span class="text-gray-500 dark:text-gray-300 font-normal">Ce mois</span>
 
                     </div>
                 </div>
@@ -90,7 +90,7 @@
                     </p>
                     <div class="flex items-center gap-1.5 mt-2 text-[11px] text-indigo-600 dark:text-indigo-400 font-medium">
                         <span> {{ verifiedUsers }} actifs</span>
-                        <span class="text-gray-400 dark:text-gray-500 font-normal">&bull; {{ totalAdmins }} Administrateurs</span>
+                        <span class="text-gray-500 dark:text-gray-300 font-normal">&bull; {{ totalAdmins }} Administrateurs</span>
                     </div>
                 </div>
                 <div class="w-11 h-11 bg-indigo-50 dark:bg-indigo-900/40 text-indigo-600 rounded-xl flex items-center justify-center shrink-0">
@@ -132,10 +132,12 @@
                         Compétences
                     </span>
                     <h3 class="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Formations</h3>
-                    <p class="text-2xl font-extrabold text-gray-900 dark:text-white mt-1">156</p>
+                    <p class="text-2xl font-extrabold text-gray-900 dark:text-white mt-1">
+                        {{ totalTrainings.toLocaleString() }}
+                    </p>
                     <div class="flex items-center gap-1.5 mt-2 text-[11px] text-emerald-600 dark:text-emerald-400 font-medium">
-                        <span>&uarr; +24</span>
-                        <span class="text-gray-400 dark:text-gray-500 font-normal">cette année</span>
+                        <span>&uarr; +{{ trainingsThisYear }}</span>
+                        <span class="text-gray-500 dark:text-gray-300 font-normal">Cette année</span>
                     </div>
                 </div>
                 <div class="w-11 h-11 bg-emerald-50 dark:bg-emerald-900/40 text-emerald-600 rounded-xl flex items-center justify-center shrink-0">
@@ -152,9 +154,13 @@
                         Savoir-faire
                     </span>
                     <h3 class="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Domaines d'Expertise</h3>
-                    <p class="text-2xl font-extrabold text-gray-900 dark:text-white mt-1">28</p>
+                    <p class="text-2xl font-extrabold text-gray-900 dark:text-white mt-1">
+                        {{ totalDomainsExpertise.toLocaleString() }}
+                    </p>
                     <div class="flex items-center gap-1.5 mt-2 text-[11px] text-teal-600 dark:text-teal-400 font-medium">
-                        <span>Spécialisations</span>
+                        <span>
+                            {{ totalDomainsExpertise === 1 ? 'Spécialisation' : 'Spécialisations' }}
+                        </span>
                     </div>
                 </div>
                 <div class="w-11 h-11 bg-teal-50 dark:bg-teal-900/40 text-teal-600 rounded-xl flex items-center justify-center shrink-0">
@@ -174,7 +180,7 @@
                     <p class="text-2xl font-extrabold text-gray-900 dark:text-white mt-1">45</p>
                     <div class="flex items-center gap-1.5 mt-2 text-[11px] text-sky-600 dark:text-sky-400 font-medium">
                         <span>41 clôturées</span>
-                        <span class="text-gray-400 dark:text-gray-500 font-normal">&bull; 4 en cours</span>
+                        <span class="text-gray-500 dark:text-gray-300 font-normal">&bull; 4 en cours</span>
                     </div>
                 </div>
                 <div class="w-11 h-11 bg-sky-50 dark:bg-sky-900/40 text-sky-600 rounded-xl flex items-center justify-center shrink-0">
@@ -282,9 +288,17 @@
                         Linguistique
                     </span>
                     <h3 class="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Langues Parlées</h3>
-                    <p class="text-2xl font-extrabold text-gray-900 dark:text-white mt-1">28</p>
+                    <p class="text-2xl font-extrabold text-gray-900 dark:text-white mt-1">
+                        {{ totalLanguages.toLocaleString() }}
+                    </p>
                     <div class="flex items-center gap-1.5 mt-2 text-[11px] text-green-600 dark:text-green-400 font-medium">
-                        <span>Nationales & Étrangères</span>
+
+                        <span class="text-blue-600 dark:text-blue-400">{{ localLanguages }} Locales</span>
+                        <span class="text-gray-500 dark:text-gray-300">&bull;</span>
+                        <span class="text-green-600 dark:text-green-400">{{ nationalLanguages }} Nationales</span>
+                        <span class="text-gray-500 dark:text-gray-300">&bull;</span>
+                        <span class="text-gray-500 dark:text-gray-300">{{ foreignLanguages }} Internationales</span>
+
                     </div>
                 </div>
                 <div class="w-11 h-11 bg-green-50 dark:bg-green-900/40 text-green-600 rounded-xl flex items-center justify-center shrink-0">
@@ -324,9 +338,11 @@
                         International
                     </span>
                     <h3 class="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Pays Visités</h3>
-                    <p class="text-2xl font-extrabold text-gray-900 dark:text-white mt-1">28</p>
+                    <p class="text-2xl font-extrabold text-gray-900 dark:text-white mt-1">
+                         {{ totalVisitedCountries.toLocaleString() }}
+                    </p>
                     <div class="flex items-center gap-1.5 mt-2 text-[11px] text-blue-600 dark:text-blue-400 font-medium">
-                        <span>Missions à l'étranger</span>
+                        <span>{{ totalVisitedCountries === 1 ? 'Pays visité' : 'Pays visités' }}</span>
                     </div>
                 </div>
                 <div class="w-11 h-11 bg-blue-50 dark:bg-blue-900/40 text-blue-600 rounded-xl flex items-center justify-center shrink-0">

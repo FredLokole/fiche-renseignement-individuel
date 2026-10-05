@@ -186,16 +186,16 @@ border-gray-200 dark:border-gray-700 flex flex-col -translate-x-full lg:translat
             Compétences & Langues
         </p>
 
-        <a href="#" data-title="Domaines d'expertise" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg 
+        <a href="{{ route('show.domain') }}" data-title="Domaines d'expertise" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg 
         text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700/50 font-medium transition-colors">
             <img src="/images/brain.png" alt="Logo Domaines d'expertise" class="w-5 h-5 text-center menu-icon">
             <span class="truncate sidebar-text">Domaines d'expertise</span>
         </a>
 
-        <a href="#" data-title="Maîtrises" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-600 
+        <a href="{{ route('show.agent.expertise') }}" data-title="Maîtrises" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-600 
         dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700/50 font-medium transition-colors">
-            <img src="/images/check.png" alt="Logo Maîtrises" class="w-5 h-5 text-center">
-            <span class="truncate sidebar-text">Maîtrises</span>
+            <img src="/images/expertise-1.png" alt="Logo Maîtrises" class="w-5 h-5 text-center menu-icon">
+            <span class="truncate sidebar-text">Expertises des agents</span>
         </a>
 
         <a href="{{ route('show.language') }}" data-title="Langues" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-600 
@@ -204,10 +204,10 @@ border-gray-200 dark:border-gray-700 flex flex-col -translate-x-full lg:translat
             <span class="truncate sidebar-text">Langues</span>
         </a>
 
-        <a href="#" data-title="Parler" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-600 
+        <a href="{{ route('show.agent.language') }}" data-title="Parler" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-600 
         dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700/50 font-medium transition-colors">
             <img src="/images/speak.png" alt="Logo Parler" class="w-5 h-5 text-center menu-icon">
-            <span class="truncate sidebar-text">Parler</span>
+            <span class="truncate sidebar-text">Langues parlées</span>
         </a>
 
         <div class="sidebar-divider"></div>
@@ -234,19 +234,19 @@ border-gray-200 dark:border-gray-700 flex flex-col -translate-x-full lg:translat
             <span class="truncate sidebar-text">Secteurs</span>
         </a>
 
-        <a href="#" data-title="Pays" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-600 
+        <a href="{{ route('show.country') }}" data-title="Pays" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-600 
         dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700/50 font-medium transition-colors">
             <img src="/images/country.png" alt="Logo PAYS" class="w-5 h-5 text-center menu-icon">
             <span class="truncate sidebar-text">Pays</span>
         </a>
 
-        <a href="#" data-title="Visites" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-600 
+        <a href="{{ route('show.agent.country') }}" data-title="Visites" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-600 
         dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700/50 font-medium transition-colors">
             <img src="/images/visitor.png" alt="Logo Visites" class="w-5 h-5 text-center menu-icon">
-            <span class="truncate sidebar-text">Visites</span>
+            <span class="truncate sidebar-text">Pays visités</span>
         </a>
 
-        <a href="#" data-title="Continents" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-600 
+        <a href="{{ route('show.continent') }}" data-title="Continents" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-600 
         dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700/50 font-medium transition-colors">
             <img src="/images/earth-with-continents.png" alt="Logo Continents" class="w-5 h-5 text-center menu-icon">
             <span class="truncate sidebar-text">Continents</span>

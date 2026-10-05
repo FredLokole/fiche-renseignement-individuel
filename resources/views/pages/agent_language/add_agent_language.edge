@@ -1,0 +1,175 @@
+<!-- =====================================================
+    MODAL AJOUT ASSOCIATION AGENT-LANGUE
+====================================================== -->
+
+<div id="addAgentLanguageModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-sm p-4"
+    role="dialog" aria-modal="true" aria-labelledby="addAgentLanguageTitle">
+
+    <!-- Conteneur du modal -->
+    <div id="addAgentLanguageContent" class="relative w-full max-w-lg bg-white dark:bg-gray-800 rounded-2xl shadow-2xl border
+        border-gray-200 dark:border-gray-700 overflow-hidden max-h-[90vh] flex flex-col">
+
+        <!-- En-tête -->
+        <div class="flex items-center justify-between px-5 sm:px-6 py-4 border-b border-gray-200 dark:border-gray-700 shrink-0">
+            <div>
+                <h2 id="addAgentLanguageTitle" class="text-base sm:text-lg font-semibold text-gray-900 dark:text-white">
+                    Ajouter une langue parlée
+                </h2>
+                <p class="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mt-0.5">
+                    Renseignez l’agent, la langue et son niveau de maîtrise.
+                </p>
+            </div>
+
+            <button type="button" id="closeAgentLanguageModal" aria-label="Fermer" class="flex items-center justify-center w-9 h-9 rounded-lg
+                text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 hover:text-gray-700 dark:hover:text-white transition">
+                <img src="/images/close-window.png" alt="Fermer" class="w-5 h-5 menu-icon">
+            </button>
+        </div>
+
+        <!-- Formulaire -->
+        <form id="addAgentLanguageForm" action="{{ route('add.agent.language') }}" method="POST" class="p-5 sm:p-6 overflow-y-auto space-y-4">
+            {{ csrfField() }}
+
+            <!-- Agent associé -->
+            <div>
+                <label for="agent_id" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1.5">
+                    Agent associé <span class="text-red-500">*</span>
+                </label>
+                <select id="agent_id" name="agent_id" class="w-full h-10 px-3 bg-gray-50 dark:bg-gray-700 border border-gray-300
+                    dark:border-gray-600 rounded-lg text-sm text-gray-900 dark:text-white focus:outline-none focus:ring-2
+                    focus:ring-blue-500 focus:border-blue-500 transition">
+                    <option value="" disabled selected>-- Sélectionnez un agent --</option>
+                    @each(agent in agents)
+                        <option value="{{ agent.id }}" {{ String(flashMessages.get('agent_id')) === String(agent.id) ? 'selected' : '' }}>
+                            {{ agent.lastName }} {{ agent.firstName }}
+                        </option>
+                    @end
+                </select>
+
+                @inputError('agent_id')
+                    @each(message in $messages)
+                        <p class="text-[11px] text-red-500 mt-1">{{ message }}</p>
+                    @end
+                @end
+            </div>
+
+            <!-- Langue -->
+            <div>
+                <label for="language_id" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1.5">
+                    Langue <span class="text-red-500">*</span>
+                </label>
+                <select id="language_id" name="language_id" class="w-full h-10 px-3 bg-gray-50 dark:bg-gray-700 border border-gray-300
+                    dark:border-gray-600 rounded-lg text-sm text-gray-900 dark:text-white focus:outline-none focus:ring-2
+                    focus:ring-blue-500 focus:border-blue-500 transition">
+                    <option value="" disabled selected>-- Sélectionnez une langue --</option>
+                    @each(language in languages)
+                        <option value="{{ language.id }}" {{ String(flashMessages.get('language_id')) === String(language.id) ? 'selected' : '' }}>
+                            {{ language.nameLanguage }}
+                        </option>
+                    @end
+                </select>
+
+                @inputError('language_id')
+                    @each(message in $messages)
+                        <p class="text-[11px] text-red-500 mt-1">{{ message }}</p>
+                    @end
+                @end
+            </div>
+
+            <!-- Niveau de langue -->
+            <div>
+                <label for="level_language" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1.5">
+                    Niveau de langue <span class="text-red-500">*</span>
+                </label>
+                <select id="level_language" name="level_language" class="w-full h-10 px-3 bg-gray-50 dark:bg-gray-700 border border-gray-300
+                    dark:border-gray-600 rounded-lg text-sm text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500
+                    focus:border-blue-500 transition">
+                    <option value="" disabled selected>-- Sélectionnez un niveau --</option>
+                    @each(level in ['Maternel', 'Courant', 'Débutant(e)', 'Élémentaire', 'Intermédiaire', 'Avancé', 'Bilingue', 'Professionnel'])
+                        <option value="{{ level }}" {{ flashMessages.get('level_language') === level ? 'selected' : '' }}>{{ level }}</option>
+                    @end
+                </select>
+
+                @inputError('level_language')
+                    @each(message in $messages)
+                        <p class="text-[11px] text-red-500 mt-1">{{ message }}</p>
+                    @end
+                @end
+            </div>
+
+            <!-- Boutons -->
+            <div class="flex flex-row items-center justify-end gap-2 pt-3 border-t border-gray-100 dark:border-gray-700">
+                <button type="button" id="cancelAgentLanguageModal" class="flex-1 sm:flex-none inline-flex items-center justify-center h-10 px-4
+                    rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-sm font-medium
+                    text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 transition">
+                    Annuler
+                </button>
+
+                <button type="submit" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 h-10 px-5 rounded-lg
+                    bg-[#007FFF] hover:bg-blue-700 text-white text-sm font-medium shadow-sm transition">
+                    <img src="/images/add.png" alt="Ajouter" class="w-4 h-4">
+                    <span>Enregistrer</span>
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const modal = document.getElementById('addAgentLanguageModal')
+        const closeBtn = document.getElementById('closeAgentLanguageModal')
+        const cancelBtn = document.getElementById('cancelAgentLanguageModal')
+        const form = document.getElementById('addAgentLanguageForm')
+        const agentSelect = document.getElementById('agent_id')
+
+        // Ouvre le modal d'ajout et place le curseur sur le select agent
+        window.openAgentLanguageModal = function () {
+            modal?.classList.remove('hidden')
+            modal?.classList.add('flex')
+            document.body.classList.add('overflow-hidden')
+            setTimeout(() => agentSelect?.focus(), 100)
+        }
+
+        // Réouvre le modal après une erreur de validation Vine
+        @if(flashMessages.has('inputErrorsBag') && !flashMessages.has('id'))
+            const hasValidationErrors = true
+        @else
+            const hasValidationErrors = false
+        @end
+
+        if (hasValidationErrors) {
+            modal?.classList.remove('hidden')
+            modal?.classList.add('flex')
+            document.body.classList.add('overflow-hidden')
+        }
+
+        // Réinitialise les champs avant de fermer le modal
+        function resetForm() {
+            form?.reset()
+            if (agentSelect) agentSelect.value = ''
+        }
+
+        // Ferme le modal et réactive le défilement de la page
+        function closeAgentLanguageModal() {
+            resetForm()
+            modal?.classList.add('hidden')
+            modal?.classList.remove('flex')
+            document.body.classList.remove('overflow-hidden')
+        }
+
+        // Événements de fermeture
+        closeBtn?.addEventListener('click', closeAgentLanguageModal)
+        cancelBtn?.addEventListener('click', closeAgentLanguageModal)
+
+        modal?.addEventListener('click', (event) => {
+            if (event.target === modal) closeAgentLanguageModal()
+        })
+
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && !modal?.classList.contains('hidden')) {
+                closeAgentLanguageModal()
+            }
+        })
+    })
+</script>

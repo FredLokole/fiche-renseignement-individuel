@@ -13,6 +13,9 @@ import Study from '#models/study'
 import DisciplinaryFile from '#models/disciplinary_file'
 import SituationAdministrative from '#models/situation_administrative'
 import TrainingContinuou from '#models/training_continuou'
+import Language from '#models/language'
+import DomainExpertise from '#models/domain_expertise'
+import Countrie from '#models/countrie'
 
 export default class Agent extends AgentSchema 
 {
@@ -114,6 +117,68 @@ export default class Agent extends AgentSchema
     pivotTimestamps: true,
     })
     declare trainings: ManyToMany<typeof TrainingContinuou>
+
+
+    // RELATION : AGENT → LANGUES
+    // Un agent peut parler plusieurs langues.
+    @manyToMany(() => Language, {
+    // Table intermédiaire entre agents et langues
+    pivotTable: 'agent_languages',
+
+    // Clé étrangère de la table pivot vers agents
+    pivotForeignKey: 'agent_id',
+
+    // Clé étrangère de la table pivot vers languages
+    pivotRelatedForeignKey: 'language_id',
+
+    // Colonnes supplémentaires présentes dans la table pivot
+    pivotColumns: ['level_language'],
+
+    // La table pivot possède created_at et updated_at
+    pivotTimestamps: true,
+    })
+    declare languages: ManyToMany<typeof Language>
+
+
+    // RELATION : AGENT → DOMAINES D'EXPERTISE
+    // Un agent peut avoir plusieurs domaines d'expertise.
+    @manyToMany(() => DomainExpertise, {
+    // Table intermédiaire entre agents et domaines d'expertise
+    pivotTable: 'agent_expertises',
+
+    // Clé étrangère de la table pivot vers agents
+    pivotForeignKey: 'agent_id',
+
+    // Clé étrangère de la table pivot vers domaines d'expertise
+    pivotRelatedForeignKey: 'domain_id',
+
+    // Colonnes supplémentaires présentes dans la table pivot
+    pivotColumns: ['level_expertise', 'years_experience'],
+
+    // La table pivot possède created_at et updated_at
+    pivotTimestamps: true,
+    })
+    declare expertises: ManyToMany<typeof DomainExpertise>
+
+    // RELATION : AGENT → PAYS VISITES
+    // Un Agent peut visiter plusieurs pays.
+    @manyToMany(() => Countrie, {
+    // Table intermédiaire entre agents et pays
+    pivotTable: 'agent_countries',
+
+    // Clé étrangère de la table pivot vers agents
+    pivotForeignKey: 'agent_id',
+
+    // Clé étrangère de la table pivot vers countries
+    pivotRelatedForeignKey: 'country_id',
+
+    // Colonnes supplémentaires présentes dans la table pivot
+    pivotColumns: ['visit_date', 'purpose'],
+
+    // La table pivot possède created_at et updated_at
+    pivotTimestamps: true,
+    })
+    declare countries: ManyToMany<typeof Countrie>
 }
 
 

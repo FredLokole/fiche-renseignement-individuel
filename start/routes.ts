@@ -172,6 +172,42 @@ router
     router.post('add/language', [controllers.Language, 'store']).as('add.language')
     router.patch('update/language/:id', [controllers.Language, 'update']).as('update.language')
     router.delete('delete/language/:id', [controllers.Language, 'destroy']).as('delete.language')
+
+    // Gestion des Agents Langues 
+    router.get('agent_language', [controllers.AgentLanguage, 'show']).as('show.agent.language')
+    router.post('add/agent_language', [controllers.AgentLanguage, 'store']).as('add.agent.language')
+    router.patch('update/agent_language/:id', [controllers.AgentLanguage, 'update']).as('update.agent.language')
+    router.delete('delete/agent_language/:id', [controllers.AgentLanguage, 'destroy']).as('delete.agent.language')
+
+    // Gestion des Domaines d'expertise
+    router.get('domain', [controllers.Domain, 'show']).as('show.domain')
+    router.post('add/domain', [controllers.Domain, 'store']).as('add.domain')
+    router.patch('update/domain/:id', [controllers.Domain, 'update']).as('update.domain')
+    router.delete('delete/domain/:id', [controllers.Domain, 'destroy']).as('delete.domain')
+
+    // Gestion des Agents Domaines d'expertise
+    router.get('agent_expertise', [controllers.AgentExpertise, 'show']).as('show.agent.expertise')
+    router.post('add/agent_expertise', [controllers.AgentExpertise, 'store']).as('add.agent.expertise')
+    router.patch('update/agent_expertise/:id', [controllers.AgentExpertise, 'update']).as('update.agent.expertise')
+    router.delete('delete/agent_expertise/:id', [controllers.AgentExpertise, 'destroy']).as('delete.agent.expertise')
+
+    // Gestion des Continents
+    router.get('continent', [controllers.Continent, 'show']).as('show.continent')
+    router.post('add/continent', [controllers.Continent, 'store']).as('add.continent')
+    router.patch('update/continent/:id', [controllers.Continent, 'update']).as('update.continent')
+    router.delete('delete/continent/:id', [controllers.Continent, 'destroy']).as('delete.continent')
+
+    // Gestion des Pays
+    router.get('country', [controllers.Country, 'show']).as('show.country')
+    router.post('add/country', [controllers.Country, 'store']).as('add.country')
+    router.patch('update/country/:id', [controllers.Country, 'update']).as('update.country')
+    router.delete('delete/country/:id', [controllers.Country, 'destroy']).as('delete.country')
+
+    // Gestion des Agents Pays Visite
+    router.get('agent_country', [controllers.AgentCountry, 'show']).as('show.agent.country')
+    router.post('add/agent_country', [controllers.AgentCountry, 'store']).as('add.agent.country')
+    router.patch('update/agent_country/:id', [controllers.AgentCountry, 'update']).as('update.agent.country')
+    router.delete('delete/agent_country/:id', [controllers.AgentCountry, 'destroy']).as('delete.agent.country')
    
   })
   .use(middleware.auth())

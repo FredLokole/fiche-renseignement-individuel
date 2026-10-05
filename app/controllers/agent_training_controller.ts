@@ -25,10 +25,7 @@ export default class AgentTrainingController
         const trainings = await TrainingContinuou.query().orderBy('title', 'asc')
 
         // Requête principale des formations suivies avec chargement des relations
-        const query = AgentTraining.query()
-            .preload('agent')
-            .preload('training')
-            .orderBy('id', 'asc')
+        const query = AgentTraining.query().preload('agent').preload('training').orderBy('id', 'asc')
 
         // Filtrage de recherche
         if (search) 
@@ -83,9 +80,15 @@ export default class AgentTrainingController
             .where('year_training', payload.year_training)
             .first()
 
+        // Récupère l'agent concerné.
+        const agent = await Agent.findOrFail(payload.agent_id)
+        // Construit le nom complet de l'agent.
+        const agentName = `${agent.lastName} ${agent.firstName}`
+
         if (existing) 
         {
-            session.flash('error', 'Cet agent est déjà enregistré pour cette formation pour cette année.')
+            // Message d'erreur.
+            session.flash('error', `L’agent ${agentName} est déjà enregistré pour cette formation au titre de l’année ${payload.year_training}.`)
             return response.redirect().back()
         }
 
@@ -97,7 +100,7 @@ export default class AgentTrainingController
             certificateObtained: payload.certificate_obtained !== undefined ? Boolean(payload.certificate_obtained) : false,
         })
 
-        session.flash('success', 'La formation suivie a été ajoutée avec succès.')
+        session.flash('success', `La formation a été ajoutée avec succès pour l’agent ${agentName}.`)
         return response.redirect().toRoute('show.agent.training')
     }
 
@@ -117,10 +120,15 @@ export default class AgentTrainingController
             .where('year_training', payload.year_training)
             .whereNot('id', agentTraining.id)
             .first()
+        // Récupère l'agent concerné.
+        const agent = await Agent.findOrFail(payload.agent_id)
+        // Construit le nom complet de l'agent.
+        const agentName = `${agent.lastName} ${agent.firstName}`
 
         if (existing) 
         {
-            session.flash('error', 'Cet agent est déjà enregistré pour cette formation pour cette année.')
+            // Message d'erreur.
+            session.flash('error', `L’agent ${agentName} est déjà enregistré pour cette formation au titre de l’année ${payload.year_training}.`)
             return response.redirect().back()
         }
 
@@ -131,7 +139,7 @@ export default class AgentTrainingController
 
         await agentTraining.save()
 
-        session.flash('success', 'La formation suivie a été modifiée avec succès.')
+        session.flash('success', `La formation a été modifiée avec succès pour l’agent ${agentName}.`)
         return response.redirect().toRoute('show.agent.training')
     }
 

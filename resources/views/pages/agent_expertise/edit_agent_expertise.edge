@@ -1,0 +1,180 @@
+<!-- =====================================================
+	MODAL MODIFIER EXPERTISE AGENT-DOMAINE
+====================================================== -->
+
+<div id="updateAgentExpertiseModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-sm p-4"
+	role="dialog" aria-modal="true" aria-labelledby="updateAgentExpertiseTitle">
+
+	<div id="updateAgentExpertiseContent" class="relative w-full max-w-lg bg-white dark:bg-gray-800 rounded-2xl shadow-2xl border
+		border-gray-200 dark:border-gray-700 overflow-hidden max-h-[90vh] flex flex-col">
+    
+        <!-- En-tête -->
+		<div class="flex items-center justify-between px-5 py-4 border-b border-gray-200 dark:border-gray-700">
+            <div>
+				<h2 id="updateAgentExpertiseTitle" class="text-lg font-semibold text-gray-900 dark:text-white">
+				Modifier une expertise
+			    </h2>
+                <p class="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mt-0.5">
+					Modifiez le domaine, le niveau et l’expérience de l’agent.
+			    </p>
+            </div>
+
+			<button type="button" id="closeUpdateAgentExpertiseModal" aria-label="Fermer" class="flex items-center justify-center w-9 h-9 rounded-lg
+				text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 hover:text-gray-700 dark:hover:text-white transition">
+				<img src="/images/close-window.png" alt="Fermer" class="w-5 h-5 menu-icon">
+			</button>
+		</div>
+
+        <!-- Formulaire -->
+		<form id="updateAgentExpertiseForm" action="" method="POST" class="p-5 space-y-4">
+			{{ csrfField() }}
+			<input type="hidden" id="updateAgentExpertiseId" name="id">
+			<input type="hidden" name="_method" value="PATCH">
+
+            <!-- Agent associé -->
+			<div>
+				<label for="updateAgentExpertiseAgentId" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1.5">
+                    Agent associé <span class="text-red-500">*</span>
+                </label>
+				<select id="updateAgentExpertiseAgentId" name="agent_id" class="w-full h-10 px-3 bg-gray-50 dark:bg-gray-700 
+                border border-gray-300 dark:border-gray-600 rounded-lg text-sm text-gray-900 dark:text-white">
+					<option value="">-- Sélectionnez un agent --</option>
+					@each(agent in agents)
+						<option value="{{ agent.id }}">{{ agent.lastName }} {{ agent.firstName }}</option>
+					@end
+				</select>
+
+				@inputError('agent_id')
+					@each(message in $messages)
+						<p class="text-xs text-red-500 mt-1">{{ message }}</p>
+					@end
+				@end
+			</div>
+
+
+			<!-- Domaine d’expertise -->
+			<div>
+				<label for="updateAgentExpertiseDomainId" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1.5">
+                    Domaine d’expertise <span class="text-red-500">*</span>
+                </label>
+				<select id="updateAgentExpertiseDomainId" name="domain_id" class="w-full h-10 px-3 bg-gray-50 
+                dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg text-sm text-gray-900 dark:text-white">
+					<option value="">-- Sélectionnez un domaine --</option>
+					@each(domain in domains)
+						<option value="{{ domain.id }}">{{ domain.nameDomain }}</option>
+					@end
+				</select>
+
+				@inputError('domain_id')
+					@each(message in $messages)
+						<p class="text-xs text-red-500 mt-1">{{ message }}</p>
+					@end
+				@end
+			</div>
+
+			<!-- Niveau d’expertise -->
+			<div>
+				<label for="updateAgentExpertiseLevel" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1.5">
+                    Niveau d’expertise <span class="text-red-500">*</span>
+                </label>
+
+				<select id="updateAgentExpertiseLevel" name="level_expertise" class="w-full h-10 px-3 bg-gray-50 
+                dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg text-sm text-gray-900 dark:text-white">
+					<option value="">-- Sélectionnez un niveau --</option>
+					@each(level in ['Débutant(e)', 'Junior', 'Intermédiaire', 'Avancé', 'Senior', 'Expert'])
+						<option value="{{ level }}">{{ level }}</option>
+					@end
+				</select>
+
+				@inputError('level_expertise')
+					@each(message in $messages)
+						<p class="text-xs text-red-500 mt-1">{{ message }}</p>
+					@end
+				@end
+			</div>
+
+			<div>
+				<label for="updateAgentExpertiseYears" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1.5">
+                    Années d’expérience <span class="text-red-500">*</span>
+                </label>
+				<input type="number" id="updateAgentExpertiseYears" name="years_experience" min="0" max="80" step="1" 
+				class="w-full h-10 px-3 bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg 
+				text-sm text-gray-900 dark:text-white">
+
+				@inputError('years_experience')
+					@each(message in $messages)
+						<p class="text-xs text-red-500 mt-1">{{ message }}</p>
+					@end
+				@end
+			</div>
+
+            <!-- Boutons -->
+			<div class="flex flex-row items-center justify-end gap-2 pt-3 border-t border-gray-100 dark:border-gray-700">
+				<button type="button" id="cancelUpdateAgentExpertiseModal" class="flex-1 sm:flex-none inline-flex items-center justify-center h-10 px-4
+					rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-sm font-medium
+					text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 transition">
+					Annuler
+				</button>
+				<button type="submit" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 h-10 px-5 rounded-lg
+					bg-[#007FFF] hover:bg-blue-700 text-white text-sm font-medium shadow-sm transition">
+					<img src="/images/pencil-1.png" alt="Modifier" class="w-4 h-4">
+					<span>Modifier</span>
+				</button>
+			</div>
+		</form>
+	</div>
+</div>
+
+<script>
+	document.addEventListener('DOMContentLoaded', () => {
+		const modal = document.getElementById('updateAgentExpertiseModal')
+		const form = document.getElementById('updateAgentExpertiseForm')
+		const inputId = document.getElementById('updateAgentExpertiseId')
+		const selectAgent = document.getElementById('updateAgentExpertiseAgentId')
+		const selectDomain = document.getElementById('updateAgentExpertiseDomainId')
+		const inputLevel = document.getElementById('updateAgentExpertiseLevel')
+		const inputYears = document.getElementById('updateAgentExpertiseYears')
+
+		window.openUpdateAgentExpertiseModal = (id, agentId, domainId, levelExpertise, yearsExperience) => {
+			if (!modal || !form) return
+			inputId.value = id || ''
+			selectAgent.value = agentId || ''
+			selectDomain.value = domainId || ''
+			inputLevel.value = levelExpertise || ''
+			inputYears.value = yearsExperience || ''
+			form.action = `/update/agent_expertise/${id}?_method=PATCH`
+			modal.classList.remove('hidden')
+			modal.classList.add('flex')
+			document.body.classList.add('overflow-hidden')
+		}
+
+		@if(flashMessages.has('inputErrorsBag') && flashMessages.has('id'))
+			inputId.value = '{{ flashMessages.get('id') }}'
+			selectAgent.value = '{{ flashMessages.get('agent_id') || '' }}'
+			selectDomain.value = '{{ flashMessages.get('domain_id') || '' }}'
+			inputLevel.value = '{{ flashMessages.get('level_expertise') || '' }}'
+			inputYears.value = '{{ flashMessages.get('years_experience') || '' }}'
+			form.action = `/update/agent_expertise/${inputId.value}?_method=PATCH`
+			modal.classList.remove('hidden')
+			modal.classList.add('flex')
+			document.body.classList.add('overflow-hidden')
+		@end
+
+		const closeModal = () => {
+			modal?.classList.add('hidden')
+			modal?.classList.remove('flex')
+			document.body.classList.remove('overflow-hidden')
+			form?.reset()
+			if (form) form.action = ''
+		}
+
+		document.getElementById('closeUpdateAgentExpertiseModal')?.addEventListener('click', closeModal)
+		document.getElementById('cancelUpdateAgentExpertiseModal')?.addEventListener('click', closeModal)
+		modal?.addEventListener('click', (event) => {
+			if (event.target === modal) closeModal()
+		})
+		document.addEventListener('keydown', (event) => {
+			if (event.key === 'Escape' && !modal?.classList.contains('hidden')) closeModal()
+		})
+	})
+</script>

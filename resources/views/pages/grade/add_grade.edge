@@ -42,11 +42,10 @@
                     Nom du grade <span class="text-red-500">*</span>
                 </label>
 
-                <input type="text" id="name_grade" name="name_grade" placeholder="Ex: Directeur, Chef de division..." autocomplete="off" 
-                    value="{{ flashMessages.get('name_grade') || '' }}"
-                    class="w-full h-11 px-4 bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 
-                    rounded-lg text-sm text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 
-                    focus:ring-blue-500 focus:border-blue-500 transition">
+                <input type="text" id="name_grade" name="name_grade" placeholder="Ex: Directeur, Chef de division..." 
+                autocomplete="off" class="w-full h-11 px-4 bg-gray-50 dark:bg-gray-700 border border-gray-300 
+                dark:border-gray-600 rounded-lg text-sm text-gray-900 dark:text-white placeholder-gray-400 
+                focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition">
 
                 <!-- Message d'erreur vine -->
                 @inputError('name_grade')

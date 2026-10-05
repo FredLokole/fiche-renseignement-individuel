@@ -72,7 +72,7 @@ export default class ExperienceController
             // Construit le nom complet de l'agent.
             const agentName = `${agent.lastName} ${agent.firstName}`
             // Message d'erreur.
-            session.flash('error', `Cette expérience professionnelle existe déjà pour l'agent ${agentName}.`)
+            session.flash('error', `Cette expérience professionnelle est déjà enregistrée pour l'agent ${agentName}.`)
             return response.redirect().back()
         }
 
@@ -122,7 +122,7 @@ export default class ExperienceController
             // Nom complet de l'agent.
             const agentName = `${agent.lastName} ${agent.firstName}`
             // Message d'erreur.
-            session.flash('error', `Cette expérience professionnelle existe déjà pour l'agent ${agentName}.`)
+            session.flash('error', `Cette expérience professionnelle est déjà enregistrée pour l'agent ${agentName}.`)
             return response.redirect().back()
         }
 

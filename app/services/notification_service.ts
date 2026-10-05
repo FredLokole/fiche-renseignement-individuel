@@ -1,9 +1,9 @@
 // Import du modèle User (représente un utilisateur dans la base de données)
 import User from "#models/user";
 // Import du service qui gère l’envoi des emails
-import MailService from "./mail_service.ts";
+import MailService from "#services/mail_service";
 // Import du service qui gère l’envoi des SMS
-import SmsService from "./sms_service.ts";
+import SmsService from "#services/sms_service";
 
 /**
  * Service chargé d’envoyer les notifications OTP.

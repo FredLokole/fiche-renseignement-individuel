@@ -7,6 +7,61 @@
 import { BaseModel, column } from '@adonisjs/lucid/orm'
 import { DateTime } from 'luxon'
 
+export class AgentCountrySchema extends BaseModel {
+  static $columns = ['agentId', 'countryId', 'createdAt', 'id', 'purpose', 'updatedAt', 'visitDate'] as const
+  $columns = AgentCountrySchema.$columns
+  @column()
+  declare agentId: number
+  @column()
+  declare countryId: number
+  @column.dateTime({ autoCreate: true })
+  declare createdAt: DateTime | null
+  @column({ isPrimary: true })
+  declare id: number
+  @column()
+  declare purpose: string | null
+  @column.dateTime({ autoCreate: true, autoUpdate: true })
+  declare updatedAt: DateTime | null
+  @column.date()
+  declare visitDate: DateTime
+}
+
+export class AgentExpertiseSchema extends BaseModel {
+  static $columns = ['agentId', 'createdAt', 'domainId', 'id', 'levelExpertise', 'updatedAt', 'yearsExperience'] as const
+  $columns = AgentExpertiseSchema.$columns
+  @column()
+  declare agentId: number
+  @column.dateTime({ autoCreate: true })
+  declare createdAt: DateTime | null
+  @column()
+  declare domainId: number
+  @column({ isPrimary: true })
+  declare id: number
+  @column()
+  declare levelExpertise: string
+  @column.dateTime({ autoCreate: true, autoUpdate: true })
+  declare updatedAt: DateTime | null
+  @column()
+  declare yearsExperience: number
+}
+
+export class AgentLanguageSchema extends BaseModel {
+  static $columns = ['agentId', 'createdAt', 'id', 'languageId', 'levelLanguage', 'updatedAt'] as const
+  $columns = AgentLanguageSchema.$columns
+  @column()
+  declare agentId: number
+  @column.dateTime({ autoCreate: true })
+  declare createdAt: DateTime | null
+  @column({ isPrimary: true })
+  declare id: number
+  @column()
+  declare languageId: number
+  @column()
+  declare levelLanguage: string
+  @column.dateTime({ autoCreate: true, autoUpdate: true })
+  declare updatedAt: DateTime | null
+}
+
 export class AgentTrainingSchema extends BaseModel {
   static $columns = ['agentId', 'certificateObtained', 'createdAt', 'id', 'trainingId', 'updatedAt', 'yearTraining'] as const
   $columns = AgentTrainingSchema.$columns
@@ -94,6 +149,34 @@ export class ChildSchema extends BaseModel {
   declare updatedBy: number | null
 }
 
+export class ContinentSchema extends BaseModel {
+  static $columns = ['createdAt', 'id', 'nameContinent', 'updatedAt'] as const
+  $columns = ContinentSchema.$columns
+  @column.dateTime({ autoCreate: true })
+  declare createdAt: DateTime | null
+  @column({ isPrimary: true })
+  declare id: number
+  @column()
+  declare nameContinent: string
+  @column.dateTime({ autoCreate: true, autoUpdate: true })
+  declare updatedAt: DateTime | null
+}
+
+export class CountrySchema extends BaseModel {
+  static $columns = ['continentId', 'createdAt', 'id', 'nameCountry', 'updatedAt'] as const
+  $columns = CountrySchema.$columns
+  @column()
+  declare continentId: number
+  @column.dateTime({ autoCreate: true })
+  declare createdAt: DateTime | null
+  @column({ isPrimary: true })
+  declare id: number
+  @column()
+  declare nameCountry: string
+  @column.dateTime({ autoCreate: true, autoUpdate: true })
+  declare updatedAt: DateTime | null
+}
+
 export class DisciplinaryFileSchema extends BaseModel {
   static $columns = ['agentId', 'chargeAgainst', 'closingDate', 'createdAt', 'createdBy', 'decision', 'id', 'openingDate', 'penaltyImposed', 'updatedAt', 'updatedBy', 'upheldCharges'] as const
   $columns = DisciplinaryFileSchema.$columns
@@ -121,6 +204,19 @@ export class DisciplinaryFileSchema extends BaseModel {
   declare updatedBy: number | null
   @column()
   declare upheldCharges: string | null
+}
+
+export class DomainExpertiseSchema extends BaseModel {
+  static $columns = ['createdAt', 'id', 'nameDomain', 'updatedAt'] as const
+  $columns = DomainExpertiseSchema.$columns
+  @column.dateTime({ autoCreate: true })
+  declare createdAt: DateTime | null
+  @column({ isPrimary: true })
+  declare id: number
+  @column()
+  declare nameDomain: string
+  @column.dateTime({ autoCreate: true, autoUpdate: true })
+  declare updatedAt: DateTime | null
 }
 
 export class FunctionSchema extends BaseModel {

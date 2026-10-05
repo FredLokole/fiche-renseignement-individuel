@@ -1,0 +1,256 @@
+<!-- =====================================================
+    MODAL AJOUT PAYS
+====================================================== -->
+
+<div id="addCountryModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-sm p-4"
+role="dialog" aria-modal="true" aria-labelledby="addCountryTitle">
+
+    <!-- Conteneur modal -->
+    <div id="addCountryContent" class="relative w-full max-w-md bg-white dark:bg-gray-800 rounded-2xl shadow-2xl border
+    border-gray-200 dark:border-gray-700 overflow-hidden">
+
+        <!-- =====================================================
+             EN-TÊTE
+        ====================================================== -->
+
+        <div class="flex items-center justify-between px-5 sm:px-6 py-4 border-b border-gray-200 dark:border-gray-700">
+
+            <div>
+                <h2 id="addCountryTitle" class="text-base sm:text-lg font-semibold text-gray-900 dark:text-white">
+                    Ajouter un pays
+                </h2>
+
+                <p class="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mt-0.5">
+                    Enregistrez un pays et son continent.
+                </p>
+            </div>
+
+            <!-- Bouton fermer -->
+            <button type="button" id="closeCountryModal" class="flex items-center justify-center w-9 h-9 rounded-lg
+            text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 hover:text-gray-700 dark:hover:text-white
+            transition">
+                <img src="/images/close-window.png" alt="logo fermer" class="w-5 h-5 menu-icon">
+            </button>
+
+        </div>
+
+        <!-- =====================================================
+             FORMULAIRE
+        ====================================================== -->
+
+        <form id="addCountryForm" action="{{ route('add.country') }}" method="POST" class="p-5 sm:p-6">
+
+            {{ csrfField() }}
+
+            <!-- Nom du pays -->
+            <div class="mb-5">
+
+                <label for="name_country" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-2">
+                    Nom du pays
+                </label>
+
+                <select id="name_country" name="name_country" class="w-full h-11 px-4 bg-gray-50 dark:bg-gray-700 border 
+                border-gray-300 dark:border-gray-600 rounded-lg text-sm text-gray-900 dark:text-white focus:outline-none 
+                focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition">
+
+                    <option value="" disabled selected>-- Sélectionnez un pays --</option>
+
+                    @each(country in apiCountries)
+                        @if(country && country.name)
+                            <option value="{{ country.name }}" data-continent="{{ country.continent }}" 
+                            {{ flashMessages.get('name_country') === country.name ? 'selected' : '' }}>
+                                {{ country.name }}
+                            </option>
+                        @end
+                    @end
+
+                </select>
+
+                @inputError('name_country')
+                    @each(message in $messages)
+                        <p class="text-[10px] text-red-500 mt-1">{{ message }}</p>
+                    @end
+                @end
+
+            </div>
+
+            <!-- Continent -->
+            <div class="mb-5">
+
+                <label for="continent_id" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-2">
+                    Continent
+                </label>
+
+                <select id="continent_id" name="continent_id" class="w-full h-11 px-3 bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600
+                rounded-lg text-sm text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition">
+                    <option value="" disabled selected>-- Sélectionnez un continent --</option>
+
+                    @each(continent in continents)
+                        <option value="{{ continent.id }}" data-continent-name="{{ continent.nameContinent }}">
+                            {{ continent.nameContinent }}
+                        </option>
+                    @end
+                </select>
+
+                @inputError('continent_id')
+                    @each(message in $messages)
+                        <p class="text-[10px] text-red-500 mt-1">{{ message }}</p>
+                    @end
+                @end
+
+            </div>
+
+            <!-- =====================================================
+                 BOUTONS
+            ====================================================== -->
+
+            <div class="flex flex-row items-center justify-end gap-2 pt-2">
+
+                <!-- Annuler -->
+                <button type="button" id="cancelCountryModal" class="flex-1 sm:flex-none inline-flex items-center
+                justify-center h-10 px-4 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800
+                text-sm font-medium text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 transition">
+                    Annuler
+                </button>
+
+                <!-- Enregistrer -->
+                <button type="submit" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 h-10 px-5
+                rounded-lg bg-[#007FFF] hover:bg-blue-700 text-white text-sm font-medium shadow-sm transition">
+                    <img src="/images/add.png" alt="" class="w-4 h-4">
+                    <span>Enregistrer</span>
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+</div>
+
+<!-- =====================================================
+     JAVASCRIPT MODAL
+====================================================== -->
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+
+        const modal = document.getElementById('addCountryModal')
+        const closeBtn = document.getElementById('closeCountryModal')
+        const cancelBtn = document.getElementById('cancelCountryModal')
+        const countrySelect = document.getElementById('name_country')
+        const continentSelect = document.getElementById('continent_id')
+
+        // =====================================================
+        // SÉLECTION AUTOMATIQUE DU CONTINENT
+        // =====================================================
+        countrySelect?.addEventListener('change', function () {
+
+            //Récupère le pays sélectionné.
+            const selectedOption = countrySelect.options[ countrySelect.selectedIndex]
+
+            // Récupère le continent déjà traduit par CountryService.
+            // Exemple : "Afrique"
+            const countryContinent = selectedOption.dataset.continent
+
+            // Parcourt les continents provenant de notre base de données.
+            Array.from( continentSelect.options).forEach((option) => {
+                
+                // Compare :
+                // API : "Afrique"
+                // Base de données : "Afrique"
+                if( option.dataset.continentName === countryContinent) 
+                {
+                    // Sélectionne automatiquement le bon continent.
+                    continentSelect.value = option.value
+                }
+            })
+
+         })
+
+
+        // =====================================================
+        // OUVRIR LE MODAL
+        // =====================================================
+        window.openCountryModal = function () {
+            modal.classList.remove('hidden')
+            modal.classList.add('flex')
+            document.body.classList.add('overflow-hidden')
+
+            // Mettre le curseur directement dans l'input
+            setTimeout(() => {
+                countrySelect?.focus()
+            }, 100)
+        }
+        
+
+        // =====================================================
+        // RÉOUVRIR LE MODAL EN CAS D'ERREUR VINE
+        // =====================================================
+        @if(flashMessages.has('inputErrorsBag') && !flashMessages.has('id'))
+
+            const hasValidationErrors = true
+
+        @else
+
+            const hasValidationErrors = false
+
+        @end
+
+
+        if (hasValidationErrors) 
+        {
+            modal?.classList.remove('hidden')
+            modal?.classList.add('flex')
+            document.body.classList.add('overflow-hidden')
+        }
+
+        // =====================================================
+        // RÉINITIALISER LE FORMULAIRE
+        // =====================================================
+        function resetForm() 
+        {
+            if (countrySelect) countrySelect.value = ''
+            if (continentSelect) continentSelect.value = ''
+        }
+
+        // =====================================================
+        // FERMER LE MODAL
+        // =====================================================
+        function closeCountryModal()
+        {
+            resetForm()
+            modal.classList.add('hidden')
+            modal.classList.remove('flex')
+            document.body.classList.remove('overflow-hidden')
+        }
+
+
+        // =====================================================
+        // BOUTON ×
+        // =====================================================
+        closeBtn?.addEventListener('click', closeCountryModal)
+        // =====================================================
+        // BOUTON ANNULER
+        // =====================================================
+        cancelBtn?.addEventListener('click', closeCountryModal)
+
+
+        // =====================================================
+        // CLIQUER SUR L'ARRIÈRE-PLAN
+        // =====================================================
+        modal?.addEventListener('click', (event) => {
+            if (event.target === modal) {
+                closeCountryModal()
+            }
+        })
+
+        // =====================================================
+        // TOUCHE ÉCHAP
+        // =====================================================
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && !modal.classList.contains('hidden')) {
+                closeCountryModal()
+            }
+        })
+    })
+</script>

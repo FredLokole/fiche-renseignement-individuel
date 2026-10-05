@@ -11,8 +11,7 @@ export default class extends BaseSchema {
       table.integer('agent_id').unsigned().notNullable().references('agents.id').onDelete('CASCADE').onUpdate('CASCADE')
       table.integer('training_id').unsigned().notNullable().references('training_continuous.id').onDelete('CASCADE').onUpdate('CASCADE')
       
-      // Empêche un même agent de suivre
-      // deux fois la même formation la même année
+      // Empêche un même agent de suivre deux fois la même formation la même année
       table.unique(['agent_id', 'training_id', 'year_training'])
 
       table.timestamp('created_at')

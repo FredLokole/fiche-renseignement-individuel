@@ -1,0 +1,162 @@
+@layouts.dashboard()
+
+	<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+		<!-- En-tête -->
+		<div class="mb-6">
+			<h1 class="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white">Langues parlées par les agents</h1>
+			<p class="text-sm text-gray-500 dark:text-gray-400 mt-1">
+				La liste des langues associées aux agents et leur niveau de maîtrise.
+			</p>
+		</div>
+
+		<!-- Recherche et ajout -->
+		<div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-5">
+			<div class="relative w-full sm:max-w-sm">
+				<form action="{{ route('show.agent.language') }}" method="get">
+					{{ csrfField() }}
+					<img src="/images/search.png" alt="Rechercher" class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 menu-icon">
+					<input type="text" name="search" value="{{ request.input('search', '') }}" autocomplete="off" 
+						placeholder="Rechercher un agent, une langue ou un niveau..." class="w-full h-10 pl-9 pr-4 py-2 bg-gray-100 dark:bg-gray-700 
+						border-none rounded-lg text-sm text-gray-800 dark:text-white placeholder-gray-400 focus:outline-none 
+						focus:ring-2 focus:ring-blue-500">
+				</form>
+			</div>
+
+			<button onclick="openAgentLanguageModal()" type="button" class="w-full sm:w-auto inline-flex items-center justify-center 
+				gap-2 h-10 px-4 bg-[#007FFF] hover:bg-blue-700 text-white text-sm font-medium rounded-lg shadow-sm transition 
+				duration-200">
+				<img src="/images/add.png" alt="Ajouter" class="w-5 h-5">
+				<span>Ajouter une langue parlée</span>
+			</button>
+		</div>
+
+		<!-- Tableau des associations agent-langue -->
+		<div class="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl shadow-sm overflow-hidden">
+			<div class="overflow-x-auto overscroll-x-contain touch-pan-x">
+				<table class="w-full min-w-[950px] text-sm">
+					<thead class="bg-[#007FFF] uppercase">
+						<tr>
+							<th class="px-4 sm:px-6 py-3 text-left font-semibold text-white">#</th>
+							<th class="px-4 sm:px-6 py-3 text-left font-semibold text-white">Agent</th>
+							<th class="px-4 sm:px-6 py-3 text-left font-semibold text-white">Langue</th>
+							<th class="px-4 sm:px-6 py-3 text-left font-semibold text-white">Niveau de langue</th>
+							<th class="px-4 sm:px-6 py-3 text-right font-semibold text-white">Actions</th>
+						</tr>
+					</thead>
+
+					<tbody class="divide-y divide-gray-100 dark:divide-gray-700">
+						@each(item in agentLanguages)
+							<tr class="bg-white dark:bg-gray-800 hover:bg-gray-50 dark:hover:bg-gray-700/60 transition">
+								<td class="px-4 sm:px-6 py-4 text-gray-500 dark:text-gray-400">{{ item.id }}</td>
+
+								<td class="px-4 sm:px-6 py-4 font-medium text-gray-900 dark:text-white">
+									{{ item.agent ? (item.agent.lastName + ' ' + item.agent.firstName) : 'N/A' }}
+								</td>
+
+								<td class="px-4 sm:px-6 py-4 font-medium text-gray-700 dark:text-gray-200">
+									{{ item.language ? item.language.nameLanguage : 'N/A' }}
+								</td>
+
+								<td class="px-4 sm:px-6 py-4 text-gray-600 dark:text-gray-300 text-xs">
+									{{ item.levelLanguage }}
+								</td>
+
+								<td class="px-4 sm:px-6 py-4">
+									<div class="flex items-center justify-end gap-2">
+										<button type="button" title="Modifier" data-id="{{ item.id }}"
+											data-agent-id="{{ item.agentId }}"
+											data-language-id="{{ item.languageId }}"
+											data-level-language="{{ item.levelLanguage }}"
+											onclick="openUpdateAgentLanguageModal(this.dataset.id, this.dataset.agentId, this.dataset.languageId, this.dataset.levelLanguage)"
+											class="inline-flex items-center justify-center w-9 h-9 rounded-lg text-blue-600 dark:text-blue-400
+											bg-blue-50 dark:bg-blue-900/30 hover:bg-blue-100 dark:hover:bg-blue-900/50 transition">
+											<img src="/images/edit.png" alt="Modifier" class="w-5 h-5">
+										</button>
+
+										<button type="button" title="Supprimer" data-id="{{ item.id }}"
+											data-name="{{ (item.agent ? item.agent.lastName + ' ' + item.agent.firstName : 'Agent') + ' - ' + (item.language ? item.language.nameLanguage : 'Langue') }}"
+											onclick="openDeleteAgentLanguageModal(this.dataset.id, this.dataset.name)"
+											class="inline-flex items-center justify-center w-9 h-9 rounded-lg text-red-600 dark:text-red-400
+											bg-red-50 dark:bg-red-900/30 hover:bg-red-100 dark:hover:bg-red-900/50 transition">
+											<img src="/images/delete-1.png" alt="Supprimer" class="w-5 h-5">
+										</button>
+									</div>
+								</td>
+							</tr>
+						@end
+					</tbody>
+				</table>
+			</div>
+		</div>
+
+		<!-- Pagination -->
+		@let(meta = agentLanguages.getMeta())
+		@let(search = request.input('search', ''))
+
+		@if(meta.total > 0)
+			<div class="flex flex-col sm:flex-row items-center justify-between gap-3 px-4 sm:px-6 py-4">
+				<p class="text-xs sm:text-sm text-gray-600 dark:text-gray-300">
+					Affichage de <span class="font-medium">{{ ((meta.currentPage - 1) * meta.perPage) + 1 }}</span>
+					à <span class="font-medium">{{ Math.min(meta.currentPage * meta.perPage, meta.total) }}</span>
+					 sur <span class="font-medium">{{ meta.total }}</span> langue{{ meta.total > 1 ? 's' : '' }} parlée{{ meta.total > 1 ? 's' : '' }}
+				</p>
+
+				@if(meta.lastPage > 1)
+					<div class="flex items-center gap-1">
+						@if(meta.currentPage > 1)
+							<a href="/agent_language?page={{ meta.currentPage - 1 }}&search={{ search }}" aria-label="Page précédente"
+								class="w-9 h-9 flex items-center justify-center rounded-lg border border-gray-300 dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-700 transition">
+								<img src="/images/left.png" alt="Précédent" class="w-4 h-4 menu-icon">
+							</a>
+						@else
+							<span class="w-9 h-9 flex items-center justify-center rounded-lg border border-gray-300 dark:border-gray-600 opacity-50">
+								<img src="/images/left.png" alt="Précédent" class="w-4 h-4 menu-icon">
+							</span>
+						@end
+
+						@each(page in agentLanguages.getUrlsForRange(1, meta.lastPage))
+							<a href="/agent_language?page={{ page.page }}&search={{ search }}" class="w-9 h-9 flex items-center justify-center rounded-lg text-sm font-medium
+								{{ page.isActive ? 'bg-[#007FFF] text-white' : 'border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700' }}">
+								{{ page.page }}
+							</a>
+						@end
+
+						@if(meta.currentPage < meta.lastPage)
+							<a href="/agent_language?page={{ meta.currentPage + 1 }}&search={{ search }}" aria-label="Page suivante"
+								class="w-9 h-9 flex items-center justify-center rounded-lg border border-gray-300 dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-700 transition">
+								<img src="/images/next-1.png" alt="Suivant" class="w-4 h-4 menu-icon">
+							</a>
+						@else
+							<span class="w-9 h-9 flex items-center justify-center rounded-lg border border-gray-300 dark:border-gray-600 opacity-50">
+								<img src="/images/next-1.png" alt="Suivant" class="w-4 h-4 menu-icon">
+							</span>
+						@end
+					</div>
+				@end
+			</div>
+		@else
+			<div class="px-6 py-8 text-center text-sm text-gray-500 dark:text-gray-400">
+				Aucune langue parlée trouvée.
+			</div>
+		@end
+	</div>
+
+	<script>
+		// Soumet automatiquement la recherche après une courte pause de saisie.
+		let searchTimeout
+		const searchInput = document.querySelector('input[name="search"]')
+		if (searchInput) {
+			searchInput.addEventListener('input', function () {
+				clearTimeout(searchTimeout)
+				searchTimeout = setTimeout(() => this.form.submit(), 500)
+			})
+		}
+	</script>
+
+	<!-- Modales agent-langue -->
+	@include('pages/agent_language/add_agent_language')
+	@include('pages/agent_language/edit_agent_language')
+	@include('pages/agent_language/delete_agent_language')
+
+@end
