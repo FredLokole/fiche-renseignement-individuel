@@ -1,244 +1,311 @@
 <!-- =====================================================
-    MODAL MODIFIER SECTEUR
+     MODAL MODIFIER SECTEUR
 ====================================================== -->
-
-<div id="updateSectorModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-sm p-4"
+<div id="updateSectorModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-sm p-4" 
 role="dialog" aria-modal="true" aria-labelledby="updateSectorTitle">
 
-    <!-- Conteneur modal -->
-    <div id="updateSectorContent" class="relative w-full max-w-md bg-white dark:bg-gray-800 rounded-2xl shadow-2xl border
+    <div id="updateSectorContent" class="relative w-full max-w-md bg-white dark:bg-gray-800 rounded-2xl shadow-2xl border 
     border-gray-200 dark:border-gray-700 overflow-hidden">
 
-        <!-- =====================================================
-            EN-TÊTE
-        ====================================================== -->
+    <!-- EN-TÊTE -->
+    <div class="flex items-center justify-between px-5 sm:px-6 py-4 border-b border-gray-200 dark:border-gray-700">
 
-        <div class="flex items-center justify-between px-5 sm:px-6 py-4 border-b border-gray-200 dark:border-gray-700">
+      <div>
+        <h2 id="updateSectorTitle" class="text-base sm:text-lg font-semibold text-gray-900 dark:text-white">
+          Modifier le secteur
+        </h2>
 
-            <div>
-                <h2 id="updateSectorTitle" class="text-base sm:text-lg font-semibold text-gray-900 dark:text-white">
-                    Modifier le secteur
-                </h2>
+        <p class="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mt-0.5">
+          Modifiez les informations du secteur.
+        </p>
+      </div>
 
-                <p class="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mt-0.5">
-                    Modifiez les informations du secteur.
-                </p>
-            </div>
-
-            <!-- Bouton fermer -->
-            <button type="button" id="closeUpdateSectorModal" class="flex items-center justify-center w-9 h-9 rounded-lg
-            text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 hover:text-gray-700 dark:hover:text-white
-            transition">
-                <img src="/images/close-window.png" alt="logo fermer" class="w-5 h-5 menu-icon">
-            </button>
-
-        </div>
-
-        <!-- =====================================================
-             FORMULAIRE
-        ====================================================== -->
-
-        <form id="updateSectorForm" action="" method="POST" class="p-5 sm:p-6">
-
-            {{ csrfField() }}
-
-            <input type="hidden" id="updateSectorId" name="id">
-
-            <!-- Method PATCH -->
-            <input type="hidden" name="_method" value="PATCH">
-
-            <!-- Champ nom du secteur -->
-            <div class="mb-5">
-
-                <label for="updateSectorName" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-2">
-                    Nom du secteur
-                </label>
-
-                <input type="text" id="updateSectorName" name="name_sector" autocomplete="off" class="w-full h-11 px-4
-                bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg text-sm text-gray-900
-                dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500
-                transition">
-
-                @inputError('name_sector')
-                    @each(message in $messages)
-                        <p class="text-[10px] text-red-500 mt-1">{{ message }}</p>
-                    @end
-                @end
-
-            </div>
-
-            <!-- Champ nom du territoire -->
-            <div class="mb-5">
-
-                <label for="updateSectorTerritoryId" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-2">
-                    Nom du territoire
-                </label>
-
-                <select id="updateSectorTerritoryId" name="territory_id" class="w-full h-11 px-3 bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600
-                rounded-lg text-sm text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition">
-                    <option value="" disabled selected>-- Sélectionnez un territoire --</option>
-
-                    @each(territorie in territories)
-                        <option value="{{ territorie.id }}">{{ territorie.nameTerritory }}</option>
-                    @end
-                </select>
-
-                @inputError('territory_id')
-                    @each(message in $messages)
-                        <p class="text-[10px] text-red-500 mt-1">{{ message }}</p>
-                    @end
-                @end
-
-            </div>
-
-            <!-- =====================================================
-                BOUTONS
-            ====================================================== -->
-
-            <div class="flex flex-row items-center justify-end gap-2 pt-2">
-
-                <!-- Annuler -->
-                <button type="button" id="cancelUpdateSectorModal" class="flex-1 sm:flex-none inline-flex items-center
-                justify-center h-10 px-4 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800
-                text-sm font-medium text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 transition">
-                    Annuler
-                </button>
-
-                <!-- Enregistrer -->
-                <button type="submit" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 h-10 px-5
-                rounded-lg bg-[#007FFF] hover:bg-blue-700 text-white text-sm font-medium shadow-sm transition">
-                    <img src="/images/pencil-1.png" alt="logo pencil" class="w-4 h-4">
-                    <span>Modifier</span>
-                </button>
-
-            </div>
-
-        </form>
+      <button type="button" id="closeUpdateSectorModal" class="flex items-center justify-center w-9 h-9 rounded-lg text-gray-500
+       dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 hover:text-gray-700 dark:hover:text-white transition">
+        <img src="/images/close-window.png" alt="Fermer" class="w-5 h-5 menu-icon">
+      </button>
 
     </div>
+
+    <!-- FORMULAIRE -->
+    <form id="updateSectorForm" action="" method="POST" class="p-5 sm:p-6">
+      {{ csrfField() }}
+
+      <input type="hidden" id="updateSectorId" name="id">
+      <input type="hidden" name="_method" value="PATCH">
+
+      <!-- =====================================================
+           SECTEUR
+      ====================================================== -->
+      <div class="mb-5">
+        <label for="updateSectorName" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-2">
+          Nom du secteur
+        </label>
+
+        <select id="updateSectorName" name="name_sector" class="w-full h-11 px-4 bg-gray-50 dark:bg-gray-700 border 
+        border-gray-300 dark:border-gray-600 rounded-lg text-sm text-gray-900 dark:text-white focus:outline-none focus:ring-2 
+        focus:ring-blue-500 focus:border-blue-500 transition">
+            <option value="" disabled>-- Sélectionnez un secteur --</option>
+            @each(sector in apiSectors)
+                <option value="{{ sector.name_local }}" data-territory-name="{{ sector.parent_name_local || '' }}"
+                data-territory-api-id="{{ sector.parent_id || '' }}">
+                {{ sector.name_local }}
+                </option>
+            @end
+        </select>
+
+        @inputError('name_sector')
+          @each(message in $messages)
+            <p class="text-[10px] text-red-500 mt-1">
+              {{ message }}
+            </p>
+          @end
+        @end
+
+      </div>
+
+      <!-- =====================================================
+           TERRITOIRE AUTOMATIQUE
+      ====================================================== -->
+      <div class="mb-5">
+
+        <label for="updateTerritoryDisplay" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-2">
+          Territoire
+        </label>
+
+        <select id="updateTerritoryDisplay" disabled class="w-full h-11 px-4 bg-gray-100 dark:bg-gray-700 border border-gray-300
+         dark:border-gray-600 rounded-lg text-sm text-gray-700 dark:text-gray-300 cursor-not-allowed">
+          <option value="">-- Sélectionnez d'abord un secteur --</option>
+          @each(territorie in territories)
+            <option value="{{ territorie.id }}">
+              {{ territorie.nameTerritory }}
+            </option>
+          @end
+        </select>
+
+        <input type="hidden" id="updateTerritoryId" name="territory_id" value="">
+
+        @inputError('territory_id')
+          @each(message in $messages)
+            <p class="text-[10px] text-red-500 mt-1">
+              {{ message }}
+            </p>
+          @end
+        @end
+
+      </div>
+
+      <!-- BOUTONS -->
+      <div class="flex flex-row items-center justify-end gap-2 pt-2">
+
+        <button type="button" id="cancelUpdateSectorModal" class="flex-1 sm:flex-none inline-flex items-center justify-center h-10 px-4 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-sm font-medium text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 transition">
+          Annuler
+        </button>
+
+        <button type="submit" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 h-10 px-5 rounded-lg 
+        bg-[#007FFF] hover:bg-blue-700 text-white text-sm font-medium shadow-sm transition">
+          <img src="/images/pencil-1.png" alt="Modifier" class="w-4 h-4">
+          <span>Modifier</span>
+        </button>
+
+      </div>
+
+    </form>
+
+  </div>
+
 </div>
 
 <!-- =====================================================
-     JAVASCRIPT MODAL
+     JAVASCRIPT
 ====================================================== -->
 <script>
-    document.addEventListener('DOMContentLoaded', () => {
-        const modal = document.getElementById('updateSectorModal')
-        const closeBtn = document.getElementById('closeUpdateSectorModal')
-        const cancelBtn = document.getElementById('cancelUpdateSectorModal')
-        const form = document.getElementById('updateSectorForm')
-        const inputId = document.getElementById('updateSectorId')
-        const inputName = document.getElementById('updateSectorName')
-        const inputTerritory = document.getElementById('updateSectorTerritoryId')
 
-        // =====================================================
-        // OUVRIR LE MODAL
-        // =====================================================
-        window.openUpdateSectorModal = function (id, name, territoryId) {
-            // Vérification de sécurité
-            if (!modal || !form || !inputId || !inputName || !inputTerritory) {
-                return
-            }
+document.addEventListener('DOMContentLoaded', () => {
+    
+    const modal = document.getElementById('updateSectorModal')
+    const closeBtn = document.getElementById('closeUpdateSectorModal')
+    const cancelBtn = document.getElementById('cancelUpdateSectorModal')
+    const form = document.getElementById('updateSectorForm')
 
-            // Mettre l'ID dans le champ caché
-            inputId.value = id
-            // Mettre le nom actuel dans l'input
-            inputName.value = name
-            // Sélectionner le territoire actuel
-            inputTerritory.value = territoryId
+    const inputId = document.getElementById('updateSectorId')
+    const sectorSelect = document.getElementById('updateSectorName')
+    const territoryDisplay = document.getElementById('updateTerritoryDisplay')
+    const territoryHidden = document.getElementById('updateTerritoryId')
 
-            // Définir dynamiquement l'action du formulaire
-            form.action = `/update/sector/${id}?_method=PATCH`
+    // =====================================================
+    // TROUVER LE TERRITOIRE DU SECTEUR
+    // =====================================================
+    function setTerritoryFromSector(sectorName) 
+    {
+        const sectorOption =Array.from(sectorSelect.options).find(option => option.value === sectorName)
 
-            // Afficher le modal
-            modal.classList.remove('hidden')
-            modal.classList.add('flex')
-            // Empêcher le scroll derrière le modal
-            document.body.classList.add('overflow-hidden')
-
-            // Mettre le curseur dans l'input
-            setTimeout(() => {
-                inputName.focus()
-            }, 100)
+        if (!sectorOption) 
+        {
+            territoryDisplay.value = ''
+            territoryHidden.value = ''
+            return
         }
 
-        // =====================================================
-        // RÉOUVRIR LE MODAL EN CAS D'ERREUR VINE
-        // =====================================================
-        @if(flashMessages.has('inputErrorsBag') && flashMessages.has('id'))
-            const hasValidationErrors = true
-            const errorSectorId = '{{ flashMessages.get('id') }}'
-            const errorSectorName = '{{ flashMessages.get('name_sector') || '' }}'
-            const errorSectorTerritoryId = '{{ flashMessages.get('territory_id') || '' }}'
-        @else
-            const hasValidationErrors = false
-            const errorSectorId = null
-            const errorSectorName = null
-            const errorSectorTerritoryId = null
-        @end
+        const territoryName = sectorOption.dataset.territoryName
 
-
-        // =====================================================
-        // AFFICHER LE MODAL EN CAS D'ERREUR
-        // =====================================================
-        if (hasValidationErrors) {
-            if (errorSectorId) {
-                inputId.value = errorSectorId
-                inputName.value = errorSectorName
-                inputTerritory.value = errorSectorTerritoryId
-                form.action = `/update/sector/${errorSectorId}?_method=PATCH`
-            }
-
-            // Afficher le modal
-            modal?.classList.remove('hidden')
-            modal?.classList.add('flex')
-            // Empêcher le scroll derrière le modal
-            document.body.classList.add('overflow-hidden')
+        if (!territoryName) 
+        {
+            territoryDisplay.value = ''
+            territoryHidden.value = ''
+            return
         }
 
-        // =====================================================
-        // FERMER LE MODAL
-        // =====================================================
-        function closeUpdateSectorModal() {
-            if (!modal) return
-            // Cacher le modal
-            modal.classList.add('hidden')
-            modal.classList.remove('flex')
-            // Réactiver le scroll
-            document.body.classList.remove('overflow-hidden')
-
-            // Vider le formulaire
-            inputId.value = ''
-            inputName.value = ''
-            inputTerritory.value = ''
-            form.action = ''
-        }
-
-        // =====================================================
-        // BOUTON ×
-        // =====================================================
-        closeBtn?.addEventListener('click', closeUpdateSectorModal)
-        // =====================================================
-        // BOUTON ANNULER
-        // =====================================================
-        cancelBtn?.addEventListener('click', closeUpdateSectorModal)
-
-        // =====================================================
-        // CLIQUER SUR L'ARRIÈRE-PLAN
-        // =====================================================
-        modal?.addEventListener('click', (event) => {
-            if (event.target === modal) {
-                closeUpdateSectorModal()
-            }
+        const territoryOption = Array.from(territoryDisplay.options).find(option => {
+            return (option.textContent.trim().toLowerCase() === territoryName.trim().toLowerCase())
         })
 
-        // =====================================================
-        // TOUCHE ÉCHAP
-        // =====================================================
-        document.addEventListener('keydown', (event) => {
-            if (event.key === 'Escape' && !modal.classList.contains('hidden')) {
-                closeUpdateSectorModal()
-            }
-        })
+
+        if (territoryOption) 
+        {
+            territoryDisplay.value = territoryOption.value
+            territoryHidden.value = territoryOption.value
+        } 
+        else 
+        {
+            territoryDisplay.value = ''
+            territoryHidden.value = ''
+            console.warn(`Territoire "${territoryName}" introuvable.`)
+        }
+    } 
+
+    // =====================================================
+    // CHANGEMENT DE SECTEUR
+    // =====================================================
+    sectorSelect?.addEventListener('change',() => {
+        setTerritoryFromSector(sectorSelect.value)
     })
+
+
+    // =====================================================
+    // OUVRIR LE MODAL
+    // =====================================================
+
+    window.openUpdateSectorModal = function (id, name, territoryId)
+    {
+        if (!modal || !form || !inputId || !sectorSelect || !territoryDisplay || !territoryHidden) 
+        {
+            return
+        }
+
+        inputId.value = id
+        sectorSelect.value = name
+
+        /*
+        * Priorité :
+        * retrouver le territoire depuis les données API du secteur.
+        */
+        setTerritoryFromSector(name)
+
+        /*
+        * Fallback :
+        * si l'API ne permet pas de retrouver le territoire, utiliser la valeur déjà présente en base.
+        */
+        if (!territoryHidden.value && territoryId) 
+        {
+            territoryDisplay.value = territoryId
+            territoryHidden.value = territoryId
+        }
+
+        form.action = `/update/sector/${id}?_method=PATCH`
+        modal.classList.remove('hidden')
+        modal.classList.add('flex')
+        document.body.classList.add('overflow-hidden')
+
+        setTimeout(() => {
+            sectorSelect.focus()
+        }, 100)
+
+    }
+
+
+    // =====================================================
+    // ERREURS VINE
+    // =====================================================
+    @if(flashMessages.has('inputErrorsBag') && flashMessages.has('id'))
+
+        const hasValidationErrors = true
+        const errorSectorId = '{{ flashMessages.get('id') }}'
+        const errorSectorName = '{{ flashMessages.get('name_sector') || '' }}'
+        const errorTerritoryId = '{{ flashMessages.get('territory_id') || '' }}'
+    @else
+        const hasValidationErrors = false
+        const errorSectorId = ''
+        const errorSectorName = ''
+        const errorTerritoryId = ''
+    @end
+
+
+    if (hasValidationErrors) 
+    {
+
+        inputId.value = errorSectorId
+        sectorSelect.value = errorSectorName
+
+        setTerritoryFromSector(errorSectorName)
+
+        /* Restaurer la valeur envoyée si nécessaire.*/
+        if (!territoryHidden.value && errorTerritoryId) 
+        {
+            territoryDisplay.value = errorTerritoryId
+            territoryHidden.value = errorTerritoryId
+        }
+
+        form.action = `/update/sector/${errorSectorId}?_method=PATCH`
+        modal?.classList.remove('hidden')
+        modal?.classList.add('flex')
+        document.body.classList.add('overflow-hidden')
+
+    }
+
+    // =====================================================
+    // FERMER
+    // =====================================================
+    function closeUpdateSectorModal() 
+    {
+        modal?.classList.add('hidden')
+        modal?.classList.remove('flex')
+        document.body.classList.remove('overflow-hidden')
+
+        inputId.value = ''
+        sectorSelect.value = ''
+        territoryDisplay.value = ''
+        territoryHidden.value = ''
+        form.action = ''
+    }
+
+    closeBtn?.addEventListener('click', closeUpdateSectorModal)
+    cancelBtn?.addEventListener('click', closeUpdateSectorModal)
+
+    // =====================================================
+    // ARRIÈRE-PLAN
+    // =====================================================
+    modal?.addEventListener('click',(event) => 
+    {
+
+      if (event.target === modal) 
+      {
+        closeUpdateSectorModal()
+      }
+
+    })
+
+    // =====================================================
+    // ESCAPE
+    // =====================================================
+    document.addEventListener('keydown', (event) => 
+    {
+        if (event.key === 'Escape' && !modal.classList.contains('hidden')) 
+        {
+            closeUpdateSectorModal()
+        }
+
+    })
+})
+
 </script>

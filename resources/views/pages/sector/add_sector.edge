@@ -49,10 +49,17 @@ role="dialog" aria-modal="true" aria-labelledby="addSectorTitle">
                     Nom du secteur
                 </label>
 
-                <input type="text" id="name_sector" name="name_sector" placeholder="Secteur" autocomplete="off"
-                class="w-full h-11 px-4 bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600
-                rounded-lg text-sm text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2
-                focus:ring-blue-500 focus:border-blue-500 transition">
+                <select id="name_sector" name="name_sector" class="w-full h-11 px-4 bg-gray-50 dark:bg-gray-700 border 
+                border-gray-300 dark:border-gray-600 rounded-lg text-sm text-gray-900 dark:text-white focus:outline-none 
+                focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition">
+                    <option value="" disabled selected>-- Sélectionnez un secteur --</option>
+                    @each(sector in apiSectors)
+                        <option value="{{ sector.name_local }}" data-territory-name="{{ sector.parent_name_local || '' }}"
+                        data-territory-api-id="{{ sector.parent_id || '' }}">
+                            {{ sector.name_local }}
+                        </option>
+                    @end
+                </select>
 
                 @inputError('name_sector')
                     @each(message in $messages)
@@ -63,20 +70,33 @@ role="dialog" aria-modal="true" aria-labelledby="addSectorTitle">
             </div>
 
             <!-- Champ nom du territoire -->
+            <!-- =====================================================
+            TERRITOIRE AUTOMATIQUE
+            ====================================================== -->
             <div class="mb-5">
 
-                <label for="territory_id" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-2">
+                <label for="territoryDisplay" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-2">
                     Nom du territoire
                 </label>
 
-                <select id="territory_id" name="territory_id" class="w-full h-11 px-3 bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600
-                rounded-lg text-sm text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition">
-                    <option value="" disabled selected>-- Sélectionnez un territoire --</option>
+                <!-- Select uniquement destiné à l'affichage.
+                    Il est disabled car l'utilisateur ne choisit
+                    pas manuellement le territoire.
+                -->
+                <select id="territoryDisplay" class="w-full h-11 px-4 bg-gray-100 dark:bg-gray-700 border 
+                border-gray-300 dark:border-gray-600 rounded-lg text-sm text-gray-700 dark:text-gray-300 cursor-not-allowed">
+                    <option value="">-- Sélectionnez un territoire --</option>
 
                     @each(territorie in territories)
                         <option value="{{ territorie.id }}">{{ territorie.nameTerritory }}</option>
                     @end
                 </select>
+
+                <!-- IMPORTANT :
+                    Le select disabled n'est pas envoyé par le navigateur.
+                    Le vrai territory_id envoyé au serveur se trouve donc ici.
+                -->
+                <input type="hidden" id="territory_id" name="territory_id" value="">
 
                 @inputError('territory_id')
                     @each(message in $messages)
@@ -122,8 +142,9 @@ role="dialog" aria-modal="true" aria-labelledby="addSectorTitle">
         const modal = document.getElementById('addSectorModal')
         const closeBtn = document.getElementById('closeSectorModal')
         const cancelBtn = document.getElementById('cancelSectorModal')
-        const nameInput = document.getElementById('name_sector')
-        const provinceSelect = document.getElementById('territory_id')
+        const sectorSelect = document.getElementById('name_sector')
+        const territoryDisplay = document.getElementById('territoryDisplay')
+        const territoryHidden = document.getElementById('territory_id')
 
         // =====================================================
         // OUVRIR LE MODAL
@@ -135,9 +156,58 @@ role="dialog" aria-modal="true" aria-labelledby="addSectorTitle">
 
             // Mettre le curseur directement dans l'input
             setTimeout(() => {
-                nameInput?.focus()
+                sectorSelect?.focus()
             }, 100)
         }
+
+        // =====================================================
+        // SÉLECTION AUTOMATIQUE DU TERRITOIRE
+        // =====================================================
+        sectorSelect?.addEventListener('change',() => {
+
+            const selectedOption = sectorSelect.options[sectorSelect.selectedIndex]
+            const territoryName = selectedOption?.dataset.territoryName
+
+            // Aucun secteur sélectionné
+            if (!territoryName) 
+            {
+                territoryDisplay.value = ''
+                territoryHidden.value = ''
+                return
+            }
+
+
+            /**
+            * Recherche du territoire
+            * dans les territoires locaux.
+            */
+            const territoryOption =Array.from(territoryDisplay.options).find(option => {
+                return (option.textContent.trim().toLowerCase() === territoryName.trim().toLowerCase())
+            })
+
+
+            /**
+            * Territoire trouvé.
+            */
+            if (territoryOption) 
+            {
+                territoryDisplay.value = territoryOption.value
+                territoryHidden.value = territoryOption.value
+            }
+
+
+            /**
+            * Territoire introuvable.
+            */
+            else 
+            {
+                territoryDisplay.value = ''
+                territoryHidden.value = ''
+                console.warn(`Territoire "${territoryName}" introuvable dans la base locale.`)
+
+            }
+
+        })
 
         // =====================================================
         // RÉOUVRIR LE MODAL EN CAS D'ERREUR VINE
@@ -145,30 +215,37 @@ role="dialog" aria-modal="true" aria-labelledby="addSectorTitle">
         @if(flashMessages.has('inputErrorsBag') && !flashMessages.has('id'))
 
             const hasValidationErrors = true
+            const errorSectorName ='{{ flashMessages.get('name_sector') || '' }}'
+            const errorTerritoryId ='{{ flashMessages.get('territory_id') || '' }}'
 
         @else
 
             const hasValidationErrors = false
+            const errorSectorName = ''
+            const errorTerritoryId = ''
 
         @end
 
 
-        if (hasValidationErrors) {
-
+        if (hasValidationErrors) 
+        {
             modal?.classList.remove('hidden')
-
             modal?.classList.add('flex')
-
             document.body.classList.add('overflow-hidden')
-
+            
+            sectorSelect.value = errorSectorName
+            territoryDisplay.value = errorTerritoryId
+            territoryHidden.value =errorTerritoryId
         }
-
+        
         // =====================================================
         // RÉINITIALISER LE FORMULAIRE
         // =====================================================
-        function resetForm() {
-            if (nameInput) nameInput.value = ''
-            if (provinceSelect) provinceSelect.value = ''
+        function resetForm() 
+        {
+            sectorSelect.value = ''
+            territoryDisplay.value = ''
+            territoryHidden.value = ''
         }
 
         // =====================================================

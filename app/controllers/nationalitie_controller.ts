@@ -95,17 +95,39 @@ export default class NationalitieController
     // Méthode qui traite le formulaire de suppression d'une nationalité.
     async destroy({ params, response, session }: HttpContext) 
     {
-        // Rechercher la nationalité grâce à son ID
-        const nationality = await Nationalitie.findOrFail(params.id)
+        try 
+        {
+            // Rechercher la nationalité grâce à son ID
+            const nationality = await Nationalitie.findOrFail(params.id)
 
-        // Supprimer la nationalité
-        await nationality.delete()
+            // Vérifier si des agents sont associés à cette nationalité
+            await nationality.load('agents')
+            if (nationality.agents && nationality.agents.length > 0) 
+            {
+                session.flash('error', `Impossible de supprimer la nationalité "${nationality.nameNationality}" car elle est associée à ${nationality.agents.length} agent(s).`)
+                return response.redirect().back()
+            }
 
-        // Message de succès
-        session.flash('success', 'La nationalité a été supprimée avec succès.')
+            // Supprimer la nationalité
+            await nationality.delete()
 
-        // Retourner vers la liste
-        return response.redirect().back()
+            // Message de succès
+            session.flash('success', 'La nationalité a été supprimée avec succès.')
+
+            // Retourner vers la liste
+            return response.redirect().back()
+        } 
+        catch (error: any) 
+        {
+            if (error.code === '23503') 
+            {
+                session.flash('error', 'Impossible de supprimer cette nationalité car elle est actuellement référencée par un ou plusieurs agents.')
+                return response.redirect().back()
+            }
+
+            session.flash('error', 'Une erreur est survenue lors de la suppression de la nationalité.')
+            return response.redirect().back()
+        }
     }
 
 }

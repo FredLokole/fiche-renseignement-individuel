@@ -1,10 +1,11 @@
 import Province from '#models/province'
+import ProvinceService, { type OpenAdminProvince } from '#services/province_service'
 import { provinceValidator, updateProvinceValidator } from '#validators/province'
 import type { HttpContext } from '@adonisjs/core/http'
 
 export default class ProvinceController 
 {
-    async show({ view, auth, request }: HttpContext)
+    async show({ view, auth, request, session }: HttpContext)
     {
         // Récupère l'utilisateur actuellement connecté.
         const user = auth.user!
@@ -27,13 +28,32 @@ export default class ProvinceController
        
         // Pagination : 5 nationalités par page
         const provinces = await query.paginate(page, limit)
+
+        /**
+        * =====================================================
+        * RÉCUPÉRATION DES PROVINCES OPEN ADMIN DATA
+        * =====================================================
+        */
+        let apiProvinces: OpenAdminProvince []= []
+
+        try 
+        {
+            apiProvinces = await ProvinceService.getProvinces()
+        } 
+        catch (error) 
+        {
+            console.error('Erreur récupération provinces API :', error)
+            session.flash('error','Impossible de récupérer les provinces depuis Open Admin Data.')
+        }
            
         // Affiche la vue "nationality.edge" et lui transmet les données nécessaires.
         return view.render('pages/province/province',{
             // Envoie l'utilisateur connecté à la vue.
             user,
             // Envoie la liste paginée des provinces à la vue.
-            provinces
+            provinces,
+            // afficher la liste des provinces provenant de l'API
+            apiProvinces,
         })
     }
 
@@ -89,19 +109,33 @@ export default class ProvinceController
         return response.redirect().toRoute('show.province')
     }
 
-    // Méthode qui traite le formulaire de suppression d'une nationalité.
+    // Méthode qui traite la suppression d'une province.
     async destroy({ params, response, session }: HttpContext) 
     {
-        // Rechercher la nationalité grâce à son ID
-        const provinces = await Province.findOrFail(params.id)
-    
-        // Supprimer la nationalité
-        await provinces.delete()
-    
-        // Message de succès
-        session.flash('success', 'La province a été supprimée avec succès.')
-    
-        // Retourner vers la liste
-        return response.redirect().back()
+        try 
+        {
+            // Rechercher la province grâce à son ID
+            const provinces = await Province.findOrFail(params.id)
+
+            // Supprimer la province
+            await provinces.delete()
+
+            // Message de succès
+            session.flash('success', 'La province a été supprimée avec succès.')
+
+            // Retourner vers la liste
+            return response.redirect().back()
+        } 
+        catch (error: any) 
+        {
+            if (error.code === '23503') 
+            {
+                session.flash('error', 'Impossible de supprimer cette province car elle est actuellement référencée par des territoires, secteurs ou agents.')
+                return response.redirect().back()
+            }
+
+            session.flash('error', 'Une erreur est survenue lors de la suppression de la province.')
+            return response.redirect().back()
+        }
     }
 }

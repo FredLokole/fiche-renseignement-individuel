@@ -50,14 +50,20 @@ role="dialog" aria-modal="true" aria-labelledby="updateProvinceTitle">
             <!-- Champ nationalité -->
             <div class="mb-5">
 
-                <label for="updateProvinceName" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-2">
+                <label for="updateProvinceSelect" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-2">
                     Nom de la nationalité
                 </label>
 
-                <input type="text" id="updateProvinceName" name="name_province" autocomplete="off" class="w-full h-11 px-4 
-                bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg text-sm text-gray-900 
-                dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 
-                transition">
+                <select id="updateProvinceSelect" name="name_province" class="w-full h-11 px-4 bg-gray-50 dark:bg-gray-700 border 
+                border-gray-300 dark:border-gray-600 rounded-lg text-sm text-gray-900 dark:text-white focus:outline-none 
+                focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition">
+                <option value="" disabled selected>-- Sélectionnez une province --</option>
+                    @each(province in apiProvinces)
+                        <option value="{{ province.name_local }}">
+                            {{ province.name_local }}
+                        </option>
+                    @end
+                </select>
 
                 <!-- Message d'erreur vine -->
                 @inputError('name_province')
@@ -107,7 +113,7 @@ role="dialog" aria-modal="true" aria-labelledby="updateProvinceTitle">
         const cancelBtn = document.getElementById('cancelUpdateProvinceModal')
         const form = document.getElementById('updateProvinceForm')
         const inputId = document.getElementById('updateProvinceId')
-        const inputName = document.getElementById('updateProvinceName')
+        const selectName = document.getElementById('updateProvinceSelect')
 
         // =====================================================
         // OUVRIR LE MODAL
@@ -115,15 +121,15 @@ role="dialog" aria-modal="true" aria-labelledby="updateProvinceTitle">
         window.openUpdateProvinceModal = function (id, name) {
 
             // Vérification de sécurité
-            if (!modal || !form || !inputId || !inputName) {
+            if (!modal || !form || !inputId || !selectName) {
                 return
             }
 
             // Mettre l'ID dans le champ caché
             inputId.value = id
 
-            // Mettre le nom actuel dans l'input
-            inputName.value = name
+            // Sélectionner la province actuelle
+            selectName.value = name
 
             // Définir dynamiquement l'action du formulaire
             form.action = `/update/province/${id}?_method=PATCH`
@@ -137,7 +143,7 @@ role="dialog" aria-modal="true" aria-labelledby="updateProvinceTitle">
 
             // Mettre le curseur dans l'input
             setTimeout(() => {
-                inputName.focus()
+                selectName.focus()
             }, 100)
         }
 
@@ -161,7 +167,7 @@ role="dialog" aria-modal="true" aria-labelledby="updateProvinceTitle">
         {
             if (errorProvinceId) {
                 inputId.value = errorProvinceId
-                inputName.value = errorProvinceName
+                selectName.value = errorProvinceName
                 form.action = `/update/province/${errorProvinceId}?_method=PATCH`
             }
 
@@ -189,7 +195,7 @@ role="dialog" aria-modal="true" aria-labelledby="updateProvinceTitle">
             document.body.classList.remove('overflow-hidden')
             // Vider le formulaire
             inputId.value = ''
-            inputName.value = ''
+            selectName.value = ''
             form.action = ''
         }
 

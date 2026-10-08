@@ -1,11 +1,12 @@
 import Sector from '#models/sector'
 import Territorie from '#models/territorie'
+import SectorService, { type OpenAdminSector } from '#services/sector_service'
 import { sectorValidator, updateSectorValidator } from '#validators/sector'
 import type { HttpContext } from '@adonisjs/core/http'
 
 export default class SectorController 
 {
-    async show({ view, auth, request }: HttpContext) 
+    async show({ view, auth, request, session }: HttpContext) 
     {
         // Récupère l'utilisateur actuellement connecté.
         const user = auth.user!
@@ -37,6 +38,24 @@ export default class SectorController
     
         // Pagination : 5 territoires par page
         const sectors = await query.paginate(page, limit)
+
+        /**
+        * =====================================================
+        * SECTEURS OPEN ADMIN DATA
+        * =====================================================
+        */
+        let apiSectors: OpenAdminSector[] = []
+
+        try 
+        {
+            apiSectors = await SectorService.getSectors()
+        } 
+        catch (error) 
+        {
+            console.error('Erreur récupération secteurs API :', error)
+            session.flash('error','Impossible de récupérer les secteurs depuis Open Admin Data.')
+
+        }
     
         // Affiche la vue "territory.edge" et lui transmet les données nécessaires.
         return view.render('pages/sector/sector', {
@@ -46,6 +65,9 @@ export default class SectorController
             sectors,
             // Envoie la liste des territoires pour le modal d'ajout.
             territories,
+
+            // afficher la liste des secteurs provenant de l'API
+            apiSectors
         })
     }
 
@@ -103,16 +125,38 @@ export default class SectorController
     // Méthode qui traite la suppression d'un secteur.
     async destroy({ params, response, session }: HttpContext) 
     {
-        // Rechercher le secteur grâce à son ID.
-        const sector = await Sector.findOrFail(params.id)
+        try 
+        {
+            // Rechercher le secteur grâce à son ID.
+            const sector = await Sector.findOrFail(params.id)
 
-        // Supprimer le secteur.
-        await sector.delete()
+            // Vérifier si des agents sont associés à ce secteur
+            await sector.load('agents')
+            if (sector.agents && sector.agents.length > 0) 
+            {
+                session.flash('error', `Impossible de supprimer le secteur "${sector.nameSector}" car il est associé à ${sector.agents.length} agent(s).`)
+                return response.redirect().back()
+            }
 
-        // Message de succès.
-        session.flash('success', 'Le secteur a été supprimé avec succès.')
+            // Supprimer le secteur.
+            await sector.delete()
 
-        // Retourner vers la liste.
-        return response.redirect().back()
+            // Message de succès.
+            session.flash('success', 'Le secteur a été supprimé avec succès.')
+
+            // Retourner vers la liste.
+            return response.redirect().back()
+        } 
+        catch (error: any) 
+        {
+            if (error.code === '23503') 
+            {
+                session.flash('error', 'Impossible de supprimer ce secteur car il est actuellement référencé par un ou plusieurs agents.')
+                return response.redirect().back()
+            }
+
+            session.flash('error', 'Une erreur est survenue lors de la suppression du secteur.')
+            return response.redirect().back()
+        }
     }
 }

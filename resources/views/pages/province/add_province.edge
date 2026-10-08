@@ -45,15 +45,21 @@ role="dialog" aria-modal="true" aria-labelledby="addProvinceModal">
             <!-- Champ province -->
             <div class="mb-5">
 
-                <label for="name" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-2">
+                <label for="provinceSelect" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-2">
                     Nom de la province
                 </label>
 
-                <input type="text" id="name" name="name_province" placeholder="Ex. Congolaise" autocomplete="off" 
-                class="w-full h-11 px-4 bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 
-                rounded-lg text-sm text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 
-                focus:ring-blue-500 focus:border-blue-500 transition">
-
+                <select id="provinceSelect" name="name_province" class="w-full h-11 px-4 bg-gray-50 dark:bg-gray-700 border 
+                border-gray-300 dark:border-gray-600 rounded-lg text-sm text-gray-900 dark:text-white 
+                focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition">
+                    <option value="" disabled selected>-- Sélectionnez une province --</option>
+                    @each(province in apiProvinces)
+                        <option value="{{ province.name_local }}">
+                            {{ province.name_local }}
+                        </option>
+                    @end
+                </select>
+                
                 <!-- Message d'erreur vine -->
                 @inputError('name_province')
                     @each(message in $messages)
@@ -101,7 +107,7 @@ role="dialog" aria-modal="true" aria-labelledby="addProvinceModal">
         const modal = document.getElementById('addProvinceModal')
         const closeBtn = document.getElementById('closeProvinceModal')
         const cancelBtn = document.getElementById('cancelProvinceModal')
-        const nameInput = document.getElementById('name')
+        const provinceSelect = document.getElementById('provinceSelect')
         // Récupère le formulaire de modification du profi
         const addProvinceForm = document.getElementById('addProvinceForm')
 
@@ -115,7 +121,7 @@ role="dialog" aria-modal="true" aria-labelledby="addProvinceModal">
             document.body.classList.add('overflow-hidden')
             // Mettre le curseur directement dans l'input
             setTimeout(() => {
-                nameInput?.focus()
+                provinceSelect?.focus()
             }, 100)
         }
 
@@ -152,8 +158,9 @@ role="dialog" aria-modal="true" aria-labelledby="addProvinceModal">
         // =====================================================
         function resetForm() 
         {
-            nameInput.value = ''
+            provinceSelect.value = ''
         }
+
 
         // =====================================================
         // FERMER LE MODAL

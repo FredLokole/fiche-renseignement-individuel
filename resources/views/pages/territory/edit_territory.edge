@@ -50,14 +50,21 @@ role="dialog" aria-modal="true" aria-labelledby="updateTerritoryTitle">
             <!-- Champ nom du territoire -->
             <div class="mb-5">
 
-                <label for="updateTerritoryName" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-2">
+                <label for="updateTerritorySelect" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-2">
                     Nom du territoire
                 </label>
 
-                <input type="text" id="updateTerritoryName" name="name_territory" autocomplete="off" class="w-full h-11 px-4
-                bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg text-sm text-gray-900
-                dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500
-                transition">
+                <select id="updateTerritorySelect" name="name_territory" class="w-full h-11 px-4 bg-gray-50 dark:bg-gray-700 
+                border border-gray-300 dark:border-gray-600 rounded-lg text-sm text-gray-900 dark:text-white focus:outline-none 
+                focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition">
+                    <option value="">-- Sélectionnez un territoire --</option>
+                    @each(territory in apiTerritories)
+                        <option value="{{ territory.name_local }}" data-province-name="{{ territory.parent_name_local || '' }}" 
+                        data-province-api-id="{{ territory.parent_id || '' }}">
+                            {{ territory.name_local }}
+                        </option>
+                    @end
+                </select>
 
                 @inputError('name_territory')
                     @each(message in $messages)
@@ -68,20 +75,26 @@ role="dialog" aria-modal="true" aria-labelledby="updateTerritoryTitle">
             </div>
 
             <!-- Champ province -->
+            <!-- =====================================================
+                PROVINCE AUTOMATIQUE
+            ====================================================== -->
             <div class="mb-5">
 
-                <label for="updateTerritoryProvinceId" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-2">
+                <label for="updateProvinceDisplay" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-2">
                     Nom de la province
                 </label>
 
-                <select id="updateTerritoryProvinceId" name="province_id" class="w-full h-11 px-3 bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600
-                rounded-lg text-sm text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition">
-                    <option value="" disabled selected>-- Sélectionnez une province --</option>
+                <select id="updateProvinceDisplay" disabled name="province_id" class="w-full h-11 px-4 bg-gray-100 
+                dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg text-sm text-gray-700 
+                dark:text-gray-300 cursor-not-allowed">
+                    <option value="">-- Sélectionnez une province --</option>
 
                     @each(province in provinces)
                         <option value="{{ province.id }}">{{ province.nameProvince }}</option>
                     @end
                 </select>
+
+                <input type="hidden" id="updateProvinceId" name="province_id" value="">
 
                 @inputError('province_id')
                     @each(message in $messages)
@@ -128,24 +141,94 @@ role="dialog" aria-modal="true" aria-labelledby="updateTerritoryTitle">
         const cancelBtn = document.getElementById('cancelUpdateTerritoryModal')
         const form = document.getElementById('updateTerritoryForm')
         const inputId = document.getElementById('updateTerritoryId')
-        const inputName = document.getElementById('updateTerritoryName')
-        const inputProvince = document.getElementById('updateTerritoryProvinceId')
+        const territorySelect = document.getElementById('updateTerritorySelect')
+        const provinceDisplay =document.getElementById('updateProvinceDisplay')
+        const provinceHidden = document.getElementById('updateProvinceId')
+
+        // =====================================================
+        // PROVINCE AUTOMATIQUE
+        // =====================================================
+        function setProvinceFromTerritory(territoryName) 
+        {
+            const territoryOption = Array.from(territorySelect.options).find(option => option.value === territoryName)
+
+            if (!territoryOption) 
+            {
+                provinceDisplay.value = ''
+                provinceHidden.value = ''
+                return
+            }
+
+            const provinceName = territoryOption.dataset.provinceName
+
+            if (!provinceName) 
+            {
+                provinceDisplay.value = ''
+                provinceHidden.value = ''
+                return
+            }
+
+
+            const provinceOption = Array.from(provinceDisplay.options).find(option => 
+            {
+                return (option.textContent.trim().toLowerCase() === provinceName.trim().toLowerCase())
+            })
+
+
+            if (provinceOption) 
+            {
+                provinceDisplay.value = provinceOption.value
+                provinceHidden.value = provinceOption.value
+
+            } 
+            else 
+            {
+                provinceDisplay.value = ''
+                provinceHidden.value = ''
+                console.warn(`Province "${provinceName}" introuvable.`)
+            }
+
+        }
+
+        // =====================================================
+        // CHANGEMENT DE TERRITOIRE
+        // =====================================================
+        territorySelect?.addEventListener('change',() => {
+            setProvinceFromTerritory(territorySelect.value)
+        })
 
         // =====================================================
         // OUVRIR LE MODAL
         // =====================================================
         window.openUpdateTerritoryModal = function (id, name, provinceId) {
             // Vérification de sécurité
-            if (!modal || !form || !inputId || !inputName || !inputProvince) {
+            if (!modal || !form || !inputId || !territorySelect || !provinceDisplay || !provinceHidden) 
+            {
                 return
             }
 
             // Mettre l'ID dans le champ caché
             inputId.value = id
-            // Mettre le nom actuel dans l'input
-            inputName.value = name
-            // Sélectionner la province actuelle
-            inputProvince.value = provinceId
+            // Mettre le nom actuel dans select
+            territorySelect.value =name
+
+            /*
+            * On essaie d'abord de déterminer
+            * la province depuis l'API.
+            */
+            setProvinceFromTerritory(name)
+
+            /*
+            * Sécurité :
+            * si l'API ne permet pas de retrouver
+            * la province, on utilise la province
+            * déjà enregistrée en base.
+            */
+            if (!provinceHidden.value && provinceId) 
+            {
+                provinceDisplay.value = provinceId
+                provinceHidden.value = provinceId
+            }
 
             // Définir dynamiquement l'action du formulaire
             form.action = `/update/territory/${id}?_method=PATCH`
@@ -158,7 +241,7 @@ role="dialog" aria-modal="true" aria-labelledby="updateTerritoryTitle">
 
             // Mettre le curseur dans l'input
             setTimeout(() => {
-                inputName.focus()
+                territorySelect.focus()
             }, 100)
         }
 
@@ -181,14 +264,23 @@ role="dialog" aria-modal="true" aria-labelledby="updateTerritoryTitle">
         // =====================================================
         // AFFICHER LE MODAL EN CAS D'ERREUR
         // =====================================================
-        if (hasValidationErrors) {
-            if (errorTerritoryId) {
-                inputId.value = errorTerritoryId
-                inputName.value = errorTerritoryName
-                inputProvince.value = errorTerritoryProvinceId
-                form.action = `/update/territory/${errorTerritoryId}?_method=PATCH`
+        if (hasValidationErrors) 
+        {
+            inputId.value = errorTerritoryId
+            territorySelect.value = errorTerritoryName
+            setProvinceFromTerritory(errorTerritoryName)
+            
+            /*
+            * Si nécessaire, restaurer
+            * la province envoyée par le formulaire.
+            */
+            if (!provinceHidden.value && errorProvinceId) 
+            {
+                provinceDisplay.value = errorProvinceId
+                provinceHidden.value = errorProvinceId
             }
-
+            
+            form.action = `/update/territory/${errorTerritoryId}?_method=PATCH`
             // Afficher le modal
             modal?.classList.remove('hidden')
             modal?.classList.add('flex')
@@ -196,11 +288,12 @@ role="dialog" aria-modal="true" aria-labelledby="updateTerritoryTitle">
             document.body.classList.add('overflow-hidden')
         }
 
+
         // =====================================================
         // FERMER LE MODAL
         // =====================================================
-        function closeUpdateTerritoryModal() {
-            if (!modal) return
+        function closeUpdateTerritoryModal() 
+        {
             // Cacher le modal
             modal.classList.add('hidden')
             modal.classList.remove('flex')
@@ -209,10 +302,12 @@ role="dialog" aria-modal="true" aria-labelledby="updateTerritoryTitle">
 
             // Vider le formulaire
             inputId.value = ''
-            inputName.value = ''
-            inputProvince.value = ''
+            territorySelect.value = ''
+            provinceDisplay.value = ''
+            provinceHidden.value = ''
             form.action = ''
         }
+
 
         // =====================================================
         // BOUTON ×

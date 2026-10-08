@@ -1,11 +1,12 @@
 import Province from '#models/province'
 import Territorie from '#models/territorie'
+import TerritoryService, { type OpenAdminTerritory } from '#services/territory_service'
 import { territoireValidator, updateTerritoireValidator } from '#validators/territorie'
 import type { HttpContext } from '@adonisjs/core/http'
 
 export default class TerritorieController 
 {
-    async show({ view, auth, request }: HttpContext) 
+    async show({ view, auth, request, session }: HttpContext) 
     {
         // Récupère l'utilisateur actuellement connecté.
         const user = auth.user!
@@ -38,6 +39,24 @@ export default class TerritorieController
         // Pagination : 5 territoires par page
         const territories = await query.paginate(page, limit)
 
+         // =====================================================
+        // TERRITOIRES DE L'API
+        // =====================================================
+
+        let apiTerritories: OpenAdminTerritory[] = []
+
+        try 
+        {
+            apiTerritories =await TerritoryService.getTerritories()
+        } 
+        catch (error) 
+        {
+            console.error('Erreur récupération territoires API :', error)
+
+            session.flash('error', 'Impossible de récupérer les territoires depuis Open Admin Data.')
+        }
+       
+
         // Affiche la vue "territory.edge" et lui transmet les données nécessaires.
         return view.render('pages/territory/territory', {
             // Envoie l'utilisateur connecté à la vue.
@@ -46,6 +65,9 @@ export default class TerritorieController
             territories,
             // Envoie la liste des provinces pour le modal d'ajout.
             provinces,
+
+            // afficher la liste des territoires provenant de l'API
+            apiTerritories
         })
     }
 
@@ -103,16 +125,30 @@ export default class TerritorieController
     // Méthode qui traite la suppression d'un territoire.
     async destroy({ params, response, session }: HttpContext) 
     {
-        // Rechercher le territoire grâce à son ID.
-        const territories = await Territorie.findOrFail(params.id)
+        try 
+        {
+            // Rechercher le territoire grâce à son ID.
+            const territories = await Territorie.findOrFail(params.id)
 
-        // Supprimer le territoire.
-        await territories.delete()
+            // Supprimer le territoire.
+            await territories.delete()
 
-        // Message de succès.
-        session.flash('success', 'Le territoire a été supprimé avec succès.')
+            // Message de succès.
+            session.flash('success', 'Le territoire a été supprimé avec succès.')
 
-        // Retourner vers la liste.
-        return response.redirect().back()
+            // Retourner vers la liste.
+            return response.redirect().back()
+        } 
+        catch (error: any) 
+        {
+            if (error.code === '23503') 
+            {
+                session.flash('error', 'Impossible de supprimer ce territoire car il est actuellement référencé par des secteurs ou des agents.')
+                return response.redirect().back()
+            }
+
+            session.flash('error', 'Une erreur est survenue lors de la suppression du territoire.')
+            return response.redirect().back()
+        }
     }
 }
