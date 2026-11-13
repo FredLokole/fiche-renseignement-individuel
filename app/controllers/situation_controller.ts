@@ -3,6 +3,8 @@ import Function from '#models/function'
 import Grade from '#models/grade'
 import SituationAdministrative from '#models/situation_administrative'
 import Structure from '#models/structure'
+import ActivityLogService from '#services/activity_log_service'
+import ActivityNotificationService from '#services/activity_notification_service'
 import { situationValidator, updateSituationValidator } from '#validators/situation'
 import type { HttpContext } from '@adonisjs/core/http'
 import { DateTime } from 'luxon'
@@ -91,7 +93,7 @@ export default class SituationController
         const payload = await request.validateUsing(situationValidator)
 
         // Enregistre la situation administrative
-        await SituationAdministrative.create({
+        const situation = await SituationAdministrative.create({
             typeSituation: payload.type_situation,
             reference: payload.reference,
             acteDate: payload.acte_date,
@@ -101,6 +103,24 @@ export default class SituationController
             gradeId: payload.grade_id,
             createdBy: auth.user!.id,
             createdAt: DateTime.now(),
+        })
+
+         // Enregistre l'activité dans le journal des activités
+        await ActivityLogService.log({
+            userId: auth.user!.id,
+            actorName: auth.user!.username,
+            action: 'CREATE',
+            subjectType: 'SituationAdministrative',
+            subjectId: situation.id,
+            description: 'A ajouté une nouvelle situation administrative',
+        })
+
+        // Envoie une notification à tous les utilisateurs
+        await ActivityNotificationService.sendToAllUsers({
+            title: 'Nouvelle situation administrative',
+            message: `Une nouvelle situation administrative de type « ${situation.typeSituation} » a été enregistrée.`,
+            type: 'success',
+            link: null,
         })
 
         session.flash('success', 'La situation administrative a été ajoutée avec succès.')
@@ -132,6 +152,24 @@ export default class SituationController
 
         await situation.save()
 
+        // Enregistre l'activité dans le journal des activités
+        await ActivityLogService.log({
+            userId: auth.user!.id,
+            actorName: auth.user!.username,
+            action: 'UPDATE',
+            subjectType: 'SituationAdministrative',
+            subjectId: situation.id,
+            description: 'A modifié une situation administrative',
+        })
+
+        // Envoie une notification à tous les utilisateurs
+        await ActivityNotificationService.sendToAllUsers({
+            title: 'Situation administrative modifiée',
+            message: `La situation administrative de type « ${situation.typeSituation} » a été modifiée.`,
+            type: 'info',
+            link: null,
+        })
+
         session.flash('success', 'La situation administrative a été modifiée avec succès.')
         return response.redirect().toRoute('show.situation')
     }
@@ -139,12 +177,38 @@ export default class SituationController
     /**
      * Traite la suppression d'une situation administrative.
      */
-    async destroy({ params, response, session }: HttpContext) 
+    async destroy({ params, response, session, auth }: HttpContext) 
     {
         try 
         {
             const situation = await SituationAdministrative.findOrFail(params.id)
+
+            // Conserve les informations avant la suppression
+            const typeSituation = situation.typeSituation
+            const reference = situation.reference
+
+            // Enregistre l'activité dans le journal des activités
+            await ActivityLogService.log({
+                userId: auth.user!.id,
+                actorName: auth.user!.username,
+                action: 'DELETE',
+                subjectType: 'SituationAdministrative',
+                subjectId: situation.id,
+                description: 'A supprimé une situation administrative',
+            })
+
+            // Supprime la situation administrative
             await situation.delete()
+
+            // Envoie une notification à tous les utilisateurs
+            await ActivityNotificationService.sendToAllUsers({
+                title: 'Situation administrative supprimée',
+                message: `La situation administrative « ${typeSituation} » (référence : ${reference}) a été supprimée.`,
+                type: 'warning',
+                link: null,
+            })
+            
+            
 
             session.flash('success', 'La situation administrative a été supprimée avec succès.')
             return response.redirect().toRoute('show.situation')

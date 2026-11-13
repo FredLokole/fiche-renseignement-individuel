@@ -1,0 +1,283 @@
+<!-- =====================================================
+	MODAL MODIFIER LETTRE DE MISSION
+====================================================== -->
+
+<div id="updateLetterModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-sm p-4"
+	role="dialog" aria-modal="true" aria-labelledby="updateLetterTitle">
+
+	<div id="updateLetterContent" class="relative w-full max-w-lg bg-white dark:bg-gray-800 rounded-2xl shadow-2xl border
+		border-gray-200 dark:border-gray-700 overflow-hidden max-h-[90vh] flex flex-col">
+
+		<!-- En-tête -->
+		<div class="flex items-center justify-between px-5 sm:px-6 py-4 border-b border-gray-200 dark:border-gray-700 shrink-0">
+			<div>
+				<h2 id="updateLetterTitle" class="text-base sm:text-lg font-semibold text-gray-900 dark:text-white">
+					Modifier la lettre de mission
+				</h2>
+				<p class="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mt-0.5">
+					Modifiez les informations de la lettre de mission sélectionnée.
+				</p>
+			</div>
+
+			<button type="button" id="closeUpdateLetterModal" aria-label="Fermer" class="flex items-center justify-center w-9 h-9 rounded-lg
+				text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 hover:text-gray-700 dark:hover:text-white transition">
+				<img src="/images/close-window.png" alt="Fermer" class="w-5 h-5 menu-icon">
+			</button>
+		</div>
+
+		<!-- Formulaire -->
+		<form id="updateLetterForm" action="" method="POST" class="flex flex-col flex-1 min-h-0 overflow-hidden">
+			{{ csrfField() }}
+			<input type="hidden" id="updateLetterId" name="id">
+			<input type="hidden" name="_method" value="PATCH">
+
+			<!-- Zone avec défilement -->
+			<div class="p-5 sm:p-6 overflow-y-auto space-y-4 flex-1">
+				<!-- Agent associé -->
+				<div>
+					<label for="updateLetterAgentId" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1.5">
+						Agent concerné <span class="text-red-500">*</span>
+					</label>
+					<select id="updateLetterAgentId" name="agent_id" class="w-full h-10 px-3 bg-gray-50 dark:bg-gray-700 border border-gray-300
+						dark:border-gray-600 rounded-lg text-sm text-gray-900 dark:text-white focus:outline-none focus:ring-2
+						focus:ring-blue-500 focus:border-blue-500 transition">
+						<option value="" disabled selected>-- Sélectionnez un agent --</option>
+						@each(agent in agents)
+							<option value="{{ agent.id }}">
+								{{ agent.lastName }} {{ agent.middleName ? agent.middleName + ' ' : '' }}{{ agent.firstName }}
+							</option>
+						@end
+					</select>
+
+					@inputError('agent_id')
+						@each(message in $messages)
+							<p class="text-[11px] text-red-500 mt-1">{{ message }}</p>
+						@end
+					@end
+				</div>
+
+				<!-- Période associée -->
+				<div>
+					<label for="updateLetterPeriodId" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1.5">
+						Période <span class="text-red-500">*</span>
+					</label>
+					<select id="updateLetterPeriodId" name="period_id" class="w-full h-10 px-3 bg-gray-50 dark:bg-gray-700 border border-gray-300
+						dark:border-gray-600 rounded-lg text-sm text-gray-900 dark:text-white focus:outline-none focus:ring-2
+						focus:ring-blue-500 focus:border-blue-500 transition">
+						<option value="" disabled selected>-- Sélectionnez une période --</option>
+						@each(period in periods)
+							<option value="{{ period.id }}">
+								{{ period.namePeriod }} ({{ period.typePeriod }})
+							</option>
+						@end
+					</select>
+
+					@inputError('period_id')
+						@each(message in $messages)
+							<p class="text-[11px] text-red-500 mt-1">{{ message }}</p>
+						@end
+					@end
+				</div>
+
+				<!-- Référence & Date (2 colonnes) -->
+				<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+					<div>
+						<label for="updateLetterReference" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1.5">
+							Référence <span class="text-red-500">*</span>
+						</label>
+						<input type="text" id="updateLetterReference" name="reference" placeholder="Ex: LM-2025-001" autocomplete="off"
+							class="w-full h-10 px-3 bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg
+							text-sm text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500
+							focus:border-blue-500 transition">
+
+						@inputError('reference')
+							@each(message in $messages)
+								<p class="text-[11px] text-red-500 mt-1">{{ message }}</p>
+							@end
+						@end
+					</div>
+
+					<div>
+						<label for="updateLetterDate" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1.5">
+							Date de la lettre <span class="text-red-500">*</span>
+						</label>
+						<input type="date" id="updateLetterDate" name="letter_date"
+							class="w-full h-10 px-3 bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg
+							text-sm text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500
+							focus:border-blue-500 transition">
+
+						@inputError('letter_date')
+							@each(message in $messages)
+								<p class="text-[11px] text-red-500 mt-1">{{ message }}</p>
+							@end
+						@end
+					</div>
+				</div>
+
+				<!-- Objectif -->
+				<div>
+					<label for="updateLetterObjective" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1.5">
+						Objectif de la mission <span class="text-red-500">*</span>
+					</label>
+					<textarea id="updateLetterObjective" name="objective" rows="2" placeholder="Objectif principal assigné à l'agent..."
+						class="w-full p-3 bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg
+						text-sm text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500
+						focus:border-blue-500 transition"></textarea>
+
+					@inputError('objective')
+						@each(message in $messages)
+							<p class="text-[11px] text-red-500 mt-1">{{ message }}</p>
+						@end
+					@end
+				</div>
+
+				<!-- Résultat attendu -->
+				<div>
+					<label for="updateLetterExpectedResult" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1.5">
+						Résultat attendu <span class="text-red-500">*</span>
+					</label>
+					<textarea id="updateLetterExpectedResult" name="expected_result" rows="2" placeholder="Livrables ou résultats attendus..."
+						class="w-full p-3 bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg
+						text-sm text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500
+						focus:border-blue-500 transition"></textarea>
+
+					@inputError('expected_result')
+						@each(message in $messages)
+							<p class="text-[11px] text-red-500 mt-1">{{ message }}</p>
+						@end
+					@end
+				</div>
+
+				<!-- Description (facultative) -->
+				<div>
+					<label for="updateLetterDescription" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1.5">
+						Description / Détails complémentaires <span class="text-xs text-gray-400 font-normal">(facultatif)</span>
+					</label>
+					<textarea id="updateLetterDescription" name="description" rows="2" placeholder="Remarques, détails ou contexte supplémentaire..."
+						class="w-full p-3 bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg
+						text-sm text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500
+						focus:border-blue-500 transition"></textarea>
+
+					@inputError('description')
+						@each(message in $messages)
+							<p class="text-[11px] text-red-500 mt-1">{{ message }}</p>
+						@end
+					@end
+				</div>
+			</div>
+
+			<!-- Boutons fixes -->
+			<div class="flex flex-row items-center justify-end gap-2 px-5 sm:px-6 py-4 border-t border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 shrink-0">
+				<button type="button" id="cancelUpdateLetterModal" class="flex-1 sm:flex-none inline-flex items-center justify-center h-10 px-4
+					rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-sm font-medium
+					text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 transition">
+					Annuler
+				</button>
+				<button type="submit" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 h-10 px-5 rounded-lg
+					bg-[#007FFF] hover:bg-blue-700 text-white text-sm font-medium shadow-sm transition">
+					<img src="/images/pencil-1.png" alt="Modifier" class="w-4 h-4">
+					<span>Modifier</span>
+				</button>
+			</div>
+		</form>
+	</div>
+</div>
+
+<script>
+	document.addEventListener('DOMContentLoaded', () => {
+		const modal = document.getElementById('updateLetterModal')
+		const closeBtn = document.getElementById('closeUpdateLetterModal')
+		const cancelBtn = document.getElementById('cancelUpdateLetterModal')
+		const form = document.getElementById('updateLetterForm')
+		const inputId = document.getElementById('updateLetterId')
+		const selectAgent = document.getElementById('updateLetterAgentId')
+		const selectPeriod = document.getElementById('updateLetterPeriodId')
+		const inputReference = document.getElementById('updateLetterReference')
+		const inputDate = document.getElementById('updateLetterDate')
+		const inputObjective = document.getElementById('updateLetterObjective')
+		const inputExpectedResult = document.getElementById('updateLetterExpectedResult')
+		const inputDescription = document.getElementById('updateLetterDescription')
+
+		// Ouvre le modal et présélectionne les valeurs de la lettre choisie
+		window.openUpdateLetterModal = function (id, reference, letterDate, objective, description, expectedResult, agentId, periodId) {
+			if (!modal || !form) return
+
+			inputId.value = id || ''
+			selectAgent.value = agentId || ''
+			selectPeriod.value = periodId || ''
+			inputReference.value = reference || ''
+			inputDate.value = letterDate || ''
+			inputObjective.value = objective || ''
+			inputExpectedResult.value = expectedResult || ''
+			inputDescription.value = description || ''
+			form.action = `/update/letter/${id}?_method=PATCH`
+
+			modal.classList.remove('hidden')
+			modal.classList.add('flex')
+			document.body.classList.add('overflow-hidden')
+			setTimeout(() => inputReference.focus(), 100)
+		}
+
+		// Réouvre le modal après une erreur Vine
+		@if(flashMessages.has('inputErrorsBag') && flashMessages.has('id'))
+			const hasValidationErrors = true
+			const errorLetterId = '{{ flashMessages.get('id') }}'
+			const errorLetterAgentId = '{{ flashMessages.get('agent_id') || '' }}'
+			const errorLetterPeriodId = '{{ flashMessages.get('period_id') || '' }}'
+			const errorLetterReference = '{{ flashMessages.get('reference') || '' }}'
+			const errorLetterDate = '{{ flashMessages.get('letter_date') || '' }}'
+			const errorLetterObjective = '{{ flashMessages.get('objective') || '' }}'
+			const errorLetterExpectedResult = '{{ flashMessages.get('expected_result') || '' }}'
+			const errorLetterDescription = '{{ flashMessages.get('description') || '' }}'
+		@else
+			const hasValidationErrors = false
+			const errorLetterId = null
+			const errorLetterAgentId = null
+			const errorLetterPeriodId = null
+			const errorLetterReference = null
+			const errorLetterDate = null
+			const errorLetterObjective = null
+			const errorLetterExpectedResult = null
+			const errorLetterDescription = null
+		@end
+
+		if (hasValidationErrors && errorLetterId) {
+			inputId.value = errorLetterId
+			selectAgent.value = errorLetterAgentId
+			selectPeriod.value = errorLetterPeriodId
+			inputReference.value = errorLetterReference
+			inputDate.value = errorLetterDate
+			inputObjective.value = errorLetterObjective
+			inputExpectedResult.value = errorLetterExpectedResult
+			inputDescription.value = errorLetterDescription
+			form.action = `/update/letter/${errorLetterId}?_method=PATCH`
+
+			modal.classList.remove('hidden')
+			modal.classList.add('flex')
+			document.body.classList.add('overflow-hidden')
+		}
+
+		// Ferme le modal et réinitialise ses champs
+		function closeUpdateLetterModal() {
+			modal?.classList.add('hidden')
+			modal?.classList.remove('flex')
+			document.body.classList.remove('overflow-hidden')
+			form?.reset()
+			if (form) form.action = ''
+		}
+
+		// Événements de fermeture
+		closeBtn?.addEventListener('click', closeUpdateLetterModal)
+		cancelBtn?.addEventListener('click', closeUpdateLetterModal)
+
+		modal?.addEventListener('click', (event) => {
+			if (event.target === modal) closeUpdateLetterModal()
+		})
+
+		document.addEventListener('keydown', (event) => {
+			if (event.key === 'Escape' && !modal?.classList.contains('hidden')) {
+				closeUpdateLetterModal()
+			}
+		})
+	})
+</script>

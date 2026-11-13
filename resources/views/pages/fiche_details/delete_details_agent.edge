@@ -1,0 +1,118 @@
+<!-- =====================================================
+	MODAL SUPPRESSION D'UN AGENT
+====================================================== -->
+
+<div id="deleteAgentModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-sm p-4"
+	role="dialog" aria-modal="true" aria-labelledby="deleteAgentTitle">
+
+	<!-- Contenu du modal -->
+	<div id="deleteAgentModalContent" class="w-full max-w-lg bg-white dark:bg-gray-800 rounded-2xl shadow-2xl overflow-hidden
+		transform transition-all duration-300 scale-95 opacity-0">
+
+		<!-- En-tête -->
+		<div class="flex items-center justify-between px-5 sm:px-6 py-4 border-b border-gray-100 dark:border-gray-700">
+			<h2 id="deleteAgentTitle" class="text-base sm:text-lg font-semibold text-gray-900 dark:text-white">
+				Supprimer un agent
+			</h2>
+
+			<button type="button" id="closeDeleteAgentModal" aria-label="Fermer" class="flex items-center justify-center w-9 h-9 rounded-lg
+				text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 hover:text-gray-700 dark:hover:text-white transition">
+				<img src="/images/close-window.png" alt="Fermer" class="w-5 h-5 menu-icon">
+			</button>
+		</div>
+
+		<!-- Contenu -->
+		<div class="px-5 sm:px-6 py-6">
+			<h3 class="text-base sm:text-lg font-semibold text-gray-900 dark:text-white">
+				Voulez-vous supprimer cet agent ?
+			</h3>
+
+			<p class="mt-2 text-sm text-gray-500 dark:text-gray-400 leading-relaxed">
+				Cette action est définitive. L'agent sélectionné et ses informations seront supprimés de la base de données.
+			</p>
+
+			<!-- Nom de l'agent -->
+			<div class="mt-4 px-4 py-3 bg-gray-50 dark:bg-gray-700/50 rounded-lg">
+				<p class="text-xs text-gray-500 dark:text-gray-400 mb-1">Agent sélectionné</p>
+				<p id="deleteAgentName" class="font-semibold text-gray-800 dark:text-gray-200 truncate"></p>
+			</div>
+		</div>
+
+		<!-- Boutons -->
+		<div class="flex items-center justify-end gap-3 px-5 sm:px-6 py-4 bg-gray-50 dark:bg-gray-900/30
+			border-t border-gray-100 dark:border-gray-700">
+			<button type="button" id="cancelDeleteAgentModal" class="h-10 px-4 rounded-lg text-sm font-medium text-gray-700
+				dark:text-gray-200 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 hover:bg-gray-100
+				dark:hover:bg-gray-600 transition">
+				Annuler
+			</button>
+
+			<form id="deleteAgentForm" action="" method="POST">
+				{{ csrfField() }}
+				<input type="hidden" name="_method" value="DELETE">
+				<button type="submit" class="h-10 px-4 rounded-lg text-sm font-medium text-white bg-red-600 hover:bg-red-700
+					focus:ring-4 focus:ring-red-200 dark:focus:ring-red-900/40 transition">
+					Oui, supprimer
+				</button>
+			</form>
+			
+		</div>
+	</div>
+</div>
+
+<script>
+	document.addEventListener('DOMContentLoaded', () => {
+		// Récupère les éléments nécessaires au fonctionnement du modal.
+		const modal = document.getElementById('deleteAgentModal')
+		const modalContent = document.getElementById('deleteAgentModalContent')
+		const closeBtn = document.getElementById('closeDeleteAgentModal')
+		const cancelBtn = document.getElementById('cancelDeleteAgentModal')
+		const agentName = document.getElementById('deleteAgentName')
+		const deleteForm = document.getElementById('deleteAgentForm')
+
+		// Ouvre le modal et prépare l'action de suppression de l'agent choisi.
+		window.openDeleteDetailAgentModal = (id, lastName, middleName, firstName) => {
+			// Affiche le nom complet de l'agent dans la confirmation.
+			agentName.textContent = `${lastName || ''} ${middleName || ''} ${firstName || ''}`.trim()
+			deleteForm.action = `/delete/details_agents/${id}?_method=DELETE`
+
+			modal.classList.remove('hidden')
+			modal.classList.add('flex')
+			document.body.classList.add('overflow-hidden')
+
+			// Lance l'animation d'apparition après l'affichage du modal.
+			setTimeout(() => {
+				modalContent.classList.remove('scale-95', 'opacity-0')
+				modalContent.classList.add('scale-100', 'opacity-100')
+			}, 10)
+		}
+
+		// Ferme le modal avec une animation et réinitialise ses valeurs.
+		const closeModal = () => {
+			modalContent.classList.remove('scale-100', 'opacity-100')
+			modalContent.classList.add('scale-95', 'opacity-0')
+
+			setTimeout(() => {
+				modal.classList.add('hidden')
+				modal.classList.remove('flex')
+				document.body.classList.remove('overflow-hidden')
+				agentName.textContent = ''
+				deleteForm.action = ''
+			}, 200)
+		}
+
+		// Ferme le modal avec le bouton X ou le bouton Annuler.
+		closeBtn.addEventListener('click', closeModal)
+		cancelBtn.addEventListener('click', closeModal)
+
+		// Ferme le modal lorsque l'utilisateur clique sur l'arrière-plan.
+		modal.addEventListener('click', (event) => {
+			if (event.target === modal) closeModal()
+		})
+
+		// Ferme le modal lorsque l'utilisateur appuie sur la touche Échap.
+		document.addEventListener('keydown', (event) => {
+			if (event.key === 'Escape' && !modal.classList.contains('hidden')) closeModal()
+		})
+	})
+</script>

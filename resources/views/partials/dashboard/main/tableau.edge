@@ -1,36 +1,80 @@
 <!-- =====================================================
      TABLEAU DES DERNIERS AGENTS ENREGISTRÉS
 ====================================================== -->
-<section class="w-full min-w-0 bg-white dark:bg-gray-800 rounded-2xl border border-gray-200/80 dark:border-gray-700/80 shadow-sm overflow-hidden">
+<section class="w-full min-w-0 bg-white dark:bg-gray-800 rounded-2xl border border-gray-200/80 dark:border-gray-700/80 
+shadow-sm overflow-hidden">
 
     <!-- En-tête avec titre, recherche et filtre -->
-    <div class="p-4 sm:p-5 border-b border-gray-100 dark:border-gray-700 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-        <div class="flex items-center gap-2.5">
-            <div class="w-8 h-8 rounded-lg bg-blue-50 dark:bg-blue-900/40 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">
-                <img src="/images/multiple-users.png" alt="Agents" class="w-4 h-4 menu-icon">
+    <div class="p-4 sm:p-5 border-b border-gray-100 dark:border-gray-700 flex flex-col md:flex-row md:items-center 
+    md:justify-between gap-4">
+
+        {{-- TITRE ET BOUTON MODE CONSULTATION --}}
+        <div class="flex items-center justify-between gap-3">
+
+            {{-- Titre du tableau --}}
+            <div class="flex items-center gap-2.5">
+
+                <div class="w-8 h-8 rounded-lg bg-blue-50 dark:bg-blue-900/40 text-blue-600 dark:text-blue-400 flex 
+                items-center justify-center shrink-0">
+
+                    <img src="/images/multiple-users.png" alt="Agents" class="w-4 h-4 menu-icon">
+
+                </div>
+
+                <div>
+                    <h2 class="text-sm sm:text-base font-bold text-gray-900 dark:text-white">Derniers Agents Enregistrés</h2>
+
+                    <p class="text-[11px] text-gray-500 dark:text-gray-400">Liste des fiches récemment créées ou modifiées</p>
+                </div>
+
             </div>
-            <div>
-                <h2 class="text-sm sm:text-base font-bold text-gray-900 dark:text-white">Derniers Agents Enregistrés</h2>
-                <p class="text-[11px] text-gray-500 dark:text-gray-400">Liste des fiches récemment créées ou modifiées</p>
-            </div>
+
+            {{-- Bouton mode consultation --}}
+            <button type="button" id="toggleView" class="shrink-0 inline-flex items-center gap-2 px-3 py-2 rounded-lg border 
+            border-gray-200 dark:border-gray-600 text-xs font-medium text-gray-700 dark:text-gray-200 hover:bg-gray-100 
+            dark:hover:bg-gray-700 transition">
+                <img id="iconConsultation" src="/images/hide.png" alt="Masquer" class="w-5 h-5 menu-icon">
+                <img id="iconNormal" src="/images/view-1.png" alt="Afficher" class="w-5 h-5 menu-icon hidden">
+                <span id="textToggleView">Mode consultation</span>
+            </button>
+
         </div>
 
-        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+        {{-- Recherche et filtre des agents. --}}
+        <form method="GET" action="{{ route('dashboard') }}" class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+            {{ csrfField() }}
             <!-- Recherche rapide dans le tableau -->
             <div class="relative w-full sm:w-60">
-                <img src="/images/search.png" alt="Recherche" class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 menu-icon">
-                <input type="text" id="agent-table-search" placeholder="Filtrer les agents..." class="w-full pl-9 pr-3 py-1.5 bg-gray-50 dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-lg text-xs text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 transition">
+                <img src="/images/search.png" alt="Recherche" class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 
+                text-gray-400 menu-icon">
+                <input type="text" id="search" name="search" value="{{ search }}" placeholder="Rechercher un agent..." 
+                class="w-full pl-9 pr-3 py-1.5 bg-gray-50 dark:bg-gray-700 border border-gray-200 dark:border-gray-600 
+                rounded-lg text-xs text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 
+                focus:ring-blue-500 transition">
             </div>
 
-            <!-- Filtre de structure -->
-            <select id="agent-table-structure-filter" class="px-3 py-1.5 bg-gray-50 dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-lg text-xs text-gray-700 dark:text-gray-200 focus:outline-none focus:ring-2 focus:ring-blue-500 transition">
-                <option value="all">Toutes les structures</option>
-                <option value="Finance">Finance</option>
-                <option value="DSI">DSI</option>
-                <option value="Communication">Communication</option>
-                <option value="RH">Ressources Humaines</option>
+            {{-- Filtre dynamique par structure. --}}
+            <select name="structureId" onchange="this.form.submit()" class="px-3 py-1.5 bg-gray-50 dark:bg-gray-700 
+            border border-gray-200 dark:border-gray-600 rounded-lg text-xs text-gray-700 dark:text-gray-200 focus:outline-none 
+            focus:ring-2 focus:ring-blue-500 transition">
+                <option value="all" {{ structureId === 'all' ? 'selected' : '' }}>Toutes les structures</option>
+
+                @each(structure in topStructuresByAgents)
+                    <option value="{{ structure.id }}" {{ String(structureId) === String(structure.id) ? 'selected' : '' }}>
+                        {{ structure.nameStructure }}
+                    </option>
+                @endeach
+                
             </select>
-        </div>
+
+            {{-- Réinitialise les filtres. --}}
+            <a href="{{ route('dashboard') }}" class="px-3 py-1.5 rounded-lg border border-gray-200 dark:border-gray-600 
+            text-center text-xs text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 transition">
+                Réinitialiser
+            </a>
+
+        </form>
+
     </div>
                             
     <!-- CONTENEUR SCROLLABLE -->
@@ -47,211 +91,263 @@
                     <th class="py-3 px-4 whitespace-nowrap">Grade</th>
                     <th class="py-3 px-4 whitespace-nowrap">Structure</th>
                     <th class="py-3 px-4 whitespace-nowrap">Téléphone</th>
-                    <th class="py-3 px-4 whitespace-nowrap">Statut</th>
-                    <th class="py-3 px-4 whitespace-nowrap">Supérieur N+1</th>
+                    <th class="py-3 px-4 whitespace-nowrap">Nationalité</th>
+                    <th class="py-3 px-4 whitespace-nowrap">Supérieur</th>
                     <th class="py-3 px-4 whitespace-nowrap text-right">Actions</th>
                 </tr>
             </thead>
-
+                
             <tbody class="divide-y divide-gray-100 dark:divide-gray-700/60 text-xs">
 
-                <!-- Ligne 1 -->
-                <tr class="agent-row hover:bg-blue-50/40 dark:hover:bg-gray-700/30 transition-colors" data-structure="Finance">
-                    <td class="py-3 px-4 whitespace-nowrap">
-                        <div class="flex items-center gap-3">
-                            <img src="/images/fred.jpg" alt="Marie Ilunga" class="w-9 h-9 rounded-full object-cover ring-2 ring-blue-500/20">
-                            <div>
-                                <p class="font-semibold text-gray-900 dark:text-white agent-name">Marie Ilunga</p>
-                                <p class="text-[11px] text-gray-400">ID: AGT-0042</p>
-                            </div>
-                        </div>
-                    </td>
-                    <td class="py-3 px-4 whitespace-nowrap">
-                        <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-medium bg-pink-50 dark:bg-pink-900/30 text-pink-700 dark:text-pink-300">
-                            Féminin
-                        </span>
-                    </td>
-                    <td class="py-3 px-4 whitespace-nowrap font-medium text-gray-700 dark:text-gray-200 agent-role">
-                        Comptable Principale
-                    </td>
-                    <td class="py-3 px-4 whitespace-nowrap">
-                        <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-bold bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-gray-200">
-                            A3
-                        </span>
-                    </td>
-                    <td class="py-3 px-4 whitespace-nowrap">
-                        <span class="inline-flex items-center gap-1.5 text-gray-700 dark:text-gray-300 agent-structure">
-                            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-                            Finance
-                        </span>
-                    </td>
-                    <td class="py-3 px-4 whitespace-nowrap text-gray-600 dark:text-gray-300 font-mono text-[11px]">
-                        +243 80 123 0125
-                    </td>
-                    <td class="py-3 px-4 whitespace-nowrap">
-                        <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 border border-emerald-200/50 dark:border-emerald-800/40">
-                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
-                            Actif
-                        </span>
-                    </td>
-                    <td class="py-3 px-4 whitespace-nowrap text-gray-600 dark:text-gray-300">
-                        Mme Rose Lema
-                    </td>
-                    <td class="py-3 px-4 whitespace-nowrap text-right">
-                        <div class="inline-flex items-center gap-1">
-                            <button type="button" title="Voir la fiche" class="w-8 h-8 rounded-lg hover:bg-blue-50 dark:hover:bg-blue-900/30 text-blue-600 flex items-center justify-center transition">
-                                <img src="/images/view.png" alt="Voir" class="w-4 h-4">
-                            </button>
-                            <button type="button" title="Modifier l'agent" class="w-8 h-8 rounded-lg hover:bg-amber-50 dark:hover:bg-amber-900/30 text-amber-600 flex items-center justify-center transition">
-                                <img src="/images/pencil.png" alt="Modifier" class="w-4 h-4">
-                            </button>
-                            <button type="button" title="Supprimer" class="w-8 h-8 rounded-lg hover:bg-red-50 dark:hover:bg-red-900/30 text-red-600 flex items-center justify-center transition">
-                                <img src="/images/delete.png" alt="Supprimer" class="w-4 h-4">
-                            </button>
-                        </div>
-                    </td>   
-                </tr>
+                {{-- Parcourt les agents récupérés depuis PostgreSQL. --}}
+                @each(agent in agents.all())
 
-                <!-- Ligne 2 -->
-                <tr class="agent-row hover:bg-blue-50/40 dark:hover:bg-gray-700/30 transition-colors" data-structure="DSI">
-                    <td class="py-3 px-4 whitespace-nowrap">
-                        <div class="flex items-center gap-3">
-                            <img src="/images/fred.jpg" alt="Freddy Lokole" class="w-9 h-9 rounded-full object-cover ring-2 ring-blue-500/20">
-                            <div>
-                                <p class="font-semibold text-gray-900 dark:text-white agent-name">Freddy Lokole</p>
-                                <p class="text-[11px] text-gray-400">ID: AGT-0089</p>
-                            </div>
-                        </div>
-                    </td>
-                    <td class="py-3 px-4 whitespace-nowrap">
-                        <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-medium bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300">
-                            Masculin
-                        </span>
-                    </td>
-                    <td class="py-3 px-4 whitespace-nowrap font-medium text-gray-700 dark:text-gray-200 agent-role">
-                        Analyste Programmeur
-                    </td>
-                    <td class="py-3 px-4 whitespace-nowrap">
-                        <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-bold bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-gray-200">
-                            A2
-                        </span>
-                    </td>
-                    <td class="py-3 px-4 whitespace-nowrap">
-                        <span class="inline-flex items-center gap-1.5 text-gray-700 dark:text-gray-300 agent-structure">
-                            <span class="w-2 h-2 rounded-full bg-blue-500"></span>
-                            DSI
-                        </span>
-                    </td>
-                    <td class="py-3 px-4 whitespace-nowrap text-gray-600 dark:text-gray-300 font-mono text-[11px]">
-                        +243 90 040 0125
-                    </td>
-                    <td class="py-3 px-4 whitespace-nowrap">
-                        <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400 border border-blue-200/50 dark:border-blue-800/40">
-                            <span class="w-1.5 h-1.5 rounded-full bg-blue-500"></span>
-                            En mission
-                        </span>
-                    </td>
-                    <td class="py-3 px-4 whitespace-nowrap text-gray-600 dark:text-gray-300">
-                        M. Alain Kabila
-                    </td>
-                    <td class="py-3 px-4 whitespace-nowrap text-right">
-                        <div class="inline-flex items-center gap-1">
-                            <button type="button" title="Voir la fiche" class="w-8 h-8 rounded-lg hover:bg-blue-50 dark:hover:bg-blue-900/30 text-blue-600 flex items-center justify-center transition">
-                                <img src="/images/view.png" alt="Voir" class="w-4 h-4">
-                            </button>
-                            <button type="button" title="Modifier l'agent" class="w-8 h-8 rounded-lg hover:bg-amber-50 dark:hover:bg-amber-900/30 text-amber-600 flex items-center justify-center transition">
-                                <img src="/images/pencil.png" alt="Modifier" class="w-4 h-4">
-                            </button>
-                            <button type="button" title="Supprimer" class="w-8 h-8 rounded-lg hover:bg-red-50 dark:hover:bg-red-900/30 text-red-600 flex items-center justify-center transition">
-                                <img src="/images/delete.png" alt="Supprimer" class="w-4 h-4">
-                            </button>
-                        </div>
-                    </td>   
-                </tr>
+                    {{-- Récupère la première situation administrative chargée. --}}
+                    @let(situation = agent.situationsAdministratives[0])
+                    {{-- Construit le nom complet de l'agent. --}}
+                    @let(fullName = [agent.firstName, agent.middleName, agent.lastName].filter(Boolean).join(' '))
+                    {{-- Récupère le nom de la structure. --}}
+                    @let(structureName = situation?.structure?.nameStructure || 'Non renseignée')
+                    {{-- Récupère le nom de la fonction. --}}
+                    @let(functionName = situation?.function?.nameFunction || 'Non renseignée')
+                    {{-- Récupère le grade. --}}
+                    @let(gradeName = situation?.grade?.nameGrade || 'Non renseigné')
+                    {{-- Récupère le nom de la nationalité. --}}
+                    @let(nationalityName = agent.nationality?.nameNationality || 'Non renseignée')
+                    {{-- Construit le nom du supérieur hiérarchique. --}}
+                    @let(supervisorName = agent.supervisor ? [agent.supervisor.fullName]
+                    .filter(Boolean).join(' ') : 'Non renseigné')
 
-                <!-- Ligne 3 -->
-                <tr class="agent-row hover:bg-blue-50/40 dark:hover:bg-gray-700/30 transition-colors" data-structure="Communication">
-                    <td class="py-3 px-4 whitespace-nowrap">
-                        <div class="flex items-center gap-3">
-                            <img src="/images/fred.jpg" alt="Claire Chazal" class="w-9 h-9 rounded-full object-cover ring-2 ring-blue-500/20">
-                            <div>
-                                <p class="font-semibold text-gray-900 dark:text-white agent-name">Claire Chazal</p>
-                                <p class="text-[11px] text-gray-400">ID: AGT-0112</p>
-                            </div>
-                        </div>
-                    </td>
-                    <td class="py-3 px-4 whitespace-nowrap">
-                        <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-medium bg-pink-50 dark:bg-pink-900/30 text-pink-700 dark:text-pink-300">
-                            Féminin
-                        </span>
-                    </td>
-                    <td class="py-3 px-4 whitespace-nowrap font-medium text-gray-700 dark:text-gray-200 agent-role">
-                        Chargée de Presse
-                    </td>
-                    <td class="py-3 px-4 whitespace-nowrap">
-                        <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-bold bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-gray-200">
-                            B2
-                        </span>
-                    </td>
-                    <td class="py-3 px-4 whitespace-nowrap">
-                        <span class="inline-flex items-center gap-1.5 text-gray-700 dark:text-gray-300 agent-structure">
-                            <span class="w-2 h-2 rounded-full bg-purple-500"></span>
-                            Communication
-                        </span>
-                    </td>
-                    <td class="py-3 px-4 whitespace-nowrap text-gray-600 dark:text-gray-300 font-mono text-[11px]">
-                        +243 89 401 2356
-                    </td>
-                    <td class="py-3 px-4 whitespace-nowrap">
-                        <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 border border-emerald-200/50 dark:border-emerald-800/40">
-                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
-                            Actif
-                        </span>
-                    </td>
-                    <td class="py-3 px-4 whitespace-nowrap text-gray-600 dark:text-gray-300">
-                        M. Alain Banza
-                    </td>
-                    <td class="py-3 px-4 whitespace-nowrap text-right">
-                        <div class="inline-flex items-center gap-1">
-                            <button type="button" title="Voir la fiche" class="w-8 h-8 rounded-lg hover:bg-blue-50 dark:hover:bg-blue-900/30 text-blue-600 flex items-center justify-center transition">
-                                <img src="/images/view.png" alt="Voir" class="w-4 h-4">
-                            </button>
-                            <button type="button" title="Modifier l'agent" class="w-8 h-8 rounded-lg hover:bg-amber-50 dark:hover:bg-amber-900/30 text-amber-600 flex items-center justify-center transition">
-                                <img src="/images/pencil.png" alt="Modifier" class="w-4 h-4">
-                            </button>
-                            <button type="button" title="Supprimer" class="w-8 h-8 rounded-lg hover:bg-red-50 dark:hover:bg-red-900/30 text-red-600 flex items-center justify-center transition">
-                                <img src="/images/delete.png" alt="Supprimer" class="w-4 h-4">
-                            </button>
-                        </div>
-                    </td>   
-                </tr>
+                    <tr class="hover:bg-blue-50/40 dark:hover:bg-gray-700/30 transition-colors">
 
-            </tbody>
+                        {{-- AGENT : PHOTO, NOM ET IDENTIFIANT --}}
+                        <td class="py-3 px-4 whitespace-nowrap">
+                            <div class="flex items-center gap-3">
+
+                                @if(agent.photo)
+                                    <img src="{{ agent.photo.startsWith('/') ? agent.photo : `/uploads/agents/${agent.photo}` }}" 
+                                    alt="{{ fullName }}" class="w-9 h-9 rounded-full object-cover ring-2 ring-blue-500/20">
+                                @else
+                                    <div class="w-9 h-9 rounded-full bg-blue-100 dark:bg-blue-900/40 text-blue-700 
+                                    dark:text-blue-300 flex items-center justify-center font-bold">
+                                        {{ (agent.firstName?.charAt(0) || '') + (agent.lastName?.charAt(0) || '') }}
+                                    </div>
+                                @endif
+
+                                <div>
+                                    <p class="font-semibold text-gray-900 dark:text-white">
+                                        {{ fullName || 'Nom non renseigné' }}
+                                    </p>
+
+                                    <p class="text-[11px] text-gray-400">
+                                        ID : {{ agent.id }}
+                                    </p>
+                                </div>
+                            </div>
+                        </td>
+
+                        {{-- SEXE --}}
+                        <td class="py-3 px-4 whitespace-nowrap">
+                            @if(agent.gender === 'Masculin' || agent.gender === 'M')
+                                <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-medium bg-blue-50 
+                                dark:bg-blue-900/30 text-blue-700 dark:text-blue-300">
+                                    Masculin
+                                </span>
+                            @elseif(agent.gender === 'Féminin' || agent.gender === 'F')
+                                <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-medium bg-pink-50 
+                                dark:bg-pink-900/30 text-pink-700 dark:text-pink-300">
+                                    Féminin
+                                </span>
+                            @else
+                                <span class="text-gray-400">Non renseigné</span>
+                            @endif
+                        </td>
+
+                        {{-- FONCTION --}}
+                        <td class="py-3 px-4 whitespace-nowrap font-medium text-gray-700 dark:text-gray-200">
+                            {{ functionName }}
+                        </td>
+
+                        {{-- GRADE --}}
+                        <td class="py-3 px-4 whitespace-nowrap">
+                            <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-bold bg-gray-100 
+                            dark:bg-gray-700 text-gray-800 dark:text-gray-200">
+                                {{ gradeName }}
+                            </span>
+                        </td>
+
+                        {{-- STRUCTURE --}}
+                        <td class="py-3 px-4 whitespace-nowrap">
+                            <span class="inline-flex items-center gap-1.5 text-gray-700 dark:text-gray-300">
+                                {{ structureName }}
+                            </span>
+                        </td>
+
+                        {{-- TÉLÉPHONE --}}
+                        <td class="py-3 px-4 whitespace-nowrap text-gray-600 dark:text-gray-300 font-mono text-[11px]">
+                            {{ agent.phoneNumber || 'Non renseigné' }}
+                        </td>
+
+                        {{-- STATUT --}}
+                        <td class="py-3 px-4 whitespace-nowrap">
+                            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-semibold 
+                            bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300">
+                                {{ nationalityName }}
+                            </span>
+                        </td>
+
+                        {{-- SUPÉRIEUR HIÉRARCHIQUE --}}
+                        <td class="py-3 px-4 whitespace-nowrap text-gray-600 dark:text-gray-300">
+                            {{ supervisorName }}
+                        </td>
+
+                        {{-- ACTIONS --}}
+                        <td class="py-3 px-4 whitespace-nowrap text-right">
+                            <div class="inline-flex items-center gap-1">
+
+                                {{-- Consulter la fiche détaillée. --}}
+                                <a href="{{ route('fiche_detail.agent', { id: agent.id }) }}" title="Voir la fiche" 
+                                class="w-8 h-8 rounded-lg hover:bg-blue-50 dark:hover:bg-blue-900/30 flex items-center 
+                                justify-center transition">
+                                    <img src="/images/view.png" alt="Voir" class="w-4 h-4">
+                                </a>
+
+                                {{-- Modifier l'agent. --}}
+                                <a href="{{ route('edit_detail.agent', { id: agent.id }) }}" title="Modifier l'agent"
+                                class="w-8 h-8 rounded-lg hover:bg-green-50 dark:hover:bg-green-900/30 flex items-center 
+                                justify-center transition">
+                                    <img src="/images/pencil.png" alt="Modifier" class="w-4 h-4">
+                                </a>
+
+                                {{-- Supprimer l'agent. --}}
+                                <!-- Bouton Supprimer -->
+                                <button type="button" title="Supprimer l'agent" class="inline-flex items-center justify-center 
+                                w-9 h-9 rounded-lg text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-900/30 
+                                hover:bg-red-100 dark:hover:bg-red-900/50 transition shadow-sm" data-id="{{ agent.id }}" 
+                                data-last-name="{{ agent.lastName }}" data-middle-name="{{ agent.middleName }}" 
+                                data-first-name="{{ agent.firstName }}" onclick="openDeleteDetailAgentModal(this.dataset.id, 
+                                this.dataset.lastName, this.dataset.middleName, this.dataset.firstName)">
+                                    <img src="/images/delete.png" alt="Supprimer" class="w-4 h-4">
+                                </button>
+
+                            </div>
+                        </td>
+
+                    </tr>
+
+                @else
+                {{-- Message affiché lorsqu'aucun agent ne correspond aux critères. --}}
+                <tr>
+                    <td colspan="9" class="py-8 px-4 text-center text-gray-500 dark:text-gray-400">
+                        Aucun agent trouvé.
+                    </td>
+                </tr>
+            @endeach
+
+        </tbody>
                                     
         </table>
 
     </div>
 
-    <!-- Pied du tableau avec pagination et compteur -->
-    <div class="px-4 py-3 border-t border-gray-100 dark:border-gray-700 bg-gray-50/50 dark:bg-gray-800/80 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-gray-500 dark:text-gray-400">
-        <p>Affichage de <span class="font-semibold text-gray-800 dark:text-gray-200">1 à 3</span> sur <span class="font-semibold text-gray-800 dark:text-gray-200">1,248</span> agents enregistrés</p>
-        <div class="flex items-center gap-1">
-            <button type="button" class="px-3 py-1.5 rounded-lg border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-600 transition disabled:opacity-50" disabled>
-                Précédent
-            </button>
-            <button type="button" class="w-8 h-8 rounded-lg bg-[#007FFF] text-white font-semibold flex items-center justify-center">
-                1
-            </button>
-            <button type="button" class="w-8 h-8 rounded-lg border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-600 transition flex items-center justify-center">
-                2
-            </button>
-            <button type="button" class="w-8 h-8 rounded-lg border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-600 transition flex items-center justify-center">
-                3
-            </button>
-            <button type="button" class="px-3 py-1.5 rounded-lg border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-600 transition">
-                Suivant
-            </button>
+    <!-- =====================================================
+        PAGINATION
+    ====================================================== -->
+    @let(meta = agents.getMeta())
+    @let(search = request.input('search', ''))
+
+    @if(meta.total > 0)
+
+        <!-- Pied du tableau avec pagination et compteur -->
+        <div class="px-4 py-3 border-t border-gray-100 dark:border-gray-700 bg-gray-50/50 dark:bg-gray-800/80 flex flex-col 
+        sm:flex-row items-center justify-between gap-3 text-xs text-gray-500 dark:text-gray-400">
+
+            <!-- Informations sur les résultats -->
+            <p class="text-xs sm:text-sm text-gray-600 dark:text-gray-300">
+                Affichage de
+                <span class="font-medium text-gray-700 dark:text-gray-200">
+                    {{ ((meta.currentPage - 1) * meta.perPage) + 1 }}
+                </span>
+                    à
+                <span class="font-medium text-gray-700 dark:text-gray-200">
+                    {{ Math.min(meta.currentPage * meta.perPage, meta.total) }}
+                </span>
+                sur
+                <span class="font-medium text-gray-700 dark:text-gray-200">
+                    {{ meta.total }}
+                </span>
+                agent{{ meta.total > 1 ? 's' : '' }} enregistrés.
+            </p>
+
+            <!-- Boutons de pagination -->
+            @if(meta.lastPage > 1)
+            
+                <div class="flex items-center gap-1">
+
+                    <!-- BOUTON PRÉCÉDENT -->
+                    @if(meta.currentPage > 1)
+                        <a href="/dashboard?page={{ meta.currentPage - 1 }}&search={{ search }}" aria-label="Page précédente" 
+                        class="px-3 py-1.5 rounded-lg border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-700 
+                        text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-600 transition disabled:opacity-50">
+                            Précédent
+                        </a>
+                    @else
+                        <span aria-label="Page précédente" class="px-3 py-1.5 rounded-lg border border-gray-200 
+                        dark:border-gray-600 bg-gray-100 dark:bg-gray-700 text-gray-400 dark:text-gray-500 cursor-not-allowed" 
+                        alt="Précédent">
+                            Précédent
+                        </span>
+                    @endif
+
+                    <!-- NUMÉROS DES PAGES -->
+                    @each(page in agents.getUrlsForRange(1, meta.lastPage))
+                            <a href="/dashboard?page={{ page.page }}&search={{ search }}" 
+                            class="w-9 h-9 flex items-center justify-center rounded-lg text-sm font-medium transition 
+                            {{ page.isActive ? 'bg-[#007FFF] text-white font-semibold shadow-sm' :
+                            'border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700' }}">
+                                {{ page.page }}
+                            </a>
+                    @endeach
+
+                    <!-- BOUTON SUIVANT -->
+                    @if(meta.currentPage < meta.lastPage)
+                        <a href="/dashboard?page={{ meta.currentPage + 1 }}&search={{ search }}" aria-label="Page suivante" 
+                        class="px-3 py-1.5 rounded-lg border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-700 
+                        text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-600 transition">
+                            Suivant
+                        </a>
+                    @else
+                        <span class="px-3 py-1.5 rounded-lg border border-gray-200 dark:border-gray-600 bg-gray-100 
+                        dark:bg-gray-700 text-gray-400 dark:text-gray-500 cursor-not-allowed" aria-disabled="true" 
+                        alt="Suivant">
+                            Suivant
+                        </span>
+                    @endif
+
+                </div>
+
+            @endif
+
         </div>
-    </div>
+    
+    @end
+
+    <script>
+        // Sélectionne le champ de recherche.
+        const searchInput = document.getElementById('search')
+        let searchTimeout
+
+        // Vérifie que le champ existe.
+        if (searchInput) 
+        {
+            // Écoute les modifications du champ.
+            searchInput.addEventListener('input', function () {
+                // Annule le précédent délai.
+                clearTimeout(searchTimeout)
+                // Soumet le formulaire après 500 millisecondes.
+                searchTimeout = setTimeout(() => this.form.submit(), 500)
+            })
+        }
+    </script>
 
 </section>

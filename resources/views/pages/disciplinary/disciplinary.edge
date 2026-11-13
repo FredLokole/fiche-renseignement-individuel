@@ -15,11 +15,18 @@
 			<div class="relative w-full sm:max-w-sm">
 				<form action="{{ route('show.disciplinary') }}" method="get">
 					{{ csrfField() }}
+
+					<!-- Conserve le filtre actif pendant la recherche -->
+                	@if(alert)
+                    	<input type="hidden" name="alert" value="{{ alert }}">
+                	@end
+
 					<img src="/images/search.png" alt="Rechercher" class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 menu-icon">
 					<input type="text" name="search" value="{{ request.input('search', '') }}" autocomplete="off" 
 						placeholder="Rechercher un dossier..." class="w-full h-10 pl-9 pr-4 py-2 bg-gray-100 dark:bg-gray-700 
 						border-none rounded-lg text-sm text-gray-800 dark:text-white placeholder-gray-400 focus:outline-none 
 						focus:ring-2 focus:ring-blue-500">
+
 				</form>
 			</div>
 
@@ -30,6 +37,39 @@
 				<span>Nouveau dossier</span>
 			</button>
 		</div>
+
+		<!-- Message indiquant que le filtre des dossiers ouverts est actif -->
+    	@if(alert === 'open_files')
+
+        	<div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-5 p-4 bg-amber-50 
+			dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800 rounded-xl">
+
+            	<div class="flex items-center gap-3">
+
+                	<div class="flex items-center justify-center w-10 h-10 rounded-full bg-amber-100 dark:bg-amber-900/50">
+                    	<img src="/images/alert.png" alt="Alerte" class="w-5 h-5">
+                	</div>
+
+                	<div>
+                    	<p class="text-sm font-semibold text-amber-800 dark:text-amber-300">
+                        	Filtre actif : Dossiers disciplinaires ouverts
+                    	</p>
+                    	<p class="text-xs text-amber-700 dark:text-amber-400 mt-1">
+                    		Affichage uniquement des dossiers qui n'ont pas encore de date de clôture.
+                    	</p>
+                	</div>
+
+            	</div>
+
+           	 	<a href="{{ route('show.disciplinary') }}" class="inline-flex items-center justify-center px-3 py-2 
+				text-xs font-medium rounded-lg bg-white dark:bg-gray-800 text-amber-800 dark:text-amber-300 border 
+				border-amber-200 dark:border-amber-700 hover:bg-amber-100 dark:hover:bg-gray-700 transition">
+                	Voir tous les dossiers
+            	</a>
+
+        	</div>
+
+    	@end
 
 		<!-- Tableau des dossiers disciplinaires -->
 		<div class="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl shadow-sm overflow-hidden">
@@ -134,9 +174,11 @@
 
 				@if(meta.lastPage > 1)
 					<div class="flex items-center gap-1">
+						<!-- Page précédente -->
 						@if(meta.currentPage > 1)
-							<a href="/disciplinary?page={{ meta.currentPage - 1 }}&search={{ search }}" aria-label="Page précédente"
-								class="w-9 h-9 flex items-center justify-center rounded-lg border border-gray-300 dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-700 transition">
+							<a href="/disciplinary?page={{ meta.currentPage - 1 }}&search={{ search }}&alert={{ alert }}" 
+							aria-label="Page précédente" class="w-9 h-9 flex items-center justify-center rounded-lg border 
+							border-gray-300 dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-700 transition">
 								<img src="/images/left.png" alt="Précédent" class="w-4 h-4 menu-icon">
 							</a>
 						@else
@@ -145,16 +187,19 @@
 							</span>
 						@end
 
+						<!-- Numéros des pages -->
 						@each(page in disciplinaryFiles.getUrlsForRange(1, meta.lastPage))
-							<a href="/disciplinary?page={{ page.page }}&search={{ search }}" class="w-9 h-9 flex items-center justify-center rounded-lg text-sm font-medium
+							<a href="/disciplinary?page={{ page.page }}&search={{ search }}&alert={{ alert }}" class="w-9 h-9 flex items-center justify-center rounded-lg text-sm font-medium
 								{{ page.isActive ? 'bg-[#007FFF] text-white' : 'border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700' }}">
 								{{ page.page }}
 							</a>
 						@end
 
+						<!-- Page suivante -->
 						@if(meta.currentPage < meta.lastPage)
-							<a href="/disciplinary?page={{ meta.currentPage + 1 }}&search={{ search }}" aria-label="Page suivante"
-								class="w-9 h-9 flex items-center justify-center rounded-lg border border-gray-300 dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-700 transition">
+							<a href="/disciplinary?page={{ meta.currentPage + 1 }}&search={{ search }}&alert={{ alert }}" 
+							aria-label="Page suivante" class="w-9 h-9 flex items-center justify-center rounded-lg border
+							border-gray-300 dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-700 transition">
 								<img src="/images/next-1.png" alt="Suivant" class="w-4 h-4 menu-icon">
 							</a>
 						@else
@@ -162,23 +207,41 @@
 								<img src="/images/next-1.png" alt="Suivant" class="w-4 h-4 menu-icon">
 							</span>
 						@end
+
 					</div>
+					
 				@end
+
 			</div>
+
 		@else
+
 			<div class="px-6 py-8 text-center text-sm text-gray-500 dark:text-gray-400">
-				Aucun dossier disciplinaire trouvé.
+				@if(alert === 'open_files')
+					Aucun dossier disciplinaire ouvert trouvé.
+            	@else
+                	Aucun dossier disciplinaire trouvé.
+            	@end
 			</div>
+
 		@end
+
 	</div>
 
 	<script>
 		// Soumet automatiquement la recherche après une courte pause de saisie.
 		let searchTimeout
+		// Récupère le champ de recherche.
 		const searchInput = document.querySelector('input[name="search"]')
-		if (searchInput) {
+
+		// Vérifie que le champ existe.
+		if (searchInput) 
+		{
+			// Écoute les modifications du champ.
 			searchInput.addEventListener('input', function () {
+				// Annule le précédent délai.
 				clearTimeout(searchTimeout)
+				// Soumet le formulaire après 500 millisecondes.
 				searchTimeout = setTimeout(() => this.form.submit(), 500)
 			})
 		}

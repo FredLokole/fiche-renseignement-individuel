@@ -124,6 +124,33 @@ export type ScannedRoutes = {
     'add.agent.country': { paramsTuple?: []; params?: {} }
     'update.agent.country': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'delete.agent.country': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'show.period': { paramsTuple?: []; params?: {} }
+    'add.period': { paramsTuple?: []; params?: {} }
+    'update.period': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'delete.period': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'show.letter': { paramsTuple?: []; params?: {} }
+    'add.letter': { paramsTuple?: []; params?: {} }
+    'update.letter': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'delete.letter': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'show.evaluation': { paramsTuple?: []; params?: {} }
+    'add.evaluation': { paramsTuple?: []; params?: {} }
+    'update.evaluation': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'delete.evaluation': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'show.criterion': { paramsTuple?: []; params?: {} }
+    'add.criterion': { paramsTuple?: []; params?: {} }
+    'update.criterion': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'delete.criterion': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'show.score': { paramsTuple?: []; params?: {} }
+    'add.score': { paramsTuple?: []; params?: {} }
+    'update.score': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'delete.score': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'create.activities': { paramsTuple?: []; params?: {} }
+    'notification.index': { paramsTuple?: []; params?: {} }
+    'notification.read': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'fiche_detail.agent': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'edit_detail.agent': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'update_detail.agent': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'delete_detail.agent': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
   }
   GET: {
     'welcome': { paramsTuple?: []; params?: {} }
@@ -161,6 +188,15 @@ export type ScannedRoutes = {
     'show.continent': { paramsTuple?: []; params?: {} }
     'show.country': { paramsTuple?: []; params?: {} }
     'show.agent.country': { paramsTuple?: []; params?: {} }
+    'show.period': { paramsTuple?: []; params?: {} }
+    'show.letter': { paramsTuple?: []; params?: {} }
+    'show.evaluation': { paramsTuple?: []; params?: {} }
+    'show.criterion': { paramsTuple?: []; params?: {} }
+    'show.score': { paramsTuple?: []; params?: {} }
+    'create.activities': { paramsTuple?: []; params?: {} }
+    'notification.index': { paramsTuple?: []; params?: {} }
+    'fiche_detail.agent': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'edit_detail.agent': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
   }
   HEAD: {
     'welcome': { paramsTuple?: []; params?: {} }
@@ -198,6 +234,15 @@ export type ScannedRoutes = {
     'show.continent': { paramsTuple?: []; params?: {} }
     'show.country': { paramsTuple?: []; params?: {} }
     'show.agent.country': { paramsTuple?: []; params?: {} }
+    'show.period': { paramsTuple?: []; params?: {} }
+    'show.letter': { paramsTuple?: []; params?: {} }
+    'show.evaluation': { paramsTuple?: []; params?: {} }
+    'show.criterion': { paramsTuple?: []; params?: {} }
+    'show.score': { paramsTuple?: []; params?: {} }
+    'create.activities': { paramsTuple?: []; params?: {} }
+    'notification.index': { paramsTuple?: []; params?: {} }
+    'fiche_detail.agent': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'edit_detail.agent': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
   }
   POST: {
     'auth.signup.store': { paramsTuple?: []; params?: {} }
@@ -233,6 +278,12 @@ export type ScannedRoutes = {
     'add.continent': { paramsTuple?: []; params?: {} }
     'add.country': { paramsTuple?: []; params?: {} }
     'add.agent.country': { paramsTuple?: []; params?: {} }
+    'add.period': { paramsTuple?: []; params?: {} }
+    'add.letter': { paramsTuple?: []; params?: {} }
+    'add.evaluation': { paramsTuple?: []; params?: {} }
+    'add.criterion': { paramsTuple?: []; params?: {} }
+    'add.score': { paramsTuple?: []; params?: {} }
+    'notification.read': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
   }
   DELETE: {
     'auth.logout': { paramsTuple?: []; params?: {} }
@@ -261,6 +312,12 @@ export type ScannedRoutes = {
     'delete.continent': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'delete.country': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'delete.agent.country': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'delete.period': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'delete.letter': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'delete.evaluation': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'delete.criterion': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'delete.score': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'delete_detail.agent': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
   }
   PATCH: {
     'update.profil': { paramsTuple?: []; params?: {} }
@@ -289,6 +346,12 @@ export type ScannedRoutes = {
     'update.continent': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'update.country': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'update.agent.country': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'update.period': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'update.letter': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'update.evaluation': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'update.criterion': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'update.score': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'update_detail.agent': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
   }
 }
 declare module '@adonisjs/core/types/http' {

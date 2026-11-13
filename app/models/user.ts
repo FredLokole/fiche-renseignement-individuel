@@ -19,6 +19,11 @@ import DisciplinaryFile from '#models/disciplinary_file'
 import Structure from '#models/structure'
 import SituationAdministrative from '#models/situation_administrative'
 import TrainingContinuou from '#models/training_continuou'
+import LetterMission from '#models/letter_mission'
+import Evaluation from '#models/evaluation'
+import EvaluationScore from '#models/evaluation_score'
+import ActivityLog from '#models/activity_log'
+import Notification from '#models/notification'
 
 /**
 * Classe représentant un utilisateur.
@@ -281,5 +286,55 @@ export default class User extends compose(UserSchema, withAuthFinder(hash)) {
     foreignKey: 'updatedBy',
   })
   declare updatedTrainingContinuous: HasMany<typeof TrainingContinuou>
+
+  // Lettres créées par cet utilisateur
+  @hasMany(() => LetterMission, {
+    foreignKey: 'createdBy',
+  })
+  declare createdLettersMissions: HasMany<typeof LetterMission>
+
+  // Lettres modifiées par cet utilisateur
+  @hasMany(() => LetterMission, {
+    foreignKey: 'updatedBy',
+  })
+  declare updatedLettersMissions: HasMany<typeof LetterMission>
+
+  // Évaluations créées par cet utilisateur
+  // Un utilisateur peut créer plusieurs évaluations
+  @hasMany(() => Evaluation, {
+    foreignKey: 'createdBy',
+  })
+  declare createdEvaluations: HasMany<typeof Evaluation>
+
+  // Évaluations modifiées par cet utilisateur
+  // Un utilisateur peut modifier plusieurs évaluations
+  @hasMany(() => Evaluation, {
+    foreignKey: 'updatedBy',
+  })
+  declare updatedEvaluations: HasMany<typeof Evaluation>
+
+  // Notes créées par cet utilisateur
+  @hasMany(() => EvaluationScore, {
+    foreignKey: 'createdBy',
+  })
+  declare createdEvaluationScores: HasMany<typeof EvaluationScore>
+
+  // Notes modifiées par cet utilisateur
+  @hasMany(() => EvaluationScore, {
+    foreignKey: 'updatedBy',
+  })
+  declare updatedEvaluationScores: HasMany<typeof EvaluationScore>
+
+  // Relation avec Activités
+  @hasMany(() => ActivityLog, {
+    foreignKey: 'userId',
+  })
+  declare activities: HasMany<typeof ActivityLog>
+
+  // Relation avec Notification
+  @hasMany(() => Notification, {
+    foreignKey: 'userId',
+  })
+  declare notifications: HasMany<typeof Notification>
 
 }

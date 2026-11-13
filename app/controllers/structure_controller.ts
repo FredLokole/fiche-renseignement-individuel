@@ -1,4 +1,6 @@
 import Structure from '#models/structure'
+import ActivityLogService from '#services/activity_log_service'
+import ActivityNotificationService from '#services/activity_notification_service'
 import { structureValidator, updateStructureValidator } from '#validators/structure'
 import type { HttpContext } from '@adonisjs/core/http'
 
@@ -67,11 +69,29 @@ export default class StructureController
         }
 
         // Enregistre la structure
-        await Structure.create({
+        const structure =  await Structure.create({
             nameStructure: payload.name_structure,
             typeStructure: payload.type_structure,
             parentStructureId: payload.parent_structure_id || null,
             createdBy: auth.user!.id,
+        })
+
+        // Enregistre l'activité dans le journal des activités
+        await ActivityLogService.log({
+            userId: auth.user!.id,
+            actorName: auth.user!.username,
+            action: 'CREATE',
+            subjectType: 'Structure',
+            subjectId: structure.id,
+            description: 'A ajouté une nouvelle structure',
+        })
+
+        // Envoie une notification à tous les utilisateurs
+        await ActivityNotificationService.sendToAllUsers({
+            title: 'Nouvelle structure ajoutée',
+            message: `La structure « ${structure.nameStructure} » a été ajoutée avec succès.`,
+            type: 'success',
+            link: null,
         })
 
         session.flash('success', 'La structure a été ajoutée avec succès.')
@@ -117,6 +137,24 @@ export default class StructureController
 
         await structure.save()
 
+        // Enregistre l'activité dans le journal des activités
+        await ActivityLogService.log({
+            userId: auth.user!.id,
+            actorName: auth.user!.username,
+            action: 'UPDATE',
+            subjectType: 'Structure',
+            subjectId: structure.id,
+            description: 'A modifié une structure',
+        })
+
+        // Envoie une notification à tous les utilisateurs
+        await ActivityNotificationService.sendToAllUsers({
+            title: 'Structure modifiée',
+            message: `La structure « ${structure.nameStructure} » a été modifiée.`,
+            type: 'info',
+            link: null,
+        })
+
         session.flash('success', 'La structure a été modifiée avec succès.')
         return response.redirect().toRoute('show.structure')
     }
@@ -124,12 +162,35 @@ export default class StructureController
     /**
      * Traite la suppression d'une structure.
      */
-    async destroy({ params, response, session }: HttpContext) 
+    async destroy({ params, response, session, auth }: HttpContext) 
     {
         try 
         {
             const structure = await Structure.findOrFail(params.id)
+
+            // Conserve le nom avant la suppression
+            const structureName = structure.nameStructure
+
+            // Enregistre l'activité dans le journal des activités
+            await ActivityLogService.log({
+                userId: auth.user!.id,
+                actorName: auth.user!.username,
+                action: 'DELETE',
+                subjectType: 'Structure',
+                subjectId: structure.id,
+                description: 'A supprimé une structure',
+            })
+
+            // Supprime la structure
             await structure.delete()
+
+            // Envoie une notification à tous les utilisateurs
+            await ActivityNotificationService.sendToAllUsers({
+                title: 'Structure supprimée',
+                message: `La structure « ${structureName} » a été supprimée.`,
+                type: 'warning',
+                link: null,
+            })
 
             session.flash('success', 'La structure a été supprimée avec succès.')
             return response.redirect().toRoute('show.structure')

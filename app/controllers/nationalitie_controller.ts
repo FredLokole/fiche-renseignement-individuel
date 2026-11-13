@@ -1,4 +1,5 @@
 import Nationalitie from '#models/nationalitie'
+import ActivityLogService from '#services/activity_log_service'
 import { nationalityValidator, updateNationalityValidator } from '#validators/nationality'
 import type { HttpContext } from '@adonisjs/core/http'
 
@@ -41,15 +42,25 @@ export default class NationalitieController
     }
 
     // Méthode qui traite le formulaire d'ajout d'une nationalité.
-    async store({ request, response, session }: HttpContext) 
+    async store({ request, response, session, auth }: HttpContext) 
     {
         // Validation des données du formulaire.
         const payload = await request.validateUsing(nationalityValidator)
 
         // Enregistrement dans la base de données
-        await Nationalitie.create
+        const nationality = await Nationalitie.create
         ({
             nameNationality : payload.name_nationality
+        })
+
+        // Enregistrement de l'activité
+        await ActivityLogService.log({
+            userId: auth.user!.id,
+            actorName: auth.user!.username,
+            action: 'CREATE',
+            subjectType: 'Nationalitie',
+            subjectId: nationality.id,
+            description: 'A ajouté une nouvelle nationalité',
         })
 
         // Message de succès
@@ -60,7 +71,7 @@ export default class NationalitieController
     }
 
     // Méthode qui traite le formulaire de modification d'une nationalité.
-    async update({ request, response, params, session }: HttpContext)
+    async update({ request, response, params, session, auth }: HttpContext)
     {
         // Recherche dans la base de données la nationalité dont l'ID
         // se trouve dans l'URL (params.id).
@@ -87,13 +98,23 @@ export default class NationalitieController
         nationality.nameNationality = payload.name_nationality
         // Enregistre définitivement les modifications dans la base de données.
         await nationality.save()
+
+        // Enregistrement de l'activité
+        await ActivityLogService.log({
+            userId: auth.user!.id,
+            actorName: auth.user!.username,
+            action: 'UPDATE',
+            subjectType: 'Nationalitie',
+            subjectId: nationality.id,
+            description: 'A modifié une nationalité',
+        })
         // Message de succès
         session.flash('success', 'La nationalité a été modifiée avec succès.')
         return response.redirect().toRoute('show.nationality')
     }
 
     // Méthode qui traite le formulaire de suppression d'une nationalité.
-    async destroy({ params, response, session }: HttpContext) 
+    async destroy({ params, response, session, auth }: HttpContext) 
     {
         try 
         {
@@ -110,6 +131,16 @@ export default class NationalitieController
 
             // Supprimer la nationalité
             await nationality.delete()
+
+            // Enregistrement de l'activité
+            await ActivityLogService.log({
+                userId: auth.user!.id,
+                actorName: auth.user!.username,
+                action: 'DELETE',
+                subjectType: 'Nationalitie',
+                subjectId: nationality.id,
+                description: 'A supprimé une nationalité',
+            })
 
             // Message de succès
             session.flash('success', 'La nationalité a été supprimée avec succès.')

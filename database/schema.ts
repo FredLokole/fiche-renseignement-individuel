@@ -7,6 +7,29 @@
 import { BaseModel, column } from '@adonisjs/lucid/orm'
 import { DateTime } from 'luxon'
 
+export class ActivityLogSchema extends BaseModel {
+  static $columns = ['action', 'actorName', 'createdAt', 'description', 'id', 'subjectId', 'subjectType', 'updatedAt', 'userId'] as const
+  $columns = ActivityLogSchema.$columns
+  @column()
+  declare action: string
+  @column()
+  declare actorName: string
+  @column.dateTime({ autoCreate: true })
+  declare createdAt: DateTime | null
+  @column()
+  declare description: string
+  @column({ isPrimary: true })
+  declare id: number
+  @column()
+  declare subjectId: number | null
+  @column()
+  declare subjectType: string
+  @column.dateTime({ autoCreate: true, autoUpdate: true })
+  declare updatedAt: DateTime | null
+  @column()
+  declare userId: number | null
+}
+
 export class AgentCountrySchema extends BaseModel {
   static $columns = ['agentId', 'countryId', 'createdAt', 'id', 'purpose', 'updatedAt', 'visitDate'] as const
   $columns = AgentCountrySchema.$columns
@@ -177,6 +200,25 @@ export class CountrySchema extends BaseModel {
   declare updatedAt: DateTime | null
 }
 
+export class CriteriaEvaluationSchema extends BaseModel {
+  static $columns = ['createdAt', 'description', 'id', 'labelCriterion', 'maximumScore', 'updatedAt', 'weighting'] as const
+  $columns = CriteriaEvaluationSchema.$columns
+  @column.dateTime({ autoCreate: true })
+  declare createdAt: DateTime | null
+  @column()
+  declare description: string | null
+  @column({ isPrimary: true })
+  declare id: number
+  @column()
+  declare labelCriterion: string
+  @column()
+  declare maximumScore: string
+  @column.dateTime({ autoCreate: true, autoUpdate: true })
+  declare updatedAt: DateTime | null
+  @column()
+  declare weighting: string
+}
+
 export class DisciplinaryFileSchema extends BaseModel {
   static $columns = ['agentId', 'chargeAgainst', 'closingDate', 'createdAt', 'createdBy', 'decision', 'id', 'openingDate', 'penaltyImposed', 'updatedAt', 'updatedBy', 'upheldCharges'] as const
   $columns = DisciplinaryFileSchema.$columns
@@ -217,6 +259,54 @@ export class DomainExpertiseSchema extends BaseModel {
   declare nameDomain: string
   @column.dateTime({ autoCreate: true, autoUpdate: true })
   declare updatedAt: DateTime | null
+}
+
+export class EvaluationScoreSchema extends BaseModel {
+  static $columns = ['createdAt', 'createdBy', 'criterionId', 'evaluationId', 'id', 'updatedAt', 'updatedBy', 'value'] as const
+  $columns = EvaluationScoreSchema.$columns
+  @column.dateTime({ autoCreate: true })
+  declare createdAt: DateTime | null
+  @column()
+  declare createdBy: number | null
+  @column()
+  declare criterionId: number
+  @column()
+  declare evaluationId: number
+  @column({ isPrimary: true })
+  declare id: number
+  @column.dateTime({ autoCreate: true, autoUpdate: true })
+  declare updatedAt: DateTime | null
+  @column()
+  declare updatedBy: number | null
+  @column()
+  declare value: string
+}
+
+export class EvaluationSchema extends BaseModel {
+  static $columns = ['averageScore', 'createdAt', 'createdBy', 'evaluationDate', 'id', 'letterId', 'observation', 'rating', 'resultsObtained', 'updatedAt', 'updatedBy'] as const
+  $columns = EvaluationSchema.$columns
+  @column()
+  declare averageScore: string | null
+  @column.dateTime({ autoCreate: true })
+  declare createdAt: DateTime | null
+  @column()
+  declare createdBy: number | null
+  @column.date()
+  declare evaluationDate: DateTime
+  @column({ isPrimary: true })
+  declare id: number
+  @column()
+  declare letterId: number
+  @column()
+  declare observation: string | null
+  @column()
+  declare rating: string | null
+  @column()
+  declare resultsObtained: string | null
+  @column.dateTime({ autoCreate: true, autoUpdate: true })
+  declare updatedAt: DateTime | null
+  @column()
+  declare updatedBy: number | null
 }
 
 export class FunctionSchema extends BaseModel {
@@ -275,6 +365,35 @@ export class LanguageSchema extends BaseModel {
   declare updatedAt: DateTime | null
 }
 
+export class LetterMissionSchema extends BaseModel {
+  static $columns = ['agentId', 'createdAt', 'createdBy', 'description', 'expectedResult', 'id', 'letterDate', 'objective', 'periodId', 'reference', 'updatedAt', 'updatedBy'] as const
+  $columns = LetterMissionSchema.$columns
+  @column()
+  declare agentId: number
+  @column.dateTime({ autoCreate: true })
+  declare createdAt: DateTime | null
+  @column()
+  declare createdBy: number | null
+  @column()
+  declare description: string | null
+  @column()
+  declare expectedResult: string
+  @column({ isPrimary: true })
+  declare id: number
+  @column.date()
+  declare letterDate: DateTime
+  @column()
+  declare objective: string
+  @column()
+  declare periodId: number
+  @column()
+  declare reference: string
+  @column.dateTime({ autoCreate: true, autoUpdate: true })
+  declare updatedAt: DateTime | null
+  @column()
+  declare updatedBy: number | null
+}
+
 export class NationalitySchema extends BaseModel {
   static $columns = ['createdAt', 'id', 'nameNationality', 'updatedAt'] as const
   $columns = NationalitySchema.$columns
@@ -286,6 +405,29 @@ export class NationalitySchema extends BaseModel {
   declare nameNationality: string
   @column.dateTime({ autoCreate: true, autoUpdate: true })
   declare updatedAt: DateTime | null
+}
+
+export class NotificationSchema extends BaseModel {
+  static $columns = ['createdAt', 'id', 'isRead', 'link', 'message', 'title', 'type', 'updatedAt', 'userId'] as const
+  $columns = NotificationSchema.$columns
+  @column.dateTime({ autoCreate: true })
+  declare createdAt: DateTime | null
+  @column({ isPrimary: true })
+  declare id: number
+  @column()
+  declare isRead: boolean
+  @column()
+  declare link: string | null
+  @column()
+  declare message: string
+  @column()
+  declare title: string
+  @column()
+  declare type: string
+  @column.dateTime({ autoCreate: true, autoUpdate: true })
+  declare updatedAt: DateTime | null
+  @column()
+  declare userId: number
 }
 
 export class ParentSchema extends BaseModel {
@@ -309,6 +451,25 @@ export class ParentSchema extends BaseModel {
   declare updatedAt: DateTime | null
   @column()
   declare updatedBy: number | null
+}
+
+export class PeriodSchema extends BaseModel {
+  static $columns = ['createdAt', 'endDate', 'id', 'namePeriod', 'startDate', 'typePeriod', 'updatedAt'] as const
+  $columns = PeriodSchema.$columns
+  @column.dateTime({ autoCreate: true })
+  declare createdAt: DateTime | null
+  @column.date()
+  declare endDate: DateTime | null
+  @column({ isPrimary: true })
+  declare id: number
+  @column()
+  declare namePeriod: string
+  @column.date()
+  declare startDate: DateTime
+  @column()
+  declare typePeriod: string
+  @column.dateTime({ autoCreate: true, autoUpdate: true })
+  declare updatedAt: DateTime | null
 }
 
 export class ProfessionalExperienceSchema extends BaseModel {

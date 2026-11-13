@@ -67,6 +67,10 @@
                             Secondaire
                         </option>
 
+                        <option value="Humanités" {{ flashMessages.get('level') === 'Humanités' ? 'selected' : '' }}>
+                            Humanités
+                        </option>
+
                         <option value="Graduat" {{ flashMessages.get('level') === 'Graduat' ? 'selected' : '' }}>
                             Graduat
                         </option>
@@ -81,6 +85,10 @@
 
                         <option value="Doctorat" {{ flashMessages.get('level') === 'Doctorat' ? 'selected' : '' }}>
                             Doctorat
+                        </option>
+
+                        <option value="Autres" {{ flashMessages.get('level') === 'Autres' ? 'selected' : '' }}>
+                            Autres
                         </option>
 
                     </select>

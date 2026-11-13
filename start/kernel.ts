@@ -36,8 +36,13 @@ router.use([
   () => import('@adonisjs/core/bodyparser_middleware'),
   () => import('@adonisjs/session/session_middleware'),
   () => import('@adonisjs/shield/shield_middleware'),
+
+  // Initialiser l'authentification
   () => import('@adonisjs/auth/initialize_auth_middleware'),
+  // Authentification silencieuse
   () => import('#middleware/silent_auth_middleware'),
+  // Partager les notifications avec Edge
+  () => import('#middleware/share_notifications_middleware'),
 ])
 
 /**

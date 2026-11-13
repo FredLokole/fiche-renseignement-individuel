@@ -19,12 +19,20 @@
             <div class="relative w-full sm:max-w-sm">
                 <form action="{{ route('show.agent') }}" method="get">
                     {{ csrfField() }}
+
+                    {{-- Conserve le filtre d'alerte pendant la recherche. --}}
+                    @if(alert)
+                        <input type="hidden" name="alert" value="{{ alert }}">
+                    @end
+
                     <img src="/images/search.png" alt="Logo recherche" class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 
                     text-gray-400 menu-icon">
+                    {{-- Champ de recherche. --}}
                     <input type="text" name="search" value="{{ request.input('search', '') }}" autocomplete="off"
                     placeholder="Rechercher un agent..." class="w-full h-10 pl-9 pr-4 py-2 bg-gray-100 dark:bg-gray-700
                     border-none rounded-lg text-sm focus:ring-2 focus:ring-brand-500 text-gray-800 dark:text-white
                     placeholder-gray-400 focus:outline-none focus:border-blue-500">
+
                 </form>
             </div>
 
@@ -37,6 +45,51 @@
             </button>
 
         </div>
+
+        {{-- =====================================================
+            FILTRE ACTUELLEMENT ACTIF
+        ====================================================== --}}
+        @if(alert)
+
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5 p-4 rounded-lg bg-blue-50 
+            dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800">
+
+                {{-- Informations sur le filtre. --}}
+                <div>
+
+                    <p class="text-sm font-semibold text-blue-800 dark:text-blue-300">
+
+                        @if(alert === 'without_photo')
+                            Agents sans photo
+
+                        @elseif(alert === 'without_evaluation')
+                            Agents sans évaluation pendant la période actuelle
+
+                        @elseif(alert === 'without_supervisor')
+                            Agents sans supérieur hiérarchique
+
+                        @elseif(alert === 'without_phone')
+                            Agents sans numéro de téléphone
+
+                        @end
+
+                    </p>
+
+                    <p class="text-xs text-blue-600 dark:text-blue-400 mt-1">
+                        La liste affiche uniquement les agents correspondant à cette alerte.
+                    </p>
+
+                </div>
+
+                {{-- Bouton pour supprimer le filtre. --}}
+                <a href="{{ route('show.agent') }}" class="inline-flex items-center justify-center px-4 py-2 text-xs 
+                font-semibold rounded-lg bg-blue-600 hover:bg-blue-700 text-white transition">
+                    Voir tous les agents
+                </a>
+
+            </div>
+
+        @end
 
         <!-- =====================================================
             TABLEAU DES AGENTS
@@ -257,9 +310,9 @@
 
                         <!-- BOUTON PRÉCÉDENT -->
                         @if(meta.currentPage > 1)
-                            <a href="/agent?page={{ meta.currentPage - 1 }}&search={{ search }}" aria-label="Page précédente" class="w-9 h-9
-                            flex items-center justify-center rounded-lg border border-gray-300 dark:border-gray-600
-                            hover:bg-gray-100 dark:hover:bg-gray-700 transition">
+                            <a href="{{ route('show.agent') }}?page={{ meta.currentPage - 1 }}&search={{ search }}&alert={{ alert }}" 
+                            aria-label="Page précédente" class="w-9 h-9 flex items-center justify-center rounded-lg border 
+                            border-gray-300 dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-700 transition">
                                 <img src="/images/left.png" alt="Précédent" class="w-4 h-4 menu-icon">
                             </a>
                         @else
@@ -271,8 +324,9 @@
 
                         <!-- NUMÉROS DES PAGES -->
                         @each(page in agents.getUrlsForRange(1, meta.lastPage))
-                            <a href="/agent?page={{ page.page }}&search={{ search }}" class="w-9 h-9 flex items-center justify-center rounded-lg text-sm
-                            font-medium transition {{ page.isActive ? 'bg-[#007FFF] text-white font-semibold shadow-sm' :
+                            <a href="{{ route('show.agent') }}?page={{ page.page }}&search={{ search }}&alert={{ alert }}" 
+                            class="w-9 h-9 flex items-center justify-center rounded-lg text-sm font-medium transition 
+                            {{ page.isActive ? 'bg-[#007FFF] text-white font-semibold shadow-sm' :
                             'border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700' }}">
                                 {{ page.page }}
                             </a>
@@ -280,9 +334,9 @@
 
                         <!-- BOUTON SUIVANT -->
                         @if(meta.currentPage < meta.lastPage)
-                            <a href="/agent?page={{ meta.currentPage + 1 }}&search={{ search }}" aria-label="Page suivante" class="w-9 h-9 flex
-                            items-center justify-center rounded-lg border border-gray-300 dark:border-gray-600 hover:bg-gray-100
-                            dark:hover:bg-gray-700 transition">
+                            <a href="{{ route('show.agent') }}?page={{ meta.currentPage + 1 }}&search={{ search }}&alert={{ alert }}" 
+                            aria-label="Page suivante" class="w-9 h-9 flex items-center justify-center rounded-lg border 
+                            border-gray-300 dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-700 transition">
                                 <img src="/images/next-1.png" alt="Suivant" class="w-4 h-4 menu-icon">
                             </a>
                         @else
@@ -302,8 +356,39 @@
             <!-- Aucun résultat -->
             <div class="px-6 py-12 text-center text-sm text-gray-500 dark:text-gray-400">
                 <img src="/images/multiple-users.png" alt="Aucun agent" class="w-12 h-12 mx-auto mb-3 opacity-70 menu-icon">
-                <p class="font-medium text-gray-700 dark:text-gray-300">Aucun agent trouvé.</p>
-                <p class="text-xs text-gray-400 mt-1">Essayez un autre mot-clé ou ajoutez un nouvel agent.</p>
+
+                @if(alert === 'without_photo')
+
+                    <p class="font-medium text-gray-700 dark:text-gray-300">
+                    Aucun agent sans photo trouvé.
+                    </p>
+
+                @elseif(alert === 'without_evaluation')
+
+                    <p class="font-medium text-gray-700 dark:text-gray-300">
+                        Aucun agent sans évaluation trouvé pour la période actuelle.
+                    </p>
+
+                @elseif(alert === 'without_supervisor')
+
+                    <p class="font-medium text-gray-700 dark:text-gray-300">
+                        Aucun agent sans supérieur hiérarchique trouvé.
+                    </p>
+
+                @elseif(alert === 'without_phone')
+
+                    <p class="font-medium text-gray-700 dark:text-gray-300">
+                        Aucun agent sans numéro de téléphone trouvé.
+                    </p>
+
+                @else
+
+                    <p class="font-medium text-gray-700 dark:text-gray-300">
+                        Aucun agent trouvé.
+                    </p>
+
+                @end
+                
             </div>
 
         @end

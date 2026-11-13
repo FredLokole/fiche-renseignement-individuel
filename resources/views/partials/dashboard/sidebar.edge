@@ -7,11 +7,11 @@ border-gray-200 dark:border-gray-700 flex flex-col -translate-x-full lg:translat
 
         <div class="flex items-center gap-3 overflow-hidden">
 
-            <div class="w-9 h-9 rounded-xl flex items-center justify-center text-white font-bold shrink-0">
-                <img src="/images/database.png" alt="Logo database" class="w-8 h-8">
+            <div class="w-12 h-12 rounded-xl flex items-center justify-center text-white font-bold shrink-0">
+                <a href="{{ route('dashboard') }}"><img src="/images/logo-pnrst.jpg" alt="Logo PNRST"></a>
             </div>
 
-            <span class="font-bold text-2xl text-blue-600 dark:text-white tracking-wide truncate sidebar-text">Fiche-Rens</span>
+            <a href="{{ route('dashboard') }}"><span class="font-bold text-2xl text-blue-600 dark:text-white tracking-wide truncate sidebar-text">Fiche-Rens</span></a>
 
         </div>
 
@@ -92,7 +92,7 @@ border-gray-200 dark:border-gray-700 flex flex-col -translate-x-full lg:translat
 
         <a href="{{ route('show.agent.training') }}" data-title="Suivre" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-600 
         dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700/50 font-medium transition-colors">
-            <img src="/images/follow.png" alt="Logo Suivre" class="w-6 h-6 text-center menu-icon"> 
+            <img src="/images/graduation.png" alt="Logo Suivre" class="w-6 h-6 text-center menu-icon"> 
             <span class="truncate sidebar-text">Formations suivies</span>
         </a>
 
@@ -150,31 +150,33 @@ border-gray-200 dark:border-gray-700 flex flex-col -translate-x-full lg:translat
             Évaluations & Missions
         </p>
 
-        <a href="#" data-title="Périodes" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-600 
+        <a href="{{ route('show.period') }}" data-title="Périodes" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-600 
         dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700/50 font-medium transition-colors">
             <img src="/images/calendar.png" alt="Logo Périodes" class="w-5 h-5 text-center menu-icon"> 
             <span class="truncate sidebar-text">Périodes</span>
         </a>
 
-        <a href="#" data-title="Lettres de mission" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg 
+        <a href="{{ route('show.letter') }}" data-title="Lettres de mission" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg 
         text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700/50 font-medium transition-colors">
             <img src="/images/paper.png" alt="Logo Lettres de mission" class="w-5 h-5 text-center menu-icon"> 
             <span class="truncate sidebar-text">Lettres de mission</span>
         </a>
 
-        <a href="#" data-title="Évaluations" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-600 
-        dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700/50 font-medium transition-colors">
+        <a href="{{ route('show.evaluation') }}" data-title="Évaluations" class="sidebar-link flex items-center gap-3 px-3
+         py-2.5 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700/50 font-medium 
+         transition-colors">
             <img src="/images/evaluation.png" alt="Logo Evaluations" class="w-5 h-5 text-center menu-icon">
             <span class="truncate sidebar-text">Évaluations</span>
         </a>
 
-        <a href="#" data-title="Critères d'évaluation" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg 
-        text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700/50 font-medium transition-colors">
+        <a href="{{ route('show.criterion') }}" data-title="Critères d'évaluation" class="sidebar-link flex items-center 
+        gap-3 px-3 py-2.5 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700/50 
+        font-medium transition-colors">
             <img src="/images/check-list.png" alt="Logo Critères d'évaluation" class="w-5 h-5 text-center menu-icon">
             <span class="truncate sidebar-text">Critères d'évaluation</span>
         </a>
 
-        <a href="#" data-title="Notes d'évaluation" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg 
+        <a href="{{ route('show.score') }}" data-title="Notes d'évaluation" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg 
         text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700/50 font-medium transition-colors">
             <img src="/images/star.png" alt="Logo Notes d'évaluation" class="w-5 h-5 text-center menu-icon">
             <span class="truncate sidebar-text">Notes d'évaluation</span>

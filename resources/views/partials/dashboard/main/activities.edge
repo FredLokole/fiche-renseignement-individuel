@@ -1,110 +1,137 @@
 <!-- =====================================================
      CARTE ACTIVITÉS RÉCENTES
 ====================================================== -->
-<div class="p-5 bg-white dark:bg-gray-800 rounded-2xl border border-gray-200/80 dark:border-gray-700/80 shadow-sm flex flex-col justify-between">
+
+<div class="p-5 bg-white dark:bg-gray-800 rounded-2xl border border-gray-200/80 dark:border-gray-700/80 shadow-sm flex flex-col 
+justify-between">
 
     <!-- En-tête -->
     <div class="flex items-center justify-between pb-3 border-b border-gray-100 dark:border-gray-700">
+
         <div class="flex items-center gap-2.5">
-            <div class="w-8 h-8 rounded-lg bg-blue-50 dark:bg-blue-900/40 text-blue-600 dark:text-blue-400 flex items-center justify-center">
+
+            <div class="w-8 h-8 rounded-lg bg-blue-50 dark:bg-blue-900/40 text-blue-600 dark:text-blue-400 flex items-center 
+            justify-center">
                 <img src="/images/time.png" alt="Activités" class="w-4 h-4 menu-icon">
             </div>
+
             <div>
-                <h3 class="text-sm font-bold text-gray-900 dark:text-white uppercase tracking-wider">Activités Récentes</h3>
-                <p class="text-[11px] text-gray-500 dark:text-gray-400">Journal des dernières actions</p>
+                <h3 class="text-sm font-bold text-gray-900 dark:text-white uppercase tracking-wider">
+                    Activités Récentes
+                </h3>
+
+                <p class="text-[11px] text-gray-500 dark:text-gray-400">
+                    Journal des dernières actions
+                </p>
             </div>
+
         </div>
-        <a href="#" class="inline-flex items-center gap-1 text-xs font-semibold text-blue-600 dark:text-blue-400 hover:text-blue-700 transition">
+
+        <a href="{{ route('create.activities') }}" class="inline-flex items-center gap-1 text-xs font-semibold text-blue-600 
+        dark:text-blue-400 hover:text-blue-700 transition">
             Voir tout &rarr;
         </a>
+
     </div>
 
-    <!-- Liste d'activités façon Timeline -->
-    <div class="mt-4 space-y-3.5 divide-y divide-gray-100 dark:divide-gray-700/50">
 
-        <!-- Item 1 : Agent -->
-        <div class="pt-2 first:pt-0 flex items-start gap-3 group">
-            <div class="w-9 h-9 rounded-xl bg-blue-50 dark:bg-blue-900/30 text-blue-600 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
-                <img src="/images/add-user.png" alt="Nouvel agent" class="w-5 h-5 menu-icon">
-            </div>
-            <div class="flex-1 min-w-0">
-                <div class="flex items-center justify-between gap-2">
-                    <p class="text-xs sm:text-sm font-semibold text-gray-800 dark:text-gray-200 truncate">Freddy Lokole</p>
-                    <span class="text-[10px] font-medium text-gray-400 dark:text-gray-500 shrink-0">Il y a 10 min</span>
-                </div>
-                <p class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">A créé un nouvel agent : <span class="font-medium text-gray-700 dark:text-gray-300">Jean Kabeya</span></p>
-            </div>
-        </div>
+    <!-- Liste dynamique des activités -->
+    <div class="mt-4 space-y-4 divide-y divide-gray-100 dark:divide-gray-700/50">
 
-        <!-- Item 2 : Fiche agent -->
-        <div class="pt-3 flex items-start gap-3 group">
-            <div class="w-9 h-9 rounded-xl bg-amber-50 dark:bg-amber-900/30 text-amber-600 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
-                <img src="/images/document.png" alt="Document" class="w-5 h-5 menu-icon">
-            </div>
-            <div class="flex-1 min-w-0">
-                <div class="flex items-center justify-between gap-2">
-                    <p class="text-xs sm:text-sm font-semibold text-gray-800 dark:text-gray-200 truncate">Marie Ilunga</p>
-                    <span class="text-[10px] font-medium text-gray-400 dark:text-gray-500 shrink-0">Il y a 1 heure</span>
-                </div>
-                <p class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">A mis à jour le profil administratif de <span class="font-medium text-gray-700 dark:text-gray-300">Claire Chazal</span></p>
-            </div>
-        </div>
+        @each(activity in activities)
 
-        <!-- Item 3 : Évaluation -->
-        <div class="pt-3 flex items-start gap-3 group">
-            <div class="w-9 h-9 rounded-xl bg-purple-50 dark:bg-purple-900/30 text-purple-600 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
-                <img src="/images/evaluation-2.png" alt="Évaluation" class="w-5 h-5 menu-icon">
-            </div>
-            <div class="flex-1 min-w-0">
-                <div class="flex items-center justify-between gap-2">
-                    <p class="text-xs sm:text-sm font-semibold text-gray-800 dark:text-gray-200 truncate">Freddy Lokole</p>
-                    <span class="text-[10px] font-medium text-gray-400 dark:text-gray-500 shrink-0">Aujourd'hui 11:30</span>
-                </div>
-                <p class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">A validé la fiche d'évaluation semestrielle</p>
-            </div>
-        </div>
+            <div class="pt-3 first:pt-0 flex items-start gap-3 group">
 
-        <!-- Item 4 : Formation -->
-        <div class="pt-3 flex items-start gap-3 group">
-            <div class="w-9 h-9 rounded-xl bg-emerald-50 dark:bg-emerald-900/30 text-emerald-600 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
-                <img src="/images/mortarboard-1.png" alt="Formation" class="w-5 h-5 menu-icon">
-            </div>
-            <div class="flex-1 min-w-0">
-                <div class="flex items-center justify-between gap-2">
-                    <p class="text-xs sm:text-sm font-semibold text-gray-800 dark:text-gray-200 truncate">Patrick Mbuyi</p>
-                    <span class="text-[10px] font-medium text-gray-400 dark:text-gray-500 shrink-0">Hier 16:45</span>
-                </div>
-                <p class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">A ajouté un module de formation continue : <span class="font-medium text-gray-700 dark:text-gray-300">Management RH</span></p>
-            </div>
-        </div>
+                <!-- Icône dynamique -->
+                @if(activity.subjectType === 'Agent')
 
-        <!-- Item 5 : Mission -->
-        <div class="pt-3 flex items-start gap-3 group">
-            <div class="w-9 h-9 rounded-xl bg-sky-50 dark:bg-sky-900/30 text-sky-600 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
-                <img src="/images/contract-2.png" alt="Mission" class="w-5 h-5 menu-icon">
-            </div>
-            <div class="flex-1 min-w-0">
-                <div class="flex items-center justify-between gap-2">
-                    <p class="text-xs sm:text-sm font-semibold text-gray-800 dark:text-gray-200 truncate">Grace Kanku</p>
-                    <span class="text-[10px] font-medium text-gray-400 dark:text-gray-500 shrink-0">10/04/2026</span>
-                </div>
-                <p class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">A émis un ordre de mission vers <span class="font-medium text-gray-700 dark:text-gray-300">Lubumbashi</span></p>
-            </div>
-        </div>
+                    <div class="w-9 h-9 rounded-xl bg-blue-50 dark:bg-blue-900/30 text-blue-600 flex items-center justify-center 
+                    shrink-0 group-hover:scale-105 transition-transform">
+                        <img src="/images/user-plus.png" alt="Agent" class="w-5 h-5 menu-icon">
+                    </div>
 
-        <!-- Item 6 : Nationalité -->
-        <div class="pt-3 flex items-start gap-3 group">
-            <div class="w-9 h-9 rounded-xl bg-amber-50 dark:bg-amber-900/30 text-amber-600 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
-                <img src="/images/leadership.png" alt="Nationalité" class="w-5 h-5 menu-icon">
-            </div>
-            <div class="flex-1 min-w-0">
-                <div class="flex items-center justify-between gap-2">
-                    <p class="text-xs sm:text-sm font-semibold text-gray-800 dark:text-gray-200 truncate">Jean Ilunga</p>
-                    <span class="text-[10px] font-medium text-gray-400 dark:text-gray-500 shrink-0">09/04/2026</span>
+                @elseif(activity.subjectType === 'Evaluation')
+
+                    <div class="w-9 h-9 rounded-xl bg-purple-50 dark:bg-purple-900/30 text-purple-600 flex items-center 
+                    justify-center shrink-0 group-hover:scale-105 transition-transform">
+                        <img src="/images/evaluation-2.png" alt="Évaluation" class="w-5 h-5 menu-icon">
+                    </div>
+
+                @elseif(activity.subjectType === 'TrainingContinuou')
+
+                    <div class="w-9 h-9 rounded-xl bg-emerald-50 dark:bg-emerald-900/30 text-emerald-600 flex items-center 
+                    justify-center shrink-0 group-hover:scale-105 transition-transform">
+                        <img src="/images/mortarboard-1.png" alt="Formation" class="w-5 h-5 menu-icon">
+                    </div>
+
+                @elseif(activity.subjectType === 'LetterMission')
+
+                    <div class="w-9 h-9 rounded-xl bg-sky-50 dark:bg-sky-900/30 text-sky-600 flex items-center justify-center 
+                    shrink-0 group-hover:scale-105 transition-transform">
+                        <img src="/images/contract-2.png" alt="Mission" class="w-5 h-5 menu-icon">
+                    </div>
+
+                @elseif(activity.subjectType === 'DisciplinaryFile')
+
+                    <div class="w-9 h-9 rounded-xl bg-red-50 dark:bg-red-900/30 text-red-600 flex items-center justify-center 
+                    shrink-0 group-hover:scale-105 transition-transform">
+                        <img src="/images/contract.png" alt="Discipline" class="w-5 h-5 menu-icon">
+                    </div>
+
+                @elseif(activity.subjectType === 'Nationalitie')
+
+                    <div class="w-9 h-9 rounded-xl bg-amber-50 dark:bg-amber-900/30 text-amber-600 flex items-center 
+                    justify-center shrink-0 group-hover:scale-105 transition-transform">
+                        <img src="/images/leadership.png" alt="Nationalité" class="w-5 h-5 menu-icon">
+                    </div>
+
+                @else
+
+                    <div class="w-9 h-9 rounded-xl bg-gray-100 dark:bg-gray-700 text-gray-600 flex items-center justify-center 
+                    shrink-0">
+                        <img src="/images/time.png" alt="Activité" class="w-5 h-5 menu-icon">
+                    </div>
+
+                @endif
+
+
+                <!-- Informations de l'activité -->
+                <div class="flex-1 min-w-0">
+
+                    <div class="flex items-center justify-between gap-2">
+
+                        <p class="text-xs sm:text-sm font-semibold text-gray-800 dark:text-gray-200 truncate">
+                            {{ activity.actorName }}
+                        </p>
+
+                        <span class="text-[10px] font-medium text-gray-400 dark:text-gray-500 shrink-0">
+                            {{ activity.createdAt.toRelative({ locale: 'fr' }) || activity.createdAt.toFormat('dd/LL/yyyy HH:mm') }}
+                        </span>
+
+                    </div>
+
+                    <p class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
+                        {{ activity.description }}
+                    </p>
+
                 </div>
-                <p class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">A modifié les informations d'une nationalité</p>
+
             </div>
-        </div>
+
+        @else
+
+            <!-- Aucune activité -->
+            <div class="py-8 text-center">
+
+                <img src="/images/time.png" alt="Aucune activité" class="w-8 h-8 mx-auto mb-2 opacity-50">
+
+                <p class="text-sm text-gray-500 dark:text-gray-400">
+                    Aucune activité enregistrée pour le moment.
+                </p>
+
+            </div>
+
+        @endeach
 
     </div>
 

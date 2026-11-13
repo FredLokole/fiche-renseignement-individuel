@@ -16,6 +16,7 @@ import TrainingContinuou from '#models/training_continuou'
 import Language from '#models/language'
 import DomainExpertise from '#models/domain_expertise'
 import Countrie from '#models/countrie'
+import LetterMission from '#models/letter_mission'
 
 export default class Agent extends AgentSchema 
 {
@@ -179,6 +180,12 @@ export default class Agent extends AgentSchema
     pivotTimestamps: true,
     })
     declare countries: ManyToMany<typeof Countrie>
+
+    // RELATION : AGENT → LETTRE DE MISSION
+    @hasMany(() => LetterMission, {
+        foreignKey: 'agentId',
+    })
+    declare lettersMissions: HasMany<typeof LetterMission>
 }
 
 

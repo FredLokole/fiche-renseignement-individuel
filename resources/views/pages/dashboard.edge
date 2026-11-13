@@ -12,12 +12,8 @@
 
             <div class="relative z-10 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
                 <div>
-                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur-sm text-xs font-medium text-blue-100 mb-2">
-                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                        Système Opérationnel &bull; FRI v2.0
-                    </div>
                     <h1 class="text-2xl sm:text-3xl font-bold tracking-tight">
-                        Bonjour, {{ auth.user?.profil?.name || auth.user?.username }} 👋
+                        Bonjour, {{ auth.user?.profil?.name || auth.user?.username }}
                     </h1>
                     <p class="text-sm text-blue-100/90 mt-1 max-w-xl">
                         Bienvenue sur la plateforme centrale de gestion des fiches individuelles, carrières et compétences.
@@ -31,7 +27,7 @@
                     </div>
                     <div class="bg-white/10 backdrop-blur-md px-4 py-2.5 rounded-xl border border-white/15 text-center">
                         <p class="text-[11px] text-blue-200 uppercase font-semibold tracking-wider">Évaluations</p>
-                        <p class="text-lg font-bold text-white">892</p>
+                        <p class="text-lg font-bold text-white">{{ totalEvaluations.toLocaleString() }}</p>
                     </div>
                     <div class="bg-white/10 backdrop-blur-md px-4 py-2.5 rounded-xl border border-white/15 text-center">
                         <p class="text-[11px] text-blue-200 uppercase font-semibold tracking-wider">Structures</p>
@@ -41,17 +37,28 @@
             </div>
         </div>
 
+        {{-- BANNIÈRE DE BIENVENUE --}}
+        <div class="dashboard-secondary-section">
+        {{-- Garde ici ton code complet de la bannière --}}
+        </div>
+
         {{-- ACTIONS RAPIDES --}}
-        @include('partials/dashboard/main/quick_actions')
+        <div class="dashboard-secondary-section">
+            @include('partials/dashboard/main/quick_actions')
+        </div>
 
         {{-- STATISTIQUES --}}
-        @include('partials/dashboard/main/stats')
+        <div class="dashboard-secondary-section">
+            @include('partials/dashboard/main/stats')
+        </div>
 
         {{-- GRAPHIQUES --}}
-        @include('partials/dashboard/main/charts')
+        <div class="dashboard-secondary-section">
+            @include('partials/dashboard/main/charts')
+        </div>
 
         {{-- ACTIVITÉS + ALERTES --}}
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="dashboard-secondary-section grid grid-cols-1 lg:grid-cols-2 gap-6">
 
             @include('partials/dashboard/main/activities')
 
@@ -61,7 +68,10 @@
 
         {{-- TABLEAU DERNIERS AGENTS --}}
         @include('partials/dashboard/main/tableau')
-
+        
     </div>
+
+    {{-- Modale de confirmation de suppression utilisée par le tableau des agents --}}
+    @include('pages/fiche_details/delete_details_agent')
 
 @end

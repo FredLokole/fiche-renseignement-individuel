@@ -22,7 +22,7 @@ const childSchema = vine.object({
     date_birth_child: vine.date().beforeOrEqual('today'),
 
     // Statut de l'enfant (Légitime, Adopté(e), etc.)
-    status_child: vine.enum(['Légitime', 'Naturel', 'Adopté(e)', 'Reconnu(e)', 'Sous tutelle']),
+    status_child: vine.enum(['Légitime', 'Naturel(le)', 'Adopté(e)', 'Reconnu(e)', 'Sous tutelle']),
 
     // Observations éventuelles (facultatif)
     observation_child: vine.string().trim().maxLength(255).optional(),

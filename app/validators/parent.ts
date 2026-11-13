@@ -19,7 +19,7 @@ const parentSchema = vine.object({
     }),
 
     // Un agent peut avoir un Père et une Mère.
-    type_parent: vine.enum(['Père', 'Mère']),
+    type_parent: vine.enum(['Père', 'Mère',]),
 
     // Statut actuel du parent.
     status_parent: vine.enum(['Vivant', 'Décédé']),

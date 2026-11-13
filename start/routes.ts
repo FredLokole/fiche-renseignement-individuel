@@ -208,6 +208,53 @@ router
     router.post('add/agent_country', [controllers.AgentCountry, 'store']).as('add.agent.country')
     router.patch('update/agent_country/:id', [controllers.AgentCountry, 'update']).as('update.agent.country')
     router.delete('delete/agent_country/:id', [controllers.AgentCountry, 'destroy']).as('delete.agent.country')
+
+    // Gestion des Periodes
+    router.get('period', [controllers.Period, 'show']).as('show.period')
+    router.post('add/period', [controllers.Period, 'store']).as('add.period')
+    router.patch('update/period/:id', [controllers.Period, 'update']).as('update.period')
+    router.delete('delete/period/:id', [controllers.Period, 'destroy']).as('delete.period')
+
+    // Gestion des Lettre de Missions
+    router.get('letter', [controllers.Letter, 'show']).as('show.letter')
+    router.post('add/letter', [controllers.Letter, 'store']).as('add.letter')
+    router.patch('update/letter/:id', [controllers.Letter, 'update']).as('update.letter')
+    router.delete('delete/letter/:id', [controllers.Letter, 'destroy']).as('delete.letter')
+
+    // Gestion des Evaluations
+    router.get('evaluation', [controllers.Evaluation, 'show']).as('show.evaluation')
+    router.post('add/evaluation', [controllers.Evaluation, 'store']).as('add.evaluation')
+    router.patch('update/evaluation/:id', [controllers.Evaluation, 'update']).as('update.evaluation')
+    router.delete('delete/evaluation/:id', [controllers.Evaluation, 'destroy']).as('delete.evaluation')
+
+    // Gestion des Critères Evaluations
+    router.get('criterion', [controllers.Criterion, 'show']).as('show.criterion')
+    router.post('add/criterion', [controllers.Criterion, 'store']).as('add.criterion')
+    router.patch('update/criterion/:id', [controllers.Criterion, 'update']).as('update.criterion')
+    router.delete('delete/criterion/:id', [controllers.Criterion, 'destroy']).as('delete.criterion')
+
+    // Gestion des Notes Evaluations
+    router.get('score', [controllers.Score, 'show']).as('show.score')
+    router.post('add/score', [controllers.Score, 'store']).as('add.score')
+    router.patch('update/score/:id', [controllers.Score, 'update']).as('update.score')
+    router.delete('delete/score/:id', [controllers.Score, 'destroy']).as('delete.score')
+
+    // Gestion des Activités recentes
+    router.get('activities', [controllers.ActivityLog, 'create']).as('create.activities')
+
+    // Gestion des notifications
+    router.get('/notifications', [controllers.Notifications, 'index']).as('notification.index')
+    router.post('/notifications/:id/read', [controllers.Notifications, 'markAsRead']).as('notification.read')
+
+    // Gestion des détails des agents
+    // Afficher la fiche complète d'un agent
+    router.get('fiche/details_agents/:id', [controllers.Dashboard, 'details']).as('fiche_detail.agent')
+    // Afficher le formulaire de modification complète
+    router.get('edit/details_agents/:id', [controllers.Dashboard, 'editDetails']).as('edit_detail.agent')
+    // Enregistrer toutes les modifications de la fiche
+    router.patch('edit/details_agents/:id', [controllers.Dashboard, 'updateDetails']).as('update_detail.agent')
+    // Suppression complète d'un agent et de ses informations associées
+    router.delete('delete/details_agents/:id', [controllers.Dashboard, 'destroyDetails']).as('delete_detail.agent')
    
   })
   .use(middleware.auth())

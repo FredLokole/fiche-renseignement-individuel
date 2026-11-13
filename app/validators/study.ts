@@ -28,7 +28,7 @@ const studySchema = vine.object({
     }),
 
     // Niveau d'études (ex: Primaire, Secondaire, Graduat, Licence, Master, Doctorat)
-    level: vine.enum(['Primaire', 'Secondaire', 'Graduat', 'Licence', 'Master', 'Doctorat',]),
+    level: vine.enum(['Primaire', 'Secondaire', 'Humanités', 'Graduat', 'Licence', 'Master', 'Doctorat', 'Autres']),
 
     // Établissement / Université / Institut
     institution_name: vine.string().trim().minLength(2).maxLength(150).regex(/^[A-Za-zÀ-ÿ]+(?:[\s'’-][A-Za-zÀ-ÿ]+)*$/)

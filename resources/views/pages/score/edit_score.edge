@@ -1,0 +1,199 @@
+<!-- =====================================================
+	MODAL MODIFIER NOTE EVALUATION
+====================================================== -->
+
+<div id="updateScoreModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-sm p-4"
+	role="dialog" aria-modal="true" aria-labelledby="updateScoreTitle">
+
+	<div id="updateScoreContent" class="relative w-full max-w-lg bg-white dark:bg-gray-800 rounded-2xl shadow-2xl border
+		border-gray-200 dark:border-gray-700 overflow-hidden max-h-[90vh] flex flex-col">
+
+		<!-- En-tête -->
+		<div class="flex items-center justify-between px-5 sm:px-6 py-4 border-b border-gray-200 dark:border-gray-700 shrink-0">
+			<div>
+				<h2 id="updateScoreTitle" class="text-base sm:text-lg font-semibold text-gray-900 dark:text-white">
+					Modifier la note d'évaluation
+				</h2>
+				<p class="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mt-0.5">
+					Modifiez les informations relatives à la note sélectionnée.
+				</p>
+			</div>
+
+			<button type="button" id="closeUpdateScoreModal" aria-label="Fermer" class="flex items-center justify-center w-9 h-9 rounded-lg
+				text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 hover:text-gray-700 dark:hover:text-white transition">
+				<img src="/images/close-window.png" alt="Fermer" class="w-5 h-5 menu-icon">
+			</button>
+		</div>
+
+		<!-- Formulaire -->
+		<form id="updateScoreForm" action="" method="POST" class="flex flex-col flex-1 min-h-0 overflow-hidden">
+			{{ csrfField() }}
+			<input type="hidden" id="updateScoreId" name="id">
+			<input type="hidden" name="_method" value="PATCH">
+
+			<!-- Zone avec défilement -->
+			<div class="p-5 sm:p-6 overflow-y-auto space-y-4 flex-1">
+				<!-- Évaluation concernée -->
+				<div>
+					<label for="updateScoreEvaluationId" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1.5">
+						Évaluation concernée <span class="text-red-500">*</span>
+					</label>
+					<select id="updateScoreEvaluationId" name="evaluation_id" class="w-full h-10 px-3 bg-gray-50 dark:bg-gray-700 border border-gray-300
+						dark:border-gray-600 rounded-lg text-sm text-gray-900 dark:text-white focus:outline-none focus:ring-2
+						focus:ring-blue-500 focus:border-blue-500 transition">
+						<option value="" disabled selected>-- Sélectionnez une évaluation --</option>
+						@each(eval in evaluations)
+							<option value="{{ eval.id }}">
+								@if(eval.letterMission && eval.letterMission.agent)
+									{{ eval.letterMission.agent.lastName }} {{ eval.letterMission.agent.firstName }} (Réf: {{ eval.letterMission.reference }})
+								@else
+									Évaluation #{{ eval.id }}
+								@end
+							</option>
+						@end
+					</select>
+
+					@inputError('evaluation_id')
+						@each(message in $messages)
+							<p class="text-[11px] text-red-500 mt-1">{{ message }}</p>
+						@end
+					@end
+				</div>
+
+				<!-- Critère d'évaluation -->
+				<div>
+					<label for="updateScoreCriterionId" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1.5">
+						Critère d'évaluation <span class="text-red-500">*</span>
+					</label>
+					<select id="updateScoreCriterionId" name="criterion_id" class="w-full h-10 px-3 bg-gray-50 dark:bg-gray-700 border border-gray-300
+						dark:border-gray-600 rounded-lg text-sm text-gray-900 dark:text-white focus:outline-none focus:ring-2
+						focus:ring-blue-500 focus:border-blue-500 transition">
+						<option value="" disabled selected>-- Sélectionnez un critère --</option>
+						@each(crit in criteria)
+							<option value="{{ crit.id }}">
+								{{ crit.labelCriterion }} (Max: {{ crit.maximumScore }}, Poids: {{ crit.weighting }}%)
+							</option>
+						@end
+					</select>
+
+					@inputError('criterion_id')
+						@each(message in $messages)
+							<p class="text-[11px] text-red-500 mt-1">{{ message }}</p>
+						@end
+					@end
+				</div>
+
+				<!-- Note attribuée -->
+				<div>
+					<label for="updateScoreValue" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1.5">
+						Note attribuée <span class="text-red-500">*</span>
+					</label>
+					<input type="number" step="0.01" min="0" max="999.99" id="updateScoreValue" name="value"
+						placeholder="Ex: 18.5"
+						class="w-full h-10 px-3 bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg
+						text-sm text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500
+						focus:border-blue-500 transition">
+
+					@inputError('value')
+						@each(message in $messages)
+							<p class="text-[11px] text-red-500 mt-1">{{ message }}</p>
+						@end
+					@end
+				</div>
+			</div>
+
+			<!-- Boutons fixes -->
+			<div class="flex flex-row items-center justify-end gap-2 px-5 sm:px-6 py-4 border-t border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 shrink-0">
+				<button type="button" id="cancelUpdateScoreModal" class="flex-1 sm:flex-none inline-flex items-center justify-center h-10 px-4
+					rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-sm font-medium
+					text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 transition">
+					Annuler
+				</button>
+				<button type="submit" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 h-10 px-5 rounded-lg
+					bg-[#007FFF] hover:bg-blue-700 text-white text-sm font-medium shadow-sm transition">
+					<img src="/images/pencil-1.png" alt="Modifier" class="w-4 h-4">
+					<span>Modifier</span>
+				</button>
+			</div>
+		</form>
+	</div>
+</div>
+
+<script>
+	document.addEventListener('DOMContentLoaded', () => {
+		const modal = document.getElementById('updateScoreModal')
+		const closeBtn = document.getElementById('closeUpdateScoreModal')
+		const cancelBtn = document.getElementById('cancelUpdateScoreModal')
+		const form = document.getElementById('updateScoreForm')
+		const inputId = document.getElementById('updateScoreId')
+		const selectEval = document.getElementById('updateScoreEvaluationId')
+		const selectCrit = document.getElementById('updateScoreCriterionId')
+		const inputValue = document.getElementById('updateScoreValue')
+
+		// Ouvre le modal et présélectionne les valeurs de la note choisie
+		window.openUpdateScoreModal = function (id, evaluationId, criterionId, value) {
+			if (!modal || !form) return
+
+			inputId.value = id || ''
+			selectEval.value = evaluationId || ''
+			selectCrit.value = criterionId || ''
+			inputValue.value = value || ''
+			form.action = `/update/score/${id}?_method=PATCH`
+
+			modal.classList.remove('hidden')
+			modal.classList.add('flex')
+			document.body.classList.add('overflow-hidden')
+			setTimeout(() => inputValue.focus(), 100)
+		}
+
+		// Réouvre le modal après une erreur Vine
+		@if(flashMessages.has('inputErrorsBag') && flashMessages.has('id'))
+			const hasValidationErrors = true
+			const errorScoreId = '{{ flashMessages.get('id') }}'
+			const errorScoreEvalId = '{{ flashMessages.get('evaluation_id') || '' }}'
+			const errorScoreCritId = '{{ flashMessages.get('criterion_id') || '' }}'
+			const errorScoreValue = '{{ flashMessages.get('value') || '' }}'
+		@else
+			const hasValidationErrors = false
+			const errorScoreId = null
+			const errorScoreEvalId = null
+			const errorScoreCritId = null
+			const errorScoreValue = null
+		@end
+
+		if (hasValidationErrors && errorScoreId) {
+			inputId.value = errorScoreId
+			selectEval.value = errorScoreEvalId
+			selectCrit.value = errorScoreCritId
+			inputValue.value = errorScoreValue
+			form.action = `/update/score/${errorScoreId}?_method=PATCH`
+
+			modal.classList.remove('hidden')
+			modal.classList.add('flex')
+			document.body.classList.add('overflow-hidden')
+		}
+
+		// Ferme le modal et réinitialise ses champs
+		function closeUpdateScoreModal() {
+			modal?.classList.add('hidden')
+			modal?.classList.remove('flex')
+			document.body.classList.remove('overflow-hidden')
+			form?.reset()
+			if (form) form.action = ''
+		}
+
+		// Événements de fermeture
+		closeBtn?.addEventListener('click', closeUpdateScoreModal)
+		cancelBtn?.addEventListener('click', closeUpdateScoreModal)
+
+		modal?.addEventListener('click', (event) => {
+			if (event.target === modal) closeUpdateScoreModal()
+		})
+
+		document.addEventListener('keydown', (event) => {
+			if (event.key === 'Escape' && !modal?.classList.contains('hidden')) {
+				closeUpdateScoreModal()
+			}
+		})
+	})
+</script>

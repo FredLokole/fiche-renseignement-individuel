@@ -1,0 +1,185 @@
+<!-- =====================================================
+    MODAL AJOUT EVALUATION
+====================================================== -->
+
+<div id="addEvaluationModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-sm p-4"
+    role="dialog" aria-modal="true" aria-labelledby="addEvaluationTitle">
+
+    <!-- Conteneur du modal -->
+    <div id="addEvaluationContent" class="relative w-full max-w-lg bg-white dark:bg-gray-800 rounded-2xl shadow-2xl border
+        border-gray-200 dark:border-gray-700 overflow-hidden max-h-[90vh] flex flex-col">
+
+        <!-- En-tête -->
+        <div class="flex items-center justify-between px-5 sm:px-6 py-4 border-b border-gray-200 dark:border-gray-700 shrink-0">
+            <div>
+                <h2 id="addEvaluationTitle" class="text-base sm:text-lg font-semibold text-gray-900 dark:text-white">
+                    Ajouter une évaluation
+                </h2>
+                <p class="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mt-0.5">
+                    Évaluez les performances d'un agent pour une lettre de mission spécifique.
+                </p>
+            </div>
+
+            <button type="button" id="closeEvaluationModal" aria-label="Fermer" class="flex items-center justify-center w-9 h-9 rounded-lg
+                text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 hover:text-gray-700 dark:hover:text-white transition">
+                <img src="/images/close-window.png" alt="Fermer" class="w-5 h-5 menu-icon">
+            </button>
+        </div>
+
+        <!-- Formulaire -->
+        <form id="addEvaluationForm" action="{{ route('add.evaluation') }}" method="POST" class="flex flex-col flex-1 min-h-0 overflow-hidden">
+            {{ csrfField() }}
+
+            <!-- Zone avec défilement -->
+            <div class="p-5 sm:p-6 overflow-y-auto space-y-4 flex-1">
+                <!-- Lettre de mission associée -->
+                <div>
+                    <label for="letter_id" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1.5">
+                        Lettre de mission concernée <span class="text-red-500">*</span>
+                    </label>
+                    <select id="letter_id" name="letter_id" class="w-full h-10 px-3 bg-gray-50 dark:bg-gray-700 border border-gray-300
+                        dark:border-gray-600 rounded-lg text-sm text-gray-900 dark:text-white focus:outline-none focus:ring-2
+                        focus:ring-blue-500 focus:border-blue-500 transition">
+                        <option value="" disabled selected>-- Sélectionnez une lettre de mission --</option>
+                        @each(letter in letters)
+                            <option value="{{ letter.id }}" {{ String(flashMessages.get('letter_id')) === String(letter.id) ? 'selected' : '' }}>
+                                {{ letter.reference }} — {{ letter.agent ? (letter.agent.lastName + ' ' + letter.agent.firstName) : 'Agent N/A' }} {{ letter.period ? ('(' + letter.period.namePeriod + ')') : '' }}
+                            </option>
+                        @end
+                    </select>
+
+                    @inputError('letter_id')
+                        @each(message in $messages)
+                            <p class="text-[11px] text-red-500 mt-1">{{ message }}</p>
+                        @end
+                    @end
+                </div>
+
+                <!-- Date d'évaluation -->
+                <div>
+                    <label for="evaluation_date" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1.5">
+                        Date de l'évaluation <span class="text-red-500">*</span>
+                    </label>
+                    <input type="date" id="evaluation_date" name="evaluation_date" 
+                    value="{{ flashMessages.get('evaluation_date') || '' }}" class="w-full h-10 px-3 bg-gray-50 
+                    dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg text-sm text-gray-900 
+                    dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition">
+
+                    @inputError('evaluation_date')
+                        @each(message in $messages)
+                            <p class="text-[11px] text-red-500 mt-1">{{ message }}</p>
+                        @end
+                    @end
+                </div>
+
+                <!-- Résultats obtenus -->
+                <div>
+                    <label for="results_obtained" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1.5">
+                        Résultats obtenus <span class="text-xs text-gray-400 font-normal">(facultatif)</span>
+                    </label>
+                    <textarea id="results_obtained" name="results_obtained" rows="3" placeholder="Bilan ou synthèse des résultats réels atteints..."
+                        class="w-full p-3 bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg
+                        text-sm text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500
+                        focus:border-blue-500 transition">{{ flashMessages.get('results_obtained') || '' }}</textarea>
+
+                    @inputError('results_obtained')
+                        @each(message in $messages)
+                            <p class="text-[11px] text-red-500 mt-1">{{ message }}</p>
+                        @end
+                    @end
+                </div>
+
+                <!-- Observation -->
+                <div>
+                    <label for="observation" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1.5">
+                        Observations<span class="text-xs text-gray-400 font-normal"> (facultatif)</span>
+                    </label>
+                    <textarea id="observation" name="observation" rows="3" placeholder="Points forts, axes d'amélioration ou observations..."
+                        class="w-full p-3 bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg
+                        text-sm text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500
+                        focus:border-blue-500 transition">{{ flashMessages.get('observation') || '' }}</textarea>
+
+                    @inputError('observation')
+                        @each(message in $messages)
+                            <p class="text-[11px] text-red-500 mt-1">{{ message }}</p>
+                        @end
+                    @end
+                </div>
+            </div>
+
+            <!-- Boutons fixes -->
+            <div class="flex flex-row items-center justify-end gap-2 px-5 sm:px-6 py-4 border-t border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 shrink-0">
+                <button type="button" id="cancelEvaluationModal" class="flex-1 sm:flex-none inline-flex items-center justify-center h-10 px-4
+                    rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-sm font-medium
+                    text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 transition">
+                    Annuler
+                </button>
+
+                <button type="submit" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 h-10 px-5 rounded-lg
+                    bg-[#007FFF] hover:bg-blue-700 text-white text-sm font-medium shadow-sm transition">
+                    <img src="/images/add.png" alt="Ajouter" class="w-4 h-4">
+                    <span>Enregistrer</span>
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const modal = document.getElementById('addEvaluationModal')
+        const closeBtn = document.getElementById('closeEvaluationModal')
+        const cancelBtn = document.getElementById('cancelEvaluationModal')
+        const form = document.getElementById('addEvaluationForm')
+        const letterSelect = document.getElementById('letter_id')
+
+        // Ouvre le modal d'ajout et place le curseur sur le select lettre
+        window.openEvaluationModal = function () {
+            modal?.classList.remove('hidden')
+            modal?.classList.add('flex')
+            document.body.classList.add('overflow-hidden')
+            setTimeout(() => letterSelect?.focus(), 100)
+        }
+
+        // Réouvre le modal après une erreur de validation Vine
+        @if(flashMessages.has('inputErrorsBag') && !flashMessages.has('id'))
+            const hasValidationErrors = true
+        @else
+            const hasValidationErrors = false
+        @end
+
+        if (hasValidationErrors) {
+            modal?.classList.remove('hidden')
+            modal?.classList.add('flex')
+            document.body.classList.add('overflow-hidden')
+        }
+
+        // Réinitialise les champs avant de fermer le modal
+        function resetForm() {
+            form?.reset()
+            if (letterSelect) letterSelect.value = ''
+        }
+
+        // Ferme le modal et réactive le défilement de la page
+        function closeEvaluationModal() {
+            resetForm()
+            modal?.classList.add('hidden')
+            modal?.classList.remove('flex')
+            document.body.classList.remove('overflow-hidden')
+        }
+
+        // Événements de fermeture
+        closeBtn?.addEventListener('click', closeEvaluationModal)
+        cancelBtn?.addEventListener('click', closeEvaluationModal)
+
+        modal?.addEventListener('click', (event) => {
+            if (event.target === modal) closeEvaluationModal()
+        })
+
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && !modal?.classList.contains('hidden')) {
+                closeEvaluationModal()
+            }
+        })
+    })
+</script>

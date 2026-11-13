@@ -1,5 +1,7 @@
 import Agent from '#models/agent'
 import DisciplinaryFile from '#models/disciplinary_file'
+import ActivityLogService from '#services/activity_log_service'
+import ActivityNotificationService from '#services/activity_notification_service'
 import { disciplinaryValidator, updateDisciplinaryValidator } from '#validators/disciplinary'
 import type { HttpContext } from '@adonisjs/core/http'
 import { DateTime } from 'luxon'
@@ -7,34 +9,60 @@ import { DateTime } from 'luxon'
 export default class DisciplinaryController 
 {
     /**
-     * Affiche la liste des dossiers disciplinaires avec pagination et recherche.
-     */
+    * Affiche la liste des dossiers disciplinaires avec pagination, recherche et filtres d'alertes.
+    */
     async show({ view, auth, request }: HttpContext) 
     {
-        // Récupère l'utilisateur connecté et charge son profil
+        // Récupère l'utilisateur connecté.
         const user = auth.user!
+        // Charge son profil.
         await user.load('profil')
 
-        // Paramètres de pagination et de recherche
+        // Récupère les paramètres de pagination.
         const page = request.input('page', 1)
+        // Définit le nombre de dossiers par page.
         const limit = 5
+
+        // Récupère le texte saisi dans la barre de recherche
         const search = request.input('search', '').trim()
 
-        // Récupère la liste des agents pour les formulaires modaux
+        // Récupère le type d'alerte transmis dans l'URL.
+        const alert = request.input('alert', '')
+
+        // Récupère les agents pour les formulaires modaux.
         const agents = await Agent.query().orderBy('last_name', 'asc').orderBy('first_name', 'asc')
 
-        // Requête principale des dossiers disciplinaires avec chargement de l'agent
+        // Prépare la requête principale des dossiers disciplinaires.
         const query = DisciplinaryFile.query().preload('agent').orderBy('id', 'asc')
 
-        // Filtrage de recherche
+        // ==========================================
+        // FILTRE : DOSSIERS DISCIPLINAIRES OUVERTS
+        // ==========================================
+
+        // Vérifie si l'utilisateur a cliqué sur l'alerte des dossiers ouverts.
+        if (alert === 'open_files') 
+        {
+            // Récupère uniquement les dossiers qui n'ont pas de date de clôture.
+            query.whereNull('closing_date')
+        }
+
+       
+        // ==========================================
+        // FILTRE DE RECHERCHE
+        // ==========================================
+
+        // Vérifie si l'utilisateur a saisi un texte.
         if (search) 
         {
+            // Recherche dans les informations du dossier et de l'agent.
             query.where((builder) => {
                 builder
                     .whereILike('charge_against', `%${search}%`)
                     .orWhereILike('upheld_charges', `%${search}%`)
                     .orWhereILike('penalty_imposed', `%${search}%`)
                     .orWhereILike('decision', `%${search}%`)
+
+                    // Recherche également dans le nom de l'agent.
                     .orWhereHas('agent', (agentQuery) => {
                         agentQuery
                             .whereILike('last_name', `%${search}%`)
@@ -43,13 +71,20 @@ export default class DisciplinaryController
             })
         }
 
-        // Pagination
+
+        // ==========================================
+        // PAGINATION
+        // ==========================================
+
+        // Récupère les dossiers avec pagination.
         const disciplinaryFiles = await query.paginate(page, limit)
 
+        // Affiche la page avec les données nécessaires.
         return view.render('pages/disciplinary/disciplinary', {
             user,
             disciplinaryFiles,
             agents,
+            alert,
         })
     }
 
@@ -81,7 +116,7 @@ export default class DisciplinaryController
         }
 
         // Crée l'enregistrement dans la table disciplinary_files
-        await DisciplinaryFile.create({
+        const disciplinary = await DisciplinaryFile.create({
             openingDate: payload.opening_date,
             chargeAgainst: payload.charge_against,
             closingDate: payload.closing_date ?? null,
@@ -92,6 +127,25 @@ export default class DisciplinaryController
             createdBy: auth.user!.id,
             createdAt: DateTime.now(),
         })
+
+        // Enregistre l'activité
+        await ActivityLogService.log({
+            userId: auth.user!.id,
+            actorName: auth.user!.username,
+            action: 'CREATE',
+            subjectType: 'DisciplinaryFile',
+            subjectId: disciplinary.id,
+            description: 'A créé un nouveau dossier disciplinaire',
+        })
+
+        // Envoie une notification à tous les utilisateurs.
+        await ActivityNotificationService.sendToAllUsers({
+            title: 'Nouveau dossier disciplinaire',
+            message: `Un nouveau dossier disciplinaire a été ouvert : ${disciplinary.chargeAgainst}.`,
+            type: 'warning',
+            link: null,
+        })
+
 
         session.flash('success', "Le dossier disciplinaire a été créé avec succès.")
         return response.redirect().toRoute('show.disciplinary')
@@ -141,6 +195,24 @@ export default class DisciplinaryController
         // Sauvegarde.
         await disciplinary.save()
 
+        // Enregistre l'activité
+        await ActivityLogService.log({
+            userId: auth.user!.id,
+            actorName: auth.user!.username,
+            action: 'UPDATE',
+            subjectType: 'DisciplinaryFile',
+            subjectId: disciplinary.id,
+            description: 'A modifié un dossier disciplinaire',
+        })
+
+        // Envoie une notification à tous les utilisateurs.
+        await ActivityNotificationService.sendToAllUsers({
+            title: 'Dossier disciplinaire modifié',
+            message: `Le dossier disciplinaire concernant ${disciplinary.chargeAgainst} a été modifié.`,
+            type: 'info',
+            link: null,
+        })
+
         session.flash('success', "Le dossier disciplinaire a été modifié avec succès.")
         return response.redirect().toRoute('show.disciplinary')
     }
@@ -148,12 +220,35 @@ export default class DisciplinaryController
     /**
      * Traite la suppression d'un dossier disciplinaire.
      */
-    async destroy({ params, response, session }: HttpContext) 
+    async destroy({ params, response, session, auth }: HttpContext) 
     {
         try 
         {
+            // Recherche le dossier disciplinaire à supprimer.
             const disciplinary = await DisciplinaryFile.findOrFail(params.id)
+
+            // Conserve les informations avant la suppression.
+            const chargeAgainst = disciplinary.chargeAgainst
+
+            // Enregistre l'activité avant la suppression.
+            await ActivityLogService.log({
+                userId: auth.user!.id,
+                actorName: auth.user!.username,
+                action: 'DELETE',
+                subjectType: 'DisciplinaryFile',
+                subjectId: disciplinary.id,
+                description: 'A supprimé un dossier disciplinaire',
+            })
+
             await disciplinary.delete()
+
+            // Envoie une notification à tous les utilisateurs.
+            await ActivityNotificationService.sendToAllUsers({
+                title: 'Dossier disciplinaire supprimé',
+                message: `Un dossier disciplinaire concernant ${chargeAgainst} a été supprimé.`,
+                type: 'warning',
+                link: null,
+            })
 
             session.flash('success', "Le dossier disciplinaire a été supprimé avec succès.")
             return response.redirect().toRoute('show.disciplinary')

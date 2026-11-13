@@ -1,3 +1,6 @@
+// Importation de la bibliothèque ApexCharts installée avec npm
+import ApexCharts from 'apexcharts'
+
 // Attend que toute la page HTML soit complètement chargée avant d'exécuter le code
 document.addEventListener('DOMContentLoaded', () => {
 
@@ -237,7 +240,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
     );
 
-    
 
     // =====================================================
     // USER DROPDOWN
@@ -556,171 +558,859 @@ document.addEventListener('DOMContentLoaded', () => {
             theme: { mode: themeMode }
         };
 
-        // 1. Genre (Donut)
-        const genderEl = document.getElementById('chart-gender');
-        if (genderEl) {
+
+        // ==========================================
+        // 1. GENRE & PARITÉ (DONUT DYNAMIQUE)
+        // ==========================================
+        const genderEl = document.getElementById('chart-gender')
+
+        if (genderEl) 
+        {
+            // Récupération des données transmises par Edge
+            const totalMen = Number(genderEl.dataset.men || 0)
+            const totalWomen = Number(genderEl.dataset.women || 0)
+            const totalUnknownGender = Number(genderEl.dataset.unknown || 0)
+
+            // Création du graphique Donut
             const chartGender = new ApexCharts(genderEl, {
                 ...chartCommon,
-                chart: { ...chartCommon.chart, type: 'donut', height: 220 },
-                series: [724, 524],
-                labels: ['Hommes (58%)', 'Femmes (42%)'],
-                colors: ['#007FFF', '#f43f5e'],
-                legend: { position: 'bottom', fontSize: '11px' },
-                dataLabels: { enabled: true, style: { fontSize: '11px' } },
-                stroke: { width: 0 }
-            });
-            chartGender.render();
-            chartInstances.push(chartGender);
-        }
+                    chart: {
+                        ...chartCommon.chart,
+                        type: 'donut',
+                        height: 280
+            },
 
-        // 2. Structure (Horizontal Bar)
-        const structureEl = document.getElementById('chart-structure');
-        if (structureEl) {
-            const chartStructure = new ApexCharts(structureEl, {
-                ...chartCommon,
-                chart: { ...chartCommon.chart, type: 'bar', height: 220 },
-                plotOptions: {
-                    bar: { horizontal: true, borderRadius: 6, barHeight: '55%' }
+            // Valeurs réelles provenant de PostgreSQL
+            series: [totalMen, totalWomen, totalUnknownGender],
+            // Noms des catégories
+            labels: ['Hommes', 'Femmes', 'Autres / non renseignés'],
+            // Couleurs des catégories
+            colors: ['#007FFF', '#f43f5e', '#9CA3AF'],
+            // Légende
+            legend: {position: 'bottom', fontSize: '11px'},
+
+            // Pourcentages affichés sur le graphique
+            dataLabels: {
+                enabled: true,
+
+                style: {
+                    fontSize: '11px'
                 },
-                series: [{ name: 'Agents', data: [320, 245, 180, 140, 110] }],
-                xaxis: { categories: ['DSI', 'Finance', 'RH', 'Secrétariat', 'Comms'] },
-                colors: ['#6366f1'],
-                dataLabels: { enabled: false },
-                grid: { borderColor: isDark ? '#374151' : '#f1f5f9' }
-            });
-            chartStructure.render();
-            chartInstances.push(chartStructure);
-        }
 
-        // 3. Province (Bar)
-        const provinceEl = document.getElementById('chart-province');
-        if (provinceEl) {
-            const chartProvince = new ApexCharts(provinceEl, {
-                ...chartCommon,
-                chart: { ...chartCommon.chart, type: 'bar', height: 220 },
-                plotOptions: {
-                    bar: { borderRadius: 5, columnWidth: '50%' }
-                },
-                series: [{ name: 'Effectif', data: [480, 260, 190, 130, 95, 93] }],
-                xaxis: { categories: ['Kinshasa', 'H-Katanga', 'K-Central', 'N-Kivu', 'Tshopo', 'Lualaba'] },
-                colors: ['#10b981'],
-                dataLabels: { enabled: false },
-                grid: { borderColor: isDark ? '#374151' : '#f1f5f9' }
-            });
-            chartProvince.render();
-            chartInstances.push(chartProvince);
-        }
+                formatter: function (percentage) {
+                    return percentage.toFixed(1) + '%'
+                }
+            },
 
-        // 4. Evaluations Progression (Area)
-        const evalEl = document.getElementById('chart-evaluations');
-        if (evalEl) {
-            const chartEval = new ApexCharts(evalEl, {
-                ...chartCommon,
-                chart: { ...chartCommon.chart, type: 'area', height: 220 },
-                stroke: { curve: 'smooth', width: 2.5 },
-                fill: {
-                    type: 'gradient',
-                    gradient: { shadeIntensity: 1, opacityFrom: 0.45, opacityTo: 0.05, stops: [0, 90, 100] }
-                },
-                series: [{ name: 'Évaluations', data: [45, 82, 140, 220, 390, 560, 720, 892] }],
-                xaxis: { categories: ['Mai', 'Juin', 'Juil', 'Août', 'Sept', 'Oct', 'Nov', 'Déc'] },
-                colors: ['#8b5cf6'],
-                dataLabels: { enabled: false },
-                grid: { borderColor: isDark ? '#374151' : '#f1f5f9' }
-            });
-            chartEval.render();
-            chartInstances.push(chartEval);
-        }
+            // Affichage du total au centre
+            plotOptions: {
+                pie: {
+                    donut: {
+                        size: '65%',
 
-        // 5. Grades (Donut)
-        const gradeEl = document.getElementById('chart-grades');
-        if (gradeEl) {
-            const chartGrade = new ApexCharts(gradeEl, {
-                ...chartCommon,
-                chart: { ...chartCommon.chart, type: 'donut', height: 220 },
-                series: [120, 280, 390, 250, 208],
-                labels: ['Grade A1', 'Grade A2', 'Grade A3', 'Grade B1', 'Grade B2'],
-                colors: ['#3b82f6', '#10b981', '#f59e0b', '#8b5cf6', '#06b6d4'],
-                legend: { position: 'bottom', fontSize: '10px' },
-                dataLabels: { enabled: false },
-                stroke: { width: 0 }
-            });
-            chartGrade.render();
-            chartInstances.push(chartGrade);
-        }
+                        labels: {
+                            show: true,
 
-        // 6. Domaines d'Expertise (Bar)
-        const expertiseEl = document.getElementById('chart-expertise');
-        if (expertiseEl) {
-            const chartExpertise = new ApexCharts(expertiseEl, {
-                ...chartCommon,
-                chart: { ...chartCommon.chart, type: 'bar', height: 220 },
-                plotOptions: { bar: { horizontal: true, borderRadius: 5, barHeight: '50%' } },
-                series: [{ name: 'Experts', data: [94, 78, 62, 55, 48] }],
-                xaxis: { categories: ['Informatique', 'Gestion RH', 'Comptabilité', 'Droit', 'Logistique'] },
-                colors: ['#14b8a6'],
-                dataLabels: { enabled: false },
-                grid: { borderColor: isDark ? '#374151' : '#f1f5f9' }
-            });
-            chartExpertise.render();
-            chartInstances.push(chartExpertise);
-        }
+                                total: {
+                                show: true,
+                                label: 'Total',
 
-        // 7. Langues (Bar)
-        const langEl = document.getElementById('chart-languages');
-        if (langEl) {
-            const chartLang = new ApexCharts(langEl, {
-                ...chartCommon,
-                chart: { ...chartCommon.chart, type: 'bar', height: 220 },
-                plotOptions: { bar: { borderRadius: 5, columnWidth: '50%' } },
-                series: [{ name: 'Locuteurs', data: [1248, 980, 640, 410, 350] }],
-                xaxis: { categories: ['Français', 'Lingala', 'Swahili', 'Tshiluba', 'Anglais'] },
-                colors: ['#0ea5e9'],
-                dataLabels: { enabled: false },
-                grid: { borderColor: isDark ? '#374151' : '#f1f5f9' }
-            });
-            chartLang.render();
-            chartInstances.push(chartLang);
-        }
+                                formatter: function (w) {
+                                    const total = w.globals.seriesTotals.reduce((sum, value) => sum + value, 0)
+                                    return total.toLocaleString('fr-FR')
+                                }
+                            }
+                        }
+                    }
+                }
+            },
 
-        // 8. Missions & Voyages (Bar)
-        const travelEl = document.getElementById('chart-travel');
-        if (travelEl) {
-            const chartTravel = new ApexCharts(travelEl, {
-                ...chartCommon,
-                chart: { ...chartCommon.chart, type: 'bar', height: 220 },
-                plotOptions: { bar: { horizontal: true, borderRadius: 5, barHeight: '50%' } },
-                series: [{ name: 'Missions', data: [450, 85, 62, 48, 36] }],
-                xaxis: { categories: ['RDC (Int.)', 'France', 'Belgique', 'Afrique du Sud', 'Kenya'] },
-                colors: ['#f43f5e'],
-                dataLabels: { enabled: false },
-                grid: { borderColor: isDark ? '#374151' : '#f1f5f9' }
-            });
-            chartTravel.render();
-            chartInstances.push(chartTravel);
-        }
+            // Supprime les bordures entre les segments
+            stroke: {width: 0},
+            // Message lorsque les données sont absentes
+            noData: {text: 'Aucune donnée disponible'}
 
-        // 9. Formations Continues (Area)
-        const trainEl = document.getElementById('chart-trainings');
-        if (trainEl) {
-            const chartTrain = new ApexCharts(trainEl, {
-                ...chartCommon,
-                chart: { ...chartCommon.chart, type: 'area', height: 220 },
-                stroke: { curve: 'smooth', width: 2.5 },
-                fill: {
-                    type: 'gradient',
-                    gradient: { shadeIntensity: 1, opacityFrom: 0.45, opacityTo: 0.05, stops: [0, 90, 100] }
-                },
-                series: [{ name: 'Agents Formés', data: [12, 28, 45, 67, 98, 122, 140, 156] }],
-                xaxis: { categories: ['Jan', 'Fév', 'Mar', 'Avr', 'Mai', 'Juin', 'Juil', 'Août'] },
-                colors: ['#10b981'],
-                dataLabels: { enabled: false },
-                grid: { borderColor: isDark ? '#374151' : '#f1f5f9' }
-            });
-            chartTrain.render();
-            chartInstances.push(chartTrain);
-        }
+        })
+
+        // Affichage du graphique
+        chartGender.render()
+
+        // Enregistrement pour la synchronisation du thème
+        chartInstances.push(chartGender)
     }
+
+    // 2. Agents par Structure (barres horizontales)
+    const structureEl = document.getElementById('chart-structure')
+
+    if (structureEl) 
+    {
+        let structures = []
+
+        try 
+        {
+            structures = JSON.parse(structureEl.dataset.structures || '[]')
+        } 
+        catch (error) 
+        {
+            console.error('Erreur de lecture des structures :', error)
+        }
+
+       const chartStructure = new ApexCharts(structureEl, {
+            ...chartCommon,
+            chart: {
+                ...chartCommon.chart,
+                type: 'bar',
+                height: 280,
+            },
+
+            colors: ['#8B5CF6'],
+
+            series: [
+                {
+                    name: "Nombre d'agents",
+                    data: structures.map((structure) => structure.total),
+                },
+            ],
+
+            plotOptions: {
+                bar: {
+                    horizontal: true,
+                    borderRadius: 5,
+                    barHeight: '60%',
+                },
+            },
+
+            xaxis: {
+                categories: structures.map((structure) => structure.name),
+                min: 0,
+                labels: {
+                    style: {
+                        fontSize: '11px',
+                    },
+                },
+            },
+
+            dataLabels: {
+                enabled: true,
+            },
+
+            legend: {
+                show: false,
+            },
+
+            noData: {
+                text: 'Aucune donnée disponible',
+            },
+        })
+
+        chartStructure.render()
+        chartInstances.push(chartStructure)
+    }
+
+    // 3. Agents par Province (barres verticales)
+    const provinceEl = document.getElementById('chart-province')
+
+    if (provinceEl) 
+    {
+        let provinces = []
+
+        // Récupérer les données envoyées par Edge
+        try 
+        {
+            provinces = JSON.parse(provinceEl.dataset.provinces || '[]')
+        } 
+        catch (error) 
+        {
+            console.error('Erreur lors du chargement des provinces :',error)
+        }
+
+        // Extraire les noms et les effectifs
+        const provinceNames = provinces.map((province) => province.name)
+
+        const provinceTotals = provinces.map((province) => province.total)
+
+        // Créer le graphique
+        const chartProvince = new ApexCharts(provinceEl, {
+            ...chartCommon,
+
+            chart: {
+                ...chartCommon.chart,
+                type: 'bar',
+                height: 280,
+            },
+
+            // Couleur propre au graphique géographique
+            colors: ['#10B981'],
+
+            series: [
+                {
+                    name: "Nombre d'agents",
+                    data: provinceTotals,
+                },
+            ],
+
+            plotOptions: {
+                bar: {
+                    horizontal: false,
+                    borderRadius: 4,
+                    columnWidth: '55%',
+                },
+            },
+
+            xaxis: {
+                categories: provinceNames,
+
+                labels: {
+                    rotate: -45,
+                    rotateAlways: false,
+                    trim: true,
+                    style: {
+                        fontSize: '10px',
+                    },
+                },
+            },
+
+            yaxis: {
+                min: 0,
+                forceNiceScale: true,
+
+                labels: {
+                    style: {
+                        fontSize: '11px',
+                    },
+                },
+            },
+
+            dataLabels: {
+                enabled: true,
+                style: {
+                    fontSize: '10px',
+                },
+            },
+
+            legend: {
+                show: false,
+            },
+
+            noData: {
+                text: 'Aucune donnée disponible',
+            },
+
+            tooltip: {
+                y: {
+                    formatter: function (value) {
+                        return value.toLocaleString('fr-FR') + ' agent(s)'
+                    },
+                },
+            },
+        })
+
+        chartProvince.render()
+        // Permet de gérer le mode sombre avec les autres graphiques
+        chartInstances.push(chartProvince)
+    }
+
+    // 4. Progression des évaluations (courbe avec aire)
+    const evaluationEl = document.getElementById('chart-evaluations')
+
+    if (evaluationEl) 
+    {
+        let evaluations = []
+        
+        // Récupérer les données envoyées par Edge
+        try 
+        {
+            evaluations = JSON.parse(evaluationEl.dataset.evaluations || '[]')
+        } 
+        catch (error) 
+        {
+            console.error('Erreur lors du chargement des évaluations :', error)
+        }
+
+        // Préparer les mois et les effectifs
+        const evaluationMonths = evaluations.map((item) => item.month)
+
+        const evaluationTotals = evaluations.map((item) => item.total)
+
+        // Créer le graphique
+        const chartEvaluations = new ApexCharts(evaluationEl, {
+            ...chartCommon,
+            chart: {
+                ...chartCommon.chart,
+                type: 'area',
+                height: 280,
+                toolbar: {
+                    show: false,
+                },
+                zoom: {
+                    enabled: false,
+                },
+            },
+
+            // Couleur propre au graphique des évaluations
+            colors: ['#A855F7'],
+
+            series: [
+                {
+                    name: "Nombre d'évaluations",
+                    data: evaluationTotals,
+                },
+            ],
+
+            xaxis: {
+                categories: evaluationMonths,
+
+                labels: {
+                    style: {
+                        fontSize: '10px',
+                    },
+                },
+            },
+
+            yaxis: {
+                min: 0,
+                forceNiceScale: true,
+
+                labels: {
+                    formatter: function (value) {
+                        return Math.round(value).toString()
+                    },
+                },
+            },
+
+            stroke: {
+                curve: 'smooth',
+                width: 3,
+            },
+
+            fill: {
+                type: 'gradient',
+                gradient: {
+                    shadeIntensity: 1,
+                    opacityFrom: 0.4,
+                    opacityTo: 0.05,
+                    stops: [0, 90, 100],
+                },
+            },
+
+            markers: {
+                size: 4,
+                hover: {
+                    size: 6,
+                },
+            },
+
+            dataLabels: {
+                enabled: false,
+            },
+
+            grid: {
+                borderColor: '#e5e7eb',
+            },
+
+            tooltip: {
+                y: {
+                    formatter: function (value) {
+                        return value.toLocaleString('fr-FR') + ' évaluation(s)'
+                    },
+                },
+            },
+
+            noData: {
+                text: 'Aucune donnée disponible',
+            },
+        })
+
+        chartEvaluations.render()
+
+        // Prendre en charge le changement de thème
+        chartInstances.push(chartEvaluations)
+    }
+
+    // 5. Répartition des agents par grade (Donut)
+    const gradesEl = document.getElementById('chart-grades')
+
+    if (gradesEl) 
+    {
+        let grades = []
+        
+        try 
+        {
+            grades = JSON.parse(gradesEl.dataset.grades || '[]')
+        } 
+        catch (error) 
+        {
+            console.error('Erreur lors du chargement des grades :', error)
+        }
+
+        const gradeNames = grades.map(grade => grade.name)
+        const gradeTotals = grades.map(grade => grade.total)
+
+        const chartGrades = new ApexCharts(gradesEl, {
+            ...chartCommon,
+            chart: {
+                ...chartCommon.chart,
+                type: 'donut',
+                height: 280,
+            },
+
+            series: gradeTotals,
+
+            labels: gradeNames,
+
+            colors: [
+                '#F59E0B',
+                '#3B82F6',
+                '#10B981',
+                '#8B5CF6',
+                '#EC4899',
+                '#06B6D4',
+            ],
+
+            legend: {
+                position: 'bottom',
+                fontSize: '11px',
+                labels: {
+                    colors: themeMode === 'dark' ? '#D1D5DB' : '#374151'
+                }
+            },
+
+            dataLabels: {
+                enabled: true,
+                formatter: function (value) {
+                    return value.toFixed(1) + '%'
+                }
+            },
+
+            plotOptions: {
+                pie: {
+                    donut: {
+                        size: '65%',
+                        labels: {
+                            show: true,
+
+                            total: {
+                                show: true,
+                                label: 'Total agents',
+                                formatter: function (w) {
+                                    return w.globals.seriesTotals
+                                        .reduce((a, b) => a + b, 0)
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+
+            stroke: {
+                show: false
+            },
+
+            noData: {
+                text: 'Aucune donnée disponible'
+            }
+        })
+
+        chartGrades.render()
+
+        chartInstances.push(chartGrades)
+    }
+
+    // 6. Domaines d'expertise (Barres horizontales)
+    const expertiseEl = document.getElementById('chart-expertise')
+    
+    if (expertiseEl) 
+    {
+        let expertise = []
+        
+        try 
+        {
+            expertise = JSON.parse(expertiseEl.dataset.expertise || '[]')
+        } 
+        catch (error) 
+        {
+            console.error('Erreur lors du chargement des domaines d expertise :', error)
+        }
+
+        const expertiseNames = expertise.map(item => item.name)
+        const expertiseTotals = expertise.map(item => item.total)
+
+        const chartExpertise = new ApexCharts(expertiseEl, {
+            ...chartCommon,
+            chart: {
+                ...chartCommon.chart,
+                type: 'bar',
+                height: Math.max(250, expertise.length * 45),
+                toolbar: {
+                    show: false
+                }
+            },
+
+            series: [{
+                name: "Nombre d'agents",
+                data: expertiseTotals
+            }],
+
+            colors: ['#14B8A6'],
+
+            plotOptions: {
+                bar: {
+                    horizontal: true,
+                    borderRadius: 5,
+                    barHeight: '60%',
+                    distributed: false
+                }
+            },
+
+            xaxis: {
+                categories: expertiseNames,
+
+                labels: {
+                    style: {
+                        fontSize: '10px'
+                    }
+                },
+
+                min: 0
+            },
+
+            yaxis: {
+                labels: {
+                    style: {
+                        fontSize: '11px'
+                    }
+                }
+            },
+
+            dataLabels: {
+                enabled: true,
+                formatter: function (value) {
+                    return value
+                }
+            },
+
+            grid: {
+                borderColor: '#e5e7eb'
+            },
+
+            tooltip: {
+                y: {
+                    formatter: function (value) {
+                        return value.toLocaleString('fr-FR') + ' agent(s)'
+                    }
+                }
+            },
+
+            noData: {
+                text: 'Aucune donnée disponible'
+            }
+
+        })
+
+        chartExpertise.render()
+
+        chartInstances.push(chartExpertise)
+    }
+
+    // 7. Langues les plus pratiquées (Barres horizontales)
+    const languagesEl = document.getElementById('chart-languages')
+    
+    if (languagesEl) 
+    {
+        let languages = []
+        
+        try {
+            languages = JSON.parse(languagesEl.dataset.languages || '[]')
+        } 
+        catch (error) 
+        {
+            console.error('Erreur lors du chargement des langues :', error)
+        }
+
+        const languageNames = languages.map(item => item.name)
+        const languageTotals = languages.map(item => item.total)
+
+        const chartLanguages = new ApexCharts(languagesEl, {
+            ...chartCommon,
+            chart: {
+                ...chartCommon.chart,
+                type: 'bar',
+                height: Math.max(250, languages.length * 45),
+                toolbar: {
+                    show: false
+                }
+            },
+
+            series: [{
+                name: "Nombre d'agents",
+                data: languageTotals
+            }],
+
+            colors: ['#6366F1'],
+
+            plotOptions: {
+                bar: {
+                    horizontal: true,
+                    borderRadius: 5,
+                    barHeight: '60%'
+                }
+            },
+
+            xaxis: {
+                categories: languageNames,
+
+                labels: {
+                    style: {
+                        fontSize: '10px'
+                    }
+                },
+
+                min: 0
+            },
+
+            yaxis: {
+                labels: {
+                    style: {
+                        fontSize: '11px'
+                    }
+                }
+            },
+
+            dataLabels: {
+                enabled: true,
+                formatter: function (value) {
+                    return value
+                }
+            },
+
+            grid: {
+                borderColor: '#e5e7eb'
+            },
+
+            tooltip: {
+                y: {
+                    formatter: function (value) {
+                        return value.toLocaleString('fr-FR') + ' agent(s)'
+                    }
+                }
+            },
+
+            noData: {
+                text: 'Aucune donnée disponible'
+            }
+
+        })
+
+        chartLanguages.render()
+
+        chartInstances.push(chartLanguages)
+    }
+
+    // 8. Missions & Destinations (Barres horizontales)
+    const travelEl = document.getElementById('chart-travel')
+    
+    if (travelEl) 
+    {
+        let travel = []
+
+        try 
+        {
+            travel = JSON.parse(travelEl.dataset.travel || '[]')
+        } 
+        catch (error) 
+        {
+            console.error('Erreur lors du chargement des destinations :', error)
+        }
+
+        const countryNames = travel.map(item => item.name)
+        const countryTotals = travel.map(item => item.total)
+
+        const chartTravel = new ApexCharts(travelEl, {
+            ...chartCommon,
+            chart: {
+                ...chartCommon.chart,
+                type: 'bar',
+                height: Math.max(250, travel.length * 45),
+                toolbar: {
+                    show: false
+                }
+            },
+
+            series: [{
+                name: 'Nombre de voyages',
+                data: countryTotals
+            }],
+
+            colors: ['#F43F5E'],
+
+            plotOptions: {
+                bar: {
+                    horizontal: true,
+                    borderRadius: 5,
+                    barHeight: '60%'
+                }
+            },
+
+            xaxis: {
+                categories: countryNames,
+
+                labels: {
+                    style: {
+                        fontSize: '10px'
+                    }
+                },
+
+                min: 0
+            },
+
+            yaxis: {
+                labels: {
+                    style: {
+                        fontSize: '11px'
+                    }
+                }
+            },
+
+            dataLabels: {
+                enabled: true,
+                formatter: function (value) {
+                    return value
+                }
+            },
+
+            grid: {
+                borderColor: '#e5e7eb'
+            },
+
+            tooltip: {
+                y: {
+                    formatter: function (value) {
+                        return value.toLocaleString('fr-FR') + ' voyage(s)'
+                    }
+                }
+            },
+
+            noData: {
+                text: 'Aucune donnée disponible'
+            }
+
+        })
+
+        chartTravel.render()
+
+        chartInstances.push(chartTravel)
+    }
+
+    // 9. Formations Continues (Area)
+    // 9. Évolution des participations aux formations (Aire)
+    const trainingsEl = document.getElementById('chart-trainings')
+    
+    if (trainingsEl) 
+    {
+        let trainings = []
+        
+        try 
+        {
+            trainings = JSON.parse(trainingsEl.dataset.trainings || '[]')
+        } 
+        catch (error) 
+        {
+            console.error('Erreur lors du chargement des formations :', error)
+        }
+
+        const trainingYears = trainings.map(item => item.year)
+        const trainingTotals = trainings.map(item => item.total)
+
+        const chartTrainings = new ApexCharts(trainingsEl, {
+            ...chartCommon,
+            chart: {
+                ...chartCommon.chart,
+                type: 'area',
+                height: 280,
+                toolbar: {
+                    show: false
+                },
+                zoom: {
+                    enabled: false
+                }
+            },
+
+            series: [{
+                name: 'Participations',
+                data: trainingTotals
+            }],
+
+            colors: ['#10B981'],
+
+            xaxis: {
+                categories: trainingYears,
+                labels: {
+                    style: {
+                        fontSize: '11px'
+                    }
+                }
+            },
+
+            yaxis: {
+                min: 0,
+                forceNiceScale: true,
+                labels: {
+                    formatter: function (value) {
+                        return Math.round(value)
+                    }
+                }
+            },
+
+            stroke: {
+                curve: 'smooth',
+                width: 3
+            },
+
+            fill: {
+                type: 'gradient',
+                gradient: {
+                    shadeIntensity: 1,
+                    opacityFrom: 0.4,
+                    opacityTo: 0.05,
+                    stops: [0, 90, 100]
+                }
+            },
+
+            markers: {
+                size: 4,
+                hover: {
+                    size: 6
+                }
+            },
+
+            dataLabels: {
+                enabled: false
+            },
+
+            grid: {
+                borderColor: '#e5e7eb'
+            },
+
+            tooltip: {
+                y: {
+                    formatter: function (value) {
+                        return value.toLocaleString('fr-FR') + ' participation(s)'
+                    }
+                }
+            },
+
+            noData: {
+                text: 'Aucune donnée disponible'
+            }
+
+            })
+
+        chartTrainings.render()
+
+        chartInstances.push(chartTrainings)
+    }
+   
+}
 
     // Synchronisation du thème sombre avec ApexCharts
     themeToggle?.addEventListener('change', (e) => {
@@ -737,5 +1427,96 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Lancement de l'initialisation des graphiques
     initDashboardCharts();
+
+
+    // =====================================================
+    // MODE CONSULTATION ET RECHERCHE AUTOMATIQUE
+    // =====================================================
+    function initializeSearchView() 
+    {
+        // Récupérer les éléments nécessaires
+        const toggleView = document.getElementById('toggleView')
+        const searchInput = document.getElementById('search')
+
+        // Récupérer toutes les sections à masquer
+        const secondarySections = document.querySelectorAll('.dashboard-secondary-section')
+
+        // Vérifier que les sections existent
+        if (!secondarySections.length) return
+
+        // Récupérer les éléments du bouton
+        const iconConsultation = document.getElementById('iconConsultation')
+        const iconNormal = document.getElementById('iconNormal')
+        const text = document.getElementById('textToggleView')
+
+        // Restaurer le mode consultation manuel
+        let manualMode = localStorage.getItem('searchView') === 'active'
+
+        // Fonction centrale de gestion de l'affichage
+        function updateDashboardView() 
+        {
+            // Vérifier si une recherche est en cours
+            const hasSearch = searchInput ? searchInput.value.trim().length > 0 : false
+
+            // Masquer si le mode manuel ou la recherche est actif
+            const shouldHide = manualMode || hasSearch
+
+            // Masquer ou afficher les sections
+            secondarySections.forEach(section => {
+                section.classList.toggle('hidden', shouldHide)
+            })
+
+            // Actualiser le bouton
+            if (toggleView && text) 
+            {
+                // Afficher ou masquer les images Flaticon
+                iconConsultation?.classList.toggle('hidden', shouldHide)
+
+                iconNormal?.classList.toggle('hidden', !shouldHide)
+
+                // Modifier le texte du bouton
+                text.textContent = shouldHide ? 'Mode normal' : 'Mode consultation'
+
+                // Actualiser l'état du bouton
+                toggleView.setAttribute('aria-pressed', String(shouldHide))
+            }
+        }
+
+        // Écouter le bouton Mode consultation
+        if (toggleView) 
+        {
+            toggleView.addEventListener('click', function () {
+                manualMode = !manualMode
+
+                localStorage.setItem('searchView', manualMode ? 'active' : 'inactive')
+
+                updateDashboardView()
+            })
+        }
+
+        // Détecter automatiquement la recherche
+        if (searchInput) 
+        {
+            searchInput.addEventListener('input', function () {
+
+                updateDashboardView()
+            })
+        }
+
+        // Restaurer l'affichage au chargement
+        updateDashboardView()
+    }
+
+    // Initialiser lorsque le DOM est disponible
+    if (document.readyState === 'loading') {
+
+        document.addEventListener('DOMContentLoaded', initializeSearchView)
+
+    } 
+    else
+    {
+
+        initializeSearchView()
+    }
 
 });

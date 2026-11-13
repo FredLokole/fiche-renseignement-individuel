@@ -226,6 +226,7 @@ export const updateAgentValidator = vine
 				})
 		}),
 		
+		
 		photo: vine.file({size: '5mb', extnames: ['jpg', 'jpeg', 'png', 'webp'],}).optional(),
 
 		supervisor_id: vine.number().positive().exists({

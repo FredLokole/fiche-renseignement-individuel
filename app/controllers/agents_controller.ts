@@ -9,11 +9,14 @@ import { unlink } from 'node:fs/promises'
 import cuid from 'cuid'
 import { normalizePhoneNumber } from '../utils/phone.ts'
 import { DateTime } from 'luxon'
+import ActivityLogService from '#services/activity_log_service'
+import ActivityNotificationService from '#services/activity_notification_service'
+import Period from '#models/period'
 
 export default class AgentsController 
 {
     /**
-     * Affiche la liste des agents avec pagination et recherche
+     * Affiche la liste des agents avec pagination, recherche et filtres d'alertes
      */
     async show({ view, auth, request }: HttpContext) 
     {
@@ -23,12 +26,17 @@ export default class AgentsController
         // Charge la relation profil de l'utilisateur.
         await user.load('profil')
 
-        // Récupère le numéro de page.
+        // Récupère le numéro de la page actuelle..
         const page = request.input('page', 1)
-        // Définit le nombre maximum d'agents à afficher sur une seule page.
+        // Définit le nombre d'agents à afficher par page.
         const limit = 5
         // Récupère le texte saisi dans la barre de recherche.
         const search = request.input('search', '').trim()
+
+        // Récupère le type de filtre transmis dans l'URL.
+        // Exemple : /agent?alert=without_photo
+        const alert = request.input('alert', '')
+
 
         // ---------------------------------------------------
         // Requête principale des agents.
@@ -52,14 +60,99 @@ export default class AgentsController
             // Exemple : 1, 2, 3, 4, 5...
             .orderBy('id', 'asc')
 
-        // Vérifie si l'utilisateur a effectué une recherche.
+        // =====================================================
+        // FILTRAGE DES AGENTS SELON LES ALERTES
+        // =====================================================
+
+        // ALERTE 1 : Agents sans photo.
+        if (alert === 'without_photo') 
+        {
+            // Recherche les agents dont la photo est NULL.
+            agentsQuery.whereNull('photo')
+        }
+
+        // ALERTE 2 : Agents sans évaluation pendant la période actuelle.
+        if (alert === 'without_evaluation') 
+        {
+            // Récupère la date actuelle au format AAAA-MM-JJ.
+            const today = DateTime.now().toSQLDate()!
+
+            // Recherche les périodes qui ont déjà commencé
+            // et dont la date de fin n'est pas encore dépassée.
+            const currentPeriods = await Period.query()
+
+            // La date de début doit être aujourd'hui ou antérieure.
+            .where('start_date', '<=', today)
+
+            // La période doit se terminer aujourd'hui ou plus tard,
+            // ou ne pas encore avoir de date de fin.
+            .where((query) => {
+                query
+                .where('end_date', '>=', today)
+                .orWhereNull('end_date')
+            })
+
+            // Trie les périodes de la plus récente à la plus ancienne.
+            .orderBy('start_date', 'desc')
+
+            // Exécute la requête.
+            .exec()
+
+            // Sélectionne la période ayant commencé le plus récemment.
+            // Si aucune période n'est trouvée, retourne null.
+            const currentPeriod = currentPeriods[0] ?? null
+
+            // Vérifie si une période actuelle existe.
+            if (currentPeriod) 
+            {
+                // Recherche les agents qui n'ont aucune lettre de mission
+                // évaluée pendant la période actuelle.
+                agentsQuery.whereDoesntHave('lettersMissions', (letterQuery) => {
+                    // Limite la recherche aux lettres de la période actuelle.
+                    letterQuery
+
+                    // La lettre doit appartenir à la période sélectionnée.
+                    .where('period_id', currentPeriod.id)
+
+                    // Vérifie que la lettre possède au moins une évaluation.
+                    .whereHas('evaluations', () => {})
+                })
+            }
+
+            else 
+            {
+                // Si aucune période actuelle n'existe,
+                // ne retourne aucun agent pour cette alerte.
+                agentsQuery.whereRaw('1 = 0')
+            }
+        }
+
+        // ALERTE 6 : Agents sans superviseur hiérarchique.
+        if (alert === 'without_supervisor') 
+        {
+            // Recherche les agents dont supervisor_id est NULL.
+            agentsQuery.whereNull('supervisor_id')
+        }
+
+        // ALERTE 7 : Agents sans numéro de téléphone.
+        if (alert === 'without_phone') 
+        {
+            // Recherche les agents dont le numéro est vide.
+            agentsQuery.where('phone_number', '')
+        }
+
+        // =====================================================
+        // RECHERCHE DES AGENTS
+        // =====================================================
+
+        // Vérifie si l'utilisateur a saisi un texte de recherche.
         if (search) {
             // Ajoute les conditions de recherche à la requête.
             agentsQuery.where((builder) => {
                 builder
                     // Recherche dans le nom de famille.
                     .whereILike('last_name', `%${search}%`)
-                    // OU recherche dans le deuxième post-nom.
+                    // OU recherche dans le post-nom.
                     .orWhereILike('middle_name', `%${search}%`)
                     // OU recherche dans le prénom.
                     .orWhereILike('first_name', `%${search}%`)
@@ -72,16 +165,25 @@ export default class AgentsController
             })
         }
 
-        // Pagination : 5 agents par page.
+        // =====================================================
+        // PAGINATION
+        // =====================================================
+
+        // Exécute la requête et affiche 5 agents par page.
         const agents = await agentsQuery.paginate(page, limit)
 
+        // =====================================================
+        // DONNÉES NÉCESSAIRES AUX FORMULAIRES
+        // =====================================================
+
         // Requête pour récupérer tous les superviseurs hiérarchiques.
-        // ces données seront utilisées dans les formulaires d'ajout et de modification d'un agent.
+        // Récupère les superviseurs disponibles.
         const supervisors = await HierarchicalSupervisor.query()
         // Trie les superviseurs par ID croissant.
         .orderBy('id', 'asc')
 
         // Requête pour récupérer tous les secteurs.
+        // Récupère les secteurs et leurs territoires.
         const sectors = await Sector.query()
         // Charge le territoire associé à chaque secteur.
         .preload('territorie')
@@ -89,29 +191,37 @@ export default class AgentsController
         .orderBy('id', 'asc')
 
         // Requête pour récupérer toutes les nationalités.
+        // Récupère les nationalités disponibles.
         const nationalities = await Nationalitie.query()
         // Trie les nationalités par ID croissant.
         .orderBy('id', 'asc')
 
+        // =====================================================
+        // AFFICHAGE DE LA PAGE
+        // =====================================================
+
         // Affiche la liste des agents et transmet toutes les données à la vue.
+        // Transmet toutes les données à la vue Edge.
         return view.render('pages/agent/agent', {
            
             // Utilisateur connecté.
             user,
             // Liste paginée des agents.
             agents,
-            // Liste des superviseurs pour les formulaires.
+            // Liste des superviseurs.
             supervisors,
-            // Liste des secteurs pour les formulaires.
+            // Liste des secteurs.
             sectors,
-            // Liste des nationalités pour les formulaires.
-            nationalities
+            // Liste des nationalités.
+            nationalities,
+            // Filtre actuellement sélectionné.
+            alert,
         })
     }
 
     /**
-     * Affiche les détails complets d'un agent
-     */
+    * Affiche les détails complets d'un agent
+    */
     async details({ view, auth, params }: HttpContext) 
     {
         // Récupère l'utilisateur connecté.
@@ -209,7 +319,7 @@ export default class AgentsController
         }
 
         // Enregistrement de l'agent dans la base de données
-        await Agent.create({
+        const agent = await Agent.create({
             // Identité
             lastName: payload.last_name,
             middleName: payload.middle_name,
@@ -244,6 +354,24 @@ export default class AgentsController
 
             // updatedBy n'est pas renseigné lors de la création.
             // Il restera donc NULL.
+        })
+
+        // Enregistrer l'activité
+        await ActivityLogService.log({
+            userId: auth.user!.id,
+            actorName: auth.user!.username,
+            action: 'CREATE',
+            subjectType: 'Agent',
+            subjectId: agent.id,
+            description: `A créé un nouvel agent : ${agent.firstName} ${agent.lastName}`,
+        })
+
+        // Envoie une notification à tous les utilisateurs.
+        await ActivityNotificationService.sendToAllUsers({
+            title: 'Nouvel agent enregistré',
+            message: `L'agent ${agent.firstName} ${agent.lastName} a été enregistré avec succès.`,
+            type: 'success',
+            link: null,
         })
 
         // Informe l'utilisateur de la réussite de l'opération.
@@ -363,6 +491,25 @@ export default class AgentsController
             // Enregistre les modifications avant de supprimer l'ancienne photo.
             await agent.save()
 
+            // Enregistre l'activité de modification de l'agent.
+            await ActivityLogService.log({
+                userId: user.id,
+                actorName: user.username,
+                action: 'UPDATE',
+                subjectType: 'Agent',
+                subjectId: agent.id,
+                description: `A modifié le profil administratif de ${agent.firstName} ${agent.lastName}`,
+            })
+
+            // Envoie une notification à tous les utilisateurs.
+            await ActivityNotificationService.sendToAllUsers({
+                title: 'Agent modifié',
+                message: `Le profil administratif de ${agent.firstName} ${agent.lastName} a été modifié.`,
+                type: 'info',
+                link: null,
+            })
+
+
             // Vérifie qu'une nouvelle photo remplace réellement une ancienne photo.
             if (payload.photo && oldPhotoFileName && oldPhotoFileName !== photoFileName) 
             {
@@ -397,7 +544,7 @@ export default class AgentsController
     }
     
     // Méthode qui traite la suppression d'un agent.
-    async destroy({ params, response, session }: HttpContext) 
+    async destroy({ params, response, session, auth }: HttpContext) 
     {
         try 
         {
@@ -409,6 +556,24 @@ export default class AgentsController
 
             // Supprime l'agent de la base de données.
             await agent.delete()
+
+            // Enregistre l'activité dans le journal des activités.
+            await ActivityLogService.log({
+                userId: auth.user!.id,
+                actorName: auth.user!.username,
+                action: 'DELETE',
+                subjectType: 'Agent',
+                subjectId: agent.id,
+                description: 'A supprimé un agent',
+            })
+
+            // Envoie une notification à tous les utilisateurs.
+            await ActivityNotificationService.sendToAllUsers({
+                title: 'Agent supprimé',
+                message: `L'agent ${agent.firstName} ${agent.lastName} a été supprimé.`,
+                type: 'warning',
+                link: null,
+            })
 
             // Supprime la photo uniquement après la suppression réussie de l'agent.
             if (photoFileName) 

@@ -1,0 +1,468 @@
+@layouts.dashboard()
+
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+    <!-- EN-TÊTE -->
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
+
+        <div>
+            <div class="flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400 mb-2">
+                <a href="/dashboard" class="hover:text-blue-600 transition">
+                    Tableau de bord
+                </a>
+
+                <span class="text-gray-800 dark:text-gray-200">
+                    Journal des activités
+                </span>
+            </div>
+
+            <h1 class="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white">
+                Journal des activités
+            </h1>
+
+            <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">
+                Consultez l'historique des opérations effectuées dans FRI.
+            </p>
+        </div>
+
+        <div class="flex items-center gap-2">
+
+            <a href="/dashboard" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl
+            border border-gray-200 dark:border-gray-700 text-sm font-medium text-gray-700 dark:text-gray-200 
+            hover:bg-gray-100 dark:hover:bg-gray-700 transition">
+                <i class="fas fa-arrow-left"></i>
+                Retour
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- CARTE PRINCIPALE -->
+    <div class="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 shadow-sm overflow-hidden">
+
+        <!-- EN-TÊTE DE LA CARTE -->
+        <div class="p-5 sm:p-6 border-b border-gray-200 dark:border-gray-700">
+
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+
+                <div>
+                    <h2 class="text-lg font-bold text-gray-900 dark:text-white">
+                        Toutes les activités
+                    </h2>
+
+                    <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">
+                        Historique des actions des utilisateurs.
+                    </p>
+                </div>
+
+                <div class="inline-flex items-center gap-2 px-3 py-2 bg-blue-50 dark:bg-blue-900/30 text-blue-700 
+                dark:text-blue-300 rounded-xl text-sm font-semibold w-fit">
+
+                    <i class="fas fa-history"></i>
+
+                    {{ activities.total }} activité(s)
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- CONTENU -->
+        @if(activities.length > 0)
+
+            <!-- VERSION MOBILE : CARTES -->
+            <div class="md:hidden divide-y divide-gray-100 dark:divide-gray-700">
+
+                @each(activity in activities)
+
+                    <div class="p-4 space-y-3">
+
+                        <div class="flex items-start justify-between gap-3">
+
+                            <div class="flex items-center gap-3 min-w-0">
+
+                                <div class="w-10 h-10 rounded-xl flex items-center justify-center bg-blue-50 dark:bg-blue-900/30
+                                text-blue-600 dark:text-blue-400 shrink-0">
+
+                                    <i class="fas fa-history"></i>
+
+                                </div>
+
+                                <div class="min-w-0">
+
+                                    <p class="font-semibold text-sm text-gray-900 dark:text-white truncate">
+                                        {{ activity.actorName }}
+                                    </p>
+
+                                    <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">
+                                        {{ activity.createdAt.toFormat('dd/LL/yyyy à HH:mm') }}
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- TYPE D'OPÉRATION -->
+                            @if(activity.action === 'CREATE')
+
+                                <span class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-emerald-100 text-emerald-700 shrink-0">
+                                    Création
+                                </span>
+
+                            @elseif(activity.action === 'UPDATE')
+
+                                <span class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-amber-100 text-amber-700 shrink-0">
+                                    Modification
+                                </span>
+
+                            @elseif(activity.action === 'DELETE')
+
+                                <span class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-rose-100 text-rose-700 shrink-0">
+                                    Suppression
+                                </span>
+
+                            @else
+
+                                <span class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-gray-100 text-gray-700 shrink-0">
+                                    {{ activity.action }}
+                                </span>
+
+                            @endif
+
+                        </div>
+
+
+                        <!-- MODULE -->
+                        <div class="flex items-center gap-2 text-sm">
+
+                            <span class="text-gray-500 dark:text-gray-400">
+                                Module :
+                            </span>
+
+                            <span class="font-medium text-gray-800 dark:text-gray-200">
+                                @if(activity.subjectType === 'Agent')
+                                    Agents
+                                @elseif(activity.subjectType === 'Evaluation')
+                                    Évaluations
+                                @elseif(activity.subjectType === 'TrainingContinuou')
+                                    Formations continues
+                                @elseif(activity.subjectType === 'LetterMission')
+                                    Lettres de mission
+                                @elseif(activity.subjectType === 'DisciplinaryFile')
+                                    Dossiers disciplinaires
+                                @elseif(activity.subjectType === 'Nationalitie')
+                                    Nationalités
+                                @elseif(activity.subjectType === 'SituationAdministrative')
+                                    Situation administratives
+                                @elseif(activity.subjectType === 'Structure')
+                                    Structures
+                                @else
+                                    {{ activity.subjectType }}
+                                @endif
+                            </span>
+
+                        </div>
+
+
+                        <!-- DESCRIPTION -->
+                        <div class="bg-gray-50 dark:bg-gray-700/40 rounded-xl p-3">
+
+                            <p class="text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400 mb-1">
+                                Description
+                            </p>
+
+                            <p class="text-sm text-gray-700 dark:text-gray-200">
+                                {{ activity.description }}
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                @endeach
+
+            </div>
+
+
+            <!-- VERSION TABLETTE ET ORDINATEUR -->
+            <div class="hidden md:block overflow-x-auto">
+
+                <table class="w-full text-sm text-left">
+
+                    <thead class="bg-gray-50 dark:bg-gray-700/50 text-gray-500 dark:text-gray-300 uppercase text-xs">
+
+                        <tr>
+
+                            <th class="px-6 py-4 font-semibold">Utilisateur</th>
+                            <th class="px-6 py-4 font-semibold">Opération</th>
+                            <th class="px-6 py-4 font-semibold">Module</th>
+                            <th class="px-6 py-4 font-semibold">Description</th>
+                            <th class="px-6 py-4 font-semibold">Date et heure</th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody class="divide-y divide-gray-100 dark:divide-gray-700">
+
+                        @each(activity in activities)
+
+                            <tr class="hover:bg-gray-50 dark:hover:bg-gray-700/40 transition">
+
+                                <!-- UTILISATEUR -->
+                                <td class="px-6 py-4">
+
+                                    <div class="flex items-center gap-3">
+
+                                        <!-- PHOTO OU INITIALES -->
+                                        @if(activity.user?.profil?.avatar)
+
+                                            <!-- Afficher la photo -->
+                                            <img src="/uploads/avatars/{{ activity.user.profil.avatar }}" 
+                                            alt="{{ activity.actorName }}" class="w-10 h-10 rounded-full object-cover border 
+                                            border-gray-200 dark:border-gray-600 shrink-0">
+
+                                        @else
+
+                                            <!-- Afficher les initiales -->
+                                            <div class="w-10 h-10 rounded-full bg-blue-100 dark:bg-blue-900/40 flex 
+                                            items-center justify-center text-blue-600 dark:text-blue-400 font-bold text-sm uppercase shrink-0">
+
+                                                {{ activity.actorName.split(' ').filter(Boolean).map((name) => name.charAt(0)).slice(0, 2).join('') }}
+
+                                            </div>
+
+                                        @endif
+
+                                        <!-- NOM DE L'UTILISATEUR -->
+                                        <span class="font-semibold text-gray-800 dark:text-gray-200">
+                                            {{ activity.actorName }}
+                                        </span>
+
+                                    </div>
+
+                                </td>
+
+
+                                <!-- OPÉRATION -->
+                                <td class="px-6 py-4">
+
+                                    @if(activity.action === 'CREATE')
+
+                                        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-100 
+                                        text-emerald-700 text-xs font-semibold">
+                                            Création
+                                        </span>
+
+                                    @elseif(activity.action === 'UPDATE')
+
+                                        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-amber-100 
+                                        text-amber-700 text-xs font-semibold">
+                                            Modification
+                                        </span>
+
+                                    @elseif(activity.action === 'DELETE')
+
+                                        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-rose-100 
+                                        text-rose-700 text-xs font-semibold">
+                                            Suppression
+                                        </span>
+
+                                    @else
+
+                                        <span class="px-2.5 py-1 rounded-lg bg-gray-100 text-gray-700 text-xs font-semibold">
+                                            {{ activity.action }}
+                                        </span>
+
+                                    @endif
+
+                                </td>
+
+
+                                <!-- MODULE -->
+                                <td class="px-6 py-4">
+
+                                    <span class="text-gray-700 dark:text-gray-300 font-medium">
+
+                                        @if(activity.subjectType === 'Agent')
+                                            Agents
+                                        @elseif(activity.subjectType === 'Evaluation')
+                                            Évaluations
+                                        @elseif(activity.subjectType === 'TrainingContinuou')
+                                            Formations continues
+                                        @elseif(activity.subjectType === 'LetterMission')
+                                            Lettres de mission
+                                        @elseif(activity.subjectType === 'DisciplinaryFile')
+                                            Dossiers disciplinaires
+                                        @elseif(activity.subjectType === 'Nationalitie')
+                                            Nationalités
+                                        @elseif(activity.subjectType === 'SituationAdministrative')
+                                            Situation administrative
+                                        @elseif(activity.subjectType === 'Structure')
+                                            Structures
+                                        @else
+                                            {{ activity.subjectType }}
+                                        @endif
+
+                                    </span>
+
+                                </td>
+
+
+                                <!-- DESCRIPTION -->
+                                <td class="px-6 py-4 max-w-xs">
+
+                                    <p class="text-gray-600 dark:text-gray-300 line-clamp-2">
+                                        {{ activity.description }}
+                                    </p>
+
+                                </td>
+
+
+                                <!-- DATE -->
+                                <td class="px-6 py-4 whitespace-nowrap">
+
+                                    <div class="text-gray-800 dark:text-gray-200 font-medium">
+                                        {{ activity.createdAt.toFormat('dd/LL/yyyy') }}
+                                    </div>
+
+                                    <div class="text-xs text-gray-500 dark:text-gray-400 mt-1">
+                                        {{ activity.createdAt.toFormat('HH:mm') }}
+                                    </div>
+
+                                </td>
+
+                            </tr>
+
+                        @endeach
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+            <!-- PAGINATION -->
+            @if(activities.hasPages)
+
+                <div class="px-4 sm:px-6 py-5 border-t border-gray-200 dark:border-gray-700">
+
+                    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+
+                        <!-- INFORMATIONS -->
+                        <p class="text-sm text-gray-500 dark:text-gray-400">
+
+                            Page
+
+                            <span class="font-semibold text-gray-900 dark:text-white">
+                                {{ activities.currentPage }}
+                            </span>
+
+                            sur
+
+                            <span class="font-semibold text-gray-900 dark:text-white">
+                                {{ activities.lastPage }}
+                            </span>
+
+                            —
+
+                            <span class="font-semibold text-gray-900 dark:text-white">
+                                {{ activities.total }}
+                            </span>
+
+                            activités au total.
+
+                        </p>
+
+
+                        <!-- BOUTONS -->
+                        <div class="flex items-center flex-wrap gap-1">
+
+                            <!-- PRÉCÉDENT -->
+                            @if(activities.getPreviousPageUrl())
+
+                                <a href="{{ activities.getPreviousPageUrl() }}"
+                                   class="px-3 py-2 rounded-lg border border-gray-200 dark:border-gray-600 
+                                   text-sm text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 transition">
+
+                                    <img src="/images/left.png" alt="Précédent" class="w-5 h-5 menu-icon">
+
+                                </a>
+
+                            @endif
+
+
+                            <!-- NUMÉROS DE PAGES -->
+                            @each(link in activities.getUrlsForRange(startPage, endPage))
+
+                                <a href="{{ link.url }}"
+                                   class="min-w-9 px-3 py-2 rounded-lg text-sm font-semibold
+                                          text-center transition
+                                          {{ link.isActive
+                                              ? 'bg-blue-600 text-white shadow-sm'
+                                              : 'border border-gray-200 dark:border-gray-600 text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700' }}">
+
+                                    {{ link.page }}
+
+                                </a>
+
+                            @endeach
+
+
+                            <!-- SUIVANT -->
+                            @if(activities.getNextPageUrl())
+
+                                <a href="{{ activities.getNextPageUrl() }}" class="px-3 py-2 rounded-lg border 
+                                border-gray-200 dark:border-gray-600 text-sm text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 transition">
+
+                                    <img src="/images/next-1.png" alt="Suivant" class="w-5 h-5 menu-icon">
+
+                                </a>
+
+                            @endif
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            @endif
+
+
+        @else
+
+            <!-- AUCUNE ACTIVITÉ -->
+            <div class="py-16 px-4 text-center">
+
+                <div class="w-16 h-16 mx-auto rounded-2xl bg-gray-100 dark:bg-gray-700 flex items-center justify-center 
+                text-gray-400 text-2xl mb-4">
+
+                    <i class="fas fa-history"></i>
+
+                </div>
+
+                <h3 class="text-lg font-semibold text-gray-800 dark:text-white">
+                    Aucune activité enregistrée
+                </h3>
+
+                <p class="text-sm text-gray-500 dark:text-gray-400 mt-2">
+                    Les opérations effectuées dans FRI apparaîtront ici.
+                </p>
+
+            </div>
+
+        @endif
+
+    </div>
+
+</div>
+
+@end

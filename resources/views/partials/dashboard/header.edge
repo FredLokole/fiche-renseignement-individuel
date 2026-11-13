@@ -13,15 +13,19 @@ justify-between px-4 lg:px-6 z-30 shadow-sm">
 
         @if (request.url().startsWith('/dashboard'))
 
-            <!-- Search Bar -->
-            <div class="relative hidden sm:block w-64 md:w-80">
-                <img src="/images/search.png" alt="Logo recherche" class="absolute left-3 top-1/2 -translate-y-1/2 
-                text-gray-400 w-4 h-4 menu-icon">
-                <input type="text" placeholder="Rechercher..." class="w-full pl-9 pr-4 py-2 bg-gray-100 dark:bg-gray-700 
-                border-none rounded-lg text-sm focus:ring-2 focus:ring-brand-500 text-gray-800 dark:text-white 
-                placeholder-gray-400 focus:outline-none focus:border-blue-500">
-            </div>
-
+            <form action="{{ route('dashboard') }}" method="get">
+                {{ csrfField() }}
+                <!-- Search Bar -->
+                <div class="relative hidden sm:block w-64 md:w-80">
+                    <img src="/images/search.png" alt="Logo recherche" class="absolute left-3 top-1/2 -translate-y-1/2 
+                    text-gray-400 w-4 h-4 menu-icon">
+                    <input type="text" id="search-header" name="search" value="{{ request.input('search', '') }}" 
+                    placeholder="Rechercher un agent..." class="w-full pl-9 pr-4 py-2 bg-gray-100 dark:bg-gray-700 
+                    border-none rounded-lg text-sm focus:ring-2 focus:ring-brand-500 text-gray-800 dark:text-white 
+                    placeholder-gray-400 focus:outline-none focus:border-blue-500">
+                </div>
+            </form>
+           
         @endif
 
     </div>
@@ -31,11 +35,22 @@ justify-between px-4 lg:px-6 z-30 shadow-sm">
     <div class="flex items-center gap-3">
 
         <!-- Notifications Button -->
-        <button id="notif-btn" class="p-2 rounded-xl text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700
-         relative">
+        <a href="{{ route('notification.index') }}" class="p-2 rounded-xl text-gray-600 dark:text-gray-300 hover:bg-gray-100 
+        dark:hover:bg-gray-700 relative">
             <img src="/images/notification.png" alt="Logo notification" class="w-7 h-7 text-lg menu-icon">
-            <span class="absolute top-1 right-1 w-2.5 h-2.5 bg-red-500 rounded-full ring-2 ring-white dark:ring-gray-800"></span>
-        </button>
+
+            @if(unreadNotificationsCount > 0)
+
+                <span class="absolute -top-0.5 -right-0.5 min-w-5 h-5 px-1 flex items-center justify-center bg-red-500 text-white 
+                text-[10px] font-bold rounded-full ring-2 ring-white dark:ring-gray-800">
+
+                    {{ unreadNotificationsCount > 99 ? '99+' : unreadNotificationsCount }}
+
+                </span>
+
+            @endif
+            
+        </a>
                        
         <!-- User Menu -->
         <!-- Profil + menu déroulant -->
@@ -135,5 +150,23 @@ justify-between px-4 lg:px-6 z-30 shadow-sm">
         </div>
 
     </div>
+
+    <script>
+        // Sélectionne le champ de recherche.
+        const searchHeader = document.getElementById('search-header')
+        let searchTimeout
+
+        // Vérifie que le champ existe.
+        if (searchHeader) 
+        {
+            // Écoute les modifications du champ.
+            searchHeader.addEventListener('input', function () {
+                // Annule le précédent délai.
+                clearTimeout(searchTimeout)
+                // Soumet le formulaire après 500 millisecondes.
+                searchTimeout = setTimeout(() => this.form.submit(), 500)
+            })
+        }
+    </script>
 
 </header>

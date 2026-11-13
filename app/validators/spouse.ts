@@ -31,7 +31,7 @@ const spouseSchema = vine.object({
         .unique({
             table: 'spouses',
             column: 'agent_id',
-        }),
+    }),
 })
 
 // Validateur pour l'ajout

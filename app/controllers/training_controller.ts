@@ -1,4 +1,6 @@
 import TrainingContinuou from '#models/training_continuou'
+import ActivityLogService from '#services/activity_log_service'
+import ActivityNotificationService from '#services/activity_notification_service'
 import { trainingValidator, updateTrainingValidator } from '#validators/training'
 import type { HttpContext } from '@adonisjs/core/http'
 import { DateTime } from 'luxon'
@@ -54,7 +56,7 @@ export default class TrainingController
         const payload = await request.validateUsing(trainingValidator)
 
         // Enregistre la formation continue
-        await TrainingContinuou.create({
+        const training = await TrainingContinuou.create({
             category: payload.category,
             typeTraining: payload.type_training,
             title: payload.title,
@@ -63,6 +65,24 @@ export default class TrainingController
             localizationTraining: payload.localization_training,
             createdBy: auth.user!.id,
             createdAt: DateTime.now(),
+        })
+
+         // Enregistre l'activité
+        await ActivityLogService.log({
+            userId: auth.user!.id,
+            actorName: auth.user!.username,
+            action: 'CREATE',
+            subjectType: 'TrainingContinuou',
+            subjectId: training.id,
+            description: 'A ajouté une nouvelle formation continue',
+        })
+
+        // Envoie une notification à tous les utilisateurs
+        await ActivityNotificationService.sendToAllUsers({
+            title: 'Nouvelle formation continue',
+            message: `La formation « ${training.title} » a été ajoutée avec succès.`,
+            type: 'success',
+            link: null,
         })
 
         session.flash('success', 'La formation continue a été ajoutée avec succès.')
@@ -89,6 +109,24 @@ export default class TrainingController
 
         await training.save()
 
+        // Enregistre l'activité
+        await ActivityLogService.log({
+            userId: auth.user!.id,
+            actorName: auth.user!.username,
+            action: 'UPDATE',
+            subjectType: 'TrainingContinuou',
+            subjectId: training.id,
+            description: 'A modifié une formation continue',
+        })
+
+        // Envoie une notification à tous les utilisateurs
+        await ActivityNotificationService.sendToAllUsers({
+            title: 'Formation continue modifiée',
+            message: `La formation « ${training.title} » a été modifiée.`,
+            type: 'info',
+            link: null,
+        })
+
         session.flash('success', 'La formation continue a été modifiée avec succès.')
         return response.redirect().toRoute('show.training')
     }
@@ -96,12 +134,35 @@ export default class TrainingController
     /**
      * Traite la suppression d'une formation continue.
      */
-    async destroy({ params, response, session }: HttpContext) 
+    async destroy({ params, response, session, auth }: HttpContext) 
     {
         try 
         {
             const training = await TrainingContinuou.findOrFail(params.id)
+
+            // Conserve le titre avant la suppression
+            const trainingTitle = training.title
+
+            // Enregistre l'activité dans le journal des activités
+            await ActivityLogService.log({
+                userId: auth.user!.id,
+                actorName: auth.user!.username,
+                action: 'DELETE',
+                subjectType: 'TrainingContinuou',
+                subjectId: training.id,
+                description: 'A supprimé une formation continue',
+            })
+
+            // Supprime la formation continue
             await training.delete()
+
+            // Envoie une notification à tous les utilisateurs
+            await ActivityNotificationService.sendToAllUsers({
+                title: 'Formation continue supprimée',
+                message: `La formation « ${trainingTitle} » a été supprimée.`,
+                type: 'warning',
+                link: null,
+            }) 
 
             session.flash('success', 'La formation continue a été supprimée avec succès.')
             return response.redirect().toRoute('show.training')

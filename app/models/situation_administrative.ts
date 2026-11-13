@@ -12,7 +12,7 @@ export default class SituationAdministrative extends SituationAdministrativeSche
     // LES RELATIONS 
 
     // Une Situation Administrative concerne un seul Agent
-     @belongsTo(() => Agent, {
+    @belongsTo(() => Agent, {
         foreignKey: 'agentId',
     })
     declare agent: BelongsTo<typeof Agent>
