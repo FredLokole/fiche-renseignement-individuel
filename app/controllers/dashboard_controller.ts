@@ -2082,4 +2082,17 @@ export default class DashboardController
 
   }
 
+  // =====================================================
+  // AFFICHER LA PAGE DES PARAMÈTRES
+  // =====================================================
+  async settings({ view, auth }: HttpContext) 
+  {
+    // Récupère l'utilisateur connecté.
+    const user = auth.user!
+    // Charge la relation profil de l'utilisateur.
+    await user.load('profil')
+
+    return view.render('pages/dashboard/settings')
+  }
+
 }

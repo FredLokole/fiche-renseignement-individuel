@@ -113,7 +113,7 @@ justify-between px-4 lg:px-6 z-30 shadow-sm">
                         <img src="/images/user-1.png" alt="Logo profil" class="w-5 h-5 text-center menu-icon"> 
                             Mon profil
                     </a>
-                    <a href="#" class="flex items-center gap-3 px-4 py-2.5 text-sm text-gray-700 dark:text-gray-200 
+                    <a href="{{ route('dashboard.settings') }}" class="flex items-center gap-3 px-4 py-2.5 text-sm text-gray-700 dark:text-gray-200 
                     hover:bg-gray-50 dark:hover:bg-gray-700/50">
                         <img src="/images/settings.png" alt="Logo paramètres" class="w-5 h-5 text-center menu-icon"> 
                          Paramètres
@@ -151,7 +151,10 @@ justify-between px-4 lg:px-6 z-30 shadow-sm">
 
     </div>
 
-    <script>
+</header>
+
+
+<script>
         // Sélectionne le champ de recherche.
         const searchHeader = document.getElementById('search-header')
         let searchTimeout
@@ -167,6 +170,5 @@ justify-between px-4 lg:px-6 z-30 shadow-sm">
                 searchTimeout = setTimeout(() => this.form.submit(), 500)
             })
         }
-    </script>
+</script>
 
-</header>

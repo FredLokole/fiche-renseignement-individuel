@@ -24,6 +24,7 @@ import Evaluation from '#models/evaluation'
 import EvaluationScore from '#models/evaluation_score'
 import ActivityLog from '#models/activity_log'
 import Notification from '#models/notification'
+import AppSetting from '#models/app_setting'
 
 /**
 * Classe représentant un utilisateur.
@@ -336,5 +337,11 @@ export default class User extends compose(UserSchema, withAuthFinder(hash)) {
     foreignKey: 'userId',
   })
   declare notifications: HasMany<typeof Notification>
+
+  // Utilisateur ayant effectué la dernière modification
+  @hasMany(() => AppSetting, {
+    foreignKey: 'updatedBy',
+  })
+  declare updatedAppSettings: HasMany<typeof AppSetting>
 
 }

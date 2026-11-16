@@ -255,6 +255,16 @@ router
     router.patch('edit/details_agents/:id', [controllers.Dashboard, 'updateDetails']).as('update_detail.agent')
     // Suppression complète d'un agent et de ses informations associées
     router.delete('delete/details_agents/:id', [controllers.Dashboard, 'destroyDetails']).as('delete_detail.agent')
+
+    // =====================================================
+    // PARAMÈTRES
+    // =====================================================
+    router.get('/dashboard/parametres', [controllers.Dashboard, 'settings']).as('dashboard.settings')
+
+    // =====================================================
+    // INFORMATIONS GÉNÉRALES DES PARAMÈTRES
+    // =====================================================
+    router.get('/dashboard/parametres/general', [controllers.Settings, 'general']).as('settings.general')
    
   })
   .use(middleware.auth())

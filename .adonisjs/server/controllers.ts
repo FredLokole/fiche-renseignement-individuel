@@ -38,6 +38,7 @@ export const controllers = {
   Score: () => import('#controllers/score_controller'),
   Sector: () => import('#controllers/sector_controller'),
   Session: () => import('#controllers/session_controller'),
+  Settings: () => import('#controllers/settings_controller'),
   Situation: () => import('#controllers/situation_controller'),
   Spouse: () => import('#controllers/spouse_controller'),
   Structure: () => import('#controllers/structure_controller'),

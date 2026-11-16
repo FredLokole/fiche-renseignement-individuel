@@ -1,0 +1,362 @@
+@layouts.dashboard()
+
+<section class="w-full max-w-6xl mx-auto pb-24">
+
+    {{-- =====================================================
+        EN-TÊTE DE LA PAGE & FIL D'ARIANE
+    ====================================================== --}}
+    <div class="mb-10">
+
+        {{-- Fil d'ariane --}}
+        <nav class="flex items-center gap-2 text-xs font-medium text-slate-500 dark:text-slate-400 mb-4">
+            <a href="{{ route('dashboard.settings') }}" class="hover:text-blue-600 dark:hover:text-blue-400 transition">
+                Paramètres
+            </a>
+            <svg class="w-3.5 h-3.5 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+            </svg>
+            <span class="text-slate-900 dark:text-white font-semibold">Informations générales</span>
+        </nav>
+
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+
+            <div>
+                <div class="flex items-center gap-3">
+                    <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
+                        Informations générales
+                    </h1>
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-200/80 dark:bg-blue-900/30 dark:text-blue-300 dark:border-blue-800">
+                        SIGRI v2.0
+                    </span>
+                </div>
+                <p class="mt-1.5 text-sm text-slate-500 dark:text-slate-400 max-w-2xl">
+                    Personnalisez l'identité visuelle et les coordonnées officielles de votre plateforme. Ces éléments apparaîtront sur vos rapports et documents générés.
+                </p>
+            </div>
+
+            <a href="{{ route('dashboard.settings') }}"
+               class="group inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-medium text-slate-700 dark:text-slate-200 shadow-xs hover:bg-slate-50 dark:hover:bg-slate-700/70 transition">
+                <svg class="w-4 h-4 text-slate-500 group-hover:-translate-x-0.5 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+                </svg>
+                Retour
+            </a>
+
+        </div>
+
+    </div>
+
+    {{-- =====================================================
+         FORMULAIRE DES INFORMATIONS GÉNÉRALES
+    ====================================================== --}}
+    <form id="generalSettingsForm" action="#" method="POST" enctype="multipart/form-data" class="space-y-6">
+        
+        {{ csrfField() }}
+
+        {{-- =================================================
+             SECTION 1 : IDENTITÉ DE L'APPLICATION
+        ================================================== --}}
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 pt-2">
+
+            {{-- Colonne de gauche : Contexte --}}
+            <div class="lg:col-span-1 space-y-2">
+                <div class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-blue-600/10 text-blue-600 dark:bg-blue-500/20 dark:text-blue-400 mb-1">
+                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                    </svg>
+                </div>
+                <h2 class="text-base font-semibold text-slate-900 dark:text-white">
+                    Identité de l'application
+                </h2>
+                <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
+                    Définissez le nom public, l'acronyme et le logo officiel utilisés dans l'interface et les en-têtes de documents.
+                </p>
+            </div>
+
+            {{-- Colonne de droite : Carte formulaire --}}
+            <div class="lg:col-span-2 bg-white dark:bg-slate-800/90 rounded-2xl border border-slate-200/80 dark:border-slate-700/80 shadow-sm p-6 sm:p-8 space-y-6">
+
+                {{-- Upload de Logo moderne avec aperçu --}}
+                <div>
+
+                    <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-3">
+                        Logo de l'application
+                    </label>
+
+                    <div class="flex flex-col sm:flex-row items-start sm:items-center gap-5">
+
+                        {{-- Aperçu circulaire/carré arrondi --}}
+                        <div class="relative w-20 h-20 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 flex items-center justify-center overflow-hidden shrink-0 shadow-inner">
+                            <img id="logoPreview" src="{{ settings.logoUrl || '/images/monitor.png' }}" alt="Aperçu du logo" 
+                            class="w-12 h-12 object-contain transition-all duration-200">
+                        </div>
+
+                        {{-- Zone de sélection --}}
+                        <label for="logo"
+                               class="flex-1 w-full cursor-pointer group rounded-xl border-2 border-dashed border-slate-300 dark:border-slate-600 hover:border-blue-500 dark:hover:border-blue-400 bg-slate-50/50 dark:bg-slate-900/50 hover:bg-blue-50/30 dark:hover:bg-blue-900/10 px-5 py-4 transition">
+                            <div class="flex items-center gap-3.5">
+                                <div class="p-2.5 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 group-hover:text-blue-600 transition shadow-2xs">
+                                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+                                    </svg>
+                                </div>
+                                <div>
+                                    <p class="text-sm font-medium text-slate-700 dark:text-slate-200">
+                                        <span class="text-blue-600 dark:text-blue-400 font-semibold">Cliquez pour importer</span> ou glissez un fichier
+                                    </p>
+                                    <p id="logoFileName" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                                        PNG, JPG, WEBP ou SVG (max. 2 Mo)
+                                    </p>
+                                </div>
+                            </div>
+                            <input type="file" id="logo" name="logo" accept="image/png,image/jpeg,image/webp,image/svg+xml" 
+                            class="sr-only">
+                        </label>
+                        
+                    </div>
+
+                </div>
+
+                <hr class="border-slate-100 dark:border-slate-700/70">
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+
+                    {{-- Nom de l'application --}}
+                    <div class="sm:col-span-2">
+                        <label for="appName" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">
+                            Nom de l'application <span class="text-rose-500">*</span>
+                        </label>
+                        <input type="text" id="appName" name="appName" value="{{ settings.appName || '' }}" 
+                        placeholder="Ex. SIGRI v2.0" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 
+                        dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-900 dark:text-white 
+                        placeholder:text-slate-400 focus:ring-4 focus:ring-blue-500/15 focus:border-blue-500 outline-none 
+                        transition">
+                    </div>
+
+                    {{-- Sigle --}}
+                    <div>
+                        <label for="acronym" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">
+                            Sigle <span class="text-rose-500">*</span>
+                        </label>
+                        <input type="text" id="acronym" name="acronym" value="{{ settings.acronym || '' }}" 
+                        placeholder="Ex. SIGRI" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 
+                        dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-900 dark:text-white uppercase 
+                        placeholder:normal-case placeholder:text-slate-400 focus:ring-4 focus:ring-blue-500/15 
+                        focus:border-blue-500 outline-none transition">
+                    </div>
+                </div>
+
+                {{-- Nom complet --}}
+                <div>
+                    <label for="fullName" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">
+                        Intitulé complet <span class="text-rose-500">*</span>
+                    </label>
+                    <input type="text" id="fullName" name="fullName" value="{{ settings.fullName || '' }}" 
+                    placeholder="Système Intégré de Gestion des Renseignements Individuels" class="w-full px-4 py-2.5 
+                    rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-900 
+                    dark:text-white placeholder:text-slate-400 focus:ring-4 focus:ring-blue-500/15 focus:border-blue-500 
+                    outline-none transition">
+                </div>
+
+                {{-- Description --}}
+                <div>
+                    <div class="flex items-center justify-between mb-1.5">
+                        <label for="description" class="block text-sm font-medium text-slate-700 dark:text-slate-300">
+                            Description de l'application
+                        </label>
+                        <span class="text-xs text-slate-400">Optionnel</span>
+                    </div>
+                    <textarea id="description" name="description" rows="4" placeholder="Décrivez brièvement la mission et le périmètre de cette plateforme..." class="w-full px-4 py-3 rounded-xl border border-slate-300 
+                    dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-900 dark:text-white placeholder:text-slate-400 
+                    focus:ring-4 focus:ring-blue-500/15 focus:border-blue-500 outline-none transition resize-none">{{ settings.description || '' }}</textarea>
+                </div>
+            </div>
+
+        </div>
+
+        {{-- Séparateur visuel --}}
+        <div class="border-t border-slate-200/80 dark:border-slate-800"></div>
+
+        {{-- =================================================
+             SECTION 2 : INFORMATIONS INSTITUTIONNELLES
+        ================================================== --}}
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+
+            {{-- Colonne de gauche : Contexte --}}
+            <div class="lg:col-span-1 space-y-2">
+                <div class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-emerald-600/10 text-emerald-600 dark:bg-emerald-500/20 dark:text-emerald-400 mb-1">
+                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+                    </svg>
+                </div>
+                <h2 class="text-base font-semibold text-slate-900 dark:text-white">
+                    Informations institutionnelles
+                </h2>
+                <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
+                    Renseignez les coordonnées de l'organisme ou de l'établissement de tutelle pour les pieds de page officiels et les notifications.
+                </p>
+            </div>
+
+            {{-- Colonne de droite : Carte formulaire --}}
+            <div class="lg:col-span-2 bg-white dark:bg-slate-800/90 rounded-2xl border border-slate-200/80 dark:border-slate-700/80 shadow-sm p-6 sm:p-8 space-y-6">
+
+                {{-- Nom de l'institution --}}
+                <div>
+                    <label for="institutionName" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">
+                        Nom de l'institution ou organisme
+                    </label>
+                    <input type="text" id="institutionName" name="institutionName" value="{{ settings.institutionName || '' }}"
+                    placeholder="Ex. Ministère / Direction Générale..." class="w-full px-4 py-2.5 rounded-xl border 
+                    border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-900 dark:text-white 
+                    placeholder:text-slate-400 focus:ring-4 focus:ring-blue-500/15 focus:border-blue-500 outline-none 
+                    transition">
+                </div>
+
+                {{-- Adresse --}}
+                <div>
+                    <label for="institutionAddress" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">
+                        Adresse physique
+                    </label>
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+                            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                            </svg>
+                        </span>
+                        <input type="text" id="institutionAddress" name="institutionAddress" value="{{ settings.institutionAddress || '' }}"
+                        placeholder="Avenue, Numéro, Commune, Ville" class="w-full pl-10 pr-4 py-2.5 rounded-xl border 
+                        border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-900 dark:text-white 
+                        placeholder:text-slate-400 focus:ring-4 focus:ring-blue-500/15 focus:border-blue-500 outline-none 
+                        transition">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    {{-- Adresse e-mail --}}
+                    <div>
+                        <label for="institutionEmail" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">
+                            E-mail officiel
+                        </label>
+                        <div class="relative">
+                            <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+                                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                                </svg>
+                            </span>
+                            <input type="email" id="institutionEmail" name="institutionEmail" value="{{ settings.institutionEmail || '' }}"
+                            placeholder="contact@institution.cd" class="w-full pl-10 pr-4 py-2.5 rounded-xl border 
+                            border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-900 
+                            dark:text-white placeholder:text-slate-400 focus:ring-4 focus:ring-blue-500/15 
+                            focus:border-blue-500 outline-none transition">
+                        </div>
+                    </div>
+
+                    {{-- Téléphone --}}
+                    <div>
+                        <label for="institutionPhone" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">
+                            Téléphone
+                        </label>
+                        <div class="relative">
+                            <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+                                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                                </svg>
+                            </span>
+                            <input type="tel" id="institutionPhone" name="institutionPhone" value="{{ settings.institutionPhone || '' }}"
+                            placeholder="+243 81 000 0000" class="w-full pl-10 pr-4 py-2.5 rounded-xl border 
+                            border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-900 
+                            dark:text-white placeholder:text-slate-400 focus:ring-4 focus:ring-blue-500/15 
+                            focus:border-blue-500 outline-none transition">
+                        </div>
+                    </div>
+                    
+                </div>
+
+                {{-- Site web --}}
+                <div>
+                    <label for="website" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">
+                        Site web officiel
+                    </label>
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+                            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9" />
+                            </svg>
+                        </span>
+                        <input type="url" id="website" name="website" value="{{ settings.website || '' }}"
+                        placeholder="https://www.institution.cd" class="w-full pl-10 pr-4 py-2.5 rounded-xl border 
+                        border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-900 dark:text-white 
+                        placeholder:text-slate-400 focus:ring-4 focus:ring-blue-500/15 focus:border-blue-500 outline-none 
+                        transition">
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+        {{-- =================================================
+             BARRE D'ACTIONS FLOTTANTE (STICKY)
+        ================================================== --}}
+        <div class="sticky bottom-4 z-20 flex flex-col sm:flex-row items-center justify-end gap-3 p-2 rounded-lg 
+        bg-white/85 dark:bg-slate-800/85 backdrop-blur-md border border-slate-200/90 dark:border-slate-700/90 shadow-lg">
+            <a href="{{ route('dashboard.settings') }}" class="px-5 py-2.5 rounded-xl border border-slate-300 
+            dark:border-slate-600 text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 
+            dark:hover:bg-slate-700 transition">
+                Annuler
+            </a>
+
+            <button type="submit" id="submitBtn" disabled class="inline-flex items-center justify-center 
+            gap-2 px-6 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold shadow-sm 
+            shadow-blue-600/20 transition disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-blue-600">
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                </svg>
+                    Enregistrer les modifications
+            </button>
+
+        </div>
+
+    </form>
+
+</section>
+
+    {{-- Script léger pour l'aperçu du logo et l'activation du bouton Enregistrer --}}
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const form = document.getElementById('generalSettingsForm');
+            const submitBtn = document.getElementById('submitBtn');
+            const statusDot = document.getElementById('statusDot');
+            const logoInput = document.getElementById('logo');
+            const logoPreview = document.getElementById('logoPreview');
+            const logoFileName = document.getElementById('logoFileName');
+            
+            const markAsDirty = () => {
+                statusDot.classList.remove('bg-slate-300', 'dark:bg-slate-600');
+                statusDot.classList.add('bg-amber-500', 'animate-pulse');
+                statusText.classList.add('text-amber-600', 'dark:text-amber-400');
+            };
+
+            form.addEventListener('input', markAsDirty);
+
+            logoInput.addEventListener('change', (e) => {
+                const file = e.target.files[0];
+                
+                if (file) 
+                {
+                    logoFileName.textContent = file.name;
+                    const reader = new FileReader();
+                    reader.onload = (event) => {
+                        logoPreview.src = event.target.result;
+                        logoPreview.classList.remove('w-12', 'h-12');
+                        logoPreview.classList.add('w-full', 'h-full', 'object-cover');
+                    };
+                    reader.readAsDataURL(file);
+                    markAsDirty();
+                }
+            });
+        });
+    </script>
+
+@end

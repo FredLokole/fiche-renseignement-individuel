@@ -147,6 +147,39 @@ export class AgentSchema extends BaseModel {
   declare updatedBy: number | null
 }
 
+export class AppSettingSchema extends BaseModel {
+  static $columns = ['acronym', 'appName', 'createdAt', 'description', 'fullName', 'id', 'institutionAddress', 'institutionEmail', 'institutionName', 'institutionPhone', 'logo', 'updatedAt', 'updatedBy', 'website'] as const
+  $columns = AppSettingSchema.$columns
+  @column()
+  declare acronym: string
+  @column()
+  declare appName: string
+  @column.dateTime({ autoCreate: true })
+  declare createdAt: DateTime | null
+  @column()
+  declare description: string | null
+  @column()
+  declare fullName: string
+  @column({ isPrimary: true })
+  declare id: number
+  @column()
+  declare institutionAddress: string | null
+  @column()
+  declare institutionEmail: string | null
+  @column()
+  declare institutionName: string | null
+  @column()
+  declare institutionPhone: string | null
+  @column()
+  declare logo: string | null
+  @column.dateTime({ autoCreate: true, autoUpdate: true })
+  declare updatedAt: DateTime | null
+  @column()
+  declare updatedBy: number | null
+  @column()
+  declare website: string | null
+}
+
 export class ChildSchema extends BaseModel {
   static $columns = ['agentId', 'createdAt', 'createdBy', 'dateBirthChild', 'fullNameChild', 'id', 'observationChild', 'statusChild', 'updatedAt', 'updatedBy'] as const
   $columns = ChildSchema.$columns

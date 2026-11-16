@@ -1,0 +1,147 @@
+@layouts.dashboard()
+
+
+<section class="w-full max-w-7xl mx-auto">
+
+    {{-- =====================================================
+         EN-TÊTE DE LA PAGE
+    ====================================================== --}}
+    <div class="mb-8">
+
+        <h1 class="text-3xl font-bold text-gray-900 dark:text-white">
+            Paramètres
+        </h1>
+
+        <p class="mt-2 text-sm text-gray-500 dark:text-gray-400">
+            Gérez les paramètres et la configuration de votre application SIGRI v2.0.
+        </p>
+
+    </div>
+
+
+    {{-- =====================================================
+         SECTION DES DIFFÉRENTS PARAMÈTRES
+    ====================================================== --}}
+    <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+
+        {{-- 1. INFORMATIONS GÉNÉRALES --}}
+        <a href="{{ route('settings.general') }}"
+            class="group bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 p-6 shadow-sm hover:shadow-md hover:border-blue-400 dark:hover:border-blue-500 transition">
+
+            <div class="flex items-center justify-center w-12 h-12 rounded-xl bg-blue-100 dark:bg-blue-900/40 mb-5">
+				<img src="/images/building.png" alt="building" class="w-8 h-8">
+            </div>
+
+            <h2 class="text-lg font-semibold text-gray-900 dark:text-white mb-2">
+                Informations générales
+            </h2>
+
+            <p class="text-sm text-gray-500 dark:text-gray-400">
+                Configurez le nom, le sigle, le logo et la description de l'application.
+            </p>
+
+            <div class="mt-5 flex items-center text-sm font-medium text-blue-600 dark:text-blue-400">
+                Configurer
+				<img src="/images/right-arrow.png" alt="Arrow Right" class="w-6 h-6 ml-2 group-hover:translate-x-1 
+				transition-transform">
+            </div>
+
+        </a>
+
+
+        {{-- 2. GESTION DES UTILISATEURS --}}
+        <a href="#"
+            class="group bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 p-6 shadow-sm hover:shadow-md hover:border-blue-400 dark:hover:border-blue-500 transition">
+
+            <div class="flex items-center justify-center w-12 h-12 rounded-xl bg-green-100 dark:bg-green-900/40 mb-5">
+				<img src="/images/users-group.png" alt="Group Users" class="w-8 h-8">
+            </div>
+
+            <h2 class="text-lg font-semibold text-gray-900 dark:text-white mb-2">
+                Utilisateurs
+            </h2>
+
+            <p class="text-sm text-gray-500 dark:text-gray-400">
+                Gérez les comptes utilisateurs et leurs informations.
+            </p>
+
+            <div class="mt-5 flex items-center text-sm font-medium text-green-600 dark:text-green-400">
+                Bientôt disponible
+            </div>
+
+        </a>
+
+
+        {{-- 3. RÔLES ET PERMISSIONS --}}
+        <a href="#"
+            class="group bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 p-6 shadow-sm hover:shadow-md hover:border-blue-400 dark:hover:border-blue-500 transition">
+
+            <div class="flex items-center justify-center w-12 h-12 rounded-xl bg-purple-100 dark:bg-purple-900/40 mb-5">
+				<img src="/images/authentication.png" alt="User Shield" class="w-8 h-8">
+            </div>
+
+            <h2 class="text-lg font-semibold text-gray-900 dark:text-white mb-2">
+                Rôles et permissions
+            </h2>
+
+            <p class="text-sm text-gray-500 dark:text-gray-400">
+                Définissez les rôles et les autorisations des utilisateurs.
+            </p>
+
+            <div class="mt-5 flex items-center text-sm font-medium text-purple-600 dark:text-purple-400">
+                Bientôt disponible
+            </div>
+
+        </a>
+
+
+        {{-- 4. NOTIFICATIONS --}}
+        <a href="#"
+            class="group bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 p-6 shadow-sm hover:shadow-md hover:border-blue-400 dark:hover:border-blue-500 transition">
+
+            <div class="flex items-center justify-center w-12 h-12 rounded-xl bg-orange-100 dark:bg-orange-900/40 mb-5">
+				<img src="/images/notification-1.png" alt="Notification Bell" class="w-8 h-8">
+            </div>
+
+            <h2 class="text-lg font-semibold text-gray-900 dark:text-white mb-2">
+                Notifications
+            </h2>
+
+            <p class="text-sm text-gray-500 dark:text-gray-400">
+                Configurez les notifications et les alertes de l'application.
+            </p>
+
+            <div class="mt-5 flex items-center text-sm font-medium text-orange-600 dark:text-orange-400">
+                Bientôt disponible
+            </div>
+
+        </a>
+
+
+        {{-- 5. PRÉFÉRENCES --}}
+        <a href="#"
+            class="group bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 p-6 shadow-sm hover:shadow-md hover:border-blue-400 dark:hover:border-blue-500 transition">
+
+            <div class="flex items-center justify-center w-12 h-12 rounded-xl bg-pink-100 dark:bg-pink-900/40 mb-5">
+				<img src="/images/adjust.png" alt="Settings Sliders" class="w-8 h-8">
+            </div>
+
+            <h2 class="text-lg font-semibold text-gray-900 dark:text-white mb-2">
+                Préférences
+            </h2>
+
+            <p class="text-sm text-gray-500 dark:text-gray-400">
+                Personnalisez les préférences et le comportement de l'application.
+            </p>
+
+            <div class="mt-5 flex items-center text-sm font-medium text-pink-600 dark:text-pink-400">
+                Bientôt disponible
+            </div>
+
+        </a>
+
+    </div>
+
+</section>
+
+@end
