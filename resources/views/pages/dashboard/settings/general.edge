@@ -26,7 +26,7 @@
                         Informations générales
                     </h1>
                     <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-200/80 dark:bg-blue-900/30 dark:text-blue-300 dark:border-blue-800">
-                        SIGRI v2.0
+                        {{ appSettings.appName || '' }}
                     </span>
                 </div>
                 <p class="mt-1.5 text-sm text-slate-500 dark:text-slate-400 max-w-2xl">
@@ -49,7 +49,8 @@
     {{-- =====================================================
          FORMULAIRE DES INFORMATIONS GÉNÉRALES
     ====================================================== --}}
-    <form id="generalSettingsForm" action="#" method="POST" enctype="multipart/form-data" class="space-y-6">
+    <form id="generalSettingsForm" action="{{ route('settings.general.update') }}" method="POST" enctype="multipart/form-data" 
+    class="space-y-6">
         
         {{ csrfField() }}
 
@@ -86,34 +87,93 @@
                     <div class="flex flex-col sm:flex-row items-start sm:items-center gap-5">
 
                         {{-- Aperçu circulaire/carré arrondi --}}
-                        <div class="relative w-20 h-20 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 flex items-center justify-center overflow-hidden shrink-0 shadow-inner">
-                            <img id="logoPreview" src="{{ settings.logoUrl || '/images/monitor.png' }}" alt="Aperçu du logo" 
-                            class="w-12 h-12 object-contain transition-all duration-200">
+                        <div class="relative w-20 h-20 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 
+                        dark:bg-slate-900 flex items-center justify-center overflow-hidden shrink-0 shadow-inner">
+                        
+                            @if(settings.logo)
+
+                            <img id="logoPreview" src="{{ asset(settings.logo) }}" alt="Logo actuel de l'application" 
+                            class="w-full h-full object-contain transition-all duration-200">
+                            
+                            @else
+
+                                <img id="logoPreview" src="/images/monitor.png" alt="Logo par défaut" class="w-12 h-12 
+                                object-contain transition-all duration-200">
+                            
+                            @end
+                            
                         </div>
 
                         {{-- Zone de sélection --}}
-                        <label for="logo"
-                               class="flex-1 w-full cursor-pointer group rounded-xl border-2 border-dashed border-slate-300 dark:border-slate-600 hover:border-blue-500 dark:hover:border-blue-400 bg-slate-50/50 dark:bg-slate-900/50 hover:bg-blue-50/30 dark:hover:bg-blue-900/10 px-5 py-4 transition">
+                        <label for="logo" class="flex-1 w-full cursor-pointer group rounded-xl border-2 border-dashed 
+                        border-slate-300 dark:border-slate-600 hover:border-blue-500 dark:hover:border-blue-400 bg-slate-50/50 
+                        dark:bg-slate-900/50 hover:bg-blue-50/30 dark:hover:bg-blue-900/10 px-5 py-4 transition">
+
                             <div class="flex items-center gap-3.5">
+
                                 <div class="p-2.5 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 group-hover:text-blue-600 transition shadow-2xs">
                                     <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
                                     </svg>
                                 </div>
+
                                 <div>
                                     <p class="text-sm font-medium text-slate-700 dark:text-slate-200">
                                         <span class="text-blue-600 dark:text-blue-400 font-semibold">Cliquez pour importer</span> ou glissez un fichier
                                     </p>
-                                    <p id="logoFileName" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                                        PNG, JPG, WEBP ou SVG (max. 2 Mo)
-                                    </p>
+
+                                    {{-- Nom du fichier sélectionné --}}
+                                    <p id="logoFileName" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5"></p>
+
+                                    {{-- BOUTON POUR ANNULER LA SÉLECTION --}}
+                                    <button type="button" id="cancelLogoSelection" class="hidden text-xs font-semibold 
+                                    text-red-500 hover:text-red-600 transition flex mt-1">
+                                        <img src="/images/close-2.png" alt="Annuler" class="w-4 h-4 mr-1">
+                                        Annuler le changement
+                                    </button>
+
+                                    {{-- Message d'erreur --}}
+                                    <p id="logoError" class="text-xs text-red-500 mt-1 hidden"></p>
+                                      
+                                    {{-- Erreur de validation VineJS --}}
+                                    @inputError('logo')
+                                        @each(message in $messages)
+                                            <p class="text-[10px] text-red-500 mt-1">
+                                                {{ message }}
+                                            </p>
+                                        @end
+                                    @end
+
+                                    
                                 </div>
+
                             </div>
-                            <input type="file" id="logo" name="logo" accept="image/png,image/jpeg,image/webp,image/svg+xml" 
+
+                            {{-- Sélection du logo --}}
+                            <input type="file" id="logo" name="logo" accept="image/png, image/jpeg, image/webp, image/jpg" 
                             class="sr-only">
                         </label>
                         
                     </div>
+
+                    {{-- Option de suppression du logo actuel --}}
+                    @if (settings.logo)
+                        <div class="mt-4">
+
+                            <label class="inline-flex items-center gap-2 cursor-pointer group">
+
+                                <input type="checkbox" id="removeLogo" name="removeLogo" value="1" class="w-4 h-4 rounded 
+                                border-slate-300 text-red-600 focus:ring-red-500 dark:border-slate-600 dark:bg-slate-800">
+
+                                <span class="text-sm text-red-600 dark:text-red-400 group-hover:text-red-700 dark:group-hover:text-red-300 
+                                transition-colors">
+                                    Supprimer le logo actuel
+                                </span>
+
+                            </label>
+
+                        </div>
+                    @endif
 
                 </div>
 
@@ -121,8 +181,9 @@
 
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
 
-                    {{-- Nom de l'application --}}
+                    {{-- Nom court de l'application --}}
                     <div class="sm:col-span-2">
+
                         <label for="appName" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">
                             Nom de l'application <span class="text-rose-500">*</span>
                         </label>
@@ -131,6 +192,16 @@
                         dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-900 dark:text-white 
                         placeholder:text-slate-400 focus:ring-4 focus:ring-blue-500/15 focus:border-blue-500 outline-none 
                         transition">
+
+                        {{-- Message erreur vine --}}
+                        @inputError('appName')
+                            @each(message in $messages)
+                                <p class="text-[10px] text-red-500 mt-1">
+                                    {{ message }}
+                                </p>
+                            @end
+                        @end
+
                     </div>
 
                     {{-- Sigle --}}
@@ -143,7 +214,18 @@
                         dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-900 dark:text-white uppercase 
                         placeholder:normal-case placeholder:text-slate-400 focus:ring-4 focus:ring-blue-500/15 
                         focus:border-blue-500 outline-none transition">
+
+                        {{-- Message erreur vine --}}
+                        @inputError('acronym')
+                            @each(message in $messages)
+                                <p class="text-[10px] text-red-500 mt-1">
+                                    {{ message }}
+                                </p>
+                            @end
+                        @end
+
                     </div>
+
                 </div>
 
                 {{-- Nom complet --}}
@@ -156,6 +238,16 @@
                     rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-900 
                     dark:text-white placeholder:text-slate-400 focus:ring-4 focus:ring-blue-500/15 focus:border-blue-500 
                     outline-none transition">
+
+                    {{-- Message erreur vine --}}
+                    @inputError('fullName')
+                        @each(message in $messages)
+                            <p class="text-[10px] text-red-500 mt-1">
+                                {{ message }}
+                            </p>
+                        @end
+                    @end
+
                 </div>
 
                 {{-- Description --}}
@@ -163,12 +255,23 @@
                     <div class="flex items-center justify-between mb-1.5">
                         <label for="description" class="block text-sm font-medium text-slate-700 dark:text-slate-300">
                             Description de l'application
+                            
                         </label>
                         <span class="text-xs text-slate-400">Optionnel</span>
                     </div>
                     <textarea id="description" name="description" rows="4" placeholder="Décrivez brièvement la mission et le périmètre de cette plateforme..." class="w-full px-4 py-3 rounded-xl border border-slate-300 
                     dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-900 dark:text-white placeholder:text-slate-400 
                     focus:ring-4 focus:ring-blue-500/15 focus:border-blue-500 outline-none transition resize-none">{{ settings.description || '' }}</textarea>
+
+                    {{-- Message erreur vine --}}
+                    @inputError('description')
+                        @each(message in $messages)
+                            <p class="text-[10px] text-red-500 mt-1">
+                                {{ message }}
+                            </p>
+                        @end
+                    @end
+
                 </div>
             </div>
 
@@ -210,6 +313,16 @@
                     border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-900 dark:text-white 
                     placeholder:text-slate-400 focus:ring-4 focus:ring-blue-500/15 focus:border-blue-500 outline-none 
                     transition">
+
+                    {{-- Message erreur vine --}}
+                    @inputError('institutionName')
+                        @each(message in $messages)
+                            <p class="text-[10px] text-red-500 mt-1">
+                                {{ message }}
+                            </p>
+                        @end
+                    @end
+
                 </div>
 
                 {{-- Adresse --}}
@@ -229,6 +342,16 @@
                         border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-900 dark:text-white 
                         placeholder:text-slate-400 focus:ring-4 focus:ring-blue-500/15 focus:border-blue-500 outline-none 
                         transition">
+
+                        {{-- Message erreur vine --}}
+                        @inputError('institutionAddress')
+                            @each(message in $messages)
+                                <p class="text-[10px] text-red-500 mt-1">
+                                    {{ message }}
+                                </p>
+                            @end
+                        @end
+
                     </div>
                 </div>
 
@@ -249,6 +372,16 @@
                             border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-900 
                             dark:text-white placeholder:text-slate-400 focus:ring-4 focus:ring-blue-500/15 
                             focus:border-blue-500 outline-none transition">
+
+                            {{-- Message erreur vine --}}
+                            @inputError('institutionEmail')
+                                @each(message in $messages)
+                                    <p class="text-[10px] text-red-500 mt-1">
+                                        {{ message }}
+                                    </p>
+                                @end
+                            @end
+
                         </div>
                     </div>
 
@@ -268,6 +401,16 @@
                             border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-900 
                             dark:text-white placeholder:text-slate-400 focus:ring-4 focus:ring-blue-500/15 
                             focus:border-blue-500 outline-none transition">
+
+                            {{-- Message erreur vine --}}
+                            @inputError('institutionPhone')
+                                @each(message in $messages)
+                                    <p class="text-[10px] text-red-500 mt-1">
+                                        {{ message }}
+                                    </p>
+                                @end
+                            @end
+
                         </div>
                     </div>
                     
@@ -284,11 +427,21 @@
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9" />
                             </svg>
                         </span>
-                        <input type="url" id="website" name="website" value="{{ settings.website || '' }}"
+                        <input type="text" id="website" name="website" value="{{ settings.website || '' }}"
                         placeholder="https://www.institution.cd" class="w-full pl-10 pr-4 py-2.5 rounded-xl border 
                         border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-900 dark:text-white 
                         placeholder:text-slate-400 focus:ring-4 focus:ring-blue-500/15 focus:border-blue-500 outline-none 
                         transition">
+
+                        {{-- Message erreur vine --}}
+                        @inputError('website')
+                            @each(message in $messages)
+                                <p class="text-[10px] text-red-500 mt-1">
+                                    {{ message }}
+                                </p>
+                            @end
+                        @end
+                        
                     </div>
                 </div>
 
@@ -307,9 +460,9 @@
                 Annuler
             </a>
 
-            <button type="submit" id="submitBtn" disabled class="inline-flex items-center justify-center 
-            gap-2 px-6 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold shadow-sm 
-            shadow-blue-600/20 transition disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-blue-600">
+            <button type="submit" id="submitBtn" class="inline-flex items-center justify-center gap-2 px-6 py-2.5 
+            rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold shadow-sm shadow-blue-600/20 
+            transition disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-blue-600">
                 <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
                 </svg>
@@ -324,39 +477,235 @@
 
     {{-- Script léger pour l'aperçu du logo et l'activation du bouton Enregistrer --}}
     <script>
-        document.addEventListener('DOMContentLoaded', () => {
+        
+        // =====================================================
+        // PARAMÈTRES GÉNÉRAUX DE L'APPLICATION
+        // APERÇU ET VALIDATION DU LOGO
+        // =====================================================
+        
+        document.addEventListener('DOMContentLoaded', () => 
+        {
             const form = document.getElementById('generalSettingsForm');
-            const submitBtn = document.getElementById('submitBtn');
             const statusDot = document.getElementById('statusDot');
+
             const logoInput = document.getElementById('logo');
             const logoPreview = document.getElementById('logoPreview');
             const logoFileName = document.getElementById('logoFileName');
-            
-            const markAsDirty = () => {
-                statusDot.classList.remove('bg-slate-300', 'dark:bg-slate-600');
-                statusDot.classList.add('bg-amber-500', 'animate-pulse');
-                statusText.classList.add('text-amber-600', 'dark:text-amber-400');
-            };
+            const logoError = document.getElementById('logoError');
 
-            form.addEventListener('input', markAsDirty);
+            const removeLogoInput = document.getElementById('removeLogo');
 
-            logoInput.addEventListener('change', (e) => {
-                const file = e.target.files[0];
-                
-                if (file) 
+        
+
+            // Conserver le chemin du logo actuellement enregistré
+            const currentLogo = logoPreview.src;
+
+            // URL temporaire du nouveau logo
+            let previewUrl = null;
+
+            // =================================================
+            // 1. MODIFICATION DU FORMULAIRE
+            // =================================================
+
+            // =================================================
+            // 1. MARQUER LE FORMULAIRE COMME MODIFIÉ
+            // =================================================
+            const markAsDirty = () => 
+            {
+                if (statusDot) 
                 {
-                    logoFileName.textContent = file.name;
-                    const reader = new FileReader();
-                    reader.onload = (event) => {
-                        logoPreview.src = event.target.result;
-                        logoPreview.classList.remove('w-12', 'h-12');
-                        logoPreview.classList.add('w-full', 'h-full', 'object-cover');
-                    };
-                    reader.readAsDataURL(file);
-                    markAsDirty();
+                    statusDot.classList.remove('bg-slate-300', 'dark:bg-slate-600');
+
+                    statusDot.classList.add('bg-amber-500', 'animate-pulse');
                 }
-            });
+
+                if (typeof statusText !== 'undefined' && statusText) 
+                {
+                    statusText.classList.add('text-amber-600', 'dark:text-amber-400');
+                }
+            };
+            
+
+            if (form) 
+            {
+                form.addEventListener('input', markAsDirty);
+            }
+
+            // =================================================
+            // 2. VALIDATION ET APERÇU DU LOGO
+            // =================================================
+            if (logoInput && logoPreview && logoFileName && logoError) 
+            {
+                logoInput.addEventListener('change', (event) => 
+                {
+                    const file = event.target.files[0];
+
+                    // Réinitialiser les messages
+                    logoError.textContent = '';
+                    logoError.classList.add('hidden');
+
+                    logoFileName.textContent = '';
+                    logoFileName.classList.add('hidden');
+
+                    if (!file) return;
+
+                    // -----------------------------------------
+                    // 2.1 VÉRIFIER LE FORMAT DU FICHIER
+                    // -----------------------------------------
+                    const allowedExtensions = ['jpg', 'jpeg', 'png','webp'];
+
+                    const extension = file.name.split('.').pop().toLowerCase().trim();
+
+                    if (!allowedExtensions.includes(extension)) 
+                    {
+                        logoError.textContent = 'Format non autorisé. Formats acceptés : JPG, JPEG, PNG et WEBP.';
+
+                        logoError.classList.remove('hidden');
+
+                        logoInput.value = '';
+
+                        return;
+                    }
+
+                    // -----------------------------------------
+                    // 2.2 VÉRIFIER LA TAILLE (MAXIMUM 2 Mo)
+                    // -----------------------------------------
+                    const maxSize = 2 * 1024 * 1024;
+
+                    if (file.size > maxSize) 
+                    {
+                        logoError.textContent = 'Le logo ne doit pas dépasser 2 Mo.';
+
+                        logoError.classList.remove('hidden');
+
+                        logoInput.value = '';
+
+                        return;
+                    }
+
+                    // -----------------------------------------
+                    // 2.4 AFFICHER LE NOM DU FICHIER
+                    // -----------------------------------------
+                    logoFileName.textContent = file.name;
+
+                    logoFileName.classList.remove('hidden');
+
+                    // -----------------------------------------
+                    // 2.5 LIBÉRER L'ANCIENNE URL TEMPORAIRE
+                    // -----------------------------------------
+                    if (previewUrl) {
+
+                        URL.revokeObjectURL(previewUrl);
+                    }
+
+                    // -----------------------------------------
+                    // 2.6 AFFICHER LE NOUVEL APERÇU
+                    // -----------------------------------------
+                    previewUrl = URL.createObjectURL(file);
+
+                    // Une sélection de nouveau logo annule la demande de suppression
+                    if (removeLogoInput) {
+                        removeLogoInput.checked = false;
+                    }
+
+                    logoPreview.src = previewUrl;
+
+                    // Afficher le bouton Annuler
+                    cancelLogoSelection.classList.remove('hidden');
+
+                    logoPreview.classList.remove('w-12', 'h-12', 'object-cover');
+
+                    logoPreview.classList.add('w-full', 'h-full', 'object-contain');
+
+                    // -----------------------------------------
+                    // 2.5 MARQUER LE FORMULAIRE COMME MODIFIÉ
+                    // -----------------------------------------
+                    markAsDirty();
+
+                });
+
+                // =================================================
+                // 3. ANNULER LA SÉLECTION DU NOUVEAU LOGO
+                // =================================================
+                cancelLogoSelection.addEventListener('click', () => {
+
+                    // Vider le champ de sélection
+                    logoInput.value = '';
+
+                    // Supprimer l'URL temporaire
+                    if (previewUrl) {
+                        URL.revokeObjectURL(previewUrl);
+                        previewUrl = null;
+                    }
+
+                    // Restaurer le logo actuellement enregistré
+                    logoPreview.src = currentLogo;
+
+                    // Restaurer les dimensions initiales
+                    logoPreview.classList.remove('w-full', 'h-full', 'object-cover');
+
+                    logoPreview.classList.add('w-12', 'h-12', 'object-contain');
+
+                    // Masquer le nom du fichier
+                    logoFileName.textContent = '';
+                    logoFileName.classList.add('hidden');
+
+                    // Masquer le bouton Annuler
+                    cancelLogoSelection.classList.add('hidden');
+
+                    // Effacer les éventuelles erreurs
+                    logoError.textContent = '';
+                    logoError.classList.add('hidden');
+
+                });
+
+                // =====================================================
+                // GESTION VISUELLE DE LA SUPPRESSION DU LOGO
+                // =====================================================
+                if (removeLogoInput) 
+                {
+                    removeLogoInput.addEventListener('change', () => 
+                    {
+                        // Si l'utilisateur coche la suppression
+                        if (removeLogoInput.checked) 
+                        {
+                            // Annuler une éventuelle sélection de nouveau logo
+                            logoInput.value = '';
+
+                            // Libérer l'URL temporaire
+                            if (previewUrl) {
+                                URL.revokeObjectURL(previewUrl);
+                                previewUrl = null;
+                            }
+
+                            // Afficher le logo par défaut
+                            logoPreview.src = '/images/monitor.png';
+
+                            // Réinitialiser les classes de l'image
+                            logoPreview.classList.remove('w-full', 'h-full', 'object-cover');
+
+                            logoPreview.classList.add('w-12', 'h-12', 'object-contain');
+
+                            // Réinitialiser le nom du fichier
+                            logoFileName.textContent = '';
+                            logoFileName.classList.add('hidden');
+
+                            // Masquer le bouton d'annulation
+                            cancelLogoSelection.classList.add('hidden');
+
+                        } 
+                        else 
+                        {
+                            // Restaurer le logo actuellement enregistré
+                            logoPreview.src = currentLogo;
+                        }
+                    });
+                }
+
+            }
+
         });
+
     </script>
 
 @end

@@ -24,10 +24,20 @@
       <a href="{{ route('welcome') }}" class="absolute top-4 left-4 hover:opacity-75">
         <img src="/images/close.png" alt="logo fermer" class="w-8 h-8">
       </a>
+
       <div class="flex justify-center mb-4">
-        <!-- Logo PNRST -->
-          <img src="/images/logo-pnrst.jpg" alt="logo PNRST" class="w-12 h-12 mb-2 rounded-lg"> 
+        
+        <!-- Logo -->
+        @if(appSettings?.logo)
+          {{-- Logo provenant de la base de données --}}
+          <img src="/{{ appSettings.logo }}" alt="Logo {{ appSettings.appName }}" class="w-12 h-12 mb-2 rounded-lg">
+        @else
+          {{-- Logo par défaut --}}
+          <img src="/images/logo-pnrst.jpg" alt="Logo par défaut PNRST" class="w-12 h-12 mb-2 rounded-lg">
+        @end
+
       </div>
+      
       <h1 class="text-2xl sm:text-4xl font-extrabold">Créer votre compte</h1>
       <div class="h-1 w-12 bg-blue-600 rounded-full mt-1 mb-6"></div>
 

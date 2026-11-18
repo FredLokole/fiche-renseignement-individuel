@@ -30,6 +30,16 @@ const normalizeName = (value: string) => {
     })
 }
 
+const normalizePhase = (value : string) =>{
+    
+    // Transforme tout en minuscules
+    // Exemple : FIN DE STAGE devient fin de stage
+    const texte = value.toLowerCase()
+    // met uniquement la première lettre en majuscule
+    // Exemple : Fin de stage
+    return texte.charAt(0).toUpperCase() + texte.slice(1)
+}
+
 const normalizeTitle = (value: string) => {
     const lowercaseWords = ['de', 'des', 'du', 'd', 'd’', 'et', 'la', 'le', 'les', 'en', 'au', 'aux', 'pour',]
     return normalizeName(value).split(' ').map((word, index) => {
@@ -49,7 +59,7 @@ const detailsAgentsSchema = vine.object({
     // 1. INFORMATIONS PERSONNELLES
     // =====================================================
     lastName: vine.string().trim().minLength(3).maxLength(50).regex(nameRegex).toUpperCase(),
-    middleName: vine.string().trim().maxLength(50).regex(nameRegex).optional(),
+    middleName: vine.string().trim().maxLength(50).regex(nameRegex).toUpperCase().optional(),
     firstName: vine.string().trim().minLength(3).maxLength(50).regex(nameRegex).transform(normalizeName),
 
     placeOfBirth: vine.string().trim().minLength(3).maxLength(50).regex(nameRegex).transform(normalizeName),
@@ -138,7 +148,7 @@ const detailsAgentsSchema = vine.object({
             localizationPrevious: vine.string().trim().minLength(2).maxLength(150).optional(),
             startDate: vine.date().beforeOrEqual('today').optional(),
             endDate: vine.date().beforeOrEqual('today').optional(),
-            reasonForLeaving: vine.string().trim().minLength(2).maxLength(255).optional(),
+            reasonForLeaving: vine.string().trim().minLength(2).maxLength(255).transform(normalizePhase).optional(),
             _delete: vine.enum(['0', '1']).optional(),
         })
     ).optional(),

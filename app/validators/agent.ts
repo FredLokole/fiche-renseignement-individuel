@@ -54,7 +54,7 @@ const agentSchema = vine.object({
   
 	address: vine.string().trim().minLength(5).maxLength(150),
 
-	photo: vine.file({size: '5mb', extnames: ['jpg', 'jpeg', 'png', 'webp'],}).optional(),
+	photo: vine.file({size: '2mb', extnames: ['jpg', 'jpeg', 'png', 'webp'],}).optional(),
 
 	supervisor_id: vine.number().positive().exists({
 		table: 'hierarchical_supervisors',
@@ -141,8 +141,8 @@ agentValidator.messagesProvider = new SimpleMessagesProvider({
 
     // PHOTO
 	'photo.file': 'La photo sélectionnée est invalide.',
-	'photo.size': 'La photo ne doit pas dépasser 5 Mo.',
-	'photo.extname': 'La photo doit être au format JPG, JPEG, PNG ou WEBP.',
+	'file.size': 'La photo ne doit pas dépasser 2 Mo.',
+	'file.extname': 'La photo doit être au format JPG, JPEG, PNG ou WEBP.',
 
     // SUPERVISEUR
     'supervisor_id.number': 'Le superviseur sélectionné est invalide.',
@@ -227,7 +227,7 @@ export const updateAgentValidator = vine
 		}),
 		
 		
-		photo: vine.file({size: '5mb', extnames: ['jpg', 'jpeg', 'png', 'webp'],}).optional(),
+		photo: vine.file({size: '2mb', extnames: ['jpg', 'jpeg', 'png', 'webp'],}).optional(),
 
 		supervisor_id: vine.number().positive().exists({
 			table: 'hierarchical_supervisors',
@@ -293,8 +293,8 @@ updateAgentValidator.messagesProvider = new SimpleMessagesProvider({
 	'address.maxLength': "L'adresse ne peut pas dépasser 150 caractères.",
 
 	'photo.file': 'La photo sélectionnée est invalide.',
-	'photo.size': 'La photo ne doit pas dépasser 5 Mo.',
-	'photo.extname': 'La photo doit être au format JPG, JPEG, PNG ou WEBP.',
+	'file.size': 'La photo ne doit pas dépasser 2 Mo.',
+	'file.extname': 'La photo doit être au format JPG, JPEG, PNG ou WEBP.',
 
 	'supervisor_id.number': 'Le superviseur sélectionné est invalide.',
 	'supervisor_id.positive': 'Le superviseur sélectionné est invalide.',

@@ -66,14 +66,14 @@
                         <input type="file" id="avatar" name="avatar" accept="image/jpg, image/jpeg, image/png, image/webp" 
                         class="hidden">
 
-                    </div>
-
-                    <!-- Message d'erreur vine -->
-                    @inputError('avatar')
-                        @each(message in $messages)
-                            <p class="mt-1 text-[10px] text-red-500 text-center">{{ message }}</p>
+                        <!-- Message d'erreur vine -->
+                        @inputError('avatar')
+                            @each(message in $messages)
+                                <p class="mt-1 text-[10px] text-red-500 text-center">{{ message }}</p>
+                            @end
                         @end
-                    @end
+
+                    </div>
 
                 </div>
 

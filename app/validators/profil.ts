@@ -59,7 +59,7 @@ updateProfilValidator.messagesProvider = new SimpleMessagesProvider
 
     // Avatar
     'avatar.file': "L'avatar doit être un fichier image valide.",
-    'avatar.size': "L'avatar ne doit pas dépasser 2 Mo.",
-    'avatar.extname': "L'avatar doit être au format JPG, JPEG, PNG ou WEBP.",
+    'file.size': "L'avatar ne doit pas dépasser 2 Mo.",
+    'file.extname': "L'avatar doit être au format JPG, JPEG, PNG ou WEBP.",
 
 })

@@ -1,5 +1,10 @@
 import AppSetting from '#models/app_setting'
+import { updateAppSettingValidator } from '#validators/app_setting'
 import type { HttpContext } from '@adonisjs/core/http'
+import app from '@adonisjs/core/services/app'
+import { mkdir, unlink } from 'node:fs/promises'
+import string from '@adonisjs/core/helpers/string'
+import path from 'node:path'
 
 export default class SettingsController 
 {
@@ -31,6 +36,98 @@ export default class SettingsController
         return view.render('pages/dashboard/settings/general', {
             settings,
         })
+    }
+
+    // =====================================================
+    // MODIFIER LES INFORMATIONS GÉNÉRALES
+    // =====================================================
+    async update({ request, response, auth, session }: HttpContext) 
+    {
+
+        // 1. Valider les données reçues du formulaire
+        const payload = await request.validateUsing(updateAppSettingValidator)
+
+        // 2. Séparer le logo des autres informations
+        const {logo, removeLogo, ...data} = payload
+
+        // Vérifier si l'utilisateur demande la suppression du logo
+        const shouldRemoveLogo = removeLogo === '1' && !logo
+
+        // 3. Récupérer la configuration existante
+        const settings = await AppSetting.firstOrFail()
+
+        // 4. Conserver le chemin de l'ancien logo
+        const oldLogo = settings.logo
+
+        // 5. Mettre à jour les informations
+        settings.merge({
+            ...data,
+            description : data.description || null,
+            institutionName : data.institutionName || null,
+            institutionAddress : data.institutionAddress || null,
+            institutionEmail : data.institutionEmail || null,
+            institutionPhone : data.institutionPhone || null,
+            website : data.website || null,
+
+            // Enregistre l'identifiant de l'utilisateur ayant effectué la modification.
+            updatedBy: auth.user?.id ?? null,
+        })
+
+        // 6. Vérifier si un nouveau logo a été sélectionné
+        if (logo) 
+        {
+            // Créer le dossier de destination s'il n'existe pas
+            const uploadDirectory = app.makePath('public/uploads/settings')
+            
+            await mkdir(uploadDirectory, { recursive: true })
+
+            // Générer un nom unique pour le logo
+            const fileName = `${string.uuid()}.${logo.extname}`
+
+            // Déplacer le fichier vers le dossier public
+            await logo.move(uploadDirectory, {
+                name: fileName,
+                overwrite: false,
+            })
+
+            // Enregistrer le chemin relatif dans PostgreSQL
+            settings.logo = `uploads/settings/${fileName}`
+            
+        }
+
+        else if (shouldRemoveLogo) 
+        {
+            // L'utilisateur souhaite supprimer le logo actuel
+            settings.logo = null
+        }
+
+        // 7. Enregistrer les modifications dans PostgreSQL
+        await settings.save()
+
+        // 8. Supprimer l'ancien logo après la sauvegarde réussie
+        if ((logo || shouldRemoveLogo) && oldLogo && oldLogo.startsWith('uploads/settings/')) 
+        {
+            const oldLogoPath = app.makePath('public', oldLogo)
+
+            try 
+            {
+                await unlink(oldLogoPath)
+            } 
+            catch (error) 
+            {
+                // Le fichier peut déjà avoir été supprimé.
+                // On conserve les données enregistrées en base.
+                session.flash('error', 'Impossible de supprimer l’ancien logo :')
+            }
+        }
+
+        // 9. Afficher un message de confirmation
+        session.flash('success', 'Les informations générales ont été mises à jour avec succès.')
+
+
+        // 10. Retourner vers la page des informations générales
+        return response.redirect().toRoute('settings.general')
+
     }
 
 }

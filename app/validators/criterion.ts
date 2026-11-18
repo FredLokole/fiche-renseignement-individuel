@@ -39,8 +39,8 @@ const criterionSchema = vine.object({
 
   weighting: vine.number().min(0).max(100),
 
-  description: vine.string().trim().minLength(3).optional()
-    .nullable().transform((value) => (value ? formatSentence(value) : null)),
+  description: vine.string().trim().minLength(3).optional().nullable().transform((value) => 
+    (value ? formatSentence(value) : null)),
 })
 
 export const criterionValidator = vine.create(criterionSchema)

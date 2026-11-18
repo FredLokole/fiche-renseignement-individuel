@@ -265,6 +265,11 @@ router
     // INFORMATIONS GÉNÉRALES DES PARAMÈTRES
     // =====================================================
     router.get('/dashboard/parametres/general', [controllers.Settings, 'general']).as('settings.general')
+
+    // =====================================================
+    // MODIFIER LES INFORMATIONS GÉNÉRALES
+    // =====================================================
+    router.post('/dashboard/parametres/general', [controllers.Settings, 'update']).as('settings.general.update')
    
   })
   .use(middleware.auth())

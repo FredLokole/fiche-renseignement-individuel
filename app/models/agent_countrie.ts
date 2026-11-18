@@ -6,7 +6,7 @@ import Countrie from '#models/countrie'
 
 export default class AgentCountrie extends AgentCountrySchema
 {
-    // Agent ayant le pays
+    // Agent ayant un pays
     @belongsTo(() => Agent, {
         foreignKey: 'agentId',
     })

@@ -43,6 +43,8 @@ router.use([
   () => import('#middleware/silent_auth_middleware'),
   // Partager les notifications avec Edge
   () => import('#middleware/share_notifications_middleware'),
+  // Partager les paramètres de l'application avec Edge
+  () => import('#middleware/share_app_settings_middleware')
 ])
 
 /**

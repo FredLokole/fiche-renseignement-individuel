@@ -153,6 +153,7 @@ export type ScannedRoutes = {
     'delete_detail.agent': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'dashboard.settings': { paramsTuple?: []; params?: {} }
     'settings.general': { paramsTuple?: []; params?: {} }
+    'settings.general.update': { paramsTuple?: []; params?: {} }
   }
   GET: {
     'welcome': { paramsTuple?: []; params?: {} }
@@ -290,6 +291,7 @@ export type ScannedRoutes = {
     'add.criterion': { paramsTuple?: []; params?: {} }
     'add.score': { paramsTuple?: []; params?: {} }
     'notification.read': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'settings.general.update': { paramsTuple?: []; params?: {} }
   }
   DELETE: {
     'auth.logout': { paramsTuple?: []; params?: {} }

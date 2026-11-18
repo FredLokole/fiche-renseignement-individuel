@@ -333,7 +333,7 @@ export default class AgentsController
 
             // Coordonnées
             phoneNumber: payload.phone_number,
-            email: payload.email ?? null,
+            email: payload.email || null,
             address: payload.address,
 
             // Photo
