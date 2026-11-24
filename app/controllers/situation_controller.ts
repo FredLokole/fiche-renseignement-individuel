@@ -19,6 +19,8 @@ export default class SituationController
         // Récupère l'utilisateur connecté et charge son profil
         const user = auth.user!
         await user.load('profil')
+        // Charge la relation "role" de l'utilisateur.
+        await user.load('role')
 
         // Paramètres de pagination et de recherche
         const page = request.input('page', 1)

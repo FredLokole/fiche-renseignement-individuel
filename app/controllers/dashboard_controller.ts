@@ -105,6 +105,9 @@ export default class DashboardController
     // Charge la relation "profil" de l'utilisateur.
     await user.load('profil')
 
+    // Charge la relation "role" de l'utilisateur.
+    await user.load('role')
+
     // ==========================================
     // TOTAL DES AGENTS
     // ==========================================
@@ -256,7 +259,9 @@ export default class DashboardController
     const verifiedUsers = Number(verifiedUsersCount [0].$extras.total)
 
     // Nombre d'administrateurs
-    const adminsCount  = await User.query().where('role', 'Administrateur').count('* as total')
+    const adminsCount  = await User.query()
+      .whereHas('role', (query) => query.where('name', 'Administrateur'))
+      .count('* as total')
     const totalAdmins = Number(adminsCount [0].$extras.total)
 
     // Total des formations continues

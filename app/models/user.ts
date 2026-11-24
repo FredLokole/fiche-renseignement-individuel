@@ -6,10 +6,10 @@ import hash from '@adonisjs/core/services/hash'
 import { compose } from '@adonisjs/core/helpers'
 // Importe le mixin qui ajoute les fonctionnalités d'authentification au modèle User
 import { withAuthFinder } from '@adonisjs/auth/mixins/lucid'
-import { hasMany, hasOne } from '@adonisjs/lucid/orm'
+import { belongsTo, hasMany, hasOne } from '@adonisjs/lucid/orm'
 import Agent from '#models/agent'
 import Profil from '#models/profil'
-import type { HasMany, HasOne } from '@adonisjs/lucid/types/relations'
+import type { BelongsTo, HasMany, HasOne } from '@adonisjs/lucid/types/relations'
 import Parent from '#models/parent'
 import Child from '#models/child'
 import Spouse from '#models/spouse'
@@ -25,6 +25,7 @@ import EvaluationScore from '#models/evaluation_score'
 import ActivityLog from '#models/activity_log'
 import Notification from '#models/notification'
 import AppSetting from '#models/app_setting'
+import Role from '#models/role'
 
 /**
 * Classe représentant un utilisateur.
@@ -343,5 +344,41 @@ export default class User extends compose(UserSchema, withAuthFinder(hash)) {
     foreignKey: 'updatedBy',
   })
   declare updatedAppSettings: HasMany<typeof AppSetting>
+  
+  // =====================================================
+  // RELATION AVEC ROLE
+  // =====================================================
+
+  /**
+  * Un utilisateur appartient à un seul rôle.
+  * Exemple : L'utilisateur Alain possède le rôle Administrateur.
+  */
+  @belongsTo(() => Role, {
+    foreignKey: 'roleId',
+  })
+  declare role: BelongsTo<typeof Role>
+
+  // =====================================================
+  // VÉRIFICATION DES PERMISSIONS
+  // =====================================================
+
+  /**
+  * Vérifie si l'utilisateur possède une permission.
+  *
+  * Exemple :
+  * await user.hasPermission('agents.view')
+  */
+  async hasPermission(permissionName: string): Promise<boolean> 
+  {
+    // Récupérer le rôle associé à l'utilisateur
+    const role = await Role.query().where('id', this.roleId)
+    .preload('permissions', (query) => {
+      query.where('name', permissionName)
+    })
+    .first()
+
+    // Retourner true si la permission existe, sinon false
+    return Boolean(role && role.permissions.length > 0)
+  }
 
 }

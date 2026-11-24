@@ -132,7 +132,7 @@ export class AgentSchema extends BaseModel {
   @column()
   declare nationalityId: number
   @column()
-  declare phoneNumber: string
+  declare phoneNumber: string | null
   @column()
   declare photo: string | null
   @column()
@@ -505,6 +505,23 @@ export class PeriodSchema extends BaseModel {
   declare updatedAt: DateTime | null
 }
 
+export class PermissionSchema extends BaseModel {
+  static $columns = ['createdAt', 'description', 'id', 'label', 'name', 'updatedAt'] as const
+  $columns = PermissionSchema.$columns
+  @column.dateTime({ autoCreate: true })
+  declare createdAt: DateTime | null
+  @column()
+  declare description: string | null
+  @column({ isPrimary: true })
+  declare id: number
+  @column()
+  declare label: string
+  @column()
+  declare name: string
+  @column.dateTime({ autoCreate: true, autoUpdate: true })
+  declare updatedAt: DateTime | null
+}
+
 export class ProfessionalExperienceSchema extends BaseModel {
   static $columns = ['agentId', 'createdAt', 'createdBy', 'endDate', 'id', 'institutionPrevious', 'localizationPrevious', 'positionHeld', 'reasonForLeaving', 'startDate', 'updatedAt', 'updatedBy'] as const
   $columns = ProfessionalExperienceSchema.$columns
@@ -570,6 +587,36 @@ export class ProvinceSchema extends BaseModel {
   declare id: number
   @column()
   declare nameProvince: string
+  @column.dateTime({ autoCreate: true, autoUpdate: true })
+  declare updatedAt: DateTime | null
+}
+
+export class RolePermissionSchema extends BaseModel {
+  static $columns = ['createdAt', 'id', 'permissionId', 'roleId', 'updatedAt'] as const
+  $columns = RolePermissionSchema.$columns
+  @column.dateTime({ autoCreate: true })
+  declare createdAt: DateTime | null
+  @column({ isPrimary: true })
+  declare id: number
+  @column()
+  declare permissionId: number
+  @column()
+  declare roleId: number
+  @column.dateTime({ autoCreate: true, autoUpdate: true })
+  declare updatedAt: DateTime | null
+}
+
+export class RoleSchema extends BaseModel {
+  static $columns = ['createdAt', 'description', 'id', 'name', 'updatedAt'] as const
+  $columns = RoleSchema.$columns
+  @column.dateTime({ autoCreate: true })
+  declare createdAt: DateTime | null
+  @column()
+  declare description: string | null
+  @column({ isPrimary: true })
+  declare id: number
+  @column()
+  declare name: string
   @column.dateTime({ autoCreate: true, autoUpdate: true })
   declare updatedAt: DateTime | null
 }
@@ -732,7 +779,7 @@ export class TrainingContinuousSchema extends BaseModel {
 }
 
 export class UserSchema extends BaseModel {
-  static $columns = ['createdAt', 'email', 'id', 'isVerified', 'otpAttempts', 'otpCode', 'otpExpiresAt', 'otpLastSentAt', 'password', 'phoneNumber', 'role', 'updatedAt', 'username'] as const
+  static $columns = ['createdAt', 'email', 'id', 'isActive', 'isVerified', 'otpAttempts', 'otpCode', 'otpExpiresAt', 'otpLastSentAt', 'password', 'phoneNumber', 'roleId', 'updatedAt', 'username'] as const
   $columns = UserSchema.$columns
   @column.dateTime({ autoCreate: true })
   declare createdAt: DateTime
@@ -740,6 +787,8 @@ export class UserSchema extends BaseModel {
   declare email: string | null
   @column({ isPrimary: true })
   declare id: number
+  @column()
+  declare isActive: boolean
   @column()
   declare isVerified: boolean
   @column()
@@ -755,7 +804,7 @@ export class UserSchema extends BaseModel {
   @column()
   declare phoneNumber: string | null
   @column()
-  declare role: string
+  declare roleId: number
   @column.dateTime({ autoCreate: true, autoUpdate: true })
   declare updatedAt: DateTime | null
   @column()

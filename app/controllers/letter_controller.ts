@@ -18,6 +18,8 @@ export default class LetterController
         const user = auth.user!
         // Charge le profil de l'utilisateur connecté.
         await user.load('profil')
+        // Charge la relation "role" de l'utilisateur.
+        await user.load('role')
 
         // Récupère le numéro de la page actuelle.
         const page = request.input('page', 1)

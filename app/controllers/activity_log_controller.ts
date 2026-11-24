@@ -12,6 +12,8 @@ export default class ActivityLogController
         const user = auth.user!
         // Charge la relation profil de l'utilisateur.
         await user.load('profil')
+        // Charge la relation "role" de l'utilisateur.
+        await user.load('role')
 
         // Récupérer le numéro de la page
         const page = Math.max(1, Number(request.input('page', 1)) || 1)

@@ -27,6 +27,9 @@ export default class AgentCountryController
     // Charge le profil associé à l'utilisateur connecté.
     await user.load('profil')
 
+    // Charge la relation "role" de l'utilisateur.
+    await user.load('role')
+
     // Récupère le numéro de page depuis l'URL.
     // Si aucune page n'est indiquée, la page 1 est utilisée.
     const page = request.input('page', 1)

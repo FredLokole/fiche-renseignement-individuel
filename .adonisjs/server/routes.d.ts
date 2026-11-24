@@ -154,6 +154,8 @@ export type ScannedRoutes = {
     'dashboard.settings': { paramsTuple?: []; params?: {} }
     'settings.general': { paramsTuple?: []; params?: {} }
     'settings.general.update': { paramsTuple?: []; params?: {} }
+    'settings.roles': { paramsTuple?: []; params?: {} }
+    'settings.roles.update': { paramsTuple?: []; params?: {} }
   }
   GET: {
     'welcome': { paramsTuple?: []; params?: {} }
@@ -202,6 +204,7 @@ export type ScannedRoutes = {
     'edit_detail.agent': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'dashboard.settings': { paramsTuple?: []; params?: {} }
     'settings.general': { paramsTuple?: []; params?: {} }
+    'settings.roles': { paramsTuple?: []; params?: {} }
   }
   HEAD: {
     'welcome': { paramsTuple?: []; params?: {} }
@@ -250,6 +253,7 @@ export type ScannedRoutes = {
     'edit_detail.agent': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'dashboard.settings': { paramsTuple?: []; params?: {} }
     'settings.general': { paramsTuple?: []; params?: {} }
+    'settings.roles': { paramsTuple?: []; params?: {} }
   }
   POST: {
     'auth.signup.store': { paramsTuple?: []; params?: {} }
@@ -292,6 +296,7 @@ export type ScannedRoutes = {
     'add.score': { paramsTuple?: []; params?: {} }
     'notification.read': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'settings.general.update': { paramsTuple?: []; params?: {} }
+    'settings.roles.update': { paramsTuple?: []; params?: {} }
   }
   DELETE: {
     'auth.logout': { paramsTuple?: []; params?: {} }

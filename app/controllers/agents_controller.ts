@@ -26,6 +26,10 @@ export default class AgentsController
         // Charge la relation profil de l'utilisateur.
         await user.load('profil')
 
+        // Charge la relation "role" de l'utilisateur.
+        await user.load('role')
+
+
         // Récupère le numéro de la page actuelle..
         const page = request.input('page', 1)
         // Définit le nombre d'agents à afficher par page.
@@ -332,7 +336,7 @@ export default class AgentsController
             maritalStatus: payload.marital_status,
 
             // Coordonnées
-            phoneNumber: payload.phone_number,
+            phoneNumber: payload.phone_number || null,
             email: payload.email || null,
             address: payload.address,
 
@@ -462,7 +466,7 @@ export default class AgentsController
             agent.maritalStatus = payload.marital_status
 
             // Met à jour le numéro de téléphone normalisé.
-            agent.phoneNumber = payload.phone_number
+            agent.phoneNumber = payload.phone_number || null
 
             // Met à jour l'e-mail ou affecte null si le champ est vide.
             agent.email = payload.email ?? null

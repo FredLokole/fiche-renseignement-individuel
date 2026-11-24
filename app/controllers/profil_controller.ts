@@ -39,6 +39,8 @@ export default class ProfilController
         const user = auth.user!
         // Charge son profil depuis la base de données.
         await user.load('profil')
+        // Charge la relation "role" de l'utilisateur.
+        await user.load('role')
 
         // =================================================
         // VALIDATION

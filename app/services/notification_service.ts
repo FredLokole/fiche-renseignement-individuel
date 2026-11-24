@@ -47,9 +47,12 @@ export default class NotificationService
         }
 
         // Si l'utilisateur n'a ni email ni numéro de téléphone, on lance une erreur.
-        throw new Error("Impossible d'envoyer le code OTP : aucun email ni numéro de téléphone n'est disponible.")
-    } 
+        throw new Error("Aucun moyen de contact disponible pour envoyer le code OTP.")
+    }
 
+    /**
+    * Envoie un OTP de réinitialisation du mot de passe.
+    */
     static async sendPasswordReset(user: User, otp : string): Promise<void>
     {
 
@@ -64,5 +67,10 @@ export default class NotificationService
             await SmsService.sendPasswordResetPhone(user.phoneNumber, otp, user.username)
             return
         }
+
+        
+        throw new Error('Aucun moyen de contact disponible pour la réinitialisation.')
+
     }
+
 }

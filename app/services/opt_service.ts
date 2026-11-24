@@ -2,6 +2,9 @@
 import hash from "@adonisjs/core/services/hash"
 // Import de Luxon pour gérer les dates et heures facilement
 import { DateTime } from "luxon"
+// Import du générateur cryptographique sécurisé de Node.js
+import { randomInt } from 'node:crypto'
+
 
 /**
  * Service centralisé pour gérer l’OTP (code de vérification)
@@ -15,11 +18,9 @@ export default class OtpService
     */
     static generateOtp() : string
     {
-        // Math.random() génère un nombre entre 0 et 1
-        // On le transforme pour obtenir un nombre entre 100000 et 999999
-        return Math.floor(100000 + Math.random() * 900000).toString()
+        // La borne supérieure de randomInt est exclusive : 1000000 permet d'inclure 999999.
+        return randomInt(100000, 1000000).toString()
     }
-    
 
     /**
      * Hash l’OTP avant stockage en base de données
@@ -33,7 +34,7 @@ export default class OtpService
 
     /**
      * Définit la durée de validité de l’OTP
-     * Ici : 5 minutes à partir de maintenant
+     * Ici : 3 minutes à partir de maintenant
     */
     static getExpiry(): DateTime
     {

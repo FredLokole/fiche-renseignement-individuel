@@ -17,6 +17,8 @@ export default class DisciplinaryController
         const user = auth.user!
         // Charge son profil.
         await user.load('profil')
+        // Charge la relation "role" de l'utilisateur.
+        await user.load('role')
 
         // Récupère les paramètres de pagination.
         const page = request.input('page', 1)

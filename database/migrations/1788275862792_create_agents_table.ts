@@ -17,7 +17,7 @@ export default class extends BaseSchema {
       table.string('marital_status', 30).notNullable()
 
       // Coordonnées & Photo
-      table.string('phone_number', 20).notNullable().unique()
+      table.string('phone_number', 20).nullable().unique()
       table.string('email', 100).nullable().unique()
       table.string('address', 150).notNullable()
       table.string('photo', 255).nullable()

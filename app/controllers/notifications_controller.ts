@@ -10,6 +10,8 @@ export default class NotificationsController
         const user = auth.user!
         // Charge la relation "profil" de l'utilisateur.
         await user.load('profil')
+        // Charge la relation "role" de l'utilisateur.
+        await user.load('role')
 
         const notifications = await Notification.query().where('userId', auth.user!.id).orderBy('createdAt', 'desc')
         

@@ -14,6 +14,8 @@ export default class StudyController
         // Récupère l'utilisateur connecté et charge son profil
         const user = auth.user!
         await user.load('profil')
+        // Charge la relation "role" de l'utilisateur.
+        await user.load('role')
 
         // Récupère l'année actuelle
         const currentYear = new Date().getFullYear()

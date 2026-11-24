@@ -76,9 +76,10 @@
           <label for="contact" class="block text-sm font-medium text-white" id="label-contact">E-mail</label>
           <div class="relative flex items-center">
             <img src="/images/email.png" alt="logo email" class="absolute left-4 w-7 h-7" id="icone-contact">
-            <input type="email" name="email" id="contact" value="{{ old('email') || old('phone_number') || '' }}" placeholder="E-mail" class="w-full 
-            rounded-lg bg-transparent border border-gray-600 placeholder-gray-500 focus:ring-1 focus:outline-none text-gray-400 
-            focus:border-blue-500 py-4 pl-14 pr-4">
+            <input type="email" name="email" id="contact" value="{{ old('email') || '' }}" 
+            data-email-value="{{ old('email') || '' }}" data-phone-value="{{ old('phone_number') || '' }}" 
+            placeholder="E-mail" class="w-full rounded-lg bg-transparent border border-gray-600 placeholder-gray-500 
+            focus:ring-1 focus:outline-none text-gray-400 focus:border-blue-500 py-4 pl-14 pr-4">
           </div>
 
           <!-- Message d'erreur vine -->
@@ -104,7 +105,9 @@
           @end
 
           <a href="#" id="toggle-contact" class="text-sm block text-right mt-1 text-gray-300 hover:underline transition-all">
-            Utiliser un téléphone</a>
+            Utiliser un téléphone
+          </a>
+
         </div>
 
         <!-- Mot de passe -->
@@ -125,32 +128,6 @@
             @each(message in $messages)
               <p class="text-red-500 text-sm">
                 {{ message }}</p>
-            @end
-          @end
-
-        </div>
-
-        <!-- Rôle -->
-        <div class="space-y-2">
-          <label for="role-select" class="block text-sm font-medium text-white">Rôle</label>
-          <div class="relative flex items-center">
-            <img src="/images/user-role.png" alt="logo password" class="absolute left-4 w-8 h-8">
-            <select name="role" id="role-select" class="w-full rounded-lg bg-[#010126] border border-gray-600 focus:ring-1 focus:outline-none 
-            appearance-none text-gray-400 focus:border-blue-600 py-4 pl-14 pr-4 cursor-pointer">
-                <option value="" disabled selected>Choisir un rôle</option>
-                <option value="Administrateur" {{ old('role') === 'Administrateur' ? 'selected' : '' }}>Administrateur</option>
-                <option value="Utilisateur" {{ old('role') === 'Utilisateur' ? 'selected' : '' }}>Utilisateur</option>
-                <option value="Agent" {{ old('role') === 'Agent' ? 'selected' : '' }}>Agent</option>
-            </select>
-            <img src="/images/down-arrow.png" alt="logo down arrow" class="absolute right-4 pointer-events-none w-7 h-7">
-          </div>
-
-          <!-- Message d'erreur vine -->
-          @inputError('role')
-            @each(message in $messages)
-              <p class="text-red-500 text-sm">
-                {{ message }}
-              </p>
             @end
           @end
 

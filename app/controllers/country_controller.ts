@@ -9,6 +9,8 @@ export default class CountryController {
     {
 		const user = auth.user!
 		await user.load('profil')
+		// Charge la relation "role" de l'utilisateur.
+        await user.load('role')
 
 		const page = request.input('page', 1)
 		const search = request.input('search', '').trim()

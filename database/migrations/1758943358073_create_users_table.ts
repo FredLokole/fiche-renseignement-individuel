@@ -10,18 +10,24 @@ export default class extends BaseSchema {
   async up() {
     this.schema.createTable(this.tableName, (table) => {
 
-      // ============================
-      // Informations de l'utilisateur
-      // ============================
+      
+      // =========================================
+      // IDENTIFIANT
+      // =========================================
       table.increments('id').notNullable()
+
+      // ============================
+      // INFORMATIONS DE L'UTILISATEUR
+      // ============================
       table.string('username', 50).notNullable()
       table.string('email', 254).nullable().unique()
       table.string('phone_number', 20).nullable().unique()
       table.string('password', 254).notNullable()
-      // Crée une colonne "role".
-      // Longueur maximale : 20 caractères.
-      // Si aucune valeur n'est donnée, la valeur sera "user".
-      table.string('role', 20).notNullable().defaultTo('Utilisateur')
+
+      // =========================================
+      // ÉTAT DU COMPTE
+      // =========================================
+      table.boolean('is_active').notNullable().defaultTo(true)
 
       // =====================
       // Vérification par OTP
@@ -47,9 +53,10 @@ export default class extends BaseSchema {
       // Valeur par défaut : false.
       table.boolean('is_verified').notNullable().defaultTo(false)
 
-      // ==========
-      // Les dates
-      // ==========
+
+      // =========================================
+      // DATES
+      // =========================================
 
       // Date de création du compte.
       // Obligatoire.

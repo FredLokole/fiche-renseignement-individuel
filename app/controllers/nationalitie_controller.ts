@@ -11,6 +11,8 @@ export default class NationalitieController
         const user = auth.user!
         // Charge la relation "profil" de l'utilisateur.
         await user.load('profil')
+        // Charge la relation "role" de l'utilisateur.
+        await user.load('role')
         // Numéro de la page actuelle
         const page = request.input('page', 1)
         // Nombre de nationalités par page

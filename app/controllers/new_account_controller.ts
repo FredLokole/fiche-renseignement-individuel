@@ -11,6 +11,7 @@ import OtpService from '#services/opt_service'
 // Gestion des dates
 import { DateTime } from 'luxon'
 import { normalizePhoneNumber } from '../utils/phone.ts'
+import Role from '#models/role'
 
 
 export default class NewAccountController 
@@ -48,6 +49,13 @@ export default class NewAccountController
 
     // Validation des données du formulaire.
     const payload = await request.validateUsing(signupValidator, {data})
+
+    // =====================================================
+    // RÉCUPÉRATION DU RÔLE UTILISATEUR
+    // =====================================================
+
+    // Recherche le rôle Utilisateur dans la table roles.
+    const userRole = await Role.findByOrFail('name', 'Utilisateur')
      
     /**
     * Création d'un nouvel utilisateur avec les données validées.
@@ -58,7 +66,7 @@ export default class NewAccountController
       password: payload.password,
       email: payload.email ?? null,
       phoneNumber: payload.phone_number ?? null,
-      role: payload.role,
+      roleId: userRole.id,
       isVerified: false
     })
 
@@ -87,6 +95,18 @@ export default class NewAccountController
     * la vérification OTP.
     */
     session.put('pending_user_id', user.id)
+
+    try 
+    {
+      await NotificationService.sendOtp(user, otp)
+    } 
+    catch (error) 
+    {
+      console.error('Erreur lors de l’envoi de l’OTP :', error)
+      session.flash('error', 'Votre compte a été créé, mais le code n’a pas pu être envoyé. Veuillez réessayer.')
+
+      return response.redirect().toRoute('auth.verify')
+    }
  
     // Redirection vers la page de confirmation du code OTP.
     return response.redirect().toRoute('auth.verify')

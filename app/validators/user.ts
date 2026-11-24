@@ -51,8 +51,7 @@ const signupSchema = vine.object({
   // Mot de passe
   password: vine.string().trim().minLength(8).maxLength(100).regex(/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).+$/),
 
-  // Rôle
-  role: vine.enum(['Administrateur', 'Utilisateur', 'Agent']),
+  
 })
 
 // Création du validateur
@@ -72,10 +71,6 @@ signupValidator.messagesProvider = new SimpleMessagesProvider
     'password.minLength': "Le mot de passe doit contenir au moins 8 caractères.",
     'password.maxLength': "Le mot de passe ne peut pas dépasser 100 caractères.",
     'password.regex': "Le mot de passe doit contenir au moins une majuscule, une minuscule et un chiffre.",
-
-    // Role
-    'role.required': "Le rôle est obligatoire.",
-    'role.enum': "Le rôle sélectionné est invalide.",
 
     // Email
     'email.email': "Veuillez saisir une adresse e-mail valide.",

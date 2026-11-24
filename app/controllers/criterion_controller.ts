@@ -12,6 +12,8 @@ export default class CriterionController
     {
         const user = auth.user!
         await user.load('profil')
+        // Charge la relation "role" de l'utilisateur.
+        await user.load('role')
 
         const page = request.input('page', 1)
         const limit = 5

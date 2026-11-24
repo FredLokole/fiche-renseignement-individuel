@@ -5,6 +5,8 @@ import app from '@adonisjs/core/services/app'
 import { mkdir, unlink } from 'node:fs/promises'
 import string from '@adonisjs/core/helpers/string'
 import path from 'node:path'
+import Role from '#models/role'
+import Permission from '#models/permission'
 
 export default class SettingsController 
 {
@@ -17,6 +19,9 @@ export default class SettingsController
         const user = auth.user!
         // Charge la relation profil de l'utilisateur.
         await user.load('profil')
+
+        // Charge la relation "role" de l'utilisateur.
+        await user.load('role')
 
         // 1. Rechercher la configuration existante
         let settings = await AppSetting.first()
@@ -128,6 +133,82 @@ export default class SettingsController
         // 10. Retourner vers la page des informations générales
         return response.redirect().toRoute('settings.general')
 
+    }
+
+    // =====================================================
+    // AFFICHER LES RÔLES ET LEURS PERMISSIONS
+    // =====================================================
+    async roles({ view }: HttpContext) 
+    {
+        // Récupérer tous les rôles avec leurs permissions.
+        const roles = await Role.query().preload('permissions').orderBy('name', 'asc')
+
+        // Récupérer toutes les permissions disponibles.
+        const permissions = await Permission.query().orderBy('name', 'asc')
+
+        // Afficher la page de gestion des rôles.
+        return view.render('pages/dashboard/settings/roles', {
+            roles,
+            permissions,
+        })
+    }
+
+    // =====================================================
+    // MODIFIER LES PERMISSIONS D'UN RÔLE
+    // =====================================================
+    async updateRolePermissions({ request, response, session }: HttpContext) 
+    {
+        // Récupérer l'identifiant du rôle.
+        const roleId = Number(request.input('role_id'))
+
+        // Vérifier l'identifiant du rôle.
+        if (!Number.isInteger(roleId) || roleId <= 0) 
+        {
+            session.flash('error', 'Le rôle sélectionné est invalide.')
+            return response.redirect().back()
+        }
+
+        // Récupérer les identifiants des permissions sélectionnées.
+        const rawPermissionIds = request.input('permissions', [])
+
+        // Vérifier que les permissions reçues sont un tableau.
+        if (!Array.isArray(rawPermissionIds)) 
+        {
+            session.flash('error', 'Les permissions sélectionnées sont invalides.')
+            return response.redirect().back()
+        }
+
+        // Convertir les identifiants en nombres.
+        const permissionIds = rawPermissionIds.map(Number)
+
+        // Vérifier que tous les identifiants sont valides.
+        if (permissionIds.some((id) => !Number.isInteger(id) || id <= 0)) 
+        {
+            session.flash('error', 'Certains identifiants de permissions sont invalides.')
+            return response.redirect().back()
+        }
+
+        // Rechercher le rôle.
+        const role = await Role.findOrFail(roleId)
+
+        // Vérifier que les permissions existent réellement.
+        const existingPermissions = permissionIds.length ? await Permission.query().whereIn('id', permissionIds) : []
+
+        if (existingPermissions.length !== permissionIds.length) 
+        {
+            session.flash('error', 'Certaines permissions sélectionnées sont introuvables.')
+            return response.redirect().back()
+        }
+
+        // Synchroniser les permissions du rôle.
+        // Les anciennes permissions non sélectionnées seront retirées.
+        await role.related('permissions').sync(permissionIds)
+
+        // Afficher un message de confirmation.
+        session.flash('success', 'Les permissions du rôle ont été mises à jour avec succès.')
+
+        // Retourner à la gestion des rôles.
+        return response.redirect().toRoute('settings.roles')
     }
 
 }

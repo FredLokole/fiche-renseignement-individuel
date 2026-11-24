@@ -46,7 +46,7 @@ const agentSchema = vine.object({
 
    // Règle pour le numéro de téléphone (facultative)
 	phone_number: vine.string().trim().minLength(9).maxLength(20).regex(/^(\+243|0)?(8|9)\d{8}$/).unique
-    ({table: 'agents', column: 'phone_number', caseInsensitive: true,}), 
+    ({table: 'agents', column: 'phone_number', caseInsensitive: true,}).optional(), 
 
     // Règle pour l'adresse e-mail (facultative)
 	email: vine.string().trim().toLowerCase().email().maxLength(100).unique({
@@ -120,7 +120,6 @@ agentValidator.messagesProvider = new SimpleMessagesProvider({
 	'marital_status.enum': "L'état civil sélectionné est invalide.",
 
     // TÉLÉPHONE
-    'phone_number.required': 'Le numéro de téléphone est obligatoire.',
     'phone_number.minLength': "Le numéro de téléphone doit contenir au moins 9 chiffres.",
 	'phone_number.maxLength': "Le numéro de téléphone ne peut pas dépasser 20 chiffres.",
 	'phone_number.regex': 'Le numéro de téléphone est invalide.',
@@ -206,7 +205,7 @@ export const updateAgentValidator = vine
 			filter: (db, _value, field) => {
 				db.whereNot('id', field.meta.agentId)
 			},
-		}),
+		}).optional(),
 
 		email: vine.string().trim().toLowerCase().email().maxLength(100)
 		.unique({
@@ -277,7 +276,6 @@ updateAgentValidator.messagesProvider = new SimpleMessagesProvider({
 	'marital_status.required': "L'état civil est obligatoire.",
 	'marital_status.enum': "L'état civil sélectionné est invalide.",
 
-	'phone_number.required': 'Le numéro de téléphone est obligatoire.',
 	'phone_number.minLength': 'Le numéro de téléphone doit contenir au moins 9 chiffres.',
 	'phone_number.maxLength': 'Le numéro de téléphone ne peut pas dépasser 20 chiffres.',
 	'phone_number.regex': 'Le numéro de téléphone est invalide.',
