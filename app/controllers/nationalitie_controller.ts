@@ -1,5 +1,6 @@
 import Nationalitie from '#models/nationalitie'
 import ActivityLogService from '#services/activity_log_service'
+import ActivityNotificationService from '#services/activity_notification_service'
 import { nationalityValidator, updateNationalityValidator } from '#validators/nationality'
 import type { HttpContext } from '@adonisjs/core/http'
 
@@ -65,6 +66,14 @@ export default class NationalitieController
             description: 'A ajouté une nouvelle nationalité',
         })
 
+        // Envoie une notification à tous les utilisateurs
+        await ActivityNotificationService.sendToAllUsers({
+            title: 'Nouvelle nationalité ajoutée',
+            message: `La nationalité « ${nationality.nameNationality} » a été ajoutée avec succès.`,
+            type: 'success',
+            link: null,
+        })
+
         // Message de succès
         session.flash('success','La nationalité a été ajoutée avec succès.')
 
@@ -110,6 +119,15 @@ export default class NationalitieController
             subjectId: nationality.id,
             description: 'A modifié une nationalité',
         })
+
+        // Envoie une notification à tous les utilisateurs
+        await ActivityNotificationService.sendToAllUsers({
+            title: 'Nationalité modifiée',
+            message: `La nationalité « ${nationality.nameNationality} » a été modifiée.`,
+            type: 'info',
+            link: null,
+        })
+
         // Message de succès
         session.flash('success', 'La nationalité a été modifiée avec succès.')
         return response.redirect().toRoute('show.nationality')
@@ -123,16 +141,17 @@ export default class NationalitieController
             // Rechercher la nationalité grâce à son ID
             const nationality = await Nationalitie.findOrFail(params.id)
 
+            // Conserve le nom avant la suppression
+            const nationalityName = nationality.nameNationality
+
             // Vérifier si des agents sont associés à cette nationalité
             await nationality.load('agents')
+
             if (nationality.agents && nationality.agents.length > 0) 
             {
                 session.flash('error', `Impossible de supprimer la nationalité "${nationality.nameNationality}" car elle est associée à ${nationality.agents.length} agent(s).`)
                 return response.redirect().back()
             }
-
-            // Supprimer la nationalité
-            await nationality.delete()
 
             // Enregistrement de l'activité
             await ActivityLogService.log({
@@ -142,6 +161,17 @@ export default class NationalitieController
                 subjectType: 'Nationalitie',
                 subjectId: nationality.id,
                 description: 'A supprimé une nationalité',
+            })
+
+            // Supprimer la nationalité
+            await nationality.delete()
+
+            // Envoie une notification à tous les utilisateurs
+            await ActivityNotificationService.sendToAllUsers({
+                title: 'Nationalité supprimée',
+                message: `La nationalité « ${nationalityName} » a été supprimée.`,
+                type: 'warning',
+                link: null,
             })
 
             // Message de succès

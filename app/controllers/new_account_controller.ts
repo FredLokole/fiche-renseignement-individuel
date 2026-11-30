@@ -12,6 +12,7 @@ import OtpService from '#services/opt_service'
 import { DateTime } from 'luxon'
 import { normalizePhoneNumber } from '../utils/phone.ts'
 import Role from '#models/role'
+import ActivityLogService from '#services/activity_log_service'
 
 
 export default class NewAccountController 
@@ -70,6 +71,16 @@ export default class NewAccountController
       isVerified: false
     })
 
+    // Enregistrer la création du compte dans l'historique.
+    await ActivityLogService.log({
+      userId: Number(user.id),
+      actorName: user.username,
+      action: 'USER_REGISTERED',
+      subjectType: 'User',
+      subjectId: Number(user.id),
+      description: `L'utilisateur "${user.username}" a créé son compte par inscription publique.`,
+    })
+
     /**
      * Génération de l'OTP.
      * Génère un OTP sécurisé (One Time Password).
@@ -85,9 +96,6 @@ export default class NewAccountController
     user.otpLastSentAt = DateTime.now()
 
     await user.save()
-
-    // Envoie le code OTP par e-mail ou SMS.
-    await NotificationService.sendOtp(user, otp)
 
     /**
     * Mémorise l'identifiant de l'utilisateur 

@@ -42,6 +42,23 @@ export default class SessionController
       return response.redirect().back()
     }
 
+    // Vérifie si le compte a été supprimé logiquement.
+    if (user.deletedAt) 
+    {
+      session.flash('error', 'Ce compte utilisateur a été supprimé. Veuillez contacter un administrateur.')
+      return response.redirect().back()
+    }
+
+    // Vérifie si le compte de l'utilisateur est actif.
+    if (!user.isActive) 
+    {
+      // Affiche un message si le compte est désactivé.
+      session.flash('error', 'Votre compte est désactivé. Veuillez contacter un administrateur.')
+
+      // Retourne à la page de connexion.
+      return response.redirect().back()
+    }
+
     // Vérifie si le compte est déjà vérifié (OTP confirmé).
     if (!user.isVerified) 
     {

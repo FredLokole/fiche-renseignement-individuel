@@ -779,10 +779,12 @@ export class TrainingContinuousSchema extends BaseModel {
 }
 
 export class UserSchema extends BaseModel {
-  static $columns = ['createdAt', 'email', 'id', 'isActive', 'isVerified', 'otpAttempts', 'otpCode', 'otpExpiresAt', 'otpLastSentAt', 'password', 'phoneNumber', 'roleId', 'updatedAt', 'username'] as const
+  static $columns = ['createdAt', 'deletedAt', 'email', 'id', 'isActive', 'isVerified', 'otpAttempts', 'otpCode', 'otpExpiresAt', 'otpLastSentAt', 'password', 'phoneNumber', 'roleId', 'updatedAt', 'username'] as const
   $columns = UserSchema.$columns
   @column.dateTime({ autoCreate: true })
   declare createdAt: DateTime
+  @column.dateTime()
+  declare deletedAt: DateTime | null
   @column()
   declare email: string | null
   @column({ isPrimary: true })

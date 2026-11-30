@@ -4,6 +4,7 @@
  */
 
 export const controllers = {
+  AccountSecurity: () => import('#controllers/account_security_controller'),
   ActivityLog: () => import('#controllers/activity_log_controller'),
   AgentCountry: () => import('#controllers/agent_country_controller'),
   AgentExpertise: () => import('#controllers/agent_expertise_controller'),

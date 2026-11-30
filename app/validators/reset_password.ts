@@ -26,11 +26,12 @@ const passwordConfirmationRule = vine.createRule((value, _, field) => {
 const resetPasswordSchema = vine.object({
 
     // Nouveau mot de passe.
-    password: vine.string().trim().minLength(8).maxLength(100).regex(/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).+$/),
+    password: vine.string().minLength(8).maxLength(100).regex(/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).+$/),
 
-    password_confirmation: vine.string().trim().use(passwordConfirmationRule())
+    password_confirmation: vine.string().use(passwordConfirmationRule())
 
 })
+
 
 // Création du validateur.
 export const resetPasswordValidator  = vine.create(resetPasswordSchema)

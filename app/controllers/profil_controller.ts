@@ -24,6 +24,8 @@ export default class ProfilController
         const user = auth.user!
         // Charge la relation "profil" de l'utilisateur.
         await user.load('profil')
+        // Charge la relation "role" de l'utilisateur.
+        await user.load('role')
         // Affiche la vue profil et lui transmet l'utilisateur.
         return view.render('pages/profil/profil', { user })
     }
@@ -39,8 +41,6 @@ export default class ProfilController
         const user = auth.user!
         // Charge son profil depuis la base de données.
         await user.load('profil')
-        // Charge la relation "role" de l'utilisateur.
-        await user.load('role')
 
         // =================================================
         // VALIDATION
@@ -163,4 +163,5 @@ export default class ProfilController
         // Redirige l'utilisateur vers la page précédente.
         return response.redirect().back()
     }
+
 }

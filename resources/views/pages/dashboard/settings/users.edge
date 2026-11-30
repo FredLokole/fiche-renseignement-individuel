@@ -1,0 +1,779 @@
+@layouts.dashboard()
+
+<div class="max-w-7xl mx-auto space-y-8 pb-10">
+
+    {{-- =====================================================
+        1. EN-TÊTE DE LA PAGE
+    ====================================================== --}}
+    <div class="relative overflow-hidden rounded-3xl p-6 sm:p-8 bg-white dark:bg-slate-800 rounded-2xl border 
+    border-slate-200/80 dark:border-slate-700 p-5 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
+    
+        
+
+        <div class="relative z-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+
+            <div>
+
+                {{-- Fil d'Ariane --}}
+                <div class="flex items-center gap-2 text-sm text-blue-100/80 mb-4">
+
+                    <a href="{{ route('dashboard.settings') }}" class="text-slate-700 dark:text-white transition-colors">Paramètres</a>
+
+                    <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m9 18 6-6-6-6" />
+                    </svg>
+
+                    <span class="font-medium text-slate-700 dark:text-white">Utilisateurs</span>
+
+                </div>
+
+                {{-- Titre --}}
+                <div class="flex items-center gap-4">
+
+                    <div class="hidden sm:flex w-14 h-14 items-center justify-center rounded-2xl bg-white/15 border 
+                    border-white/20 backdrop-blur-sm">
+
+                        <svg class="w-7 h-7 text-slate-700 dark:text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M17 20h5v-2a4 4 0 0 0-5-3.87M9 20H2v-2a4 4 0 0 1 7.75-1.3M15 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0Zm6 4a3 3 0 1 0-6 0" />
+                        </svg>
+
+                    </div>
+
+                    <div>
+
+                        <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-700 dark:text-white">
+                            Gestion des utilisateurs
+                        </h1>
+
+                        <p class="text-sm sm:text-base text-slate-600 dark:text-white mt-2">
+                            Administration et suivi des comptes de la plateforme SIGRI.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            {{-- Actions et compteur --}}
+            <div class="flex flex-col sm:flex-row items-start sm:items-center gap-4">
+
+                {{-- Bouton utilisateurs supprimés --}}
+                <a href="{{ route('settings.users.deleted') }}" class="inline-flex items-center gap-2 px-4 py-3 rounded-xl 
+                bg-rose-50 text-rose-700 hover:bg-rose-100 dark:bg-rose-500/10 dark:text-rose-400 dark:hover:bg-rose-500/20 
+                border border-rose-200 dark:border-rose-500/20 font-semibold text-sm transition-colors">
+
+                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M19 7l-.867 12.142A2 2 0 0 1 16.138 21H7.862a2 2 0 0 1-1.995-1.858L5 7m5 4v6m4-6v6M9 7V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3M4 7h16" />
+                    </svg>
+
+                    Utilisateurs supprimés
+                </a>
+
+                {{-- Compteur --}}
+                <div class="flex items-center gap-4 px-5 py-4 rounded-2xl bg-white dark:bg-white/10 
+                border border-slate-200 dark:border-white/20">
+
+                    <div class="w-12 h-12 rounded-xl bg-white/15 flex items-center justify-center">
+
+                        <svg class="w-6 h-6 text-slate-700 dark:text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2m16-13a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z" />
+                        </svg>
+
+                    </div>
+
+                    <div>
+                        <p class="text-2xl font-extrabold text-slate-700 dark:text-white">
+                            {{ totalUsers }}
+                        </p>
+
+                        <p class="text-xs text-slate-700 dark:text-white font-medium">
+                            Compte(s) enregistré(s)
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="absolute bottom-0 left-0 w-full h-1 bg-gradient-to-r from-blue-500 to-indigo-500"></div>
+
+    </div>
+
+
+    {{-- =====================================================
+        2. CARTES STATISTIQUES
+    ====================================================== --}}
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+
+        {{-- Total utilisateurs --}}
+        <div class="group relative overflow-hidden bg-white dark:bg-slate-800 rounded-2xl border border-slate-200/80 
+        dark:border-slate-700 p-5 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
+
+            <div class="flex items-center justify-between">
+
+                <div>
+                    <p class="text-sm font-medium text-slate-500 dark:text-slate-400">
+                        Total utilisateurs
+                    </p>
+
+                    <h3 class="text-3xl font-extrabold text-slate-800 dark:text-white mt-3">
+                        {{ totalUsers }}
+                    </h3>
+
+                    <p class="text-xs text-slate-400 mt-2">
+                        Comptes enregistrés
+                    </p>
+                </div>
+
+                <div class="w-12 h-12 rounded-2xl bg-blue-50 dark:bg-blue-500/10 flex items-center justify-center 
+                group-hover:scale-110 transition-transform">
+
+                    <svg class="w-6 h-6 text-blue-600 dark:text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
+                            d="M17 20h5v-2a4 4 0 0 0-5-3.87M9 20H2v-2a4 4 0 0 1 7.75-1.3M15 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0Zm6 4a3 3 0 1 0-6 0" />
+                    </svg>
+
+                </div>
+
+            </div>
+
+            <div class="absolute bottom-0 left-0 w-full h-1 bg-gradient-to-r from-blue-500 to-indigo-500"></div>
+
+        </div>
+
+
+        {{-- Utilisateurs actifs --}}
+        <div class="group relative overflow-hidden bg-white dark:bg-slate-800 rounded-2xl border border-slate-200/80 
+        dark:border-slate-700 p-5 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
+
+            <div class="flex items-center justify-between">
+
+                <div>
+                    <p class="text-sm font-medium text-slate-500 dark:text-slate-400">
+                        Comptes actifs
+                    </p>
+
+                    <h3 class="text-3xl font-extrabold text-emerald-600 dark:text-emerald-400 mt-3">
+                        {{ totalActiveUsers }}
+                    </h3>
+
+                    <p class="text-xs text-slate-400 mt-2">
+                        Utilisateurs autorisés
+                    </p>
+                </div>
+
+                <div class="w-12 h-12 rounded-2xl bg-emerald-50 dark:bg-emerald-500/10 flex items-center justify-center 
+                group-hover:scale-110 transition-transform">
+
+                    <svg class="w-6 h-6 text-emerald-600 dark:text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
+                            d="M9 12l2 2 4-4m6 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+                    </svg>
+
+                </div>
+
+            </div>
+
+            <div class="absolute bottom-0 left-0 w-full h-1 bg-gradient-to-r from-emerald-400 to-teal-500"></div>
+
+        </div>
+
+
+        {{-- Utilisateurs inactifs --}}
+        <div class="group relative overflow-hidden bg-white dark:bg-slate-800 rounded-2xl border border-slate-200/80 
+        dark:border-slate-700 p-5 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
+
+            <div class="flex items-center justify-between">
+
+                <div>
+                    <p class="text-sm font-medium text-slate-500 dark:text-slate-400">
+                        Comptes inactifs
+                    </p>
+
+                    <h3 class="text-3xl font-extrabold text-red-500 dark:text-red-400 mt-3">
+                        {{ totalInactiveUsers }}
+                    </h3>
+
+                    <p class="text-xs text-slate-400 mt-2">
+                        Comptes désactivés
+                    </p>
+                </div>
+
+                <div class="w-12 h-12 rounded-2xl bg-red-50 dark:bg-red-500/10 flex items-center justify-center 
+                group-hover:scale-110 transition-transform">
+
+                    <svg class="w-6 h-6 text-red-500 dark:text-red-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
+                            d="M12 9v4m0 4h.01M10.3 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.7 3.86a2 2 0 0 0-3.4 0Z" />
+                    </svg>
+
+                </div>
+
+            </div>
+
+            <div class="absolute bottom-0 left-0 w-full h-1 bg-gradient-to-r from-red-400 to-rose-500"></div>
+
+        </div>
+
+
+        {{-- Comptes vérifiés --}}
+        <div class="group relative overflow-hidden bg-white dark:bg-slate-800 rounded-2xl border border-slate-200/80 
+        dark:border-slate-700 p-5 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
+
+            <div class="flex items-center justify-between">
+
+                <div>
+                    <p class="text-sm font-medium text-slate-500 dark:text-slate-400">
+                        Comptes vérifiés
+                    </p>
+
+                    <h3 class="text-3xl font-extrabold text-violet-600 dark:text-violet-400 mt-3">
+                        {{ totalVerifiedUsers }}
+                    </h3>
+
+                    <p class="text-xs text-slate-400 mt-2">
+                        Identités confirmées
+                    </p>
+                </div>
+
+                <div class="w-12 h-12 rounded-2xl bg-violet-50 dark:bg-violet-500/10 flex items-center justify-center 
+                group-hover:scale-110 transition-transform">
+
+                    <svg class="w-6 h-6 text-violet-600 dark:text-violet-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
+                            d="m9 12 2 2 4-4m5-1a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+                    </svg>
+
+                </div>
+
+            </div>
+
+            <div class="absolute bottom-0 left-0 w-full h-1 bg-gradient-to-r from-violet-400 to-purple-500"></div>
+
+        </div>
+
+    </div>
+
+
+    {{-- =====================================================
+        3. TABLEAU DES UTILISATEURS
+    ====================================================== --}}
+
+    <div class="bg-white dark:bg-slate-800 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm overflow-hidden">
+
+        {{-- En-tête du tableau --}}
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 p-5 sm:p-6 border-b border-slate-100 
+        dark:border-slate-700">
+
+            <div class="flex items-center gap-3">
+
+                <div class="w-11 h-11 rounded-xl bg-indigo-50 dark:bg-indigo-500/10 flex items-center justify-center">
+
+                    <svg class="w-5 h-5 text-indigo-600 dark:text-indigo-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
+                            d="M17 20h5v-2a4 4 0 0 0-5-3.87M9 20H2v-2a4 4 0 0 1 7.75-1.3M15 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0Zm6 4a3 3 0 1 0-6 0" />
+                    </svg>
+
+                </div>
+
+                <div>
+
+                    <h2 class="text-base font-bold text-slate-800 dark:text-white">Répertoire des utilisateurs</h2>
+
+                    <p class="text-xs text-slate-400 mt-1">Consultez les informations et les accès des comptes.</p>
+
+                </div>
+
+            </div>
+
+            <form id="searchForm" action="{{ route('settings.users') }}" method="get">
+
+                <div class="relative w-full sm:w-60">
+
+                    <img src="/images/search.png" alt="Logo recherche" class="absolute w-4 h-4 text-gray-400 
+                    left-3.5 top-1/2 -translate-y-1/2 menu-icon">
+
+                    <input type="text" id="search" name="search" value="{{ search }}" 
+                    placeholder="Rechercher un utilisateur..." autocomplete="off" class="w-full sm:w-64 pl-10 pr-4 py-2 
+                    text-sm bg-gray-50 dark:bg-slate-900 border border-gray-200 dark:border-gray-600 rounded-xl text-gray-900
+                    dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 transition">
+
+                </div>
+
+            </form>
+
+        </div>
+
+
+        {{-- Contenu du tableau --}}
+        <div class="w-full overflow-x-auto">
+
+            <table class="w-full text-sm text-left">
+
+                <thead class="bg-slate-50/80 dark:bg-slate-900/40">
+
+                    <tr class="text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
+
+                        <th class="px-6 py-5 font-bold">Utilisateur</th>
+                        <th class="px-6 py-5 font-bold">Coordonnées</th>
+                        <th class="px-6 py-5 font-bold">Rôle attribué</th>
+                        <th class="px-6 py-5 font-bold">État du compte</th>
+                        <th class="px-6 py-5 font-bold">Vérification</th>
+                        <th class="px-6 py-4 font-semibold">Modifier le rôle</th>
+                        <th class="px-6 py-4 font-semibold">Actions</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody class="divide-y divide-slate-100 dark:divide-slate-700">
+
+                    @each(user in users)
+
+                        <tr class="group hover:bg-blue-50/40 dark:hover:bg-slate-700/30 transition-colors duration-200">
+
+                            {{-- Utilisateur --}}
+                            <td class="px-6 py-5">
+
+                                <div class="flex items-center gap-3 min-w-[190px]">
+
+                                    {{-- Photo de profil ou initiale --}}
+                                    <div class="relative flex-shrink-0">
+
+                                        @if(user.profil?.avatar)
+
+                                            {{-- Photo de profil --}}
+                                            <img src="/uploads/avatars/{{user.profil.avatar }}" alt="Photo de {{ user.username }}" 
+                                            class="w-11 h-11 rounded-2xl object-cover shadow-md ring-2 ring-white 
+                                            dark:ring-slate-700">
+                                            
+                                        @else
+
+                                            {{-- Première lettre du nom d'utilisateur --}}
+                                            <div class="w-11 h-11 rounded-2xl flex items-center justify-center 
+                                            bg-gradient-to-br from-indigo-500 to-blue-600 text-white text-base font-extrabold 
+                                            shadow-md shadow-indigo-500/20 uppercase">
+
+                                                {{ user.username.charAt(0) }}
+
+                                            </div>
+                                            
+                                        @end
+
+                                        {{-- Indicateur de statut --}}
+                                        @if(user.isActive)
+                                            <span class="absolute -bottom-1 -right-1 w-3.5 h-3.5 rounded-full bg-emerald-500 
+                                            border-2 border-white dark:border-slate-800">
+                                            </span>
+                                        @endif
+
+                                    </div>
+
+                                    {{-- Informations utilisateur --}}
+                                    <div class="min-w-0">
+                                        <p class="font-bold text-slate-800 dark:text-white truncate">
+                                            {{ user.username }}
+                                        </p>
+
+                                        <p class="text-xs text-slate-400 mt-1">
+                                            #{{ user.id }}
+                                        </p>
+                                    </div>
+
+                                </div>
+
+                            </td>
+
+
+                            {{-- Coordonnées --}}
+                            <td class="px-6 py-5">
+
+                                <div class="space-y-2 min-w-[190px]">
+
+                                    <div class="flex items-center gap-2">
+
+                                        <svg class="w-3.5 h-3.5 text-slate-400 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"
+                                                d="M3 8l7.89 5.26a2 2 0 0 0 2.22 0L21 8M5 19h14a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2Z" />
+                                        </svg>
+
+                                        <span class="text-xs text-slate-700 dark:text-slate-300">
+                                            {{ user.email || 'Email non renseigné' }}
+                                        </span>
+
+                                    </div>
+
+                                    <div class="flex items-center gap-2">
+
+                                        <svg class="w-3.5 h-3.5 text-slate-400 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"
+                                                d="M3 5a2 2 0 0 1 2-2h3.28a2 2 0 0 1 1.9 1.37l.82 2.47a2 2 0 0 1-.5 2.1l-1.2 1.2a16 16 0 0 0 5.56 5.56l1.2-1.2a2 2 0 0 1 2.1-.5l2.47.82A2 2 0 0 1 21 16.72V20a2 2 0 0 1-2 2h-1C9.16 22 2 14.84 2 6V5h1Z" />
+                                        </svg>
+
+                                        <span class="text-xs text-slate-500 dark:text-slate-400">
+                                            {{ user.phoneNumber || 'Téléphone non renseigné' }}
+                                        </span>
+
+                                    </div>
+
+                                </div>
+
+                            </td>
+
+
+                            {{-- Rôle --}}
+                            <td class="px-6 py-5">
+
+                                @if(user.role)
+
+                                    <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-indigo-50 dark:bg-indigo-500/10 text-indigo-700 dark:text-indigo-400 text-xs font-bold border border-indigo-100 dark:border-indigo-500/20">
+
+                                        <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
+                                                d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm0 0v6m-7-9V9a7 7 0 1 1 14 0v3m-14 0h14" />
+                                        </svg>
+
+                                        {{ user.role.name }}
+
+                                    </span>
+
+                                @else
+
+                                    <span class="text-xs text-slate-400 italic">
+                                        Aucun rôle attribué
+                                    </span>
+
+                                @endif
+
+                            </td>
+
+
+                            {{-- État du compte --}}
+                            <td class="px-6 py-5">
+
+                                @if(user.isActive)
+
+                                    <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-50 dark:bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 text-xs font-bold">
+
+                                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+
+                                        Actif
+
+                                    </span>
+
+                                @else
+
+                                    <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-red-50 dark:bg-red-500/10 text-red-700 dark:text-red-400 text-xs font-bold">
+
+                                        <span class="w-1.5 h-1.5 rounded-full bg-red-500"></span>
+
+                                        Inactif
+
+                                    </span>
+
+                                @endif
+
+                            </td>
+
+
+                            {{-- Vérification --}}
+                            <td class="px-6 py-5">
+
+                                @if(user.isVerified)
+
+                                    <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-600 dark:text-emerald-400">
+
+                                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                d="m5 12 4 4L19 6" />
+                                        </svg>
+
+                                        Vérifié
+
+                                    </span>
+
+                                @else
+
+                                    <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-amber-600 dark:text-amber-400">
+
+                                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                d="M12 8v4m0 4h.01M10.3 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.7 3.86a2 2 0 0 0-3.4 0Z" />
+                                        </svg>
+
+                                        Non vérifié
+
+                                    </span>
+
+                                @endif
+
+                            </td>
+
+                            {{-- Modification du rôle --}}
+                            <td class="px-6 py-4">
+
+                                @if(user.role && user.role.name === 'Super Administrateur')
+
+                                    <span class="text-xs font-semibold text-amber-600 dark:text-amber-400">
+                                        Compte protégé
+                                    </span>
+
+                                @else
+
+                                    <form action="{{ route('settings.users.updateRole', { id: user.id }) }}" method="POST" 
+                                    class="flex items-center gap-2">
+                                        {{ csrfField() }}
+
+                                        <select name="role_id" class="min-w-36 px-3 py-2 rounded-lg border border-slate-200 
+                                        dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 
+                                        text-xs focus:ring-2 focus:ring-blue-500 outline-none">
+
+                                            @each(role in roles)
+
+                                                <option value="{{ role.id }}" {{ user.roleId === role.id ? 'selected' : '' }}>
+                                                    {{ role.name }}
+                                                </option>
+
+                                            @end
+
+                                        </select>
+
+                                        <button type="submit" class="px-3 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white 
+                                        text-xs font-semibold transition">
+                                            Enregistrer
+                                        </button>
+
+                                    </form>
+
+                                @endif
+
+                            </td>
+
+                            {{-- Actions sur le compte --}}
+                            <td class="px-6 py-4">
+
+                                @if(user.role && user.role.name === 'Super Administrateur')
+
+                                    <span class="text-xs font-semibold text-amber-600 dark:text-amber-400">
+                                        Compte protégé
+                                    </span>
+
+                                @else
+
+                                    <div class="flex items-center gap-2">
+
+                                        <form action="{{ route('settings.users.toggleStatus', { id: user.id }) }}" method="POST"
+                                            onsubmit="return confirm('Êtes-vous sûr de vouloir {{ user.isActive ? 'désactiver' : 'activer' }} ce compte utilisateur ?')">
+                                            {{ csrfField() }}
+
+                                            @if(user.isActive)
+
+                                                <button type="submit" class="inline-flex items-center gap-2 px-3 py-2 rounded-lg 
+                                                text-xs font-semibold text-red-600 bg-red-50 hover:bg-red-100 dark:bg-red-500/10 
+                                                dark:text-red-400 dark:hover:bg-red-500/20 transition">
+                                                    Désactiver
+                                                </button>
+
+                                            @else
+
+                                                <button type="submit" class="inline-flex items-center gap-2 px-3 py-2 rounded-lg 
+                                                text-xs font-semibold text-emerald-600 bg-emerald-50 hover:bg-emerald-100 
+                                                dark:bg-emerald-500/10 dark:text-emerald-400 dark:hover:bg-emerald-500/20 
+                                                transition">
+                                                    Activer
+                                                </button>
+
+                                            @endif
+
+                                        </form>
+
+                                        {{-- Supprimer --}}
+                                        <form action="{{ route('settings.users.delete', { id: user.id }) }}" method="POST"
+                                        onsubmit="return confirm('Voulez-vous vraiment supprimer ce compte utilisateur ?')">
+
+                                            {{ csrfField() }}
+
+                                            <button type="submit" class="px-3 py-2 text-xs font-semibold text-red-600 bg-red-50
+                                            hover:bg-red-100 rounded-lg transition-colors 
+                                            dark:text-red-400 dark:bg-red-500/10 dark:hover:bg-red-500/20">
+
+                                                Supprimer
+                                            </button>
+
+                                        </form>
+
+                                    </div>  
+
+                                @endif
+
+                            </td>  
+
+                        </tr>
+
+                    @end
+
+                </tbody>
+
+            </table>
+
+
+            {{-- =====================================================
+                4. ÉTAT VIDE
+            ====================================================== --}}
+
+            @if(users.length === 0)
+
+                <div class="flex flex-col items-center justify-center py-20 px-6 text-center">
+
+                    <div class="w-20 h-20 rounded-3xl bg-indigo-50 dark:bg-indigo-500/10 flex items-center justify-center mb-5">
+
+                        <svg class="w-10 h-10 text-indigo-400 dark:text-indigo-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.3"
+                                d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2m16-13a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z" />
+                        </svg>
+
+                    </div>
+
+                    <h3 class="text-lg font-bold text-slate-800 dark:text-white">
+                        Aucun utilisateur pour le moment
+                    </h3>
+
+                    <p class="max-w-sm text-sm text-slate-500 dark:text-slate-400 mt-2 leading-relaxed">
+                        Aucun compte utilisateur n'est actuellement enregistré dans SIGRI. Les nouveaux comptes apparaîtront automatiquement dans ce répertoire.
+                    </p>
+
+                </div>
+
+            @endif
+
+        </div>
+
+
+        @let(meta = users.getMeta())
+        @let(search = request.input('search', ''))
+
+        {{-- Pied du tableau --}}
+        @if(meta.total > 0)
+
+           <!-- Pied du tableau avec pagination et compteur -->
+            <div class="px-4 py-3 border-t border-gray-100 dark:border-gray-700 bg-gray-50/50 dark:bg-gray-800/80 flex flex-col 
+            sm:flex-row items-center justify-between gap-3 text-xs text-gray-500 dark:text-gray-400">
+
+                <!-- Informations sur les résultats -->
+                <p class="text-xs sm:text-sm text-gray-600 dark:text-gray-300">
+                    Affichage de
+                    <span class="font-medium text-gray-700 dark:text-gray-200">
+                        {{ ((meta.currentPage - 1) * meta.perPage) + 1 }}
+                    </span>
+                    à
+                    <span class="font-medium text-gray-700 dark:text-gray-200">
+                        {{ Math.min(meta.currentPage * meta.perPage, meta.total) }}
+                    </span>
+                    sur
+                    <span class="font-medium text-gray-700 dark:text-gray-200">
+                        {{ meta.total }}
+                    </span>
+                    utilisateur{{ meta.total > 1 ? 's' : '' }} enregistrés.
+                </p>
+
+                <!-- Boutons de pagination -->
+                @if(meta.lastPage > 1)
+            
+                    <div class="flex items-center gap-1">
+
+                        <!-- BOUTON PRÉCÉDENT -->
+                        @if(meta.currentPage > 1)
+                            <a href="{{ route('settings.users') }}?page={{ meta.currentPage - 1 }}&search={{ search }}" aria-label="Page précédente" 
+                            class="px-3 py-1.5 rounded-lg border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-700 
+                            text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-600 transition disabled:opacity-50">
+                                Précédent
+                            </a>
+                        @else
+                            <span aria-label="Page précédente" class="px-3 py-1.5 rounded-lg border border-gray-200 
+                            dark:border-gray-600 bg-gray-100 dark:bg-gray-700 text-gray-400 dark:text-gray-500 cursor-not-allowed" 
+                            alt="Précédent">
+                                Précédent
+                            </span>
+                        @endif
+
+                        <!-- NUMÉROS DES PAGES -->
+                        @each(page in agents.getUrlsForRange(1, meta.lastPage))
+                            <a href="{{ route('settings.users') }}?page={{ page.page }}&search={{ search }}" 
+                            class="w-9 h-9 flex items-center justify-center rounded-lg text-sm font-medium transition 
+                            {{ page.isActive ? 'bg-[#007FFF] text-white font-semibold shadow-sm' :
+                            'border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700' }}">
+                                {{ page.page }}
+                            </a>
+                        @endeach
+
+                        <!-- BOUTON SUIVANT -->
+                        @if(meta.currentPage < meta.lastPage)
+                            <a href="{{ route('settings.users') }}?page={{ meta.currentPage + 1 }}&search={{ search }}" aria-label="Page suivante" 
+                            class="px-3 py-1.5 rounded-lg border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-700 
+                            text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-600 transition">
+                                Suivant
+                            </a>
+                        @else
+                            <span class="px-3 py-1.5 rounded-lg border border-gray-200 dark:border-gray-600 bg-gray-100 
+                            dark:bg-gray-700 text-gray-400 dark:text-gray-500 cursor-not-allowed" aria-disabled="true" 
+                            alt="Suivant">
+                                Suivant
+                            </span>
+                        @endif
+
+                    </div>
+
+                @endif
+
+            </div>
+
+        @endif
+
+    </div>
+
+</div>
+
+    <script>
+        
+        // Attendre le chargement complet du DOM.
+        document.addEventListener('DOMContentLoaded', function () {
+
+            // Récupérer le formulaire.
+            const searchForm = document.getElementById('searchForm')
+
+            // Récupérer le champ de recherche.
+            const searchInput = document.getElementById('search')
+
+            // Déclarer le délai.
+            let searchTimeout
+
+            // Vérifier que les éléments existent.
+            if (searchForm && searchInput) {
+
+                // Écouter les modifications du champ.
+                searchInput.addEventListener('input', function () {
+
+                    // Annuler le précédent délai.
+                    clearTimeout(searchTimeout)
+
+                    // Attendre 500 millisecondes avant de lancer la recherche.
+                    searchTimeout = setTimeout(() => {
+
+                        // Soumettre le formulaire.
+                    searchForm.requestSubmit()
+
+                    }, 500)
+
+                })
+
+            }
+
+        })
+
+    </script>
+
+@end

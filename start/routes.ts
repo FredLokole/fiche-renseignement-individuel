@@ -678,13 +678,23 @@ router
     // =====================================================
     // GESTION DES NOTIFICATIONS
     // =====================================================
+
+    // Afficher les notifications
     router.get('/notifications', [controllers.Notifications, 'index'])
     .use(middleware.checkPermission({ permission: 'notifications.view' })).as('notification.index')
 
+    // Marquer une notification comme lue
     router.post('/notifications/:id/read', [controllers.Notifications, 'markAsRead'])
     .use(middleware.checkPermission({ permission: 'notifications.mark_read' })).as('notification.read')
 
-    // Gestion des détails des agents
+    // Marquer toutes les notifications comme lues
+    router.post('/notifications/read-all', [controllers.Notifications, 'markAllAsRead'])
+    .use(middleware.checkPermission({ permission: 'notifications.mark_read' })).as('notification.readAll')
+
+    // =====================================================
+    // GESTION DES DETAILS DES AGENTS
+    // =====================================================
+
     // Afficher la fiche complète d'un agent
     router.get('fiche/details_agents/:id', [controllers.Dashboard, 'details'])
     .use(middleware.checkPermission({ permission: 'agents.view' })).as('fiche_detail.agent')
@@ -704,7 +714,7 @@ router
     // =====================================================
     // PARAMÈTRES
     // =====================================================
-    router.get('/dashboard/parametres', [controllers.Dashboard, 'settings'])
+    router.get('/dashboard/parametres', [controllers.Settings, 'settings'])
     .use(middleware.checkPermission({ permission: 'settings.view' })).as('dashboard.settings')
 
     // =====================================================
@@ -730,6 +740,71 @@ router
     // =====================================================
     router.post('/dashboard/parametres/roles', [controllers.Settings, 'updateRolePermissions'])
     .use(middleware.checkPermission({ permission: 'permissions.assign' })).as('settings.roles.update')
+
+    // =====================================================
+    // CRÉER UN NOUVEAU RÔLE
+    // =====================================================
+    router.post('/dashboard/parametres/roles/creer', [controllers.Settings, 'storeRole'])
+    .use(middleware.checkPermission({ permission: 'roles.create' })).as('settings.roles.store')
+
+    // =====================================================
+    // MODIFIER UN RÔLE EXISTANT
+    // =====================================================
+    router.post('/dashboard/parametres/roles/:id/modifier', [controllers.Settings, 'updateRole'])
+    .use(middleware.checkPermission({ permission: 'roles.edit' })).as('settings.roles.updateRole')
+
+    // =====================================================
+    // SUPPRIMER UN RÔLE
+    // =====================================================
+    router.post('/dashboard/parametres/roles/:id/supprimer', [controllers.Settings, 'deleteRole'])
+    .use(middleware.checkPermission({ permission: 'roles.delete' })).as('settings.roles.delete')
+
+    // =====================================================
+    // GESTION DES UTILISATEURS
+    // =====================================================
+    router.get('/dashboard/parametres/utilisateurs', [controllers.Settings, 'users'])
+    .use(middleware.checkPermission({ permission: 'settings.view' })).as('settings.users')
+
+    // =====================================================
+    // ATTRIBUER OU MODIFIER LE RÔLE D'UN UTILISATEUR
+    // =====================================================
+    router.post('/dashboard/parametres/utilisateurs/:id/role', [controllers.Settings, 'updateUserRole'])
+    .use(middleware.checkPermission({ permission: 'roles.assign' })).as('settings.users.updateRole')
+
+    // =====================================================
+    // ACTIVER OU DÉSACTIVER UN COMPTE UTILISATEUR
+    // =====================================================
+    router.post('/dashboard/parametres/utilisateurs/:id/statut', [controllers.Settings, 'toggleUserStatus'])
+    .use(middleware.checkPermission({ permission: 'users.manage' })).as('settings.users.toggleStatus')
+
+    // Supprimer logiquement un utilisateur.
+    router.post('/dashboard/parametres/utilisateurs/:id/supprimer', [controllers.Settings, 'deleteUser'])
+    .use(middleware.checkPermission({ permission: 'users.manage' })).as('settings.users.delete')
+
+    // Restaurer un utilisateur supprimé.
+    router.post('/dashboard/parametres/utilisateurs/:id/restaurer', [controllers.Settings, 'restoreUser'])
+    .use(middleware.checkPermission({ permission: 'users.manage' })).as('settings.users.restore')
+
+    // Afficher les utilisateurs supprimés.
+    router.get('/dashboard/parametres/utilisateurs/supprimes', [controllers.Settings, 'deletedUsers'])
+    .use(middleware.checkPermission({ permission: 'users.manage' })).as('settings.users.deleted')
+
+    // =====================================================
+    // SUPPRESSION DÉFINITIVE D'UN UTILISATEUR
+    // =====================================================
+    router.post('/dashboard/parametres/utilisateurs/:id/supprimer-definitivement', [controllers.Settings, 'permanentlyDeleteUser'])
+    .use(middleware.checkPermission({ permission: 'users.manage' })).as('settings.users.permanentlyDelete')
+
+    // =====================================================
+    // SÉCURITÉ DU SUPER ADMINISTRATEUR
+    // =====================================================
+
+    // Afficher la page de sécurité
+    router.get('/dashboard/parametres/securite', [controllers.AccountSecurity, 'index']).as('settings.security')
+
+    // Modifier le mot de passe du Super Administrateur
+    router.post('/dashboard/parametres/securite/password', [controllers.AccountSecurity, 'updatePassword'])
+    .as('settings.security.password')
    
   })
   .use(middleware.auth())

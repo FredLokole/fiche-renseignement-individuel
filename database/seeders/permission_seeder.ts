@@ -198,6 +198,7 @@ export default class PermissionSeeder extends BaseSeeder
       { name: 'roles.assign', label: 'Attribuer un rôle à un utilisateur' },
       { name: 'permissions.view', label: 'Consulter les permissions' },
       { name: 'permissions.assign', label: 'Attribuer des permissions à un rôle' },
+      { name: 'users.manage', label: 'Activer et désactiver les comptes utilisateurs' },
 
       // =====================================================
       // 24. PARAMÈTRES DE L'APPLICATION

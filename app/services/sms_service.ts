@@ -45,7 +45,7 @@ export default class SmsService
                         ],
 
                         // Contenu du SMS envoyé au destinataire.
-                        text: `Cher(e) ${username},Votre code de vérification OTP est : ${otp}. Il expire dans 3 minutes.`
+                        text: `Cher(e) ${username},Votre code de vérification OTP est : ${otp}. Il expire dans 5 minutes.`
                     }
                 ]
             },
@@ -110,7 +110,7 @@ export default class SmsService
                         ],
 
                         // Contenu du SMS envoyé au destinataire.
-                        text: `Cher(e) ${username}, Votre OTP pour réinitialiser votre mot de passe est : ${otp}. Il expire dans 3 minutes.`
+                        text: `Cher(e) ${username}, Votre OTP pour réinitialiser votre mot de passe est : ${otp}. Il expire dans 5 minutes.`
                     }
                 ]
             },

@@ -147,6 +147,7 @@ export type ScannedRoutes = {
     'create.activities': { paramsTuple?: []; params?: {} }
     'notification.index': { paramsTuple?: []; params?: {} }
     'notification.read': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'notification.readAll': { paramsTuple?: []; params?: {} }
     'fiche_detail.agent': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'edit_detail.agent': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'update_detail.agent': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
@@ -156,6 +157,18 @@ export type ScannedRoutes = {
     'settings.general.update': { paramsTuple?: []; params?: {} }
     'settings.roles': { paramsTuple?: []; params?: {} }
     'settings.roles.update': { paramsTuple?: []; params?: {} }
+    'settings.roles.store': { paramsTuple?: []; params?: {} }
+    'settings.roles.updateRole': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'settings.roles.delete': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'settings.users': { paramsTuple?: []; params?: {} }
+    'settings.users.updateRole': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'settings.users.toggleStatus': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'settings.users.delete': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'settings.users.restore': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'settings.users.deleted': { paramsTuple?: []; params?: {} }
+    'settings.users.permanentlyDelete': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'settings.security': { paramsTuple?: []; params?: {} }
+    'settings.security.password': { paramsTuple?: []; params?: {} }
   }
   GET: {
     'welcome': { paramsTuple?: []; params?: {} }
@@ -205,6 +218,9 @@ export type ScannedRoutes = {
     'dashboard.settings': { paramsTuple?: []; params?: {} }
     'settings.general': { paramsTuple?: []; params?: {} }
     'settings.roles': { paramsTuple?: []; params?: {} }
+    'settings.users': { paramsTuple?: []; params?: {} }
+    'settings.users.deleted': { paramsTuple?: []; params?: {} }
+    'settings.security': { paramsTuple?: []; params?: {} }
   }
   HEAD: {
     'welcome': { paramsTuple?: []; params?: {} }
@@ -254,6 +270,9 @@ export type ScannedRoutes = {
     'dashboard.settings': { paramsTuple?: []; params?: {} }
     'settings.general': { paramsTuple?: []; params?: {} }
     'settings.roles': { paramsTuple?: []; params?: {} }
+    'settings.users': { paramsTuple?: []; params?: {} }
+    'settings.users.deleted': { paramsTuple?: []; params?: {} }
+    'settings.security': { paramsTuple?: []; params?: {} }
   }
   POST: {
     'auth.signup.store': { paramsTuple?: []; params?: {} }
@@ -295,8 +314,18 @@ export type ScannedRoutes = {
     'add.criterion': { paramsTuple?: []; params?: {} }
     'add.score': { paramsTuple?: []; params?: {} }
     'notification.read': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'notification.readAll': { paramsTuple?: []; params?: {} }
     'settings.general.update': { paramsTuple?: []; params?: {} }
     'settings.roles.update': { paramsTuple?: []; params?: {} }
+    'settings.roles.store': { paramsTuple?: []; params?: {} }
+    'settings.roles.updateRole': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'settings.roles.delete': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'settings.users.updateRole': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'settings.users.toggleStatus': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'settings.users.delete': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'settings.users.restore': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'settings.users.permanentlyDelete': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'settings.security.password': { paramsTuple?: []; params?: {} }
   }
   DELETE: {
     'auth.logout': { paramsTuple?: []; params?: {} }

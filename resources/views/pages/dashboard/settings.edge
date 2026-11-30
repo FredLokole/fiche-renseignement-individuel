@@ -50,7 +50,7 @@
 
 
         {{-- 2. GESTION DES UTILISATEURS --}}
-        <a href="#"
+        <a href="{{ route('settings.users') }}"
             class="group bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 p-6 shadow-sm hover:shadow-md hover:border-blue-400 dark:hover:border-blue-500 transition">
 
             <div class="flex items-center justify-center w-12 h-12 rounded-xl bg-green-100 dark:bg-green-900/40 mb-5">
@@ -66,14 +66,37 @@
             </p>
 
             <div class="mt-5 flex items-center text-sm font-medium text-green-600 dark:text-green-400">
-                Bientôt disponible
+                Gérer les utilisateurs
+                <img src="/images/right-arrow.png" alt="Arrow Right" class="w-6 h-6 ml-2 group-hover:translate-x-1 
+				transition-transform">
+            </div>
+
+        </a>
+
+        {{-- 3. SÉCURITÉ DU COMPTE --}}
+        <a href="{{ route('settings.security') }}" class="group bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 
+        dark:border-gray-700 p-6 shadow-sm hover:shadow-md hover:border-blue-400 dark:hover:border-blue-500 transition">
+
+            <div class="flex items-center justify-center w-12 h-12 rounded-xl bg-red-100 dark:bg-red-900/40 mb-5">
+                <img src="/images/security.png" alt="Security" class="w-8 h-8">
+            </div>
+
+            <h2 class="text-lg font-semibold text-gray-900 dark:text-white mb-2">Sécurité du compte</h2>
+
+            <p class="text-sm text-gray-500 dark:text-gray-400">
+                Gérez la sécurité de votre compte et modifiez votre mot de passe.
+            </p>
+
+            <div class="mt-5 flex items-center text-sm font-medium text-red-600 dark:text-red-400">
+                Gérer la sécurité
+                <img src="/images/right-arrow.png" alt="Arrow Right" class="w-6 h-6 ml-2 group-hover:translate-x-1 transition-transform">
             </div>
 
         </a>
 
 
-        {{-- 3. RÔLES ET PERMISSIONS --}}
-        <a href="#"
+        {{-- 4. RÔLES ET PERMISSIONS --}}
+        <a href="{{ route('settings.roles') }}"
             class="group bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 p-6 shadow-sm hover:shadow-md hover:border-blue-400 dark:hover:border-blue-500 transition">
 
             <div class="flex items-center justify-center w-12 h-12 rounded-xl bg-purple-100 dark:bg-purple-900/40 mb-5">
@@ -89,13 +112,15 @@
             </p>
 
             <div class="mt-5 flex items-center text-sm font-medium text-purple-600 dark:text-purple-400">
-                Bientôt disponible
+                Gérer les rôles et permissions
+                <img src="/images/right-arrow.png" alt="Arrow Right" class="w-6 h-6 ml-2 group-hover:translate-x-1 
+				transition-transform">
             </div>
 
         </a>
 
 
-        {{-- 4. NOTIFICATIONS --}}
+        {{-- 5. NOTIFICATIONS --}}
         <a href="#"
             class="group bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 p-6 shadow-sm hover:shadow-md hover:border-blue-400 dark:hover:border-blue-500 transition">
 
@@ -118,7 +143,7 @@
         </a>
 
 
-        {{-- 5. PRÉFÉRENCES --}}
+        {{-- 6. PRÉFÉRENCES --}}
         <a href="#"
             class="group bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 p-6 shadow-sm hover:shadow-md hover:border-blue-400 dark:hover:border-blue-500 transition">
 

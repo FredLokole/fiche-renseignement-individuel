@@ -1000,6 +1000,9 @@ export default class DashboardController
     // Charge le profil de l'utilisateur connecté.
     await user.load('profil')
 
+    // Charge la relation "role" de l'utilisateur.
+    await user.load('role')
+
     // Recherche l'agent correspondant à l'identifiant reçu dans l'URL.
     const agent = await Agent.query().where('id', params.id)
 
@@ -1086,9 +1089,13 @@ export default class DashboardController
   // =====================================================
   async editDetails({ view, auth, params }: HttpContext) 
   {
-    // Utilisateur actuellement connecté
+    // Récupère l'utilisateur actuellement connecté.
     const user = auth.user!
+    // Charge la relation "profil" de l'utilisateur.
     await user.load('profil')
+
+    // Charge la relation "role" de l'utilisateur.
+    await user.load('role')
 
     // =====================================================
     // 1. RÉCUPÉRER L'AGENT ET SES INFORMATIONS
@@ -2085,19 +2092,6 @@ export default class DashboardController
     }
 
 
-  }
-
-  // =====================================================
-  // AFFICHER LA PAGE DES PARAMÈTRES
-  // =====================================================
-  async settings({ view, auth }: HttpContext) 
-  {
-    // Récupère l'utilisateur connecté.
-    const user = auth.user!
-    // Charge la relation profil de l'utilisateur.
-    await user.load('profil')
-
-    return view.render('pages/dashboard/settings')
   }
 
 }

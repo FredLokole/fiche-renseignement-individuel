@@ -11,14 +11,32 @@ export default class VerifyResetOtpController
     /**
      * Affiche le formulaire de vérification Reintialiser OTP.
     */
-    async create( { view }: HttpContext )
+    async create( { view, session, response }: HttpContext )
     {
+        const isVerified = session.get('password_reset_verified')
+        const expiresAt = session.get('password_reset_verified_expires_at')
+
+        // Si l'autorisation est toujours valide, passer directement à la réinitialisation.
+        if (isVerified && expiresAt && Date.now() < expiresAt) 
+        {
+            return response.redirect().toRoute('auth.reset')
+        }
+
         return view.render('pages/auth/verify_reset_otp')
     }
    
     // Vérifie le code OTP avant la réinitialisation du mot de passe.
     async store({ request, response, session }: HttpContext)
     {
+        const isVerified = session.get('password_reset_verified')
+        const expiresAt = session.get('password_reset_verified_expires_at')
+
+        // Empêche de vérifier une nouvelle fois un OTP déjà validé.
+        if (isVerified && expiresAt && Date.now() < expiresAt) 
+        {
+            return response.redirect().toRoute('auth.reset')
+        }
+        
         const { otp } = await request.validateUsing(verifyResetOtpValidator)
    
         // Récupère l'utilisateur stocké dans la session
@@ -36,6 +54,18 @@ export default class VerifyResetOtpController
         if (!user) 
         {
             session.flash('error', 'Utilisateur introuvable.')
+            return response.redirect().toRoute('auth.forgot')
+        }
+
+        // Vérifier que le compte est actif et non supprimé.
+        if (!user.isActive || user.deletedAt) 
+        {
+            session.forget('password_reset_user_id')
+            session.forget('password_reset_verified')
+            session.forget('password_reset_verified_expires_at')
+
+            session.flash('error', "Ce compte n'est pas autorisé à réinitialiser son mot de passe.")
+
             return response.redirect().toRoute('auth.forgot')
         }
 
@@ -76,10 +106,10 @@ export default class VerifyResetOtpController
 
         // OTP correct. On ne supprime pas encore l'OTP afin d'éviter qu'un utilisateur puisse contourner le processus.
    
-        // Autorise la réinitialisation du mot de passe.
+        // Autorise temporairement la réinitialisation du mot de passe.
         session.put('password_reset_verified', true)
-   
-        
+        // Définit une durée de validité de 5 minutes.
+        session.put('password_reset_verified_expires_at', Date.now() + 5 * 60 * 1000)
    
         // Redirige vers le tableau de bord.
         return response.redirect().toRoute('auth.reset')

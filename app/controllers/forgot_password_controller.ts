@@ -40,24 +40,31 @@ export default class ForgotPasswordController
     {
        return view.render('pages/auth/forgot_password')
     }
+    
 
     /**
-     * Vérifie que l'utilisateur existe,
-     * génère un OTP puis l'envoie
+     * Recherche l'utilisateur,
+     * génère un OTP et l'envoie
      * par e-mail ou SMS.
     */
     async store({ request, response, session }: HttpContext) 
     {
-        // ============================
-        // Récupération des données
-        // ============================
+        // =====================================================
+        // 1. RÉINITIALISATION DES ANCIENNES DONNÉES DE SESSION
+        // =====================================================
+        session.forget('password_reset_verified')
+        session.forget('password_reset_verified_expires_at')
+        session.forget('password_reset_user_id')
+
+        // =====================================================
+        // 2. RÉCUPÉRATION DES DONNÉES
+        // =====================================================
 
         // On récupère toutes les données envoyées par le formulaire.
         const data = request.all()
-
-      
+       
         // ============================
-        // Normalisation du téléphone
+        // 3. NORMALISATION DU TELEPHONE
         // ============================
 
         /**
@@ -72,7 +79,7 @@ export default class ForgotPasswordController
         }
 
         // ============================
-        // Validation des données
+        // 4. VALIDATION DES DONNEES
         // ============================
 
         /**
@@ -83,34 +90,46 @@ export default class ForgotPasswordController
         const payload = await request.validateUsing(forgotPasswordValidator, {data})
 
         // ============================
-        // Recherche de l'utilisateur
+        // 5. RECHERCHE DE L'UTILISATEUR
         // ============================
 
         // On recherche un utilisateur dont l'e-mail ou le numéro correspond à la valeur saisie.
         const user = await User.query()
-            // Recherche par e-mail.
-            .where('email', payload.contact)
-            // Ou recherche par téléphone.
-            .orWhere('phoneNumber', payload.contact)
-            // On récupère uniquement le premier résultat.
-            .first()
+        // Recherche par e-mail.
+        .where('email', payload.contact)
+        // Ou recherche par téléphone.
+        .orWhere('phoneNumber', payload.contact)
+        // On récupère uniquement le premier résultat.
+        .first()
 
-        // ============================
-        // Utilisateur introuvable
-        // ============================
+        // =====================================================
+        // 6. COMPTE INTROUVABLE OU NON AUTORISÉ
+        // =====================================================
 
-        // Si aucun utilisateur n'est trouvé...
-        if (!user) 
+        /**
+        * Ne pas révéler si le compte existe réellement.
+        * Les comptes désactivés ou supprimés sont également
+        * traités comme des comptes introuvables.
+        */
+        if (!user || !user.isActive || user.deletedAt)
         {
-            // On enregistre un message d'erreur dans la session.
-            session.flash('error', "L'adresse e-mail ou le numéro de téléphone est introuvable.")
-            // Retourne à la page précédente.
-            return response.redirect().back()
+            session.flash('success', 'Si un compte correspond aux informations fournies, vous recevrez un code de vérification.')
+            return response.redirect().toRoute('auth.verify.reset')
         }
 
-        // ============================
-        // Génération de l'OTP
-        // ============================
+
+        // =====================================================
+        // 7. CONSERVATION DES ANCIENNES INFORMATIONS OTP
+        // =====================================================
+
+        const previousOtpCode = user.otpCode
+        const previousOtpExpiresAt = user.otpExpiresAt
+        const previousOtpAttempts = user.otpAttempts
+        const previousOtpLastSentAt = user.otpLastSentAt
+
+        // =====================================================
+        // 7. GÉNÉRATION DU NOUVEL OTP
+        // =====================================================
 
         // On demande au service OTP de créer un nouveau code.
         const { otp, hashedOtp, expiresAt } = await OtpService.createOtp()
@@ -131,32 +150,41 @@ export default class ForgotPasswordController
 
         // On sauvegarde toutes les modifications dans la base de données.
         await user.save()
+        
+        // =====================================================
+        // 9. ENVOI DE L'OTP
+        // =====================================================
 
-        // ============================
-        // Envoi de l'OTP
-        // ============================
+        try
+        {
+            // On envoie le code OTP par e-mail ou SMS selon les informations de l'utilisateur.
+            await NotificationService.sendPasswordReset(user, otp)
 
-        // On envoie le code OTP par e-mail ou SMS selon les informations de l'utilisateur.
-        NotificationService.sendPasswordReset(user, otp)
+            // Enregistrer l'utilisateur dans la session
+            // uniquement après la réussite de l'envoi.
+            session.put('password_reset_user_id', user.id)
 
-        // ============================
-        // Session
-        // ============================
+            session.flash('success', 'Si un compte correspond aux informations fournies, vous recevrez un code de vérification.')
 
-        /**
-         * On mémorise l'identifiant de l'utilisateur,
-         * dans la session afin de savoir,
-         * qui est en train de réinitialiser,
-         * son mot de passe. 
-        */
-        session.put('password_reset_user_id', user.id)
+            return response.redirect().toRoute('auth.verify.reset')
+        }
+        catch (error)
+        {
+            session.flash('error','Erreur lors de l’envoi du code de réinitialisation.')
 
-        // ============================
-        // Redirection
-        // ============================ 
+            // Restaurer les anciennes informations OTP.
+            user.otpCode = previousOtpCode
+            user.otpExpiresAt = previousOtpExpiresAt
+            user.otpAttempts = previousOtpAttempts
+            user.otpLastSentAt = previousOtpLastSentAt
 
-        // On redirige l'utilisateur vers la page de vérification OTP.
-        return response.redirect().toRoute('auth.verify.reset')
+            await user.save()
+
+            session.flash('success', 'Si un compte correspond aux informations fournies, vous recevrez un code de vérification.')
+
+            // On redirige l'utilisateur vers la page de vérification OTP.
+            return response.redirect().toRoute('auth.verify.reset')
+        }
         
     }
 }

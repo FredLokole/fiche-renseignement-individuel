@@ -234,6 +234,9 @@ export default class AgentsController
         // Charge la relation profil de l'utilisateur.
         await user.load('profil')
 
+        // Charge la relation "role" de l'utilisateur.
+        await user.load('role')
+
  
         // Recherche l'agent correspondant à l'ID fourni dans l'URL.
         // Exemple : /agent/15/details

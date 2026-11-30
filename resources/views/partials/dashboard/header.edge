@@ -11,7 +11,7 @@ justify-between px-4 lg:px-6 z-30 shadow-sm">
             <img src="/images/burger-bar.png" alt="Logo burger" class="w-7 h-7 menu-icon">
         </button>
 
-        @if (request.url().startsWith('/dashboard'))
+        @if (request.url().startsWith('/dashboard') && !request.url().startsWith('/dashboard/parametres'))
 
             <form action="{{ route('dashboard') }}" method="get">
                 {{ csrfField() }}

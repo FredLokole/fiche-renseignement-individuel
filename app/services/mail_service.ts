@@ -44,7 +44,7 @@ export default class MailService
           ${otp}
         </div>
 
-        <p>Ce code expire dans <strong>3 minutes</strong>.</p>
+        <p>Ce code expire dans <strong>5 minutes</strong>.</p>
 
       </div>
     `

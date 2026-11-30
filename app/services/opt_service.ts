@@ -34,13 +34,13 @@ export default class OtpService
 
     /**
      * Définit la durée de validité de l’OTP
-     * Ici : 3 minutes à partir de maintenant
+     * Ici : 5 minutes à partir de maintenant
     */
     static getExpiry(): DateTime
     {
         // DateTime.now() = heure actuelle
-        // plus({minutes: 3}) = ajoute 3 minutes
-        return DateTime.now().plus({ minutes: 3 })
+        // plus({minutes: 5}) = ajoute 5 minutes
+        return DateTime.now().plus({ minutes: 5 })
     }
     
     /**
