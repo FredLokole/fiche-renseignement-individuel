@@ -13,6 +13,7 @@ import { DateTime } from 'luxon'
 import { normalizePhoneNumber } from '../utils/phone.ts'
 import Role from '#models/role'
 import ActivityLogService from '#services/activity_log_service'
+import ActivityNotificationService from '#services/activity_notification_service'
 
 
 export default class NewAccountController 
@@ -79,6 +80,20 @@ export default class NewAccountController
       subjectType: 'User',
       subjectId: Number(user.id),
       description: `L'utilisateur "${user.username}" a créé son compte par inscription publique.`,
+    })
+
+    
+    // =====================================================
+    // NOTIFICATION LORS D'UNE NOUVELLE INSCRIPTION
+    // =====================================================
+
+    // Informer les utilisateurs actifs autorisés à consulter
+    // les comptes utilisateurs.
+    await ActivityNotificationService.sendToUsersWithPermission('users.view', {
+      title: 'Nouvelle inscription',
+      message: `Un nouvel utilisateur nommé "${user.username}" vient de créer un compte sur SIGRI. Son compte est en attente de vérification.`,
+      type: 'info',
+      link: null,
     })
 
     /**

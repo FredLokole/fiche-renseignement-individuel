@@ -66,8 +66,8 @@ export default class NationalitieController
             description: 'A ajouté une nouvelle nationalité',
         })
 
-        // Envoie une notification à tous les utilisateurs
-        await ActivityNotificationService.sendToAllUsers({
+        // notifie uniquement les utilisateurs autorisés à consulter les nationalités.
+        await ActivityNotificationService.sendToUsersWithPermission('nationalities.view', {
             title: 'Nouvelle nationalité ajoutée',
             message: `La nationalité « ${nationality.nameNationality} » a été ajoutée avec succès.`,
             type: 'success',
@@ -120,8 +120,8 @@ export default class NationalitieController
             description: 'A modifié une nationalité',
         })
 
-        // Envoie une notification à tous les utilisateurs
-        await ActivityNotificationService.sendToAllUsers({
+        // Notifie uniquement les utilisateurs autorisés à consulter les nationalités.
+        await ActivityNotificationService.sendToUsersWithPermission('nationalities.view', {
             title: 'Nationalité modifiée',
             message: `La nationalité « ${nationality.nameNationality} » a été modifiée.`,
             type: 'info',
@@ -166,8 +166,8 @@ export default class NationalitieController
             // Supprimer la nationalité
             await nationality.delete()
 
-            // Envoie une notification à tous les utilisateurs
-            await ActivityNotificationService.sendToAllUsers({
+            // Notifie uniquement les utilisateurs autorisés à consulter les nationalités.
+            await ActivityNotificationService.sendToUsersWithPermission('nationalities.view', {
                 title: 'Nationalité supprimée',
                 message: `La nationalité « ${nationalityName} » a été supprimée.`,
                 type: 'warning',

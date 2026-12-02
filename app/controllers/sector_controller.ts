@@ -3,6 +3,8 @@ import Territorie from '#models/territorie'
 import SectorService, { type OpenAdminSector } from '#services/sector_service'
 import { sectorValidator, updateSectorValidator } from '#validators/sector'
 import type { HttpContext } from '@adonisjs/core/http'
+import ActivityLogService from '#services/activity_log_service'
+import ActivityNotificationService from '#services/activity_notification_service'
 
 export default class SectorController 
 {
@@ -75,17 +77,35 @@ export default class SectorController
     }
 
     // Méthode qui traite le formulaire d'ajout du secteur.
-    async store({ request, response, session }: HttpContext) 
+    async store({ request, response, session, auth }: HttpContext) 
     {
         // Validation des données du formulaire.
         const payload = await request.validateUsing(sectorValidator)
     
         // Enregistrement dans la base de données
-        await Sector.create({
+        const sector =  await Sector.create({
             // Nom du secteur
             nameSector: payload.name_sector,
             // Territoire à laquelle appartient le territoire
             territoryId: payload.territory_id
+        })
+
+        // Enregistrement de l'activité
+        await ActivityLogService.log({
+            userId: auth.user!.id,
+            actorName: auth.user!.username,
+            action: 'CREATE',
+            subjectType: 'Sector',
+            subjectId: sector.id,
+            description: 'A ajouté un nouveau secteur',
+        })
+                
+        // Notifie uniquement les utilisateurs autorisés à consulter les secteurs.
+        await ActivityNotificationService.sendToUsersWithPermission('sectors.view', {
+            title: 'Nouveau secteur ajouté',
+            message: `Le secteur « ${sector.nameSector} » a été ajouté avec succès.`,
+            type: 'success',
+            link: null,
         })
     
         // Message de succès
@@ -96,7 +116,7 @@ export default class SectorController
     }
 
     // Méthode qui traite le formulaire de modification du secteur.
-    async update({ request, response, params, session }: HttpContext)
+    async update({ request, response, params, session, auth }: HttpContext)
     {
         // Recherche dans la base de données le secteur dont l'ID se trouve dans l'URL (params.id).
         // Si aucun secteur n'est trouvé, AdonisJS retourne automatiquement une erreur 404.
@@ -118,6 +138,24 @@ export default class SectorController
         sectors.territoryId = payload.territory_id
         // Enregistre définitivement les modifications dans la base de données.
         await sectors.save()
+
+        // Enregistre l'activité dans le journal des activités
+        await ActivityLogService.log({
+            userId: auth.user!.id,
+            actorName: auth.user!.username,
+            action: 'UPDATE',
+            subjectType: 'Sector',
+            subjectId: sectors.id,
+            description: 'A modifié un secteur',
+        })
+                        
+        // notifie uniquement les utilisateurs autorisés à consulter les secteurs.
+        await ActivityNotificationService.sendToUsersWithPermission('sectors.view', {
+            title: 'Secteur modifié',
+            message: `Le secteur « ${sectors.nameSector} » a été modifié.`,
+            type: 'info',
+            link: null,
+        })
     
         // Message de succès
         session.flash('success', 'Le secteur a été modifié avec succès.')
@@ -126,12 +164,25 @@ export default class SectorController
     }
 
     // Méthode qui traite la suppression d'un secteur.
-    async destroy({ params, response, session }: HttpContext) 
+    async destroy({ params, response, session, auth }: HttpContext) 
     {
         try 
         {
             // Rechercher le secteur grâce à son ID.
             const sector = await Sector.findOrFail(params.id)
+
+            // Conserve le nom avant la suppression
+            const sectorName = sector.nameSector
+
+            // Enregistrement de l'activité
+            await ActivityLogService.log({
+                userId: auth.user!.id,
+                actorName: auth.user!.username,
+                action: 'DELETE',
+                subjectType: 'Sector',
+                subjectId: sector.id,
+                description: 'A supprimé un sector',
+            })
 
             // Vérifier si des agents sont associés à ce secteur
             await sector.load('agents')
@@ -143,6 +194,14 @@ export default class SectorController
 
             // Supprimer le secteur.
             await sector.delete()
+
+            // Notifie uniquement les utilisateurs autorisés à consulter les secteurs.
+            await ActivityNotificationService.sendToUsersWithPermission('sectors.view', {
+                title: 'Secteur supprimé',
+                message: `Le secteur « ${sectorName} » a été supprimé.`,
+                type: 'warning',
+                link: null,
+            })
 
             // Message de succès.
             session.flash('success', 'Le secteur a été supprimé avec succès.')

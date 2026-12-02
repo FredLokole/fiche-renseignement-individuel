@@ -1,6 +1,8 @@
 import Function from '#models/function'
 import { functionValidator, updateFunctionValidator } from '#validators/function'
 import type { HttpContext } from '@adonisjs/core/http'
+import ActivityLogService from '#services/activity_log_service'
+import ActivityNotificationService from '#services/activity_notification_service'
 
 export default class FunctionController 
 {
@@ -38,13 +40,33 @@ export default class FunctionController
     /**
      * Traite l'ajout d'une nouvelle fonction.
      */
-    async store({ request, response, session }: HttpContext) 
+    async store({ request, response, session, auth }: HttpContext) 
     {
         // Valide les données
         const payload = await request.validateUsing(functionValidator)
 
         // Enregistre la fonction
-        await Function.create({nameFunction: payload.name_function})
+        const func = await Function.create({
+            nameFunction: payload.name_function
+        })
+
+        // Enregistrement de l'activité
+        await ActivityLogService.log({
+            userId: auth.user!.id,
+            actorName: auth.user!.username,
+            action: 'CREATE',
+            subjectType: 'Function',
+            subjectId: func.id,
+            description: 'A ajouté une nouvelle fonction',
+        })
+                
+        // Notifie uniquement les utilisateurs autorisés à consulter les fonctions.
+        await ActivityNotificationService.sendToUsersWithPermission('functions.view', {
+            title: 'Nouvelle fonction ajoutée',
+            message: `La fonction « ${func.nameFunction} » a été ajoutée avec succès.`,
+            type: 'success',
+            link: null,
+        })
 
         session.flash('success', 'La fonction a été ajoutée avec succès.')
         return response.redirect().toRoute('show.function')
@@ -53,7 +75,7 @@ export default class FunctionController
     /**
      * Traite la modification d'une fonction existante.
      */
-    async update({ request, response, params, session }: HttpContext) 
+    async update({ request, response, params, session, auth }: HttpContext) 
     {
         const func = await Function.findOrFail(params.id)
 
@@ -66,6 +88,24 @@ export default class FunctionController
         func.nameFunction = payload.name_function
         await func.save()
 
+        // Enregistre l'activité dans le journal des activités
+        await ActivityLogService.log({
+            userId: auth.user!.id,
+            actorName: auth.user!.username,
+            action: 'UPDATE',
+            subjectType: 'Function',
+            subjectId: func.id,
+            description: 'A modifié une fonction',
+        })
+                
+        // Notifie uniquement les utilisateurs autorisés à consulter les fonctions.
+        await ActivityNotificationService.sendToUsersWithPermission('functions.view', {
+            title: 'Fonction modifiée',
+            message: `La fonction « ${func.nameFunction} » a été modifiée.`,
+            type: 'info',
+            link: null,
+        })
+
         session.flash('success', 'La fonction a été modifiée avec succès.')
         return response.redirect().toRoute('show.function')
     }
@@ -73,12 +113,34 @@ export default class FunctionController
     /**
      * Traite la suppression d'une fonction.
      */
-    async destroy({ params, response, session }: HttpContext) 
+    async destroy({ params, response, session, auth }: HttpContext) 
     {
         try 
         {
             const func = await Function.findOrFail(params.id)
+
+            // Conserve le nom avant la suppression
+            const functionName = func.nameFunction
+
+            // Enregistrement de l'activité
+            await ActivityLogService.log({
+                userId: auth.user!.id,
+                actorName: auth.user!.username,
+                action: 'DELETE',
+                subjectType: 'Function',
+                subjectId: func.id,
+                description: 'A supprimé une fonction',
+            })
+
             await func.delete()
+
+            // Notifie uniquement les utilisateurs autorisés à consulter les fonctions.
+            await ActivityNotificationService.sendToUsersWithPermission('functions.view', {
+                title: 'Fonction supprimée',
+                message: `La fonction « ${functionName} » a été supprimée.`,
+                type: 'warning',
+                link: null,
+            })
 
             session.flash('success', 'La fonction a été supprimée avec succès.')
             return response.redirect().toRoute('show.function')

@@ -374,7 +374,7 @@ export default class AgentsController
         })
 
         // Envoie une notification à tous les utilisateurs.
-        await ActivityNotificationService.sendToAllUsers({
+        await ActivityNotificationService.sendToUsersWithPermission('agents.view', {
             title: 'Nouvel agent enregistré',
             message: `L'agent ${agent.firstName} ${agent.lastName} a été enregistré avec succès.`,
             type: 'success',
@@ -509,13 +509,12 @@ export default class AgentsController
             })
 
             // Envoie une notification à tous les utilisateurs.
-            await ActivityNotificationService.sendToAllUsers({
+            await ActivityNotificationService.sendToUsersWithPermission('agents.view', {
                 title: 'Agent modifié',
                 message: `Le profil administratif de ${agent.firstName} ${agent.lastName} a été modifié.`,
                 type: 'info',
                 link: null,
             })
-
 
             // Vérifie qu'une nouvelle photo remplace réellement une ancienne photo.
             if (payload.photo && oldPhotoFileName && oldPhotoFileName !== photoFileName) 
@@ -575,7 +574,7 @@ export default class AgentsController
             })
 
             // Envoie une notification à tous les utilisateurs.
-            await ActivityNotificationService.sendToAllUsers({
+            await ActivityNotificationService.sendToUsersWithPermission('agents.view', {
                 title: 'Agent supprimé',
                 message: `L'agent ${agent.firstName} ${agent.lastName} a été supprimé.`,
                 type: 'warning',

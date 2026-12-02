@@ -1,6 +1,8 @@
 import Grade from '#models/grade'
 import { gradeValidator, updateGradeValidator } from '#validators/grade'
 import type { HttpContext } from '@adonisjs/core/http'
+import ActivityLogService from '#services/activity_log_service'
+import ActivityNotificationService from '#services/activity_notification_service'
 
 export default class GradeController 
 {
@@ -41,14 +43,32 @@ export default class GradeController
     /**
      * Traite l'ajout d'un nouveau grade.
      */
-    async store({ request, response, session }: HttpContext) 
+    async store({ request, response, session, auth }: HttpContext) 
     {
         // Valide les données
         const payload = await request.validateUsing(gradeValidator)
 
         // Enregistre le grade
-        await Grade.create({
+        const grade = await Grade.create({
             nameGrade: payload.name_grade,
+        })
+
+        // Enregistrement de l'activité
+        await ActivityLogService.log({
+            userId: auth.user!.id,
+            actorName: auth.user!.username,
+            action: 'CREATE',
+            subjectType: 'Grade',
+            subjectId: grade.id,
+            description: 'A ajouté un nouveau grade',
+        })
+                        
+        // Notifie uniquement les utilisateurs autorisés à consulter les grades.
+        await ActivityNotificationService.sendToUsersWithPermission('grades.view', {
+            title: 'Nouveau grade ajouté',
+            message: `Le grade « ${grade.nameGrade} » a été ajouté avec succès.`,
+            type: 'success',
+            link: null,
         })
 
         session.flash('success', 'Le grade a été ajouté avec succès.')
@@ -58,7 +78,7 @@ export default class GradeController
     /**
      * Traite la modification d'un grade existant.
      */
-    async update({ request, response, params, session }: HttpContext) 
+    async update({ request, response, params, session, auth }: HttpContext) 
     {
         const grade = await Grade.findOrFail(params.id)
 
@@ -71,6 +91,25 @@ export default class GradeController
         grade.nameGrade = payload.name_grade
         await grade.save()
 
+        // Enregistre l'activité dans le journal des activités
+        await ActivityLogService.log({
+            userId: auth.user!.id,
+            actorName: auth.user!.username,
+            action: 'UPDATE',
+            subjectType: 'Grade',
+            subjectId: grade.id,
+            description: 'A modifié un grade',
+        })
+                                
+        // Notifie uniquement les utilisateurs autorisés à consulter les grades.
+        await ActivityNotificationService.sendToUsersWithPermission('grades.view', {
+            title: 'Grade modifié',
+            message: `Le grade « ${grade.nameGrade} » a été modifié.`,
+            type: 'info',
+            link: null,
+        })
+            
+
         session.flash('success', 'Le grade a été modifié avec succès.')
         return response.redirect().toRoute('show.grade')
     }
@@ -78,13 +117,35 @@ export default class GradeController
     /**
      * Traite la suppression d'un grade.
      */
-    async destroy({ params, response, session }: HttpContext) 
+    async destroy({ params, response, session, auth }: HttpContext) 
     {
         try 
         {
             const grade = await Grade.findOrFail(params.id)
+
+            // Conserve le nom avant la suppression
+            const gradeName = grade.nameGrade
+
+            // Enregistrement de l'activité
+            await ActivityLogService.log({
+                userId: auth.user!.id,
+                actorName: auth.user!.username,
+                action: 'DELETE',
+                subjectType: 'Grade',
+                subjectId: grade.id,
+                description: 'A supprimé un grade',
+            })
+
             await grade.delete()
 
+            // Notifie uniquement les utilisateurs autorisés à consulter les grades.
+            await ActivityNotificationService.sendToUsersWithPermission('grades.view', {
+                title: 'Grade supprimé',
+                message: `Le grade « ${gradeName} » a été supprimé.`,
+                type: 'warning',
+                link: null,
+            })
+            
             session.flash('success', 'Le grade a été supprimé avec succès.')
             return response.redirect().toRoute('show.grade')
         } 

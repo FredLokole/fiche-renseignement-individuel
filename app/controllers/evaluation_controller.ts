@@ -117,8 +117,8 @@ export default class EvaluationController
             description: 'A enregistré une nouvelle évaluation',
         })
 
-         // Envoie une notification à tous les utilisateurs.
-        await ActivityNotificationService.sendToAllUsers({
+        // Notifie uniquement les utilisateurs autorisés à consulter les évaluations.
+        await ActivityNotificationService.sendToUsersWithPermission('evaluations.view', {
             title: 'Nouvelle évaluation enregistrée',
             message: 'Une nouvelle évaluation a été enregistrée avec succès.',
             type: 'success',
@@ -176,8 +176,8 @@ export default class EvaluationController
             description: 'A modifié une évaluation',
         })
 
-        // Envoie une notification à tous les utilisateurs.
-        await ActivityNotificationService.sendToAllUsers({
+        // Notifie uniquement les utilisateurs autorisés à consulter les évaluations.
+        await ActivityNotificationService.sendToUsersWithPermission('evaluations.view', {
             title: 'Évaluation modifiée',
             message: 'Une évaluation a été modifiée avec succès.',
             type: 'info',
@@ -211,8 +211,8 @@ export default class EvaluationController
             // Supprime l'évaluation.
             await evaluation.delete()
 
-            // Envoie une notification à tous les utilisateurs.
-            await ActivityNotificationService.sendToAllUsers({
+            // Notifie uniquement les utilisateurs autorisés à consulter les évaluations.
+            await ActivityNotificationService.sendToUsersWithPermission('evaluations.view', {
                 title: 'Évaluation supprimée',
                 message: 'Une évaluation a été supprimée.',
                 type: 'warning',

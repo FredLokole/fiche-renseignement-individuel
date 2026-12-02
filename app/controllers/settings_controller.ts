@@ -11,6 +11,7 @@ import User from '#models/user'
 import { DateTime } from 'luxon'
 import db from '@adonisjs/lucid/services/db'
 import ActivityLogService from '#services/activity_log_service'
+import ActivityNotificationService from '#services/activity_notification_service'
 
 export default class SettingsController 
 {
@@ -633,6 +634,38 @@ export default class SettingsController
 
         })
 
+        // =====================================================
+        // NOTIFICATIONS LORS DU CHANGEMENT DE RÔLE
+        // =====================================================
+
+        // 1. Préparer les informations de la notification.
+        const notificationData = {
+            title: 'Modification de votre rôle',
+            message: `Votre rôle a été modifié de "${oldRoleName}" à "${newRole.name}".`,
+            type: 'info',
+            link: null,
+        }
+
+        // 2. Vérifier si l'utilisateur concerné possède déjà
+        // la permission de consulter les comptes utilisateurs.
+        const userCanViewUsers = await user.hasPermission('users.view')
+
+        // 3. Notifier personnellement l'utilisateur concerné
+        // s'il possède un compte actif et ne reçoit pas déjà
+        // la notification grâce à sa permission.
+        if (user.isActive && !userCanViewUsers) {
+            await ActivityNotificationService.send(user.id, notificationData)
+        }
+
+        // 4. Notifier les utilisateurs autorisés à consulter
+        // les comptes utilisateurs.
+        await ActivityNotificationService.sendToUsersWithPermission('users.view', {
+            title: 'Rôle utilisateur modifié',
+            message: `Le rôle de l'utilisateur "${user.username}" a été modifié de "${oldRoleName}" à "${newRole.name}".`,
+            type: 'info',
+            link: null,
+        })
+
         // 13. Confirmer la modification.
         session.flash('success', "Le rôle de l'utilisateur a été modifié avec succès.")
 
@@ -704,6 +737,37 @@ export default class SettingsController
             subjectId: Number(user.id),
             description: user.isActive ? `Le compte utilisateur "${user.username}" a été activé.` 
             : `Le compte utilisateur "${user.username}" a été désactivé.`,
+        })
+
+        // =====================================================
+        // NOTIFICATIONS LORS DU CHANGEMENT DE STATUT
+        // =====================================================
+
+        // 1. Préparer le message destiné à l'utilisateur concerné.
+        const notificationData = {
+            title: user.isActive ? 'Compte activé' : 'Compte désactivé',
+            message: user.isActive
+                ? 'Votre compte utilisateur a été activé. Vous pouvez désormais accéder à la plateforme.'
+                : 'Votre compte utilisateur a été désactivé. Vous ne pouvez plus accéder à la plateforme.',
+            type: user.isActive ? 'success' : 'warning',
+            link: null,
+        }
+
+        // 2. Informer personnellement l'utilisateur si son compte vient
+        // d'être activé. Un compte désactivé ne doit pas recevoir de notification.
+        if (user.isActive) 
+        {
+            await ActivityNotificationService.send(user.id, notificationData)
+        }
+
+        // 3. Informer les utilisateurs autorisés à consulter les comptes.
+        await ActivityNotificationService.sendToUsersWithPermission('users.view', {
+            title: user.isActive ? 'Compte utilisateur activé' : 'Compte utilisateur désactivé',
+            message: user.isActive
+            ? `Le compte de "${user.username}" a été activé par ${currentUser.username}.`
+            : `Le compte de "${user.username}" a été désactivé par ${currentUser.username}.`,
+            type: user.isActive ? 'success' : 'warning',
+            link: null,
         })
 
         // 6. Afficher le message correspondant.
@@ -781,6 +845,19 @@ export default class SettingsController
 
         })
 
+        // =====================================================
+        // NOTIFICATIONS LORS DE LA SUPPRESSION D'UN UTILISATEUR
+        // =====================================================
+
+        // Informer les utilisateurs actifs autorisés à consulter
+        // les comptes utilisateurs.
+        await ActivityNotificationService.sendToUsersWithPermission('users.view', {
+            title: 'Suppression d’un compte utilisateur',
+            message: `Le compte utilisateur "${user.username}" a été supprimé logiquement par ${currentUser.username}.`,
+            type: 'warning',
+            link: null,
+        })
+
         // Message de confirmation.
         session.flash('success', 'Le compte utilisateur a été supprimé avec succès.')
 
@@ -842,13 +919,13 @@ export default class SettingsController
                 // Protège le compte Super Administrateur.
                 if (role?.name === 'Super Administrateur') 
                 {
-                    session.flash('error', 'Le compte Super Administrateur ne peut pas être supprimé.')
+                    throw new Error('Le compte Super Administrateur ne peut pas être supprimé.')
                 }
 
                 // Vérifie que le compte est déjà supprimé logiquement.
                 if (!user.deletedAt) 
                 {
-                    session.flash('error', 'Ce compte doit être supprimé logiquement avant sa suppression définitive.')
+                    throw new Error('Ce compte doit être supprimé logiquement avant sa suppression définitive.')
                 }
 
                 // Supprime définitivement le compte.
@@ -867,6 +944,19 @@ export default class SettingsController
                 subjectId: deletedUserId,
                 description: `Le compte utilisateur "${deletedUsername}" a été supprimé définitivement.`,
 
+            })
+
+            // =====================================================
+            // NOTIFICATIONS LORS DE LA SUPPRESSION DÉFINITIVE
+            // =====================================================
+
+            // Informer les utilisateurs actifs autorisés à consulter
+            // les comptes utilisateurs.
+            await ActivityNotificationService.sendToUsersWithPermission('users.view', {
+                title: 'Suppression définitive d’un utilisateur',
+                message: `Le compte utilisateur "${deletedUsername}" a été définitivement supprimé par ${currentUser.username}.`,
+                type: 'warning',
+                link: null,
             })
 
             // Message de confirmation.
@@ -929,6 +1019,19 @@ export default class SettingsController
             subjectId: Number(user.id),
             description: `Le compte utilisateur "${user.username}" a été restauré.`,
 
+        })
+
+        // =====================================================
+        // NOTIFICATIONS LORS DE LA RESTAURATION D'UN UTILISATEUR
+        // =====================================================
+
+        // Informer les utilisateurs actifs autorisés à consulter
+        // les comptes utilisateurs.
+        await ActivityNotificationService.sendToUsersWithPermission('users.view', {
+            title: 'Restauration d’un compte utilisateur',
+            message: `Le compte utilisateur "${user.username}" a été restauré par ${currentUser.username}. Le compte reste actuellement désactivé.`,
+            type: 'info',
+            link: null,
         })
 
         session.flash('success', 'Le compte utilisateur a été restauré avec succès. Vous pouvez maintenant le réactiver.')

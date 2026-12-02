@@ -140,8 +140,8 @@ export default class DisciplinaryController
             description: 'A créé un nouveau dossier disciplinaire',
         })
 
-        // Envoie une notification à tous les utilisateurs.
-        await ActivityNotificationService.sendToAllUsers({
+        // Notifie uniquement les utilisateurs autorisés à consulter les dossiers disciplinaires.
+        await ActivityNotificationService.sendToUsersWithPermission('disciplinary.view', {
             title: 'Nouveau dossier disciplinaire',
             message: `Un nouveau dossier disciplinaire a été ouvert : ${disciplinary.chargeAgainst}.`,
             type: 'warning',
@@ -207,8 +207,8 @@ export default class DisciplinaryController
             description: 'A modifié un dossier disciplinaire',
         })
 
-        // Envoie une notification à tous les utilisateurs.
-        await ActivityNotificationService.sendToAllUsers({
+        // Notifie uniquement les utilisateurs autorisés à consulter les dossiers disciplinaires.
+        await ActivityNotificationService.sendToUsersWithPermission('disciplinary.view', {
             title: 'Dossier disciplinaire modifié',
             message: `Le dossier disciplinaire concernant ${disciplinary.chargeAgainst} a été modifié.`,
             type: 'info',
@@ -244,8 +244,8 @@ export default class DisciplinaryController
 
             await disciplinary.delete()
 
-            // Envoie une notification à tous les utilisateurs.
-            await ActivityNotificationService.sendToAllUsers({
+            // Notifie uniquement les utilisateurs autorisés à consulter les dossiers disciplinaires.
+            await ActivityNotificationService.sendToUsersWithPermission('disciplinary.view', {
                 title: 'Dossier disciplinaire supprimé',
                 message: `Un dossier disciplinaire concernant ${chargeAgainst} a été supprimé.`,
                 type: 'warning',

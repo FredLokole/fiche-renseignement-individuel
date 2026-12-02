@@ -80,8 +80,8 @@ export default class TrainingController
             description: 'A ajouté une nouvelle formation continue',
         })
 
-        // Envoie une notification à tous les utilisateurs
-        await ActivityNotificationService.sendToAllUsers({
+        // Notifie uniquement les utilisateurs autorisés à consulter les formations continues.
+        await ActivityNotificationService.sendToUsersWithPermission('trainings.view', {
             title: 'Nouvelle formation continue',
             message: `La formation « ${training.title} » a été ajoutée avec succès.`,
             type: 'success',
@@ -122,8 +122,8 @@ export default class TrainingController
             description: 'A modifié une formation continue',
         })
 
-        // Envoie une notification à tous les utilisateurs
-        await ActivityNotificationService.sendToAllUsers({
+        // Notifie uniquement les utilisateurs autorisés à consulter les formations continues.
+        await ActivityNotificationService.sendToUsersWithPermission('trainings.view', {
             title: 'Formation continue modifiée',
             message: `La formation « ${training.title} » a été modifiée.`,
             type: 'info',
@@ -159,8 +159,8 @@ export default class TrainingController
             // Supprime la formation continue
             await training.delete()
 
-            // Envoie une notification à tous les utilisateurs
-            await ActivityNotificationService.sendToAllUsers({
+            // Notifie uniquement les utilisateurs autorisés à consulter les formations continues.
+            await ActivityNotificationService.sendToUsersWithPermission('trainings.view', {
                 title: 'Formation continue supprimée',
                 message: `La formation « ${trainingTitle} » a été supprimée.`,
                 type: 'warning',

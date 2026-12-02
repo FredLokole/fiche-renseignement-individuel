@@ -213,6 +213,8 @@ export default class PermissionSeeder extends BaseSeeder
       { name: 'activities.view', label: 'Consulter les activités' },
       { name: 'notifications.view', label: 'Consulter les notifications' },
       { name: 'notifications.mark_read', label: 'Marquer une notification comme lue' },
+      { name: 'notifications.delete', label: 'Supprimer une notification' },
+      { name: 'notifications.delete_all', label: 'Supprimer toutes les notifications' },
 
 
     ]

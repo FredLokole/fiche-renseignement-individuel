@@ -691,6 +691,14 @@ router
     router.post('/notifications/read-all', [controllers.Notifications, 'markAllAsRead'])
     .use(middleware.checkPermission({ permission: 'notifications.mark_read' })).as('notification.readAll')
 
+    // Supprimer une notification
+    router.post('/notifications/:id/delete', [controllers.Notifications, 'destroy'])
+    .use(middleware.checkPermission({ permission: 'notifications.delete' })).as('notification.destroy')
+
+    // Supprimer toutes les notifications de l'utilisateur connecté
+    router.post('/notifications/delete-all', [controllers.Notifications, 'destroyAll'])
+    .use(middleware.checkPermission({ permission: 'notifications.delete_all' })).as('notification.destroyAll')
+
     // =====================================================
     // GESTION DES DETAILS DES AGENTS
     // =====================================================

@@ -88,8 +88,8 @@ export default class StructureController
             description: 'A ajouté une nouvelle structure',
         })
 
-        // Envoie une notification à tous les utilisateurs
-        await ActivityNotificationService.sendToAllUsers({
+        // Notifie uniquement les utilisateurs autorisés à consulter les structures.
+        await ActivityNotificationService.sendToUsersWithPermission('structures.view', {
             title: 'Nouvelle structure ajoutée',
             message: `La structure « ${structure.nameStructure} » a été ajoutée avec succès.`,
             type: 'success',
@@ -149,8 +149,8 @@ export default class StructureController
             description: 'A modifié une structure',
         })
 
-        // Envoie une notification à tous les utilisateurs
-        await ActivityNotificationService.sendToAllUsers({
+        // Notifie uniquement les utilisateurs autorisés à consulter les structures.
+        await ActivityNotificationService.sendToUsersWithPermission('structures.view', {
             title: 'Structure modifiée',
             message: `La structure « ${structure.nameStructure} » a été modifiée.`,
             type: 'info',
@@ -186,8 +186,8 @@ export default class StructureController
             // Supprime la structure
             await structure.delete()
 
-            // Envoie une notification à tous les utilisateurs
-            await ActivityNotificationService.sendToAllUsers({
+            // Notifie uniquement les utilisateurs autorisés à consulter les structures.
+            await ActivityNotificationService.sendToUsersWithPermission('structures.view', {
                 title: 'Structure supprimée',
                 message: `La structure « ${structureName} » a été supprimée.`,
                 type: 'warning',

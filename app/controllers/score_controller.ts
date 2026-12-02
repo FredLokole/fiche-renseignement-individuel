@@ -135,8 +135,8 @@ export default class ScoreController
             description: 'A ajouté une nouvelle note d’évaluation',
         })
 
-        // Envoie une notification à tous les utilisateurs
-        await ActivityNotificationService.sendToAllUsers({
+        // notifie uniquement les utilisateurs autorisés à consulter les notes d'évaluation.
+        await ActivityNotificationService.sendToUsersWithPermission('scores.view', {
             title: 'Nouvelle note enregistrée',
             message: `Une note de ${score.value} a été attribuée au critère « ${criterion.labelCriterion} ».`,
             type: 'success',
@@ -197,8 +197,8 @@ export default class ScoreController
             description: 'A modifié une note d’évaluation',
         })
 
-        // Envoie une notification à tous les utilisateurs
-        await ActivityNotificationService.sendToAllUsers({
+        // notifie uniquement les utilisateurs autorisés à consulter les notes d'évaluation.
+        await ActivityNotificationService.sendToUsersWithPermission('scores.view', {
             title: 'Note d’évaluation modifiée',
             message: `La note du critère « ${criterion.labelCriterion} » a été modifiée. Nouvelle note : ${score.value}.`,
             type: 'info',
@@ -243,8 +243,8 @@ export default class ScoreController
             const calculator = new EvaluationCalculatorService()
             await calculator.calculate(evaluationId)
 
-            // Envoie une notification à tous les utilisateurs
-            await ActivityNotificationService.sendToAllUsers({
+            // Notifie uniquement les utilisateurs autorisés à consulter les notes d'évaluation.
+            await ActivityNotificationService.sendToUsersWithPermission('scores.view', {
                 title: 'Note d’évaluation supprimée',
                 message: `La note ${scoreValue} du critère « ${criterionName} » a été supprimée.`,
                 type: 'warning',

@@ -2,6 +2,8 @@ import Province from '#models/province'
 import ProvinceService, { type OpenAdminProvince } from '#services/province_service'
 import { provinceValidator, updateProvinceValidator } from '#validators/province'
 import type { HttpContext } from '@adonisjs/core/http'
+import ActivityLogService from '#services/activity_log_service'
+import ActivityNotificationService from '#services/activity_notification_service'
 
 export default class ProvinceController 
 {
@@ -60,15 +62,33 @@ export default class ProvinceController
     }
 
     // Méthode qui traite le formulaire d'ajout d'une province.
-    async store({ request, response, session }: HttpContext) 
+    async store({ request, response, session, auth }: HttpContext) 
     {
         // Validation des données du formulaire.
         const payload = await request.validateUsing(provinceValidator)
     
         // Enregistrement dans la base de données
-        await Province.create
+        const province = await Province.create
         ({
             nameProvince : payload.name_province
+        })
+
+        // Enregistrement de l'activité
+        await ActivityLogService.log({
+            userId: auth.user!.id,
+            actorName: auth.user!.username,
+            action: 'CREATE',
+            subjectType: 'Province',
+            subjectId: province.id,
+            description: 'A ajouté une nouvelle province',
+        })
+        
+        // notifie uniquement les utilisateurs autorisés à consulter les provinces.
+        await ActivityNotificationService.sendToUsersWithPermission('provinces.view', {
+            title: 'Nouvelle province ajoutée',
+            message: `La province « ${province.nameProvince} » a été ajoutée avec succès.`,
+            type: 'success',
+            link: null,
         })
     
         // Message de succès
@@ -79,7 +99,7 @@ export default class ProvinceController
     }
 
     // Méthode qui traite le formulaire de modification d'une province.
-    async update({ request, response, params, session }: HttpContext)
+    async update({ request, response, params, session, auth }: HttpContext)
     {
         // Recherche dans la base de données la nationalité dont l'ID
         // se trouve dans l'URL (params.id).
@@ -104,23 +124,65 @@ export default class ProvinceController
         // Met à jour la propriété nameProvince de la province.
         // payload.name_province contient la nouvelle valeur envoyée par le formulaire.
         provinces.nameProvince = payload.name_province
+
         // Enregistre définitivement les modifications dans la base de données.
         await provinces.save()
+
+        // Enregistre l'activité dans le journal des activités
+        await ActivityLogService.log({
+            userId: auth.user!.id,
+            actorName: auth.user!.username,
+            action: 'UPDATE',
+            subjectType: 'Province',
+            subjectId: provinces.id,
+            description: 'A modifié une province',
+        })
+        
+        // notifie uniquement les utilisateurs autorisés à consulter les provinces.
+        await ActivityNotificationService.sendToUsersWithPermission('provinces.view', {
+            title: 'Province modifiée',
+            message: `La province « ${provinces.nameProvince} » a été modifiée.`,
+            type: 'info',
+            link: null,
+        })
+
         // Message de succès
         session.flash('success', 'La province a été modifiée avec succès.')
         return response.redirect().toRoute('show.province')
     }
 
     // Méthode qui traite la suppression d'une province.
-    async destroy({ params, response, session }: HttpContext) 
+    async destroy({ params, response, session, auth }: HttpContext) 
     {
         try 
         {
             // Rechercher la province grâce à son ID
             const provinces = await Province.findOrFail(params.id)
 
+            // Conserve le nom avant la suppression
+            const provinceName = provinces.nameProvince
+
+            // Enregistrement de l'activité
+            await ActivityLogService.log({
+                userId: auth.user!.id,
+                actorName: auth.user!.username,
+                action: 'DELETE',
+                subjectType: 'Province',
+                subjectId: provinces.id,
+                description: 'A supprimé une province',
+            })
+            
+
             // Supprimer la province
             await provinces.delete()
+
+            // Notifie uniquement les utilisateurs autorisés à consulter les provinces.
+            await ActivityNotificationService.sendToUsersWithPermission('provinces.view', {
+                title: 'Province supprimée',
+                message: `La province « ${provinceName} » a été supprimée.`,
+                type: 'warning',
+                link: null,
+            })
 
             // Message de succès
             session.flash('success', 'La province a été supprimée avec succès.')

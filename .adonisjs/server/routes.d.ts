@@ -148,6 +148,8 @@ export type ScannedRoutes = {
     'notification.index': { paramsTuple?: []; params?: {} }
     'notification.read': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'notification.readAll': { paramsTuple?: []; params?: {} }
+    'notification.destroy': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'notification.destroyAll': { paramsTuple?: []; params?: {} }
     'fiche_detail.agent': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'edit_detail.agent': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'update_detail.agent': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
@@ -315,6 +317,8 @@ export type ScannedRoutes = {
     'add.score': { paramsTuple?: []; params?: {} }
     'notification.read': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'notification.readAll': { paramsTuple?: []; params?: {} }
+    'notification.destroy': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'notification.destroyAll': { paramsTuple?: []; params?: {} }
     'settings.general.update': { paramsTuple?: []; params?: {} }
     'settings.roles.update': { paramsTuple?: []; params?: {} }
     'settings.roles.store': { paramsTuple?: []; params?: {} }

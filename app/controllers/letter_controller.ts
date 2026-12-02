@@ -130,8 +130,8 @@ export default class LetterController
             description: 'A ajouté une nouvelle lettre de mission',
         })
 
-        // Envoie une notification à tous les utilisateurs
-        await ActivityNotificationService.sendToAllUsers({
+        // Notifie uniquement les utilisateurs autorisés à consulter les lettres de mission.
+        await ActivityNotificationService.sendToUsersWithPermission('letters.view', {
             title: 'Nouvelle lettre de mission',
             message: `La lettre de mission ${letter.reference} a été ajoutée avec succès.`,
             type: 'success',
@@ -177,8 +177,8 @@ export default class LetterController
             description: 'A modifié une lettre de mission',
         })
 
-        // Envoie une notification à tous les utilisateurs
-        await ActivityNotificationService.sendToAllUsers({
+        // Notifie uniquement les utilisateurs autorisés à consulter les lettres de mission.
+        await ActivityNotificationService.sendToUsersWithPermission('letters.view', {
             title: 'Lettre de mission modifiée',
             message: `La lettre de mission ${letter.reference} a été modifiée.`,
             type: 'info',
@@ -215,15 +215,13 @@ export default class LetterController
             // Supprime la lettre de mission
             await letter.delete()
 
-            // Envoie une notification à tous les utilisateurs
-            await ActivityNotificationService.sendToAllUsers({
+            // Notifie uniquement les utilisateurs autorisés à consulter les lettres de mission.
+            await ActivityNotificationService.sendToUsersWithPermission('letters.view', {
                 title: 'Lettre de mission supprimée',
                 message: `La lettre de mission ${reference} a été supprimée.`,
                 type: 'warning',
                 link: null,
             })
-
-            
 
             session.flash('success', 'La lettre de mission a été supprimée avec succès.')
             return response.redirect().toRoute('show.letter')

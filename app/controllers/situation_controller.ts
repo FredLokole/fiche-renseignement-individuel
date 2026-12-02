@@ -117,8 +117,8 @@ export default class SituationController
             description: 'A ajouté une nouvelle situation administrative',
         })
 
-        // Envoie une notification à tous les utilisateurs
-        await ActivityNotificationService.sendToAllUsers({
+        // Notifie uniquement les utilisateurs autorisés à consulter les situations administratives.
+        await ActivityNotificationService.sendToUsersWithPermission('situations.view', {
             title: 'Nouvelle situation administrative',
             message: `Une nouvelle situation administrative de type « ${situation.typeSituation} » a été enregistrée.`,
             type: 'success',
@@ -164,8 +164,9 @@ export default class SituationController
             description: 'A modifié une situation administrative',
         })
 
-        // Envoie une notification à tous les utilisateurs
-        await ActivityNotificationService.sendToAllUsers({
+        // Notifie uniquement les utilisateurs autorisés à consulter les situations administratives.
+        // =====================================================
+        await ActivityNotificationService.sendToUsersWithPermission('situations.view', {
             title: 'Situation administrative modifiée',
             message: `La situation administrative de type « ${situation.typeSituation} » a été modifiée.`,
             type: 'info',
@@ -202,14 +203,13 @@ export default class SituationController
             // Supprime la situation administrative
             await situation.delete()
 
-            // Envoie une notification à tous les utilisateurs
-            await ActivityNotificationService.sendToAllUsers({
+            // Notifie uniquement les utilisateurs autorisés à consulter les situations administratives.
+            await ActivityNotificationService.sendToUsersWithPermission('situations.view', {
                 title: 'Situation administrative supprimée',
                 message: `La situation administrative « ${typeSituation} » (référence : ${reference}) a été supprimée.`,
                 type: 'warning',
                 link: null,
             })
-            
             
 
             session.flash('success', 'La situation administrative a été supprimée avec succès.')
