@@ -813,6 +813,60 @@ router
     // Modifier le mot de passe du Super Administrateur
     router.post('/dashboard/parametres/securite/password', [controllers.AccountSecurity, 'updatePassword'])
     .as('settings.security.password')
+
+    // =====================================================
+    // CONFIGURATION DES NOTIFICATIONS
+    // =====================================================
+    router.get('/dashboard/parametres/notifications', [controllers.Settings, 'notifications'])
+    .use(middleware.checkPermission({ permission: 'settings.view' })).as('settings.notifications')
+
+    // =====================================================
+    // MODIFIER LA CONFIGURATION GLOBALE DES NOTIFICATIONS
+    // =====================================================
+    router.post('/dashboard/parametres/notifications/global', [controllers.Settings, 'updateNotificationSettings'])
+    .use(middleware.checkPermission({ permission: 'settings.edit' })).as('settings.notifications.global.update')
+
+    // =====================================================
+    // MODIFIER SES PRÉFÉRENCES PERSONNELLES
+    // =====================================================
+    router.post('/dashboard/parametres/notifications/preferences', [controllers.Settings, 'updateNotificationPreferences'])
+    .as('settings.notifications.preferences.update')
+
+    // =====================================================
+    // MODIFIER LES NOTIFICATIONS PAR MODULE
+    // =====================================================
+    router.post('/dashboard/parametres/notifications/modules', [controllers.Settings, 'updateModuleNotificationSettings'])
+    .use(middleware.checkPermission({ permission: 'settings.edit'})).as('settings.notifications.modules.update')
+
+    // =====================================================
+    // HISTORIQUE DES ENVOIS DE NOTIFICATIONS
+    // =====================================================
+    router.get('/dashboard/parametres/notifications/historique', [controllers.Settings, 'notificationHistory'])
+    .use(middleware.checkPermission({ permission: 'notifications.history.view' })).as('settings.notifications.history')
+
+    // =====================================================
+    // EXPORTER L'HISTORIQUE DES NOTIFICATIONS EN EXCEL
+    // =====================================================
+    router.get('/dashboard/parametres/notifications/historique/export/excel', [controllers.Settings, 'notificationHistoryExcel'])
+    .use(middleware.checkPermission({ permission: 'notifications.history.view' })).as('settings.notifications.history.excel')
+
+    // =====================================================
+    // EXPORTER L'HISTORIQUE DES NOTIFICATIONS EN PDF
+    // =====================================================
+    router.get('/dashboard/parametres/notifications/historique/export/pdf', [controllers.Settings, 'notificationHistoryPdf'])
+    .use(middleware.checkPermission({ permission: 'notifications.history.view' })).as('settings.notifications.history.pdf')
+
+    // =====================================================
+    // CONSULTER LES DÉTAILS D'UN ENVOI DE NOTIFICATION
+    // =====================================================
+    router.get('/dashboard/parametres/notifications/historique/:id/details', [controllers.Settings, 'notificationHistoryShow'])
+    .use(middleware.checkPermission({ permission: 'notifications.history.view' })).as('settings.notifications.history.show')
+
+    // =====================================================
+    // GESTION DES PRÉFÉRENCES DE L'APPLICATION
+    // =====================================================
+    router.get('/dashboard/parametres/preferences', [controllers.Settings, 'preferences'])
+    .use(middleware.checkPermission({ permission: 'settings.view' })).as('settings.preferences')
    
   })
   .use(middleware.auth())

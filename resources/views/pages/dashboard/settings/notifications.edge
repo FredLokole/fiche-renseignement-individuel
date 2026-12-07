@@ -1,0 +1,489 @@
+@layouts.dashboard()
+
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+
+        {{-- =====================================================
+            EN-TÊTE DE LA PAGE & ACTION PRINCIPALE
+        ====================================================== --}}
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-6 border-b border-gray-200 dark:border-gray-800">
+            
+            <div>
+
+                <div class="flex items-center gap-2.5">
+                    <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400">
+                        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
+                        </svg>
+                    </span>
+                    <h1 class="text-2xl font-bold tracking-tight text-gray-900 dark:text-white">
+                        Configuration des notifications
+                    </h1>
+                </div>
+
+                <p class="text-sm text-gray-500 dark:text-gray-400 mt-1.5 max-w-2xl">
+                    Contrôlez les alertes automatiques, les canaux de diffusion et vos préférences de réception sur <span class="font-medium text-gray-700 dark:text-gray-300">SIGRI</span>.
+                </p>
+
+            </div>
+
+            <div class="shrink-0">
+
+                <a href="{{ route('settings.notifications.history') }}" class="inline-flex items-center gap-2 px-4 py-2.5 
+                rounded-xl bg-white dark:bg-gray-800 hover:bg-gray-50 dark:hover:bg-gray-700/80 text-gray-700 dark:text-gray-200 
+                text-sm font-medium border border-gray-200 dark:border-gray-700 shadow-sm transition-all duration-200 group">
+                    <svg class="w-4 h-4 text-gray-400 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 2m6-2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    Historique des envois
+                </a>
+
+            </div>
+        </div>
+
+        {{-- =====================================================
+            BANNIÈRE D'INFORMATION ÉLÉGANTE
+        ====================================================== --}}
+        <div class="relative overflow-hidden rounded-2xl bg-gradient-to-r from-indigo-50 via-blue-50/70 to-white dark:from-indigo-950/40 dark:via-blue-950/20 dark:to-gray-900 border border-indigo-100 dark:border-indigo-900/50 p-5">
+        
+        <div class="flex items-start gap-4">
+
+                <div class="flex items-center justify-center w-10 h-10 rounded-xl bg-indigo-600 text-white shrink-0 shadow-sm">
+                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                </div>
+                <div>
+                    <h2 class="text-sm font-semibold text-gray-900 dark:text-white">
+                        Centre de contrôle centralisé
+                    </h2>
+                    <p class="text-sm text-gray-600 dark:text-gray-400 mt-0.5 leading-relaxed">
+                        Les paramètres système s'appliquent à l'ensemble de la plateforme. Vos préférences personnelles permettent ensuite de filtrer les canaux sur lesquels vous souhaitez être joint.
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+
+        {{-- =====================================================
+            SECTION 1 : NOTIFICATIONS GÉNÉRALES (SYSTÈME)
+        ====================================================== --}}
+        <div class="bg-white dark:bg-gray-900 rounded-2xl shadow-sm ring-1 ring-gray-200 dark:ring-gray-800 overflow-hidden">
+        
+            <div class="px-6 py-5 border-b border-gray-100 dark:border-gray-800 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                <div>
+                    <h2 class="text-base font-semibold text-gray-900 dark:text-white">
+                        Paramètres globaux du système
+                    </h2>
+                    <p class="text-sm text-gray-500 dark:text-gray-400 mt-0.5">
+                        Activez ou suspendez les moteurs d'envoi de notifications à l'échelle de l'application.
+                    </p>
+                </div>
+                <span class="inline-flex items-center gap-1.5 self-start sm:self-center text-xs font-medium px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 dark:bg-indigo-950/80 dark:text-indigo-300 ring-1 ring-inset ring-indigo-600/20">
+                    <span class="w-1.5 h-1.5 rounded-full bg-indigo-600 dark:bg-indigo-400"></span>
+                    Administration
+                </span>
+            </div>
+
+            <form method="POST" action="{{ route('settings.notifications.global.update') }}">
+                
+                {{ csrfField() }}
+
+                <div class="divide-y divide-gray-100 dark:divide-gray-800">
+
+                    {{-- Option Maître --}}
+                    <label class="flex items-center justify-between gap-4 px-6 py-4 bg-gray-50/60 dark:bg-gray-800/30 hover:bg-gray-50 dark:hover:bg-gray-800/60 transition-colors cursor-pointer">
+                        
+                        <div class="flex items-start gap-3.5">
+                            
+                            <div class="mt-0.5 p-2 rounded-lg bg-indigo-100/80 dark:bg-indigo-900/40 text-indigo-600 dark:text-indigo-400">
+                                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                                </svg>
+                            </div>
+
+                            <div>
+                                <p class="text-sm font-semibold text-gray-900 dark:text-white">
+                                    Activer le système de notifications
+                                </p>
+                                <p class="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mt-0.5">
+                                    Interrupteur principal permettant d'autoriser ou de couper toutes les notifications sortantes.
+                                </p>
+                            </div>
+
+                        </div>
+
+                        <div class="relative inline-flex items-center shrink-0">
+                            <input type="checkbox" name="notificationsEnabled" value="true" class="sr-only peer"
+                                {{ appSettings?.notificationsEnabled ? 'checked' : '' }}>
+                            <div class="w-11 h-6 bg-gray-200 dark:bg-gray-700 rounded-full peer peer-focus:ring-4 peer-focus:ring-indigo-500/20 peer-checked:bg-indigo-600 after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:after:translate-x-full shadow-inner"></div>
+                        </div>
+
+                    </label>
+
+                    {{-- Notifications internes --}}
+                    <label class="flex items-center justify-between gap-4 px-6 py-4 hover:bg-gray-50/70 dark:hover:bg-gray-800/40 transition-colors cursor-pointer">
+                        
+                        <div class="flex items-start gap-3.5">
+                            
+                            <div class="mt-0.5 p-2 rounded-lg bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400">
+                                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                                </svg>
+                            </div>
+
+                            <div>
+                                <p class="text-sm font-medium text-gray-900 dark:text-gray-100">
+                                    Notifications dans l'application (In-App)
+                                </p>
+                                <p class="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mt-0.5">
+                                    Afficher les alertes en temps réel dans la cloche de l'espace personnel des utilisateurs.
+                                </p>
+                            </div>
+
+                        </div>
+
+                        <div class="relative inline-flex items-center shrink-0">
+                            <input type="checkbox" name="inAppEnabled" value="true" class="sr-only peer"
+                                {{ appSettings?.inAppEnabled ? 'checked' : '' }}>
+                            <div class="w-11 h-6 bg-gray-200 dark:bg-gray-700 rounded-full peer peer-focus:ring-4 peer-focus:ring-indigo-500/20 peer-checked:bg-indigo-600 after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:after:translate-x-full"></div>
+                        </div>
+
+                    </label>
+
+                    {{-- Notifications email --}}
+                    <label class="flex items-center justify-between gap-4 px-6 py-4 hover:bg-gray-50/70 dark:hover:bg-gray-800/40 transition-colors cursor-pointer">
+                        
+                        <div class="flex items-start gap-3.5">
+                            
+                            <div class="mt-0.5 p-2 rounded-lg bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400">
+                                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                                </svg>
+                            </div>
+
+                            <div>
+                                <p class="text-sm font-medium text-gray-900 dark:text-gray-100">
+                                    Notifications par courrier électronique (E-mail)
+                                </p>
+                                <p class="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mt-0.5">
+                                    Autoriser l'envoi des récapitulatifs et alertes critiques via serveur SMTP.
+                                </p>
+                            </div>
+
+                        </div>
+
+                        <div class="relative inline-flex items-center shrink-0">
+                            <input type="checkbox" name="emailEnabled" value="true" class="sr-only peer"
+                                {{ appSettings?.emailEnabled ? 'checked' : '' }}>
+                            <div class="w-11 h-6 bg-gray-200 dark:bg-gray-700 rounded-full peer peer-focus:ring-4 peer-focus:ring-indigo-500/20 peer-checked:bg-indigo-600 after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:after:translate-x-full"></div>
+                        </div>
+
+                    </label>
+
+                    {{-- Notifications SMS --}}
+                    <label class="flex items-center justify-between gap-4 px-6 py-4 hover:bg-gray-50/70 dark:hover:bg-gray-800/40 transition-colors cursor-pointer">
+                        
+                        <div class="flex items-start gap-3.5">
+
+                            <div class="mt-0.5 p-2 rounded-lg bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400">
+                                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
+                                </svg>
+                            </div>
+
+                            <div>
+                                <p class="text-sm font-medium text-gray-900 dark:text-gray-100">
+                                    Notifications par SMS
+                                </p>
+                                <p class="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mt-0.5">
+                                    Autoriser l'acheminement de messages courts sur mobile pour les urgences.
+                                </p>
+                            </div>
+
+                        </div>
+
+                        <div class="relative inline-flex items-center shrink-0">
+                            <input type="checkbox" name="smsEnabled" value="true" class="sr-only peer"
+                                {{ appSettings?.smsEnabled ? 'checked' : '' }}>
+                            <div class="w-11 h-6 bg-gray-200 dark:bg-gray-700 rounded-full peer peer-focus:ring-4 peer-focus:ring-indigo-500/20 peer-checked:bg-indigo-600 after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:after:translate-x-full"></div>
+                        </div>
+
+                    </label>
+
+                </div>
+
+                {{-- Pied de carte avec bouton d'action --}}
+                <div class="px-6 py-4 bg-gray-50 dark:bg-gray-800/50 border-t border-gray-100 dark:border-gray-800 flex justify-end">
+                    <button type="submit" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white text-sm font-medium shadow-sm transition-all duration-150 cursor-pointer">
+                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                        </svg>
+                        Enregistrer les paramètres globaux
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+
+        {{-- =====================================================
+            SECTION 2 : NOTIFICATIONS PAR MODULE MÉTIER
+        ====================================================== --}}
+        <div class="bg-white dark:bg-gray-900 rounded-2xl shadow-sm ring-1 ring-gray-200 dark:ring-gray-800 overflow-hidden">
+            
+            <div class="px-6 py-5 border-b border-gray-100 dark:border-gray-800">
+                <h2 class="text-base font-semibold text-gray-900 dark:text-white">
+                    Déclencheurs par module métier
+                </h2>
+                <p class="text-sm text-gray-500 dark:text-gray-400 mt-0.5">
+                    Sélectionnez les modules autorisés à générer automatiquement des événements de notification.
+                </p>
+            </div>
+
+            <form method="POST" action="{{ route('settings.notifications.modules.update') }}">
+                
+                {{ csrfField() }}
+
+                <div class="p-6 grid grid-cols-1 md:grid-cols-2 gap-4">
+
+                    {{-- Module : Agents --}}
+                    <label class="group relative flex items-start justify-between gap-4 p-4 rounded-xl border border-gray-200 dark:border-gray-800 hover:border-indigo-300 dark:hover:border-indigo-700 hover:bg-indigo-50/20 dark:hover:bg-indigo-950/10 transition-all cursor-pointer">
+                        
+                        <div class="flex items-start gap-3.5">
+                            
+                            <div class="p-2.5 rounded-xl bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 shrink-0">
+                                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+                                </svg>
+                            </div>
+
+                            <div>
+                                <h3 class="text-sm font-semibold text-gray-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+                                    Gestion des agents
+                                </h3>
+                                <p class="text-xs text-gray-500 dark:text-gray-400 mt-1 leading-relaxed">
+                                    Enregistrement, mise à jour de dossier et archivage des agents.
+                                </p>
+                            </div>
+
+                        </div>
+
+                        <div class="relative inline-flex items-center shrink-0 mt-1">
+                            <input type="checkbox" name="agentsNotificationsEnabled" value="true" class="sr-only peer"
+                                {{ appSettings?.agentsNotificationsEnabled ? 'checked' : '' }}>
+                            <div class="w-11 h-6 bg-gray-200 dark:bg-gray-700 rounded-full peer peer-focus:ring-4 peer-focus:ring-indigo-500/20 peer-checked:bg-indigo-600 after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:after:translate-x-full"></div>
+                        </div>
+
+                    </label>
+
+                    {{-- Module : Utilisateurs --}}
+                    <label class="group relative flex items-start justify-between gap-4 p-4 rounded-xl border border-gray-200 dark:border-gray-800 hover:border-indigo-300 dark:hover:border-indigo-700 hover:bg-indigo-50/20 dark:hover:bg-indigo-950/10 transition-all cursor-pointer">
+                        
+                        <div class="flex items-start gap-3.5">
+                            
+                            <div class="p-2.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 shrink-0">
+                                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z" />
+                                </svg>
+                            </div>
+                            
+                            <div>
+                                <h3 class="text-sm font-semibold text-gray-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+                                    Comptes utilisateurs
+                                </h3>
+                                <p class="text-xs text-gray-500 dark:text-gray-400 mt-1 leading-relaxed">
+                                    Création d'accès, réinitialisation et gestion des rôles.
+                                </p>
+                            </div>
+
+                        </div>
+
+                        <div class="relative inline-flex items-center shrink-0 mt-1">
+                            <input type="checkbox" name="usersNotificationsEnabled" value="true" class="sr-only peer"
+                                {{ appSettings?.usersNotificationsEnabled ? 'checked' : '' }}>
+                            <div class="w-11 h-6 bg-gray-200 dark:bg-gray-700 rounded-full peer peer-focus:ring-4 peer-focus:ring-indigo-500/20 peer-checked:bg-indigo-600 after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:after:translate-x-full"></div>
+                        </div>
+
+                    </label>
+
+                    {{-- Module : Évaluations --}}
+                    <label class="group relative flex items-start justify-between gap-4 p-4 rounded-xl border border-gray-200 dark:border-gray-800 hover:border-indigo-300 dark:hover:border-indigo-700 hover:bg-indigo-50/20 dark:hover:bg-indigo-950/10 transition-all cursor-pointer">
+                        
+                        <div class="flex items-start gap-3.5">
+
+                            <div class="p-2.5 rounded-xl bg-amber-50 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400 shrink-0">
+                                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                                </svg>
+                            </div>
+
+                            <div>
+                                <h3 class="text-sm font-semibold text-gray-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+                                    Évaluations & Performances
+                                </h3>
+                                <p class="text-xs text-gray-500 dark:text-gray-400 mt-1 leading-relaxed">
+                                    Ouverture de campagnes, soumissions et validations des fiches.
+                                </p>
+                            </div>
+
+                        </div>
+
+                        <div class="relative inline-flex items-center shrink-0 mt-1">
+                            <input type="checkbox" name="evaluationsNotificationsEnabled" value="true" class="sr-only peer"
+                                {{ appSettings?.evaluationsNotificationsEnabled ? 'checked' : '' }}>
+                            <div class="w-11 h-6 bg-gray-200 dark:bg-gray-700 rounded-full peer peer-focus:ring-4 peer-focus:ring-indigo-500/20 peer-checked:bg-indigo-600 after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:after:translate-x-full"></div>
+                        </div>
+
+                    </label>
+
+                    {{-- Module : Discipline --}}
+                    <label class="group relative flex items-start justify-between gap-4 p-4 rounded-xl border border-gray-200 dark:border-gray-800 hover:border-indigo-300 dark:hover:border-indigo-700 hover:bg-indigo-50/20 dark:hover:bg-indigo-950/10 transition-all cursor-pointer">
+                        
+                        <div class="flex items-start gap-3.5">
+                            
+                            <div class="p-2.5 rounded-xl bg-rose-50 dark:bg-rose-950/60 text-rose-600 dark:text-rose-400 shrink-0">
+                                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                                </svg>
+                            </div>
+
+                            <div>
+                                <h3 class="text-sm font-semibold text-gray-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+                                    Discipline & Suivi
+                                </h3>
+                                <p class="text-xs text-gray-500 dark:text-gray-400 mt-1 leading-relaxed">
+                                    Ouverture de dossiers disciplinaires, sanctions et clôtures.
+                                </p>
+                            </div>
+
+                        </div>
+
+                        <div class="relative inline-flex items-center shrink-0 mt-1">
+                            <input type="checkbox" name="disciplineNotificationsEnabled" value="true" class="sr-only peer"
+                                {{ appSettings?.disciplineNotificationsEnabled ? 'checked' : '' }}>
+                            <div class="w-11 h-6 bg-gray-200 dark:bg-gray-700 rounded-full peer peer-focus:ring-4 peer-focus:ring-indigo-500/20 peer-checked:bg-indigo-600 after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:after:translate-x-full"></div>
+                        </div>
+
+                    </label>
+
+                </div>
+
+                <div class="px-6 py-4 bg-gray-50 dark:bg-gray-800/50 border-t border-gray-100 dark:border-gray-800 flex justify-end">
+                    <button type="submit" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white text-sm font-medium shadow-sm transition-all duration-150 cursor-pointer">
+                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                        </svg>
+                        Enregistrer les modules
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+
+        {{-- =====================================================
+            SECTION 3 : PRÉFÉRENCES PERSONNELLES UTILISATEUR
+        ====================================================== --}}
+        <div class="bg-white dark:bg-gray-900 rounded-2xl shadow-sm ring-1 ring-gray-200 dark:ring-gray-800 overflow-hidden">
+            <div class="px-6 py-5 border-b border-gray-100 dark:border-gray-800 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                
+                <div>
+                    <h2 class="text-base font-semibold text-gray-900 dark:text-white">
+                        Mes préférences de réception
+                    </h2>
+                    <p class="text-sm text-gray-500 dark:text-gray-400 mt-0.5">
+                        Personnalisez les canaux sur lesquels vous souhaitez recevoir vos propres alertes.
+                    </p>
+                </div>
+
+                <span class="inline-flex items-center gap-1.5 self-start sm:self-center text-xs font-medium px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 dark:bg-emerald-950/80 dark:text-emerald-300 ring-1 ring-inset ring-emerald-600/20">
+                    Compte personnel
+                </span>
+
+            </div>
+
+            <form method="POST" action="{{ route('settings.notifications.preferences.update') }}">
+                
+                {{ csrfField() }}
+
+                <div class="divide-y divide-gray-100 dark:divide-gray-800">
+
+                    {{-- Préférence In-App --}}
+                    <label class="flex items-center justify-between gap-4 px-6 py-4 hover:bg-gray-50/70 dark:hover:bg-gray-800/40 transition-colors cursor-pointer">
+                        
+                        <div>
+                            <p class="text-sm font-medium text-gray-900 dark:text-gray-100">
+                                Dans l'application
+                            </p>
+                            <p class="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mt-0.5">
+                                Recevoir les notifications directement dans mon tableau de bord.
+                            </p>
+                        </div>
+
+                        <div class="relative inline-flex items-center shrink-0">
+                            <input type="checkbox" name="inAppEnabled" value="true" class="sr-only peer"
+                                {{ preferences?.inAppEnabled ? 'checked' : '' }}>
+                            <div class="w-11 h-6 bg-gray-200 dark:bg-gray-700 rounded-full peer peer-focus:ring-4 peer-focus:ring-indigo-500/20 peer-checked:bg-indigo-600 after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:after:translate-x-full"></div>
+                        </div>
+
+                    </label>
+
+                    {{-- Préférence E-mail --}}
+                    <label class="flex items-center justify-between gap-4 px-6 py-4 hover:bg-gray-50/70 dark:hover:bg-gray-800/40 transition-colors cursor-pointer">
+                        
+                        <div>
+                            <p class="text-sm font-medium text-gray-900 dark:text-gray-100">
+                                Par e-mail
+                            </p>
+                            <p class="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mt-0.5">
+                                Recevoir les alertes sur mon adresse électronique enregistrée.
+                            </p>
+                        </div>
+
+                        <div class="relative inline-flex items-center shrink-0">
+                            <input type="checkbox" name="emailEnabled" value="true" class="sr-only peer"
+                                {{ preferences?.emailEnabled ? 'checked' : '' }}>
+                            <div class="w-11 h-6 bg-gray-200 dark:bg-gray-700 rounded-full peer peer-focus:ring-4 peer-focus:ring-indigo-500/20 peer-checked:bg-indigo-600 after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:after:translate-x-full"></div>
+                        </div>
+
+                    </label>
+
+                    {{-- Préférence SMS --}}
+                    <label class="flex items-center justify-between gap-4 px-6 py-4 hover:bg-gray-50/70 dark:hover:bg-gray-800/40 transition-colors cursor-pointer">
+                        
+                        <div>
+                            <p class="text-sm font-medium text-gray-900 dark:text-gray-100">
+                                Par SMS
+                            </p>
+                            <p class="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mt-0.5">
+                                Recevoir les notifications importantes sur mon téléphone mobile.
+                            </p>
+                        </div>
+
+                        <div class="relative inline-flex items-center shrink-0">
+                            <input type="checkbox" name="smsEnabled" value="true" class="sr-only peer"
+                                {{ preferences?.smsEnabled ? 'checked' : '' }}>
+                            <div class="w-11 h-6 bg-gray-200 dark:bg-gray-700 rounded-full peer peer-focus:ring-4 peer-focus:ring-indigo-500/20 peer-checked:bg-indigo-600 after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:after:translate-x-full"></div>
+                        </div>
+
+                    </label>
+
+                </div>
+
+                <div class="px-6 py-4 bg-gray-50 dark:bg-gray-800/50 border-t border-gray-100 dark:border-gray-800 flex justify-end">
+                    <button type="submit" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white text-sm font-medium shadow-sm transition-all duration-150 cursor-pointer">
+                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                        </svg>
+                        Enregistrer mes préférences
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+@end

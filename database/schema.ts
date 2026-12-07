@@ -148,10 +148,12 @@ export class AgentSchema extends BaseModel {
 }
 
 export class AppSettingSchema extends BaseModel {
-  static $columns = ['acronym', 'appName', 'createdAt', 'description', 'fullName', 'id', 'institutionAddress', 'institutionEmail', 'institutionName', 'institutionPhone', 'logo', 'updatedAt', 'updatedBy', 'website'] as const
+  static $columns = ['acronym', 'agentsNotificationsEnabled', 'appName', 'createdAt', 'description', 'disciplineNotificationsEnabled', 'emailEnabled', 'evaluationsNotificationsEnabled', 'fullName', 'id', 'inAppEnabled', 'institutionAddress', 'institutionEmail', 'institutionName', 'institutionPhone', 'logo', 'notificationsEnabled', 'smsEnabled', 'updatedAt', 'updatedBy', 'usersNotificationsEnabled', 'website'] as const
   $columns = AppSettingSchema.$columns
   @column()
   declare acronym: string
+  @column()
+  declare agentsNotificationsEnabled: boolean
   @column()
   declare appName: string
   @column.dateTime({ autoCreate: true })
@@ -159,9 +161,17 @@ export class AppSettingSchema extends BaseModel {
   @column()
   declare description: string | null
   @column()
+  declare disciplineNotificationsEnabled: boolean
+  @column()
+  declare emailEnabled: boolean
+  @column()
+  declare evaluationsNotificationsEnabled: boolean
+  @column()
   declare fullName: string
   @column({ isPrimary: true })
   declare id: number
+  @column()
+  declare inAppEnabled: boolean
   @column()
   declare institutionAddress: string | null
   @column()
@@ -172,10 +182,16 @@ export class AppSettingSchema extends BaseModel {
   declare institutionPhone: string | null
   @column()
   declare logo: string | null
+  @column()
+  declare notificationsEnabled: boolean
+  @column()
+  declare smsEnabled: boolean
   @column.dateTime({ autoCreate: true, autoUpdate: true })
   declare updatedAt: DateTime | null
   @column()
   declare updatedBy: number | null
+  @column()
+  declare usersNotificationsEnabled: boolean
   @column()
   declare website: string | null
 }
@@ -438,6 +454,52 @@ export class NationalitySchema extends BaseModel {
   declare nameNationality: string
   @column.dateTime({ autoCreate: true, autoUpdate: true })
   declare updatedAt: DateTime | null
+}
+
+export class NotificationDeliveryLogSchema extends BaseModel {
+  static $columns = ['channel', 'createdAt', 'errorMessage', 'id', 'message', 'notificationId', 'sentAt', 'status', 'title', 'updatedAt', 'userId'] as const
+  $columns = NotificationDeliveryLogSchema.$columns
+  @column()
+  declare channel: string
+  @column.dateTime({ autoCreate: true })
+  declare createdAt: DateTime
+  @column()
+  declare errorMessage: string | null
+  @column({ isPrimary: true })
+  declare id: number
+  @column()
+  declare message: string
+  @column()
+  declare notificationId: number | null
+  @column.dateTime()
+  declare sentAt: DateTime | null
+  @column()
+  declare status: string
+  @column()
+  declare title: string
+  @column.dateTime({ autoCreate: true, autoUpdate: true })
+  declare updatedAt: DateTime | null
+  @column()
+  declare userId: number
+}
+
+export class NotificationPreferenceSchema extends BaseModel {
+  static $columns = ['createdAt', 'emailEnabled', 'id', 'inAppEnabled', 'smsEnabled', 'updatedAt', 'userId'] as const
+  $columns = NotificationPreferenceSchema.$columns
+  @column.dateTime({ autoCreate: true })
+  declare createdAt: DateTime
+  @column()
+  declare emailEnabled: boolean
+  @column({ isPrimary: true })
+  declare id: number
+  @column()
+  declare inAppEnabled: boolean
+  @column()
+  declare smsEnabled: boolean
+  @column.dateTime({ autoCreate: true, autoUpdate: true })
+  declare updatedAt: DateTime | null
+  @column()
+  declare userId: number
 }
 
 export class NotificationSchema extends BaseModel {

@@ -147,5 +147,44 @@ export default class SmsService
         
     }
 
+    // =====================================================
+    // ENVOYER UNE NOTIFICATION ORDINAIRE PAR SMS
+    // =====================================================
+    static async sendNotificationSms(phoneNumber: string, message: string, username: string): Promise<void> 
+    {
+        try {
+            // Envoyer le SMS via Infobip.
+            await axios.post(`${infobipConfig.baseUrl}/sms/2/text/advanced`,
+            {
+                messages: [
+                    {
+                        from: infobipConfig.sender,
+                        destinations: [
+                            {
+                                to: phoneNumber
+                            }
+                        ],
+                        
+                        text: `Bonjour ${username}, ${message}`
+                    }
+                ]
+            },
+            {
+                headers: {
+                    Authorization: `App ${infobipConfig.apiKey}`,
+                    'Content-Type': 'application/json',
+                    Accept: 'application/json'
+                }
+            }
+        )
+
+        } 
+        catch (error: any) 
+        {
+            console.error('Erreur Infobip :', error.response?.data || error.message)
+
+            throw new Error('Impossible d’envoyer la notification par SMS.')
+        }
+    }
 
 }

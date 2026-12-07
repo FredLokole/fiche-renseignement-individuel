@@ -52,9 +52,10 @@ export default class MailService
 
   
   /**
-   * Envoie un OTP de vérification.
-   */
-  static async sendOtpEmail(email: string, otp: string, username: string): Promise<void> {
+  * Envoie un OTP de vérification.
+  */
+  static async sendOtpEmail(email: string, otp: string, username: string): Promise<void> 
+  {
 
     // On attend que l'envoi de l'email soit terminé.
     await mail.send((message) => {
@@ -71,10 +72,11 @@ export default class MailService
     })
   }
 
-   /**
-   * Envoie un OTP de réinitialisation du mot de passe.
-   */
-  static async sendPasswordResetEmail(email: string, otp: string, username: string): Promise<void> {
+  /**
+  * Envoie un OTP de réinitialisation du mot de passe.
+  */
+  static async sendPasswordResetEmail(email: string, otp: string, username: string): Promise<void> 
+  {
     await mail.send((message) => {
       message
         .to(email)
@@ -86,6 +88,50 @@ export default class MailService
             'Votre code pour réinitialiser votre mot de passe est :'
           )
         )
+    })
+  }
+
+  // =====================================================
+  // ENVOYER UNE NOTIFICATION ORDINAIRE PAR E-MAIL
+  // =====================================================
+  static async sendNotificationEmail(email: string, username: string, subject: string, content: string): Promise<void> 
+  {
+    // Échapper les données pour éviter les injections HTML.
+    const safeUsername = this.escapeHtml(username)
+    const safeContent = this.escapeHtml(content)
+    const safeSubject = this.escapeHtml(subject)
+
+    // Envoyer l'e-mail.
+    await mail.send((message) => 
+    {
+      message
+      .to(email)
+      .subject(safeSubject)
+      .html(`
+        <div style="font-family: Arial, sans-serif; padding: 25px; background-color: #f4f6f9; color: #333; border-radius: 12px;">
+          
+          <div style="background-color: #0b0b2a; color: white; padding: 20px; border-radius: 10px;">
+          
+            <h2>Bonjour ${safeUsername},</h2>
+
+            <p>Vous avez reçu une nouvelle notification.</p>
+
+          </div>
+          
+          <div style="background-color: white; padding: 20px; margin-top: 15px; border-radius: 10px;"> 
+            
+            <h3>${safeSubject}</h3>
+
+            <p>${safeContent}</p>
+
+              </div>
+                <p style="font-size: 12px; color: #777; text-align: center; margin-top: 20px;">
+                        SIGRI v2.0 — Système Intrégé de Gestion des Renseignements Individuels 
+                </p>
+
+              </div> 
+      `)
+
     })
   }
 

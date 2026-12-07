@@ -215,6 +215,8 @@ export default class PermissionSeeder extends BaseSeeder
       { name: 'notifications.mark_read', label: 'Marquer une notification comme lue' },
       { name: 'notifications.delete', label: 'Supprimer une notification' },
       { name: 'notifications.delete_all', label: 'Supprimer toutes les notifications' },
+      
+      { name: 'notifications.history.view', label: 'Consulter l’historique des envois de notifications'},
 
 
     ]

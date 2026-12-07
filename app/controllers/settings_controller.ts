@@ -12,6 +12,11 @@ import { DateTime } from 'luxon'
 import db from '@adonisjs/lucid/services/db'
 import ActivityLogService from '#services/activity_log_service'
 import ActivityNotificationService from '#services/activity_notification_service'
+import NotificationPreference from '#models/notification_preference'
+import NotificationDeliveryLog from '#models/notification_delivery_log'
+import ExcelJS from 'exceljs'
+import PDFDocument from 'pdfkit'
+
 
 export default class SettingsController 
 {
@@ -274,7 +279,17 @@ export default class SettingsController
         // 12. Synchroniser les permissions du rôle.
         await role.related('permissions').sync(permissionIds)
 
-        // 13. Confirmer la modification.
+        // 13. Notifier uniquement les utilisateurs actifs
+        // possédant la permission settings.edit.
+        await ActivityNotificationService.sendToUsersWithPermission('roles.view', {
+            title: 'Permissions du rôle modifiées',
+            message: `Les permissions du rôle "${role.name}" ont été mises à jour.`,
+            type: 'info',
+            link: null,
+        })
+
+
+        // 14. Confirmer la modification.
         session.flash('success', 'Les permissions du rôle ont été mises à jour avec succès.')
 
         return response.redirect().toRoute('settings.roles')
@@ -313,9 +328,17 @@ export default class SettingsController
         }
 
         // Enregistrer le nouveau rôle.
-        await Role.create({
+        const role = await Role.create({
             name,
             description,
+        })
+
+        // Notifier les utilisateurs autorisés à gérer les paramètres.
+        await ActivityNotificationService.sendToUsersWithPermission('roles.view', {
+            title: 'Nouveau rôle créé',
+            message: `Un nouveau rôle "${role.name}" a été créé.`,
+            type: 'success',
+            link: null,
         })
 
         // Message de confirmation.
@@ -342,32 +365,35 @@ export default class SettingsController
         // 2. Rechercher le rôle dans la base de données.
         const role = await Role.findOrFail(roleId)
 
-        // 3. Protéger le rôle Super Administrateur.
+        // 3. Conserver l'ancien nom du rôle avant modification.
+        const oldRoleName = role.name
+
+        // 4. Protéger le rôle Super Administrateur.
         if (role.name === 'Super Administrateur') 
         {
             session.flash('error', 'Le rôle Super Administrateur ne peut pas être modifié.')
             return response.redirect().back()
         }
 
-        // 4. Récupérer les nouvelles informations.
+        // 5. Récupérer les nouvelles informations.
         const name = request.input('name')?.trim()
         const description = request.input('description')?.trim() || null
 
-        // 5. Vérifier le nom.
+        // 6. Vérifier le nom.
         if (!name || name.length > 50) 
         {
             session.flash('error', 'Le nom du rôle est obligatoire et ne doit pas dépasser 50 caractères.')
             return response.redirect().back()
         }
 
-        // 6. Vérifier la description.
+        // 7. Vérifier la description.
         if (description && description.length > 255) 
         {
             session.flash('error', 'La description ne doit pas dépasser 255 caractères.')
             return response.redirect().back()
         }
 
-        // 7. Empêcher de créer un doublon.
+        // 8. Empêcher de créer un doublon.
         const existingRole = await Role.findBy('name', name)
 
         if (existingRole && existingRole.id !== role.id) 
@@ -376,13 +402,21 @@ export default class SettingsController
             return response.redirect().back()
         }
 
-         // 8. Mettre à jour le rôle.
+         // 9. Mettre à jour le rôle.
         role.name = name
         role.description = description
 
         await role.save()
 
-        // 9. Confirmer la modification.
+        // 10. Notifier les utilisateurs autorisés à gérer les paramètres.
+        await ActivityNotificationService.sendToUsersWithPermission('roles.view', {
+            title: 'Rôle modifié',
+            message: `Le rôle "${oldRoleName}" a été modifié${oldRoleName !== role.name ? ` et porte désormais le nom "${role.name}"` : ''}.`,
+            type: 'info',
+            link: null,
+        })
+
+        // 11. Confirmer la modification.
         session.flash('success', 'Le rôle a été modifié avec succès.')
 
         return response.redirect().toRoute('settings.roles')
@@ -422,13 +456,24 @@ export default class SettingsController
             return response.redirect().back()
         }
 
-        // 5. Supprimer les permissions associées au rôle.
+        // 5. Conserver le nom avant la suppression.
+        const deletedRoleName = role.name
+
+        // 6. Supprimer les permissions associées au rôle.
         await role.related('permissions').detach()
 
-        // 6. Supprimer le rôle.
+        // 7. Supprimer le rôle.
         await role.delete()
 
-        // 7. Confirmer la suppression.
+        // 8. Notifier les utilisateurs autorisés à gérer les paramètres.
+        await ActivityNotificationService.sendToUsersWithPermission('roles.view', {
+            title: 'Rôle supprimé',
+            message: `Le rôle "${deletedRoleName}" a été supprimé.`,
+            type: 'warning',
+            link: null,
+        })
+
+        // 9. Confirmer la suppression.
         session.flash('success', 'Le rôle a été supprimé avec succès.')
 
         return response.redirect().toRoute('settings.roles')
@@ -1078,6 +1123,531 @@ export default class SettingsController
         return view.render('pages/dashboard/settings/deleted_users', {
             users,
             search,
+        })
+    }
+
+    // =====================================================
+    // PAGE DE CONFIGURATION DES NOTIFICATIONS
+    // =====================================================
+    async notifications({ view, auth }: HttpContext) 
+    {
+        // Récupère l'utilisateur connecté.
+        const user = auth.user!
+
+        // Charge la relation profil de l'utilisateur.
+        await user.load('profil')
+
+        // Charge la relation "role" de l'utilisateur.
+        await user.load('role')
+
+        // Récupérer les paramètres globaux de l'application
+        const appSettings = await AppSetting.first()
+
+        // Récupérer les préférences de l'utilisateur connecté
+        let preferences = await NotificationPreference.query().where('userId', auth.user!.id).first()
+
+        // Créer les préférences par défaut si elles n'existent pas
+        if (!preferences) {
+            preferences = await NotificationPreference.create({
+                userId: auth.user!.id,
+                inAppEnabled: true,
+                emailEnabled: false,
+                smsEnabled: false,
+            })
+        }
+
+        return view.render('pages/dashboard/settings/notifications', {
+            appSettings,
+            preferences
+        })
+    }
+
+    // =====================================================
+    // MODIFIER LA CONFIGURATION GLOBALE DES NOTIFICATIONS
+    // =====================================================
+    async updateNotificationSettings({ request, auth, response, session }: HttpContext) 
+    {
+        // Récupérer la configuration générale de l'application
+        const appSettings = await AppSetting.first()
+
+        // Vérifier que les paramètres existent
+        if (!appSettings) 
+        {
+            session.flash('error', 'Configuration de l’application introuvable.')
+            return response.redirect().back()
+        }
+
+        // Mettre à jour les paramètres globaux
+        appSettings.merge({
+            notificationsEnabled: request.input('notificationsEnabled') === 'true',
+            inAppEnabled: request.input('inAppEnabled') === 'true',
+            emailEnabled: request.input('emailEnabled') === 'true',
+            smsEnabled: request.input('smsEnabled') === 'true',
+            updatedBy: auth.user!.id,
+        })
+
+        // Enregistrer les modifications
+        await appSettings.save()
+
+        session.flash('success', 'La configuration globale des notifications a été mise à jour.')
+
+        return response.redirect().back()
+    }
+
+    // =====================================================
+    // MODIFIER LES PRÉFÉRENCES PERSONNELLES
+    // =====================================================
+    async updateNotificationPreferences({ request, auth, response, session }: HttpContext) 
+    {
+        // Récupérer l'identifiant de l'utilisateur connecté
+        const userId = auth.user!.id
+
+        // Rechercher ses préférences ou les créer
+        const preferences = await NotificationPreference.firstOrCreate(
+            { userId },
+            {
+                inAppEnabled: true,
+                emailEnabled: false,
+                smsEnabled: false,
+            }
+        )
+
+        // Mettre à jour uniquement ses propres préférences
+        preferences.merge({
+            inAppEnabled: request.input('inAppEnabled') === 'true',
+            emailEnabled: request.input('emailEnabled') === 'true',
+            smsEnabled: request.input('smsEnabled') === 'true',
+        })
+
+        // Enregistrer les modifications
+        await preferences.save()
+
+        session.flash('success', 'Vos préférences de notifications ont été mises à jour.')
+
+        return response.redirect().back()
+    }
+
+    // =====================================================
+    // MODIFIER LES NOTIFICATIONS PAR MODULE
+    // =====================================================
+    async updateModuleNotificationSettings({request, auth, response, session}: HttpContext) 
+    {
+        // Récupérer la configuration de l'application
+        const appSettings = await AppSetting.first()
+
+        // Vérifier que les paramètres existent
+        if (!appSettings) 
+        {
+            session.flash('error', 'Configuration de l’application introuvable.')
+            return response.redirect().back()
+        }
+
+        // Mettre à jour les paramètres des quatre modules
+        appSettings.merge({
+
+            agentsNotificationsEnabled: request.input('agentsNotificationsEnabled') === 'true',
+            usersNotificationsEnabled: request.input('usersNotificationsEnabled') === 'true',
+
+            evaluationsNotificationsEnabled: request.input('evaluationsNotificationsEnabled') === 'true',
+
+            disciplineNotificationsEnabled: request.input('disciplineNotificationsEnabled') === 'true',
+
+            updatedBy: auth.user!.id,
+        })
+
+        // Enregistrer les modifications
+        await appSettings.save()
+
+        session.flash('success', 'Les paramètres de notifications par module ont été mis à jour.')
+
+        return response.redirect().back()
+    }
+
+    // =====================================================
+    // HISTORIQUE DES ENVOIS DE NOTIFICATIONS
+    // =====================================================
+    async notificationHistory({ view, request, auth }: HttpContext) 
+    {
+
+        // Récupérer l'utilisateur connecté.
+        const user = auth.user!
+
+        // Charger les relations de l'utilisateur.
+        await user.load('profil')
+        await user.load('role')
+
+        // =====================================================
+        // 1. CALCUL DES STATISTIQUES
+        // =====================================================
+
+        // Nombre total de notifications enregistrées.
+        const totalResult = await NotificationDeliveryLog.query().count('* as total')
+
+        // Nombre de notifications envoyées avec succès.
+        const sentResult = await NotificationDeliveryLog.query().where('status', 'sent').count('* as total')
+
+        // Nombre de notifications échouées.
+        const failedResult = await NotificationDeliveryLog.query().where('status', 'failed').count('* as total')
+
+        const statistics = {
+            total: Number(totalResult[0].$extras.total || 0),
+            sent: Number(sentResult[0].$extras.total || 0),
+            failed: Number(failedResult[0].$extras.total || 0),
+        }
+
+        // =====================================================
+        // 2. PARAMÈTRES DE RECHERCHE ET DE FILTRAGE
+        // =====================================================
+        const search = request.input('search', '')
+        const channel = request.input('channel', '')
+        const status = request.input('status', '')
+
+        // =====================================================
+        // 3. CONSTRUCTION DE LA REQUÊTE
+        // =====================================================
+        const query = NotificationDeliveryLog.query().preload('user').orderBy('createdAt', 'desc')
+
+        // Recherche par titre ou message.
+        if (search) {
+            query.where((builder) => {
+                builder
+                .whereILike('title', `%${search}%`)
+                .orWhereILike('message', `%${search}%`)
+            })
+        }
+
+        // Filtrer par canal.
+        if (['in_app', 'email', 'sms'].includes(channel)) {
+            query.where('channel', channel)
+        }
+
+        // Filtrer par statut.
+        if (['sent', 'failed'].includes(status)) {
+            query.where('status', status)
+        }
+
+        // =====================================================
+        // 4. PAGINATION
+        // =====================================================
+        const histories = await query.paginate(request.input('page', 1), 10)
+
+        // Conserver les filtres dans les liens de pagination.
+        histories.baseUrl('/dashboard/parametres/notifications/historique')
+
+        histories.queryString({
+            search,
+            channel,
+            status,
+        })
+
+        // =====================================================
+        // 5. AFFICHAGE DE LA PAGE
+        // =====================================================
+        return view.render('pages/dashboard/settings/notification_history',{
+            histories,
+            statistics,
+            search,
+            channel,
+            status,
+        })
+    }
+
+    // =====================================================
+    // EXPORTER L'HISTORIQUE DES NOTIFICATIONS EN EXCEL
+    // =====================================================
+    async notificationHistoryExcel({ request, response }: HttpContext) 
+    {
+        // Récupérer les paramètres de recherche et de filtrage.
+        const search = request.input('search', '')
+        const channel = request.input('channel', '')
+        const status = request.input('status', '')
+
+        // Construire la requête.
+        const query = NotificationDeliveryLog.query().preload('user').orderBy('createdAt', 'desc')
+
+        // Recherche par titre ou message.
+        if (search) {
+            query.where((builder) => {
+                builder
+                .whereILike('title', `%${search}%`)
+                .orWhereILike('message', `%${search}%`)
+            })
+        }
+
+        // Filtrer par canal.
+        if (['in_app', 'email', 'sms'].includes(channel)) {
+            query.where('channel', channel)
+        }
+
+        // Filtrer par statut.
+        if (['sent', 'failed'].includes(status)) {
+            query.where('status', status)
+        }
+
+        // Récupérer tous les résultats correspondants.
+        const histories = await query
+
+        // Créer un classeur Excel.
+        const workbook = new ExcelJS.Workbook()
+
+        workbook.creator = 'SIGRI'
+        workbook.created = new Date()
+
+        // Créer une feuille.
+        const worksheet = workbook.addWorksheet('Historique notifications')
+
+        // Définir les colonnes.
+        worksheet.columns = [
+            { header: 'Destinataire', key: 'user', width: 25 },
+            { header: 'Titre', key: 'title', width: 30 },
+            { header: 'Message', key: 'message', width: 50 },
+            { header: 'Canal', key: 'channel', width: 18 },
+            { header: 'Statut', key: 'status', width: 15 },
+            { header: 'Détails erreur', key: 'error', width: 40 },
+            { header: 'Date d’envoi', key: 'sentAt', width: 22 },
+        ]
+
+        // Ajouter les données.
+        for (const history of histories) {
+            worksheet.addRow({
+                user: history.user?.username || 'Utilisateur inconnu',
+                title: history.title,
+                message: history.message,
+                channel: history.channel,
+                status: history.status === 'sent' ? 'Envoyée' : 'Échec',
+                error: history.errorMessage || 'Aucune erreur',
+                sentAt: history.sentAt ? history.sentAt.toFormat('dd/MM/yyyy HH:mm') : 'Non disponible',
+            })
+        }
+
+        // Mettre en forme l'en-tête.
+        const header = worksheet.getRow(1)
+
+        header.font = {
+            bold: true,
+            color: { argb: 'FFFFFFFF' },
+        }
+
+        header.fill = {
+            type: 'pattern',
+            pattern: 'solid',
+            fgColor: { argb: 'FF4338CA' },
+        }
+
+        header.alignment = {
+            vertical: 'middle',
+            horizontal: 'center',
+        }
+
+        // Ajuster la présentation des cellules.
+        worksheet.eachRow((row, rowNumber) => {
+            row.alignment = {
+                vertical: 'middle',
+                wrapText: true,
+            }
+
+            if (rowNumber > 1) {
+                row.height = 35
+            }
+        })
+
+        // Générer le fichier Excel en mémoire.
+        const buffer = await workbook.xlsx.writeBuffer()
+
+        // Définir les en-têtes de téléchargement.
+        response.header('Content-Type', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet')
+
+        response.header('Content-Disposition', 'attachment; filename="historique_notifications.xlsx"')
+
+        return response.send(Buffer.from(buffer))
+    }
+
+    // =====================================================
+    // EXPORTER L'HISTORIQUE DES NOTIFICATIONS EN PDF
+    // =====================================================
+    async notificationHistoryPdf({ request, response }: HttpContext) 
+    {
+        // Récupérer les paramètres de recherche et de filtrage.
+        const search = request.input('search', '')
+        const channel = request.input('channel', '')
+        const status = request.input('status', '')
+
+        // Construire la requête.
+        const query = NotificationDeliveryLog.query().preload('user').orderBy('createdAt', 'desc')
+
+        // Recherche par titre ou message.
+        if (search) 
+        {
+            query.where((builder) => {
+                builder
+                .whereILike('title', `%${search}%`)
+                .orWhereILike('message', `%${search}%`)
+            })
+        }
+
+        // Filtrer par canal.
+        if (['in_app', 'email', 'sms'].includes(channel)) 
+        {
+            query.where('channel', channel)
+        }
+
+        // Filtrer par statut.
+        if (['sent', 'failed'].includes(status)) 
+        {
+            query.where('status', status)
+        }
+
+        // Récupérer tous les résultats correspondants.
+        const histories = await query
+
+        // Créer le document PDF.
+        const doc = new PDFDocument({
+            size: 'A4',
+            layout: 'landscape',
+            margin: 35,
+        })
+
+        // Collecter les données PDF dans un buffer.
+        const chunks: Buffer[] = []
+
+        doc.on('data', (chunk: Buffer) => {
+            chunks.push(chunk)
+        })
+
+        const pdfBufferPromise = new Promise<Buffer>((resolve, reject) => {
+            doc.on('end', () => {
+                resolve(Buffer.concat(chunks))
+            })
+
+            doc.on('error', reject)
+        })
+
+        // =====================================================
+        // EN-TÊTE DU DOCUMENT
+        // =====================================================
+        doc.fontSize(18).font('Helvetica-Bold').text('SIGRI', { align: 'center' })
+
+        doc.moveDown(0.5)
+
+        doc.fontSize(14).text('HISTORIQUE DES NOTIFICATIONS', { align: 'center' })
+
+        doc.moveDown(0.5)
+
+        doc.fontSize(9).font('Helvetica')
+        .text(`Date d'exportation : ${new Date().toLocaleString('fr-FR')}`, { align: 'right' })
+
+        doc.moveDown(1)
+
+        doc.fontSize(10).text(`Nombre total de résultats : ${histories.length}`)
+
+        doc.moveDown(1)
+
+        // =====================================================
+        // TABLEAU DES NOTIFICATIONS
+        // =====================================================
+
+        const columns = [
+            { title: 'Destinataire', x: 35, width: 95 },
+            { title: 'Titre', x: 130, width: 115 },
+            { title: 'Canal', x: 245, width: 65 },
+            { title: 'Statut', x: 310, width: 65 },
+            { title: 'Message', x: 375, width: 185 },
+            { title: 'Date', x: 560, width: 110 },
+        ]
+
+        const rowHeight = 35
+        const tableWidth = 635
+
+        const drawHeader = () => {
+            const y = doc.y
+            doc.rect(35, y, tableWidth, 25).fill('#4338CA')
+
+            doc.fillColor('#FFFFFF').font('Helvetica-Bold').fontSize(9)
+
+            for (const column of columns) 
+            {
+                doc.text(column.title, column.x + 4, y + 8, { width: column.width - 8 })
+            }
+
+            doc.fillColor('#000000')
+            doc.y = y + 30
+        }
+
+        drawHeader()
+
+        // Parcourir les notifications.
+        for (const history of histories) {
+
+            // Passer à une nouvelle page si nécessaire.
+            if (doc.y + rowHeight > doc.page.height - 35) 
+            {
+                doc.addPage()
+                drawHeader()
+            }
+
+            const y = doc.y
+
+            doc.font('Helvetica').fontSize(8).fillColor('#000000')
+
+            const rowData = [
+                history.user?.username || 'Inconnu',
+                history.title,
+                history.channel,
+                history.status === 'sent' ? 'Envoyée' : 'Échec',
+                history.message,
+                history.sentAt ? history.sentAt.toFormat('dd/MM/yyyy HH:mm') : 'Non disponible',
+            ]
+
+            for (let i = 0; i < columns.length; i++) 
+            {
+                doc.text(rowData[i], columns[i].x + 4, y + 5,
+                {
+                    width: columns[i].width - 8,
+                    height: rowHeight - 5,
+                    ellipsis: true,
+                })
+            }
+
+            // Séparation des lignes.
+            doc.moveTo(35, y + rowHeight).lineTo(35 + tableWidth, y + rowHeight).strokeColor('#D1D5DB').stroke()
+
+            doc.y = y + rowHeight
+        }
+
+        // Terminer la génération du PDF.
+        doc.end()
+
+        // Attendre la génération complète.
+        const pdfBuffer = await pdfBufferPromise
+
+        // Définir les en-têtes de téléchargement.
+        response.header('Content-Type', 'application/pdf')
+
+        response.header('Content-Disposition', 'attachment; filename="historique_notifications.pdf"')
+
+        return response.send(pdfBuffer)
+    }
+
+    // =====================================================
+    // CONSULTER LES DÉTAILS D'UN ENVOI DE NOTIFICATION
+    // =====================================================
+    async notificationHistoryShow({ params, view, auth }: HttpContext) 
+    {
+
+        // Récupérer l'utilisateur connecté.
+        const user = auth.user!
+
+        // Charger ses relations.
+        await user.load('profil')
+        await user.load('role')
+
+        // Récupérer l'envoi de notification demandé.
+        const history = await NotificationDeliveryLog.query().where('id', params.id).preload('user')
+        .preload('notification').firstOrFail()
+
+        // Afficher la page des détails.
+        return view.render('pages/dashboard/settings/notification_history_show',{
+            history,
         })
     }
 

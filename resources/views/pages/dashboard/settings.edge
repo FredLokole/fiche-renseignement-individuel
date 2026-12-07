@@ -121,7 +121,7 @@
 
 
         {{-- 5. NOTIFICATIONS --}}
-        <a href="#"
+        <a href="{{ route('settings.notifications') }}"
             class="group bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 p-6 shadow-sm hover:shadow-md hover:border-blue-400 dark:hover:border-blue-500 transition">
 
             <div class="flex items-center justify-center w-12 h-12 rounded-xl bg-orange-100 dark:bg-orange-900/40 mb-5">
@@ -133,11 +133,13 @@
             </h2>
 
             <p class="text-sm text-gray-500 dark:text-gray-400">
-                Configurez les notifications et les alertes de l'application.
+                Configurez les notifications, les alertes et les préférences de communication de l'application.
             </p>
 
             <div class="mt-5 flex items-center text-sm font-medium text-orange-600 dark:text-orange-400">
-                Bientôt disponible
+                Configurer les notifications
+                <img src="/images/right-arrow.png" alt="Arrow Right" class="w-6 h-6 ml-2 group-hover:translate-x-1 
+				transition-transform">
             </div>
 
         </a>
@@ -160,7 +162,9 @@
             </p>
 
             <div class="mt-5 flex items-center text-sm font-medium text-pink-600 dark:text-pink-400">
-                Bientôt disponible
+                Configurer les préférences
+                <img src="/images/right-arrow.png" alt="Arrow Right" class="w-6 h-6 ml-2 group-hover:translate-x-1 
+				transition-transform">
             </div>
 
         </a>

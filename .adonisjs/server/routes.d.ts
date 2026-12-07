@@ -171,6 +171,15 @@ export type ScannedRoutes = {
     'settings.users.permanentlyDelete': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'settings.security': { paramsTuple?: []; params?: {} }
     'settings.security.password': { paramsTuple?: []; params?: {} }
+    'settings.notifications': { paramsTuple?: []; params?: {} }
+    'settings.notifications.global.update': { paramsTuple?: []; params?: {} }
+    'settings.notifications.preferences.update': { paramsTuple?: []; params?: {} }
+    'settings.notifications.modules.update': { paramsTuple?: []; params?: {} }
+    'settings.notifications.history': { paramsTuple?: []; params?: {} }
+    'settings.notifications.history.excel': { paramsTuple?: []; params?: {} }
+    'settings.notifications.history.pdf': { paramsTuple?: []; params?: {} }
+    'settings.notifications.history.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'settings.preferences': { paramsTuple?: []; params?: {} }
   }
   GET: {
     'welcome': { paramsTuple?: []; params?: {} }
@@ -223,6 +232,12 @@ export type ScannedRoutes = {
     'settings.users': { paramsTuple?: []; params?: {} }
     'settings.users.deleted': { paramsTuple?: []; params?: {} }
     'settings.security': { paramsTuple?: []; params?: {} }
+    'settings.notifications': { paramsTuple?: []; params?: {} }
+    'settings.notifications.history': { paramsTuple?: []; params?: {} }
+    'settings.notifications.history.excel': { paramsTuple?: []; params?: {} }
+    'settings.notifications.history.pdf': { paramsTuple?: []; params?: {} }
+    'settings.notifications.history.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'settings.preferences': { paramsTuple?: []; params?: {} }
   }
   HEAD: {
     'welcome': { paramsTuple?: []; params?: {} }
@@ -275,6 +290,12 @@ export type ScannedRoutes = {
     'settings.users': { paramsTuple?: []; params?: {} }
     'settings.users.deleted': { paramsTuple?: []; params?: {} }
     'settings.security': { paramsTuple?: []; params?: {} }
+    'settings.notifications': { paramsTuple?: []; params?: {} }
+    'settings.notifications.history': { paramsTuple?: []; params?: {} }
+    'settings.notifications.history.excel': { paramsTuple?: []; params?: {} }
+    'settings.notifications.history.pdf': { paramsTuple?: []; params?: {} }
+    'settings.notifications.history.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'settings.preferences': { paramsTuple?: []; params?: {} }
   }
   POST: {
     'auth.signup.store': { paramsTuple?: []; params?: {} }
@@ -330,6 +351,9 @@ export type ScannedRoutes = {
     'settings.users.restore': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'settings.users.permanentlyDelete': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'settings.security.password': { paramsTuple?: []; params?: {} }
+    'settings.notifications.global.update': { paramsTuple?: []; params?: {} }
+    'settings.notifications.preferences.update': { paramsTuple?: []; params?: {} }
+    'settings.notifications.modules.update': { paramsTuple?: []; params?: {} }
   }
   DELETE: {
     'auth.logout': { paramsTuple?: []; params?: {} }

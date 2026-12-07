@@ -1,198 +1,209 @@
 @layouts.dashboard()
 
-<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+<div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
 
     {{-- =====================================================
      EN-TÊTE DE LA PAGE
     ====================================================== --}}
-    <div class="mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+    <div class="mb-8 flex flex-col md:flex-row md:items-end md:justify-between gap-6">
 
-        <div>
-            <h1 class="text-2xl font-bold text-gray-900 dark:text-white">
-                Mes notifications
-            </h1>
+        <div class="flex items-start gap-4">
+            <div class="hidden sm:flex items-center justify-center w-12 h-12 rounded-2xl bg-indigo-50 dark:bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-100 dark:border-indigo-500/20 shrink-0">
+                <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M14.857 17.082a23.848 23.848 0 005.454-1.31A8.967 8.967 0 0118 9.75v-.7V9A6 6 0 006 9v.75a8.967 8.967 0 01-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 01-5.714 0m5.714 0a3 3 0 11-5.714 0" />
+                </svg>
+            </div>
 
-            <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">
-                Consultez toutes vos notifications.
-            </p>
+            <div>
+                <div class="flex items-center gap-3">
+                    <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
+                        Centre de notifications
+                    </h1>
+                    @if(unreadNotifications > 0)
+                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-100 text-indigo-700 dark:bg-indigo-500/20 dark:text-indigo-300">
+                            {{ unreadNotifications }} nouvelle{{ unreadNotifications > 1 ? 's' : '' }}
+                        </span>
+                    @endif
+                </div>
+                <p class="text-sm text-slate-500 dark:text-slate-400 mt-1.5">
+                    Restez informé de l'activité de votre compte et de vos mises à jour récentes.
+                </p>
+            </div>
         </div>
 
-        {{-- Actions des notifications --}}
+        {{-- Actions globales --}}
         @if(notifications.length > 0)
-
-            <div class="flex flex-wrap items-center gap-3">
+            <div class="flex flex-wrap items-center gap-2.5">
 
                 {{-- Tout marquer comme lu --}}
                 @if(notifications.some((notification) => !notification.isRead))
-
                     <form method="POST" action="{{ route('notification.readAll') }}">
                         {{ csrfField() }}
-
-                        <button type="submit" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm 
-                        font-semibold text-white bg-blue-600 hover:bg-blue-700 rounded-xl shadow-sm transition duration-200">
-                            <img src="/images/double-check.png" alt="" class="w-5 h-5">
+                        <button type="submit" class="inline-flex items-center justify-center gap-2 px-4 py-2 text-sm font-medium text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700/80 border border-slate-200 dark:border-slate-700 rounded-xl shadow-xs transition-all duration-200 cursor-pointer">
+                            <svg class="w-4 h-4 text-indigo-600 dark:text-indigo-400" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+                            </svg>
                             Tout marquer comme lu
                         </button>
                     </form>
-
                 @endif
 
                 {{-- Tout supprimer --}}
                 <form method="POST" action="{{ route('notification.destroyAll') }}"
                 onsubmit="return confirm('Attention ! Voulez-vous vraiment supprimer définitivement toutes vos notifications ? Cette action est irréversible.')">
-
                     {{ csrfField() }}
-
-                    <button type="submit" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm 
-                    font-semibold text-white bg-red-600 hover:bg-red-700 rounded-xl shadow-sm transition duration-200">
-                        <img src="/images/delete-2.png" alt="" class="w-5 h-5">
-                        Tout supprimer
+                    <button type="submit" class="inline-flex items-center justify-center gap-2 px-4 py-2 text-sm font-medium text-rose-600 dark:text-rose-400 bg-rose-50/70 dark:bg-rose-500/10 hover:bg-rose-100 dark:hover:bg-rose-500/20 border border-rose-200/80 dark:border-rose-500/20 rounded-xl transition-all duration-200 cursor-pointer">
+                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0" />
+                        </svg>
+                        Tout effacer
                     </button>
-
                 </form>
 
             </div>
-
         @endif
 
     </div>
-    
 
-    <!-- Liste des notifications -->
-    <div class="space-y-4">
+    {{-- =====================================================
+     BARRE DE FILTRES (ONGLETS SEGMENTÉS)
+    ====================================================== --}}
+    <div class="mb-6 flex items-center justify-between border-b border-slate-200/80 dark:border-slate-800 pb-4">
+        <nav class="inline-flex p-1 space-x-1 bg-slate-100/80 dark:bg-slate-800/80 rounded-xl border border-slate-200/60 dark:border-slate-700/60" aria-label="Filtres">
 
-        {{-- =====================================================
-        FILTRES DES NOTIFICATIONS
-        ====================================================== --}}
-        <div class="mb-6">
-
-            <div class="flex flex-wrap items-center gap-2">
-
-                {{-- Toutes les notifications --}}
-                <a href="/notifications?filter=all" class="inline-flex items-center gap-2 px-4 
-                py-2.5 rounded-xl text-sm font-semibold transition duration-200
-                    {{ activeFilter === 'all'
-                    ? 'bg-blue-600 text-white shadow-sm'
-                    : 'bg-white dark:bg-gray-800 text-gray-600 dark:text-gray-300 border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700'
+            {{-- Toutes --}}
+            <a href="/notifications?filter=all" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-sm font-medium transition-all duration-200
+                {{ activeFilter === 'all'
+                    ? 'bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-xs'
+                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
                 }}">
+                Toutes
+                <span class="px-1.5 py-0.5 text-xs rounded-md {{ activeFilter === 'all' ? 'bg-indigo-50 text-indigo-600 dark:bg-indigo-500/20 dark:text-indigo-300' : 'bg-slate-200/70 dark:bg-slate-700 text-slate-600 dark:text-slate-400' }}">
+                    {{ totalNotifications }}
+                </span>
+            </a>
 
-                    Toutes
-
-                    <span class="text-xs opacity-80">
-                        {{ totalNotifications }}
-                    </span>
-
-                </a>
-
-                {{-- Notifications non lues --}}
-                <a href="/notifications?filter=unread" class="inline-flex items-center gap-2 
-                px-4 py-2.5 rounded-xl text-sm font-semibold transition duration-200
+            {{-- Non lues --}}
+            <a href="/notifications?filter=unread" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-sm font-medium transition-all duration-200
                 {{ activeFilter === 'unread'
-                    ? 'bg-blue-600 text-white shadow-sm'
-                    : 'bg-white dark:bg-gray-800 text-gray-600 dark:text-gray-300 border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700'
+                    ? 'bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-xs'
+                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
                 }}">
+                Non lues
+                <span class="px-1.5 py-0.5 text-xs rounded-md {{ activeFilter === 'unread' ? 'bg-indigo-50 text-indigo-600 dark:bg-indigo-500/20 dark:text-indigo-300' : 'bg-slate-200/70 dark:bg-slate-700 text-slate-600 dark:text-slate-400' }}">
+                    {{ unreadNotifications }}
+                </span>
+            </a>
 
-                    Non lues
-
-                    <span class="text-xs opacity-80">
-                        {{ unreadNotifications }}
-                    </span>
-
-                </a>
-
-                {{-- Notifications lues --}}
-                <a href="/notifications?filter=read" class="inline-flex items-center gap-2
-                px-4 py-2.5 rounded-xl text-sm font-semibold transition duration-200
+            {{-- Lues --}}
+            <a href="/notifications?filter=read" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-sm font-medium transition-all duration-200
                 {{ activeFilter === 'read'
-                    ? 'bg-blue-600 text-white shadow-sm'
-                    : 'bg-white dark:bg-gray-800 text-gray-600 dark:text-gray-300 border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700'
+                    ? 'bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-xs'
+                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
                 }}">
+                Lues
+                <span class="px-1.5 py-0.5 text-xs rounded-md {{ activeFilter === 'read' ? 'bg-indigo-50 text-indigo-600 dark:bg-indigo-500/20 dark:text-indigo-300' : 'bg-slate-200/70 dark:bg-slate-700 text-slate-600 dark:text-slate-400' }}">
+                    {{ readNotifications }}
+                </span>
+            </a>
 
-                    Lues
-                    <span class="text-xs opacity-80">
-                        {{ readNotifications }}
-                    </span>
+        </nav>
+    </div>
 
-                </a>
-
-            </div>
-
-        </div>
+    {{-- =====================================================
+     LISTE DES NOTIFICATIONS
+    ====================================================== --}}
+    <div class="space-y-3">
 
         @if(notifications.length > 0)
 
             @each(notification in notifications)
 
-                {{-- Carte de notification --}}
-                <div class="relative border rounded-xl p-5 shadow-sm transition duration-200
-                    {{ notification.isRead ? 'bg-white dark:bg-gray-800 border-gray-200 dark:border-gray-700' 
-                    : 'bg-blue-50/70 dark:bg-blue-900/10 border-blue-200 dark:border-blue-800'}}">
+                <div class="group relative flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-5 rounded-2xl border transition-all duration-200
+                    {{ notification.isRead
+                        ? 'bg-white/60 dark:bg-slate-800/40 border-slate-200/80 dark:border-slate-800 hover:bg-white dark:hover:bg-slate-800/80'
+                        : 'bg-white dark:bg-slate-800/90 border-indigo-200 dark:border-indigo-500/30 shadow-sm shadow-indigo-500/5 ring-1 ring-indigo-500/10'
+                    }}">
 
-                    {{-- Indicateur de notification non lue --}}
-                    @if(!notification.isRead)
-                        <span class="absolute top-5 left-0 w-1 h-10 bg-blue-600 rounded-r-full"></span>
-                    @endif
+                    <div class="flex items-start gap-4">
+                        {{-- Pastille / Icône d'état --}}
+                        <div class="relative mt-0.5 shrink-0">
+                            <div class="flex items-center justify-center w-10 h-10 rounded-xl transition-colors
+                                {{ notification.isRead
+                                    ? 'bg-slate-100 dark:bg-slate-700/50 text-slate-400 dark:text-slate-500'
+                                    : 'bg-indigo-50 dark:bg-indigo-500/15 text-indigo-600 dark:text-indigo-400'
+                                }}">
+                                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M14.857 17.082a23.848 23.848 0 005.454-1.31A8.967 8.967 0 0118 9.75v-.7V9A6 6 0 006 9v.75a8.967 8.967 0 01-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 01-5.714 0m5.714 0a3 3 0 11-5.714 0" />
+                                </svg>
+                            </div>
+                            @if(!notification.isRead)
+                                <span class="absolute -top-1 -right-1 flex h-3 w-3">
+                                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-indigo-400 opacity-75"></span>
+                                    <span class="relative inline-flex rounded-full h-3 w-3 bg-indigo-600 border-2 border-white dark:border-slate-800"></span>
+                                </span>
+                            @endif
+                        </div>
 
-                    <div class="flex justify-between items-start gap-4">
+                        {{-- Contenu textuel --}}
+                        <div class="space-y-1">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <h3 class="text-base font-semibold leading-snug {{ notification.isRead ? 'text-slate-700 dark:text-slate-200' : 'text-slate-900 dark:text-white' }}">
+                                    {{ notification.title }}
+                                </h3>
+                                @if(!notification.isRead)
+                                    <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-medium bg-indigo-50 text-indigo-700 dark:bg-indigo-500/20 dark:text-indigo-300">
+                                        Nouveau
+                                    </span>
+                                @endif
+                            </div>
 
-                        <div>
-                            <h3 class="font-semibold text-gray-900 dark:text-white">
-                                {{ notification.title }}
-                            </h3>
-
-                            <p class="text-sm text-gray-600 dark:text-gray-300 mt-1">
+                            <p class="text-sm leading-relaxed {{ notification.isRead ? 'text-slate-500 dark:text-slate-400' : 'text-slate-600 dark:text-slate-300' }}">
                                 {{ notification.message }}
                             </p>
 
-                            <p class="text-xs text-gray-400 mt-2">
-                                {{ notification.createdAt.toFormat('dd/MM/yyyy HH:mm') }}
-                            </p>
+                            <div class="flex items-center gap-1.5 pt-1 text-xs text-slate-400 dark:text-slate-500">
+                                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                </svg>
+                                <time>{{ notification.createdAt.toFormat('dd/MM/yyyy à HH:mm') }}</time>
+                            </div>
                         </div>
+                    </div>
 
-                        <div class="flex flex-col sm:flex-row items-end sm:items-center gap-2">
+                    {{-- Actions de la carte --}}
+                    <div class="flex items-center justify-end gap-2 sm:pl-4 shrink-0 border-t sm:border-t-0 pt-3 sm:pt-0 border-slate-100 dark:border-slate-700/50">
 
-                            {{-- Marquer comme lue --}}
-                            @if(!notification.isRead)
-
-    					        <!-- Bouton pour marquer comme lue -->
-    					        <form method="POST" action="{{ route('notification.read', { id: notification.id }) }}">
-
-        					        {{ csrfField() }}
-
-        					        <button type="submit" class="inline-flex items-center gap-2 text-xs font-medium bg-blue-100 
-                                    text-blue-700 hover:bg-blue-200 dark:bg-blue-900/40 dark:text-blue-300 
-                                    dark:hover:bg-blue-900/60 px-3 py-2 rounded-lg transition">
-                                        <img src="/images/double-check.png" alt="" class="w-5 h-5">
-            					        Marquer comme lue
-        					        </button>
-
-    				            </form>
-
-					        @else
-    					        <span class="inline-flex items-center gap-2 text-xs font-medium bg-green-100 text-green-700 
-                                dark:bg-green-900/40 dark:text-green-300 px-3 py-2 rounded-lg">
-                                    Déjà lue
-                                </span>
-					        @endif
-
-                            {{-- Supprimer --}}
-                            <form method="POST" action="{{ route('notification.destroy', { id: notification.id }) }}"
-                            onsubmit="return confirm('Voulez-vous vraiment supprimer cette notification ?')">
-
+                        @if(!notification.isRead)
+                            <form method="POST" action="{{ route('notification.read', { id: notification.id }) }}">
                                 {{ csrfField() }}
-
-                                <button type="submit" class="inline-flex items-center gap-2 text-xs font-medium bg-red-100 
-                                text-red-700 hover:bg-red-200 dark:bg-red-900/40 dark:text-red-300 dark:hover:bg-red-900/60
-                                px-3 py-2 rounded-lg transition">
-
-                                    <img src="/images/trash.png" alt="" class="w-4 h-4">
-
-                                    Supprimer
+                                <button type="submit" title="Marquer comme lue" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-indigo-700 dark:text-indigo-300 bg-indigo-50 hover:bg-indigo-100 dark:bg-indigo-500/15 dark:hover:bg-indigo-500/25 rounded-lg transition-colors cursor-pointer">
+                                    <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+                                    </svg>
+                                    Marquer comme lue
                                 </button>
-
                             </form>
+                        @else
+                            <span class="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-medium text-emerald-700 dark:text-emerald-400 bg-emerald-50/80 dark:bg-emerald-500/10 rounded-lg">
+                                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                </svg>
+                                Lue
+                            </span>
+                        @endif
 
-                        </div>
+                        {{-- Supprimer --}}
+                        <form method="POST" action="{{ route('notification.destroy', { id: notification.id }) }}"
+                        onsubmit="return confirm('Voulez-vous vraiment supprimer cette notification ?')">
+                            {{ csrfField() }}
+                            <button type="submit" title="Supprimer la notification" class="inline-flex items-center justify-center p-2 text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-500/10 rounded-lg transition-colors cursor-pointer">
+                                <span class="sr-only">Supprimer</span>
+                                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0" />
+                                </svg>
+                            </button>
+                        </form>
 
                     </div>
 
@@ -202,12 +213,25 @@
 
         @else
 
-            <div class="bg-white dark:bg-gray-800 rounded-xl p-8 text-center border border-gray-200 dark:border-gray-700">
-
-                <p class="text-gray-500 dark:text-gray-400">
-                    Vous n'avez aucune notification pour le moment.
+            {{-- État vide soigné --}}
+            <div class="flex flex-col items-center justify-center py-16 px-4 text-center bg-white dark:bg-slate-800/50 rounded-2xl border border-dashed border-slate-300 dark:border-slate-700">
+                <div class="flex items-center justify-center w-14 h-14 rounded-2xl bg-slate-100 dark:bg-slate-800 text-slate-400 dark:text-slate-500 mb-4">
+                    <svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
+                    </svg>
+                </div>
+                <h3 class="text-base font-semibold text-slate-900 dark:text-white">
+                    Aucune notification à afficher
+                </h3>
+                <p class="text-sm text-slate-500 dark:text-slate-400 max-w-sm mt-1">
+                    Vous êtes à jour ! Dès qu'un événement important surviendra, il apparaîtra ici.
                 </p>
-
+                @if(activeFilter !== 'all')
+                    <a href="/notifications?filter=all" class="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 dark:hover:text-indigo-300">
+                        Voir toutes les notifications
+                        <span aria-hidden="true">→</span>
+                    </a>
+                @endif
             </div>
 
         @endif
@@ -215,102 +239,69 @@
     </div>
 
     {{-- =====================================================
-        PAGINATION DES NOTIFICATIONS
+     PAGINATION
     ====================================================== --}}
     @if(totalFilteredNotifications > 0)
 
-        <div class="mt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div class="mt-8 pt-6 border-t border-slate-200/80 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4">
 
-            {{-- Informations sur la pagination --}}
-            <div class="text-sm text-gray-500 dark:text-gray-400">
+            <p class="text-sm text-slate-500 dark:text-slate-400">
+                Page <span class="font-semibold text-slate-900 dark:text-white">{{ currentPage }}</span>
+                sur <span class="font-semibold text-slate-900 dark:text-white">{{ totalPages }}</span>
+                <span class="mx-1.5 text-slate-300 dark:text-slate-600">•</span>
+                <span class="font-semibold text-slate-900 dark:text-white">{{ totalFilteredNotifications }}</span> résultat{{ totalFilteredNotifications > 1 ? 's' : '' }}
+            </p>
 
-                Page
-                <span class="font-semibold text-gray-900 dark:text-white">
-                    {{ currentPage }}
-                </span>
-                sur
-                <span class="font-semibold text-gray-900 dark:text-white">
-                    {{ totalPages }}
-                </span>
-
-                <span class="mx-2">•</span>
-
-                <span class="font-semibold text-gray-900 dark:text-white">
-                    {{ totalFilteredNotifications }}
-                </span>
-                notifications au total
-
-            </div>
-
-            {{-- Navigation entre les pages --}}
-            <div class="flex items-center gap-2">
+            <nav class="inline-flex items-center gap-1.5" aria-label="Pagination">
 
                 {{-- Page précédente --}}
                 @if(currentPage > 1)
-                    <a href="/notifications?filter={{ activeFilter }}&page={{ currentPage - 1 }}" class="px-3 py-2 text-sm 
-                    font-medium text-gray-700 dark:text-gray-200 bg-white dark:bg-gray-800 border border-gray-200 
-                    dark:border-gray-700 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition">
-                        ←
+                    <a href="/notifications?filter={{ activeFilter }}&page={{ currentPage - 1 }}" class="inline-flex items-center justify-center w-9 h-9 text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors" title="Page précédente">
+                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
+                        </svg>
                     </a>
                 @else
-                    <span class="px-3 py-2 text-sm text-gray-400 bg-gray-100 dark:bg-gray-900 border border-gray-200 
-                    dark:border-gray-800 rounded-lg cursor-not-allowed">
-                        ←
+                    <span class="inline-flex items-center justify-center w-9 h-9 text-slate-300 dark:text-slate-600 bg-slate-50 dark:bg-slate-800/40 border border-slate-200/60 dark:border-slate-800 rounded-xl cursor-not-allowed">
+                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
+                        </svg>
                     </span>
                 @endif
 
                 {{-- Numéros des pages --}}
-                {{-- Numéros des pages --}}
                 @each(page in paginationPages)
-
-                    {{-- Points de suspension --}}
                     @if(page === '...')
-
-                        <span class="px-3 py-2 text-sm font-medium text-gray-400dark:text-gray-500">
-                        ...
+                        <span class="inline-flex items-center justify-center w-9 h-9 text-sm text-slate-400 dark:text-slate-500">
+                            ...
                         </span>
-
-                    @else
-
-                    {{-- Page active --}}
-                    @if(page === currentPage)
-
-                        <span class="px-4 py-2 text-sm font-semibold text-white bg-blue-600 border border-blue-600 rounded-lg 
-                        shadow-sm">
+                    @elseif(page === currentPage)
+                        <span class="inline-flex items-center justify-center w-9 h-9 text-sm font-semibold text-white bg-indigo-600 rounded-xl shadow-xs">
                             {{ page }}
                         </span>
-
-                        @else
-
-                            {{-- Autres pages --}}
-                            <a href="/notifications?filter={{ activeFilter }}&page={{ page }}" class="px-4 py-2 text-sm 
-                            font-medium text-gray-700 dark:text-gray-200 bg-white dark:bg-gray-800 border border-gray-200 
-                            dark:border-gray-700 rounded-lg hover:bg-blue-50 hover:text-blue-600 dark:hover:bg-gray-700 
-                            transition">
-                                {{ page }}
-                            </a>
-
-                        @endif
-
+                    @else
+                        <a href="/notifications?filter={{ activeFilter }}&page={{ page }}" class="inline-flex items-center justify-center w-9 h-9 text-sm font-medium text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl hover:bg-slate-50 hover:text-indigo-600 dark:hover:bg-slate-700 transition-colors">
+                            {{ page }}
+                        </a>
                     @endif
-
                 @endeach
 
                 {{-- Page suivante --}}
                 @if(currentPage < totalPages)
-                    <a href="/notifications?filter={{ activeFilter }}&page={{ currentPage + 1 }}" class="px-3 py-2 text-sm 
-                    font-medium text-gray-700 dark:text-gray-200 bg-white dark:bg-gray-800 border border-gray-200 
-                    dark:border-gray-700 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition">
-                        →
+                    <a href="/notifications?filter={{ activeFilter }}&page={{ currentPage + 1 }}" class="inline-flex items-center justify-center w-9 h-9 text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors" title="Page suivante">
+                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+                        </svg>
                     </a>
                 @else
-                    <span class="px-3 py-2 text-sm text-gray-400 bg-gray-100 dark:bg-gray-900 border border-gray-200 
-                    dark:border-gray-800 rounded-lg cursor-not-allowed">
-                        →
+                    <span class="inline-flex items-center justify-center w-9 h-9 text-slate-300 dark:text-slate-600 bg-slate-50 dark:bg-slate-800/40 border border-slate-200/60 dark:border-slate-800 rounded-xl cursor-not-allowed">
+                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+                        </svg>
                     </span>
                 @endif
 
-            </div>
+            </nav>
 
         </div>
 

@@ -26,6 +26,8 @@ import ActivityLog from '#models/activity_log'
 import Notification from '#models/notification'
 import AppSetting from '#models/app_setting'
 import Role from '#models/role'
+import NotificationPreference from '#models/notification_preference'
+import NotificationDeliveryLog from '#models/notification_delivery_log'
 
 /**
 * Classe représentant un utilisateur.
@@ -380,5 +382,17 @@ export default class User extends compose(UserSchema, withAuthFinder(hash)) {
     // Retourner true si la permission existe, sinon false
     return Boolean(role && role.permissions.length > 0)
   }
+
+  // Relation avec Notification de Preférences
+  @hasMany(() => NotificationPreference, {
+    foreignKey: 'userId',
+  })
+  declare notificationPreferences: HasMany<typeof NotificationPreference>
+
+  // Relation avec Notification delivery log
+  @hasMany(() => NotificationDeliveryLog, {
+    foreignKey: 'userId',
+  })
+  declare notificationDeliveryLogs: HasMany<typeof NotificationDeliveryLog>
 
 }
