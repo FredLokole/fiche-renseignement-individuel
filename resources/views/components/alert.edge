@@ -17,7 +17,9 @@
 
             <!-- Texte -->
             <div class="px-4 py-3">
-                <span class="font-semibold text-emerald-500 dark:text-emerald-400">Succès</span>
+                <span class="font-semibold text-emerald-500 dark:text-emerald-400"> 
+                    {{ i18n.t('messages.alert_success') }}
+                </span>
                 <p class="text-sm text-gray-600 dark:text-gray-200">{{ flashMessages.get('success') }}</p>
             </div>
 
@@ -50,7 +52,9 @@
 
             <!-- Texte -->
             <div class="px-4 py-3">
-                <span class="font-semibold text-red-500 dark:text-red-400">Erreur</span>
+                <span class="font-semibold text-red-500 dark:text-red-400">
+                    {{ i18n.t('messages.alert_error') }}
+                </span>
                 <p class="text-sm text-gray-600 dark:text-gray-200">{{ flashMessages.get('error') }}</p>
             </div>
 
@@ -83,7 +87,7 @@
 
             <!-- Texte -->
             <div class="px-4 py-3">
-                <span class="font-semibold text-blue-500 dark:text-blue-400">Info</span>
+                <span class="font-semibold text-blue-500 dark:text-blue-400">{{ i18n.t('messages.alert_info') }}</span>
                 <p class="text-sm text-gray-600 dark:text-gray-200">{{ flashMessages.get('info') }}</p>
             </div>
 

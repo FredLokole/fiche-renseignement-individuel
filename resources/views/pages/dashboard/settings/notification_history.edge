@@ -20,15 +20,15 @@
 
                     <div class="flex items-center gap-2.5">
                         <h1 class="text-2xl font-bold tracking-tight text-gray-900 dark:text-white">
-                            Historique des notifications
+                            {{ i18n.t('messages.notification_history_title') }}
                         </h1>
                        <span class="hidden sm:inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-indigo-50 text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300 border border-indigo-200/70 dark:border-indigo-500/20">
-                            {{ histories.total }} envoi(s)
+                            {{ histories.total }} {{ histories.total === 1 ? i18n.t('messages.notification_history_count_singular') : i18n.t('messages.notification_history_count_plural') }}
                         </span>
                     </div>
 
                     <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">
-                        Suivez la délivrabilité, les canaux utilisés et les éventuelles erreurs d'envoi.
+                        {{ i18n.t('messages.notification_history_page_description') }}
                     </p>
 
                 </div>
@@ -42,7 +42,7 @@
                 <svg class="w-4 h-4 text-gray-500 dark:text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
                 </svg>
-                Retour aux paramètres
+                {{ i18n.t('messages.back_to_settings') }}
             </a>
 
         </header>
@@ -50,7 +50,7 @@
         {{-- =====================================================
             STATISTIQUES DES NOTIFICATIONS
         ====================================================== --}}
-        <section aria-label="Statistiques des notifications" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5">
+        <section aria-label="{{ i18n.t('messages.notification_history_stats_aria') }}" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5">
 
             {{-- Total --}}
             <div class="group bg-white dark:bg-gray-900 border border-gray-200/80 dark:border-gray-800 rounded-2xl p-5 shadow-xs 
@@ -60,7 +60,7 @@
 
                     <div>
                         <p class="text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400">
-                            Total des notifications
+                            {{ i18n.t('messages.notification_history_total') }}
                         </p>
                         <p class="text-3xl font-bold tracking-tight text-gray-900 dark:text-white mt-2 tabular-nums">
                             {{ statistics.total }}
@@ -86,7 +86,7 @@
 
                     <div>
                         <p class="text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400">
-                            Envoyées avec succès
+                            {{ i18n.t('messages.notification_history_sent_total') }}
                         </p>
                         <p class="text-3xl font-bold tracking-tight text-emerald-600 dark:text-emerald-400 mt-2 tabular-nums">
                             {{ statistics.sent }}
@@ -113,7 +113,7 @@
 
                     <div>
                         <p class="text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400">
-                            Notifications échouées
+                            {{ i18n.t('messages.notification_history_failed_total') }}
                         </p>
                         <p class="text-3xl font-bold tracking-tight text-rose-600 dark:text-rose-400 mt-2 tabular-nums">
                             {{ statistics.failed }}
@@ -136,7 +136,7 @@
         {{-- =====================================================
             FILTRES ET RECHERCHE
         ====================================================== --}}
-        <section aria-label="Filtres de recherche" class="bg-white dark:bg-gray-900 border border-gray-200/80 dark:border-gray-800 
+        <section aria-label="{{ i18n.t('messages.notification_history_filters_aria') }}" class="bg-white dark:bg-gray-900 border border-gray-200/80 dark:border-gray-800 
         rounded-2xl p-5 sm:p-6 shadow-xs">
 
             <form method="GET" action="{{ route('settings.notifications.history') }}" class="grid grid-cols-1 md:grid-cols-2 
@@ -146,7 +146,7 @@
                 <div class="xl:col-span-5">
 
                     <label for="filter-search" class="block text-xs font-semibold uppercase tracking-wider text-gray-600 dark:text-gray-400 mb-2">
-                        Recherche
+                        {{ i18n.t('messages.notification_history_search') }}
                     </label>
 
                     <div class="relative">
@@ -154,7 +154,7 @@
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-5-5m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
                         </svg>
                         <input id="filter-search" type="text" name="search" value="{{ search }}" 
-                        placeholder="Titre, message ou destinataire..." class="w-full pl-10 pr-4 py-2.5 rounded-xl border 
+                        placeholder="{{ i18n.t('messages.notification_history_search_placeholder') }}" class="w-full pl-10 pr-4 py-2.5 rounded-xl border 
                         border-gray-200 dark:border-gray-700/80 bg-gray-50/70 dark:bg-gray-800/70 text-sm text-gray-900 
                         dark:text-white placeholder-gray-400 focus:bg-white dark:focus:bg-gray-800 focus:ring-2 
                         focus:ring-indigo-500/30 focus:border-indigo-500 outline-none transition">
@@ -167,16 +167,16 @@
 
                     <label for="filter-channel" class="block text-xs font-semibold uppercase tracking-wider text-gray-600 
                     dark:text-gray-400 mb-2">
-                        Canal
+                        {{ i18n.t('messages.notification_history_channel') }}
                     </label>
 
                     <select id="filter-channel" name="channel" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 
                     dark:border-gray-700/80 bg-gray-50/70 dark:bg-gray-800/70 text-sm text-gray-900 dark:text-white focus:bg-white 
                     dark:focus:bg-gray-800 focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500 outline-none transition 
                     cursor-pointer">
-                        <option value="">Tous les canaux</option>
-                        <option value="in_app" {{ channel === 'in_app' ? 'selected' : '' }}>Interne</option>
-                        <option value="email" {{ channel === 'email' ? 'selected' : '' }}>E-mail</option>
+                        <option value="">{{ i18n.t('messages.notification_history_all_channels') }}</option>
+                        <option value="in_app" {{ channel === 'in_app' ? 'selected' : '' }}>{{ i18n.t('messages.notification_history_channel_internal') }}</option>
+                        <option value="email" {{ channel === 'email' ? 'selected' : '' }}>{{ i18n.t('messages.notification_history_channel_email') }}</option>
                         <option value="sms" {{ channel === 'sms' ? 'selected' : '' }}>SMS</option>
                     </select>
 
@@ -186,16 +186,16 @@
                 <div class="xl:col-span-2">
 
                     <label for="filter-status" class="block text-xs font-semibold uppercase tracking-wider text-gray-600 dark:text-gray-400 mb-2">
-                        Statut
+                        {{ i18n.t('messages.notification_history_status') }}
                     </label>
 
                     <select id="filter-status" name="status" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 
                     dark:border-gray-700/80 bg-gray-50/70 dark:bg-gray-800/70 text-sm text-gray-900 dark:text-white focus:bg-white 
                     dark:focus:bg-gray-800 focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500 outline-none transition 
                     cursor-pointer">
-                        <option value="">Tous les statuts</option>
-                        <option value="sent" {{ status === 'sent' ? 'selected' : '' }}>Envoyées</option>
-                        <option value="failed" {{ status === 'failed' ? 'selected' : '' }}>Échouées</option>
+                        <option value="">{{ i18n.t('messages.notification_history_all_statuses') }}</option>
+                        <option value="sent" {{ status === 'sent' ? 'selected' : '' }}>{{ i18n.t('messages.notification_history_sent_plural') }}</option>
+                        <option value="failed" {{ status === 'failed' ? 'selected' : '' }}>{{ i18n.t('messages.notification_history_failed_plural') }}</option>
                     </select>
 
                 </div>
@@ -209,16 +209,16 @@
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"/>
                         </svg>
-                        Filtrer
+                        {{ i18n.t('messages.notification_history_filter') }}
                     </button>
 
-                    <a href="{{ route('settings.notifications.history') }}" title="Réinitialiser les filtres" class="inline-flex 
+                    <a href="{{ route('settings.notifications.history') }}" title="{{ i18n.t('messages.notification_history_reset_filters') }}" class="inline-flex 
                     items-center justify-center px-3 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700/80 text-gray-600 
                     dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 text-sm font-medium transition cursor-pointer">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
                         </svg>
-                        <span class="sr-only">Réinitialiser</span>
+                        <span class="sr-only">{{ i18n.t('messages.reset') }}</span>
                     </a>
 
                 </div>
@@ -230,7 +230,7 @@
         {{-- =====================================================
             TABLEAU DES HISTORIQUES + EXPORTS
         ====================================================== --}}
-        <section aria-label="Liste des notifications" class="bg-white dark:bg-gray-900 border border-gray-200/80 dark:border-gray-800 
+        <section aria-label="{{ i18n.t('messages.notification_history_list_aria') }}" class="bg-white dark:bg-gray-900 border border-gray-200/80 dark:border-gray-800 
         rounded-2xl shadow-xs overflow-hidden">
 
             {{-- Barre supérieure : Titre + Boutons d'export --}}
@@ -239,10 +239,10 @@
            
                 <div>
                     <h2 class="text-base font-semibold text-gray-900 dark:text-white">
-                        Liste des envois
+                        {{ i18n.t('messages.notification_history_list_title') }}
                     </h2>
                     <p class="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mt-0.5">
-                        Détails des notifications transmises aux utilisateurs.
+                        {{ i18n.t('messages.notification_history_list_description') }}
                     </p>
                 </div>
 
@@ -299,13 +299,13 @@
                     font-semibold tracking-wider border-b border-gray-200/80 dark:border-gray-800">
 
                         <tr>
-                            <th class="px-6 py-3.5">Destinataire</th>
-                            <th class="px-6 py-3.5">Notification</th>
-                            <th class="px-6 py-3.5">Canal</th>
-                            <th class="px-6 py-3.5">Statut</th>
-                            <th class="px-6 py-3.5">Diagnostic</th>
-                            <th class="px-6 py-3.5">Date d'envoi</th>
-                            <th class="px-6 py-3.5 text-right">Actions</th>
+                            <th class="px-6 py-3.5">{{ i18n.t('messages.notification_history_recipient') }}</th>
+                            <th class="px-6 py-3.5">{{ i18n.t('messages.notifications') }}</th>
+                            <th class="px-6 py-3.5">{{ i18n.t('messages.notification_history_channel') }}</th>
+                            <th class="px-6 py-3.5">{{ i18n.t('messages.notification_history_status') }}</th>
+                            <th class="px-6 py-3.5">{{ i18n.t('messages.notification_history_diagnostic') }}</th>
+                            <th class="px-6 py-3.5">{{ i18n.t('messages.notification_history_sent_at') }}</th>
+                            <th class="px-6 py-3.5 text-right">{{ i18n.t('messages.actions') }}</th>
                         </tr>
 
                     </thead>
@@ -314,7 +314,7 @@
 
                         @each(history in histories)
 
-                            @let(recipientName = history.user?.username || 'Utilisateur inconnu')
+                            @let(recipientName = history.user?.username || i18n.t('messages.notification_history_unknown_user'))
 
                             @let(initial = recipientName.slice(0, 1).toUpperCase())
 
@@ -354,13 +354,13 @@
                                         <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium 
                                         bg-indigo-50 text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300 border 
                                         border-indigo-200/60 dark:border-indigo-500/20">
-                                            Interne
+                                            {{ i18n.t('messages.notification_history_channel_internal') }}
                                         </span>
                                     @elseif(history.channel === 'email')
                                         <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium 
                                         bg-sky-50 text-sky-700 dark:bg-sky-500/15 dark:text-sky-300 border border-sky-200/60 
                                         dark:border-sky-500/20">
-                                            E-mail
+                                            {{ i18n.t('messages.notification_history_channel_email') }}
                                         </span>
                                     @elseif(history.channel === 'sms')
                                         <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium 
@@ -378,14 +378,14 @@
                                         bg-emerald-50 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300 border 
                                         border-emerald-200/60 dark:border-emerald-500/20">
                                             <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
-                                            Envoyée
+                                            {{ i18n.t('messages.notification_history_sent') }}
                                         </span>
                                     @else
                                         <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium 
                                         bg-rose-50 text-rose-700 dark:bg-rose-500/15 dark:text-rose-300 border border-rose-200/60 
                                         dark:border-rose-500/20">
                                             <span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span>
-                                            Échouée
+                                            {{ i18n.t('messages.notification_history_failed') }}
                                         </span>
                                     @endif
                                 </td>
@@ -396,11 +396,11 @@
                                         <button type="button" class="show-error inline-flex items-center gap-1.5 px-3 py-1.5 
                                         rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 dark:bg-rose-500/15 
                                         dark:hover:bg-rose-500/25 dark:text-rose-300 text-xs font-semibold transition cursor-pointer"
-                                        data-error="{{ history.errorMessage || 'Aucun détail supplémentaire disponible.' }}">
+                                        data-error="{{ history.errorMessage || i18n.t('messages.notification_history_no_error_details') }}">
                                             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
                                             </svg>
-                                            Voir l'erreur
+                                            {{ i18n.t('messages.notification_history_view_error') }}
                                         </button>
                                     @else
                                         <span class="inline-flex items-center gap-1 text-xs font-medium text-gray-400 
@@ -408,7 +408,7 @@
                                             <svg class="w-3.5 h-3.5 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
                                             </svg>
-                                            RAS
+                                            {{ i18n.t('messages.notification_history_no_issue') }}
                                         </span>
                                     @endif
                                 </td>
@@ -416,7 +416,7 @@
                                 {{-- Date --}}
                                 <td class="px-6 py-4 whitespace-nowrap tabular-nums">
                                     <div class="text-sm font-medium text-gray-900 dark:text-gray-200">
-                                        {{ history.sentAt ? history.sentAt.toFormat('dd/MM/yyyy') : 'Non disponible' }}
+                                        {{ history.sentAt ? history.sentAt.toFormat('dd/MM/yyyy') : i18n.t('messages.notification_history_unavailable') }}
                                     </div>
                                     <div class="text-xs text-gray-400 dark:text-gray-500 mt-0.5">
                                         {{ history.sentAt ? history.sentAt.toFormat('HH:mm:ss') : '—' }}
@@ -433,7 +433,7 @@
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
                                         </svg>
-                                        Détails
+                                        {{ i18n.t('messages.notification_history_details') }}
                                     </a>
                                 </td>
 
@@ -450,17 +450,17 @@
                                                 </svg>
                                             </div>
                                             <p class="text-sm font-semibold text-gray-900 dark:text-white">
-                                                Aucun historique trouvé
+                                                {{ i18n.t('messages.notification_history_empty_title') }}
                                             </p>
                                             <p class="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mt-1">
-                                                Aucune notification ne correspond à vos critères actuels.
+                                                {{ i18n.t('messages.notification_history_empty_description') }}
                                             </p>
                                             @if(search || channel || status)
                                                 <a href="{{ route('settings.notifications.history') }}" class="mt-4 inline-flex 
                                                 items-center gap-1.5 px-4 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 
                                                 text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300 text-xs font-semibold 
                                                 transition cursor-pointer">
-                                                    Réinitialiser les filtres
+                                                    {{ i18n.t('messages.notification_history_reset_filters') }}
                                                 </a>
                                             @endif
                                         </div>
@@ -485,25 +485,25 @@
                     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
 
                         <p class="text-xs sm:text-sm text-gray-500 dark:text-gray-400 tabular-nums">
-                            Page <span class="font-semibold text-gray-900 dark:text-white">{{ histories.currentPage }}</span>
-                            sur <span class="font-semibold text-gray-900 dark:text-white">{{ histories.lastPage }}</span>
+                            {{ i18n.t('messages.notification_history_page') }} <span class="font-semibold text-gray-900 dark:text-white">{{ histories.currentPage }}</span>
+                            {{ i18n.t('messages.of') }} <span class="font-semibold text-gray-900 dark:text-white">{{ histories.lastPage }}</span>
                             <span class="mx-1.5">•</span>
-                            <span>{{ histories.total }} résultat(s)</span>
+                            <span>{{ histories.total }} {{ i18n.t('messages.notification_history_results') }}</span>
                         </p>
 
-                        <nav aria-label="Pagination" class="flex items-center gap-1.5">
+                        <nav aria-label="{{ i18n.t('messages.pagination') }}" class="flex items-center gap-1.5">
                             @if(histories.currentPage > 1)
 
                                 <a href="{{ histories.getUrl(1) }}" class="px-3 py-1.5 rounded-lg border border-gray-200 
                                 dark:border-gray-700 bg-white dark:bg-gray-800 text-xs font-medium text-gray-700 dark:text-gray-200 
                                 hover:bg-gray-50 dark:hover:bg-gray-700 transition">
-                                    Première
+                                    {{ i18n.t('messages.first_page') }}
                                 </a>
 
                                 <a href="{{ histories.getPreviousPageUrl() }}" class="px-3 py-1.5 rounded-lg border border-gray-200 
                                 dark:border-gray-700 bg-white dark:bg-gray-800 text-xs font-medium text-gray-700 dark:text-gray-200 
                                 hover:bg-gray-50 dark:hover:bg-gray-700 transition">
-                                    Précédente
+                                    {{ i18n.t('messages.previous') }}
                                 </a>
 
                             @endif
@@ -513,13 +513,13 @@
                                 <a href="{{ histories.getNextPageUrl() }}" class="px-3 py-1.5 rounded-lg border border-gray-200 
                                 dark:border-gray-700 bg-white dark:bg-gray-800 text-xs font-medium text-gray-700 dark:text-gray-200 
                                 hover:bg-gray-50 dark:hover:bg-gray-700 transition">
-                                    Suivante
+                                    {{ i18n.t('messages.next') }}
                                 </a>
 
                                 <a href="{{ histories.getUrl(histories.lastPage) }}" class="px-3 py-1.5 rounded-lg border 
                                 border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-xs font-medium text-gray-700 
                                 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 transition">
-                                    Dernière
+                                    {{ i18n.t('messages.last_page') }}
                                 </a>
 
                             @endif
@@ -557,10 +557,10 @@
 
                     <div>
                         <h2 id="errorModalTitle" class="text-base font-bold text-gray-900 dark:text-white">
-                            Détails de l'échec
+                            {{ i18n.t('messages.notification_history_failure_details') }}
                         </h2>
                         <p class="text-xs text-gray-500 dark:text-gray-400">
-                            Diagnostic retourné lors de l'envoi
+                            {{ i18n.t('messages.notification_history_diagnostic_description') }}
                         </p>
                     </div>
 
@@ -568,7 +568,7 @@
 
                 <button type="button" id="closeErrorModal" class="w-8 h-8 rounded-lg text-gray-400 hover:text-gray-700 
                 hover:bg-gray-100 dark:hover:text-white dark:hover:bg-gray-800 flex items-center justify-center transition 
-                cursor-pointer" aria-label="Fermer la fenêtre">
+                cursor-pointer" aria-label="{{ i18n.t('messages.notification_history_close_window') }}">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
                     </svg>
@@ -579,7 +579,7 @@
             {{-- Contenu --}}
             <div class="p-6">
                 <p class="text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-2.5">
-                    Message d'erreur
+                    {{ i18n.t('messages.notification_history_error_message') }}
                 </p>
                 <div class="bg-rose-50/80 dark:bg-rose-500/10 border border-rose-200/80 dark:border-rose-500/20 rounded-xl p-4 
                 max-h-64 overflow-y-auto">
@@ -593,7 +593,7 @@
                 <button type="button" id="closeErrorModalButton" class="px-4 py-2 rounded-xl bg-gray-900 hover:bg-gray-800 
                 dark:bg-white dark:hover:bg-gray-100 text-white dark:text-gray-900 text-xs sm:text-sm font-semibold transition 
                 cursor-pointer">
-                    Fermer
+                    {{ i18n.t('messages.close') }}
                 </button>
             </div>
 
@@ -627,7 +627,7 @@
 
             document.querySelectorAll('.show-error').forEach((button) => {
                 button.addEventListener('click', function () {
-                    openModal(this.dataset.error || 'Aucun détail supplémentaire disponible.', this)
+                    openModal(this.dataset.error || "{{ i18n.t('messages.notification_history_no_error_details') }}", this)
                 })
             })
 

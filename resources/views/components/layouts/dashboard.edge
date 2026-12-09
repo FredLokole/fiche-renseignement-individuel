@@ -1,9 +1,11 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="{{ userPreferences?.language || 'fr' }}" data-theme="{{ userPreferences?.theme || 'system' }}">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ title || 'Tableau de Bord / Fiche-Rens' }}</title>
+    {{-- Jeton CSRF utilisé par les requêtes JavaScript --}}
+    <meta name="csrf-token" content="{{ csrfToken }}">
+    <title>{{ title || i18n.t('messages.dashboard_title') }}</title>
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     @vite(['resources/css/dashboard.css', 'resources/js/dashboard.js'])

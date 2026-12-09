@@ -17,25 +17,26 @@ shadow-sm overflow-hidden">
                 <div class="w-8 h-8 rounded-lg bg-blue-50 dark:bg-blue-900/40 text-blue-600 dark:text-blue-400 flex 
                 items-center justify-center shrink-0">
 
-                    <img src="/images/multiple-users.png" alt="Agents" class="w-4 h-4 menu-icon">
+                    <img src="/images/multiple-users.png" alt="{{ i18n.t('messages.agents') }}" class="w-4 h-4 menu-icon">
 
                 </div>
 
                 <div>
-                    <h2 class="text-sm sm:text-base font-bold text-gray-900 dark:text-white">Derniers Agents Enregistrés</h2>
+                    <h2 class="text-sm sm:text-base font-bold text-gray-900 dark:text-white">{{ i18n.t('messages.recent_agents_title') }}</h2>
 
-                    <p class="text-[11px] text-gray-500 dark:text-gray-400">Liste des fiches récemment créées ou modifiées</p>
+                    <p class="text-[11px] text-gray-500 dark:text-gray-400">{{ i18n.t('messages.recent_agents_desc') }}</p>
                 </div>
 
             </div>
 
             {{-- Bouton mode consultation --}}
-            <button type="button" id="toggleView" class="shrink-0 inline-flex items-center gap-2 px-3 py-2 rounded-lg border 
-            border-gray-200 dark:border-gray-600 text-xs font-medium text-gray-700 dark:text-gray-200 hover:bg-gray-100 
-            dark:hover:bg-gray-700 transition">
-                <img id="iconConsultation" src="/images/hide.png" alt="Masquer" class="w-5 h-5 menu-icon">
-                <img id="iconNormal" src="/images/view-1.png" alt="Afficher" class="w-5 h-5 menu-icon hidden">
-                <span id="textToggleView">Mode consultation</span>
+            <button type="button" id="toggleView"  data-normal-label="{{ i18n.t('messages.normal_mode') }}" 
+            data-consultation-label="{{ i18n.t('messages.consultation_mode') }}" class="shrink-0 inline-flex items-center 
+            gap-2 px-3 py-2 rounded-lg border border-gray-200 dark:border-gray-600 text-xs font-medium text-gray-700 
+            dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 transition">
+                <img id="iconConsultation" src="/images/hide.png" alt="{{ i18n.t('messages.hide') }}" class="w-5 h-5 menu-icon">
+                <img id="iconNormal" src="/images/view-1.png" alt="{{ i18n.t('messages.show') }}" class="w-5 h-5 menu-icon hidden">
+                <span id="textToggleView">{{ i18n.t('messages.consultation_mode') }}</span>
             </button>
 
         </div>
@@ -45,9 +46,9 @@ shadow-sm overflow-hidden">
             {{ csrfField() }}
             <!-- Recherche rapide dans le tableau -->
             <div class="relative w-full sm:w-60">
-                <img src="/images/search.png" alt="Recherche" class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 
+                <img src="/images/search.png" alt="{{ i18n.t('messages.search') }}" class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 
                 text-gray-400 menu-icon">
-                <input type="text" id="search" name="search" value="{{ search }}" placeholder="Rechercher un agent..." 
+                <input type="text" id="search" name="search" value="{{ search }}" placeholder="{{ i18n.t('messages.search_agent_placeholder') }}" 
                 class="w-full pl-9 pr-3 py-1.5 bg-gray-50 dark:bg-gray-700 border border-gray-200 dark:border-gray-600 
                 rounded-lg text-xs text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 
                 focus:ring-blue-500 transition">
@@ -57,7 +58,7 @@ shadow-sm overflow-hidden">
             <select name="structureId" onchange="this.form.submit()" class="px-3 py-1.5 bg-gray-50 dark:bg-gray-700 
             border border-gray-200 dark:border-gray-600 rounded-lg text-xs text-gray-700 dark:text-gray-200 focus:outline-none 
             focus:ring-2 focus:ring-blue-500 transition">
-                <option value="all" {{ structureId === 'all' ? 'selected' : '' }}>Toutes les structures</option>
+                <option value="all" {{ structureId === 'all' ? 'selected' : '' }}>{{ i18n.t('messages.all_structures') }}</option>
 
                 @each(structure in topStructuresByAgents)
                     <option value="{{ structure.id }}" {{ String(structureId) === String(structure.id) ? 'selected' : '' }}>
@@ -70,7 +71,7 @@ shadow-sm overflow-hidden">
             {{-- Réinitialise les filtres. --}}
             <a href="{{ route('dashboard') }}" class="px-3 py-1.5 rounded-lg border border-gray-200 dark:border-gray-600 
             text-center text-xs text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 transition">
-                Réinitialiser
+                {{ i18n.t('messages.reset') }}
             </a>
 
         </form>
@@ -85,15 +86,15 @@ shadow-sm overflow-hidden">
                                     
             <thead>
                 <tr class="bg-gray-50/80 dark:bg-gray-700/40 border-b border-gray-100 dark:border-gray-700 font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider text-[11px]">
-                    <th class="py-3 px-4 whitespace-nowrap">Agent</th>
-                    <th class="py-3 px-4 whitespace-nowrap">Sexe</th>
-                    <th class="py-3 px-4 whitespace-nowrap">Fonction</th>
-                    <th class="py-3 px-4 whitespace-nowrap">Grade</th>
-                    <th class="py-3 px-4 whitespace-nowrap">Structure</th>
-                    <th class="py-3 px-4 whitespace-nowrap">Téléphone</th>
-                    <th class="py-3 px-4 whitespace-nowrap">Nationalité</th>
-                    <th class="py-3 px-4 whitespace-nowrap">Supérieur</th>
-                    <th class="py-3 px-4 whitespace-nowrap text-right">Actions</th>
+                    <th class="py-3 px-4 whitespace-nowrap">{{ i18n.t('messages.table_agent') }}</th>
+                    <th class="py-3 px-4 whitespace-nowrap">{{ i18n.t('messages.table_gender') }}</th>
+                    <th class="py-3 px-4 whitespace-nowrap">{{ i18n.t('messages.table_function') }}</th>
+                    <th class="py-3 px-4 whitespace-nowrap">{{ i18n.t('messages.table_grade') }}</th>
+                    <th class="py-3 px-4 whitespace-nowrap">{{ i18n.t('messages.table_structure') }}</th>
+                    <th class="py-3 px-4 whitespace-nowrap">{{ i18n.t('messages.table_phone') }}</th>
+                    <th class="py-3 px-4 whitespace-nowrap">{{ i18n.t('messages.table_nationality') }}</th>
+                    <th class="py-3 px-4 whitespace-nowrap">{{ i18n.t('messages.table_supervisor') }}</th>
+                    <th class="py-3 px-4 whitespace-nowrap text-right">{{ i18n.t('messages.table_actions') }}</th>
                 </tr>
             </thead>
                 
@@ -107,16 +108,16 @@ shadow-sm overflow-hidden">
                     {{-- Construit le nom complet de l'agent. --}}
                     @let(fullName = [agent.firstName, agent.middleName, agent.lastName].filter(Boolean).join(' '))
                     {{-- Récupère le nom de la structure. --}}
-                    @let(structureName = situation?.structure?.nameStructure || 'Non renseignée')
+                    @let(structureName = situation?.structure?.nameStructure || i18n.t('messages.not_specified_f'))
                     {{-- Récupère le nom de la fonction. --}}
-                    @let(functionName = situation?.function?.nameFunction || 'Non renseignée')
+                    @let(functionName = situation?.function?.nameFunction || i18n.t('messages.not_specified_f'))
                     {{-- Récupère le grade. --}}
-                    @let(gradeName = situation?.grade?.nameGrade || 'Non renseigné')
+                    @let(gradeName = situation?.grade?.nameGrade || i18n.t('messages.not_specified'))
                     {{-- Récupère le nom de la nationalité. --}}
-                    @let(nationalityName = agent.nationality?.nameNationality || 'Non renseignée')
+                    @let(nationalityName = agent.nationality?.nameNationality || i18n.t('messages.not_specified_f'))
                     {{-- Construit le nom du supérieur hiérarchique. --}}
                     @let(supervisorName = agent.supervisor ? [agent.supervisor.fullName]
-                    .filter(Boolean).join(' ') : 'Non renseigné')
+                    .filter(Boolean).join(' ') : i18n.t('messages.not_specified'))
 
                     <tr class="hover:bg-blue-50/40 dark:hover:bg-gray-700/30 transition-colors">
 
@@ -136,11 +137,11 @@ shadow-sm overflow-hidden">
 
                                 <div>
                                     <p class="font-semibold text-gray-900 dark:text-white">
-                                        {{ fullName || 'Nom non renseigné' }}
+                                        {{ fullName || i18n.t('messages.name_not_specified') }}
                                     </p>
 
                                     <p class="text-[11px] text-gray-400">
-                                        ID : {{ agent.id }}
+                                        {{ i18n.t('messages.id_label') }} : {{ agent.id }}
                                     </p>
                                 </div>
                             </div>
@@ -151,15 +152,15 @@ shadow-sm overflow-hidden">
                             @if(agent.gender === 'Masculin' || agent.gender === 'M')
                                 <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-medium bg-blue-50 
                                 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300">
-                                    Masculin
+                                    {{ i18n.t('messages.gender_male') }}
                                 </span>
                             @elseif(agent.gender === 'Féminin' || agent.gender === 'F')
                                 <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-medium bg-pink-50 
                                 dark:bg-pink-900/30 text-pink-700 dark:text-pink-300">
-                                    Féminin
+                                    {{ i18n.t('messages.gender_female') }}
                                 </span>
                             @else
-                                <span class="text-gray-400">Non renseigné</span>
+                                <span class="text-gray-400">{{ i18n.t('messages.not_specified') }}</span>
                             @endif
                         </td>
 
@@ -185,7 +186,7 @@ shadow-sm overflow-hidden">
 
                         {{-- TÉLÉPHONE --}}
                         <td class="py-3 px-4 whitespace-nowrap text-gray-600 dark:text-gray-300 font-mono text-[11px]">
-                            {{ agent.phoneNumber || 'Non renseigné' }}
+                            {{ agent.phoneNumber || i18n.t('messages.not_specified') }}
                         </td>
 
                         {{-- STATUT --}}
@@ -206,28 +207,28 @@ shadow-sm overflow-hidden">
                             <div class="inline-flex items-center gap-1">
 
                                 {{-- Consulter la fiche détaillée. --}}
-                                <a href="{{ route('fiche_detail.agent', { id: agent.id }) }}" title="Voir la fiche" 
+                                <a href="{{ route('fiche_detail.agent', { id: agent.id }) }}" title="{{ i18n.t('messages.view_file_tooltip') }}" 
                                 class="w-8 h-8 rounded-lg hover:bg-blue-50 dark:hover:bg-blue-900/30 flex items-center 
                                 justify-center transition">
-                                    <img src="/images/view.png" alt="Voir" class="w-4 h-4">
+                                    <img src="/images/view.png" alt="{{ i18n.t('messages.view_action') }}" class="w-4 h-4">
                                 </a>
 
                                 {{-- Modifier l'agent. --}}
-                                <a href="{{ route('edit_detail.agent', { id: agent.id }) }}" title="Modifier l'agent"
+                                <a href="{{ route('edit_detail.agent', { id: agent.id }) }}" title="{{ i18n.t('messages.edit_agent_tooltip') }}"
                                 class="w-8 h-8 rounded-lg hover:bg-green-50 dark:hover:bg-green-900/30 flex items-center 
                                 justify-center transition">
-                                    <img src="/images/pencil.png" alt="Modifier" class="w-4 h-4">
+                                    <img src="/images/pencil.png" alt="{{ i18n.t('messages.edit_action') }}" class="w-4 h-4">
                                 </a>
 
                                 {{-- Supprimer l'agent. --}}
                                 <!-- Bouton Supprimer -->
-                                <button type="button" title="Supprimer l'agent" class="inline-flex items-center justify-center 
+                                <button type="button" title="{{ i18n.t('messages.delete_agent_tooltip') }}" class="inline-flex items-center justify-center 
                                 w-9 h-9 rounded-lg text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-900/30 
                                 hover:bg-red-100 dark:hover:bg-red-900/50 transition shadow-sm" data-id="{{ agent.id }}" 
                                 data-last-name="{{ agent.lastName }}" data-middle-name="{{ agent.middleName }}" 
                                 data-first-name="{{ agent.firstName }}" onclick="openDeleteDetailAgentModal(this.dataset.id, 
                                 this.dataset.lastName, this.dataset.middleName, this.dataset.firstName)">
-                                    <img src="/images/delete.png" alt="Supprimer" class="w-4 h-4">
+                                    <img src="/images/delete.png" alt="{{ i18n.t('messages.delete_action') }}" class="w-4 h-4">
                                 </button>
 
                             </div>
@@ -239,7 +240,7 @@ shadow-sm overflow-hidden">
                 {{-- Message affiché lorsqu'aucun agent ne correspond aux critères. --}}
                 <tr>
                     <td colspan="9" class="py-8 px-4 text-center text-gray-500 dark:text-gray-400">
-                        Aucun agent trouvé.
+                        {{ i18n.t('messages.no_agent_found') }}
                     </td>
                 </tr>
             @endeach
@@ -264,19 +265,19 @@ shadow-sm overflow-hidden">
 
             <!-- Informations sur les résultats -->
             <p class="text-xs sm:text-sm text-gray-600 dark:text-gray-300">
-                Affichage de
+                {{ i18n.t('messages.showing') }}
                 <span class="font-medium text-gray-700 dark:text-gray-200">
                     {{ ((meta.currentPage - 1) * meta.perPage) + 1 }}
                 </span>
-                    à
+                    {{ i18n.t('messages.to') }}
                 <span class="font-medium text-gray-700 dark:text-gray-200">
                     {{ Math.min(meta.currentPage * meta.perPage, meta.total) }}
                 </span>
-                sur
+                {{ i18n.t('messages.of') }}
                 <span class="font-medium text-gray-700 dark:text-gray-200">
                     {{ meta.total }}
                 </span>
-                agent{{ meta.total > 1 ? 's' : '' }} enregistrés.
+                {{ meta.total > 1 ? i18n.t('messages.registered_agent_plural') : i18n.t('messages.registered_agent_singular') }}
             </p>
 
             <!-- Boutons de pagination -->
@@ -286,16 +287,15 @@ shadow-sm overflow-hidden">
 
                     <!-- BOUTON PRÉCÉDENT -->
                     @if(meta.currentPage > 1)
-                        <a href="/dashboard?page={{ meta.currentPage - 1 }}&search={{ search }}" aria-label="Page précédente" 
+                        <a href="/dashboard?page={{ meta.currentPage - 1 }}&search={{ search }}" aria-label="{{ i18n.t('messages.previous_page') }}" 
                         class="px-3 py-1.5 rounded-lg border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-700 
                         text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-600 transition disabled:opacity-50">
-                            Précédent
+                            {{ i18n.t('messages.previous') }}
                         </a>
                     @else
-                        <span aria-label="Page précédente" class="px-3 py-1.5 rounded-lg border border-gray-200 
-                        dark:border-gray-600 bg-gray-100 dark:bg-gray-700 text-gray-400 dark:text-gray-500 cursor-not-allowed" 
-                        alt="Précédent">
-                            Précédent
+                        <span aria-label="{{ i18n.t('messages.previous_page') }}" class="px-3 py-1.5 rounded-lg border border-gray-200 
+                        dark:border-gray-600 bg-gray-100 dark:bg-gray-700 text-gray-400 dark:text-gray-500 cursor-not-allowed">
+                            {{ i18n.t('messages.previous') }}
                         </span>
                     @endif
 
@@ -311,16 +311,16 @@ shadow-sm overflow-hidden">
 
                     <!-- BOUTON SUIVANT -->
                     @if(meta.currentPage < meta.lastPage)
-                        <a href="/dashboard?page={{ meta.currentPage + 1 }}&search={{ search }}" aria-label="Page suivante" 
+                        <a href="/dashboard?page={{ meta.currentPage + 1 }}&search={{ search }}" aria-label="{{ i18n.t('messages.next_page') }}" 
                         class="px-3 py-1.5 rounded-lg border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-700 
                         text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-600 transition">
-                            Suivant
+                            {{ i18n.t('messages.next') }}
                         </a>
                     @else
                         <span class="px-3 py-1.5 rounded-lg border border-gray-200 dark:border-gray-600 bg-gray-100 
                         dark:bg-gray-700 text-gray-400 dark:text-gray-500 cursor-not-allowed" aria-disabled="true" 
-                        alt="Suivant">
-                            Suivant
+                        aria-label="{{ i18n.t('messages.next_page') }}">
+                            {{ i18n.t('messages.next') }}
                         </span>
                     @endif
 

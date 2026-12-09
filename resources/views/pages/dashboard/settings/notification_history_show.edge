@@ -7,18 +7,18 @@
 
             <nav class="flex items-center gap-2 text-xs font-medium text-gray-500 dark:text-gray-400 mb-3">
                 <a href="{{ route('settings.notifications.history') }}" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
-                Historique des notifications
+                {{ i18n.t('messages.notification_history_title') }}
                 </a>
                     <svg class="w-3.5 h-3.5 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
                 </svg>
-                <span class="text-gray-900 dark:text-gray-200 font-semibold">Envoi #{{ history.id }}</span>
+                <span class="text-gray-900 dark:text-gray-200 font-semibold">{{ i18n.t('messages.notification_history_send_label') }} #{{ history.id }}</span>
             </nav>
 
             <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                 <div class="flex items-center gap-3.5">
                     <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-gray-900 dark:text-white">
-                        Détails de l'envoi
+                        {{ i18n.t('messages.notification_history_details_title') }}
                     </h1>
                     <span class="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-mono font-medium bg-gray-100 text-gray-700 dark:bg-gray-800 dark:text-gray-300 border border-gray-200/80 dark:border-gray-700">
                         #{{ history.id }}
@@ -32,7 +32,7 @@
                     <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-gray-400 group-hover:text-gray-600 dark:group-hover:text-gray-200 group-hover:-translate-x-0.5 transition-all" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
                     </svg>
-                    Retour à l'historique
+                    {{ i18n.t('messages.notification_history_back') }}
                 </a>
 
             </div>
@@ -60,16 +60,16 @@
                         <div>
                             <div class="flex items-center gap-2.5">
                                 <h2 class="text-base font-bold text-gray-900 dark:text-white">
-                                Notification délivrée avec succès
+                                {{ i18n.t('messages.notification_history_success_title') }}
                                 </h2>
                                 <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 dark:bg-emerald-500/20 dark:text-emerald-300">
                                     <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                                    Envoyée
+                                    {{ i18n.t('messages.notification_history_sent') }}
                                 </span>
                             </div>
 
                             <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">
-                                Le message a bien été transmis via le canal sélectionné sans erreur technique.
+                                {{ i18n.t('messages.notification_history_success_description') }}
                             </p>
 
                         </div>
@@ -86,15 +86,15 @@
 
                             <div class="flex items-center gap-2.5">
                                 <h2 class="text-base font-bold text-gray-900 dark:text-white">
-                                    Échec de la transmission
+                                    {{ i18n.t('messages.notification_history_failure_title') }}
                                 </h2>
                                 <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-rose-100 text-rose-800 dark:bg-rose-500/20 dark:text-rose-300">
                                     <span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span>
-                                    Échouée
+                                    {{ i18n.t('messages.notification_history_failed') }}
                                 </span>
                             </div>
                             <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">
-                                Une anomalie a empêché la remise de cette notification. Consultez le journal ci-dessous.
+                                {{ i18n.t('messages.notification_history_failure_description') }}
                             </p>
 
                         </div>
@@ -108,7 +108,7 @@
                  pt-3 sm:pt-0 border-gray-200/60 dark:border-gray-800">
 
                     <span class="text-xs font-medium uppercase tracking-wider text-gray-400 dark:text-gray-500">
-                        Canal utilisé
+                        {{ i18n.t('messages.notification_history_channel_used') }}
                     </span>
 
                     <div class="mt-1 inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-white/80 dark:bg-gray-800 border border-gray-200/80 dark:border-gray-700 text-sm font-semibold text-gray-800 dark:text-gray-200 shadow-2xs">
@@ -118,12 +118,12 @@
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
                             </svg>
 
-                            Application
+                            {{ i18n.t('messages.notification_history_channel_app') }}
                         @elseif(history.channel === 'email')
                             <svg class="w-4 h-4 text-sky-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                             </svg>
-                            E-mail
+                            {{ i18n.t('messages.notification_history_channel_email') }}
                         @elseif(history.channel === 'sms')
                             <svg class="w-4 h-4 text-amber-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
@@ -154,10 +154,10 @@
                     <div class="flex items-center gap-2.5">
                         <span class="w-2 h-2 rounded-full bg-indigo-500"></span>
                         <h2 class="text-sm font-bold uppercase tracking-wider text-gray-700 dark:text-gray-200">
-                            Contenu de la notification
+                            {{ i18n.t('messages.notification_history_content_heading') }}
                         </h2>
                     </div>
-                    <span class="text-xs text-gray-400 dark:text-gray-500">Aperçu du rendu</span>
+                    <span class="text-xs text-gray-400 dark:text-gray-500">{{ i18n.t('messages.notification_history_preview') }}</span>
 
                 </div>
 
@@ -165,7 +165,7 @@
 
                     <div>
                         <label class="block text-xs font-semibold uppercase tracking-wider text-gray-400 dark:text-gray-500 mb-2">
-                            Objet / Titre
+                            {{ i18n.t('messages.notification_history_subject') }}
                         </label>
                         <p class="text-lg font-bold text-gray-900 dark:text-white leading-snug">
                             {{ history.title }}
@@ -175,7 +175,7 @@
                     <div>
 
                         <label class="block text-xs font-semibold uppercase tracking-wider text-gray-400 dark:text-gray-500 mb-2">
-                            Corps du message
+                            {{ i18n.t('messages.notification_history_message_body') }}
                         </label>
                         <div class="relative p-5 rounded-xl bg-gray-50/80 dark:bg-gray-950/60
                                     border border-gray-200/70 dark:border-gray-800
@@ -200,13 +200,13 @@
                             <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
                         </svg>
                         <h2 class="text-sm font-bold uppercase tracking-wider text-rose-800 dark:text-rose-300">
-                            Journal d'erreur technique
+                            {{ i18n.t('messages.notification_history_error_log') }}
                         </h2>
                     </div>
 
                     <div class="p-6">
                         <div class="p-4 rounded-xl bg-gray-900 dark:bg-black/60 border border-gray-800 font-mono text-xs text-rose-400 leading-relaxed whitespace-pre-wrap break-words overflow-x-auto">
-                            {{ history.errorMessage || 'Aucun détail supplémentaire disponible.' }}
+                            {{ history.errorMessage || i18n.t('messages.notification_history_no_error_details') }}
                         </div>
                     </div>
 
@@ -222,7 +222,7 @@
             {{-- CARTE DESTINATAIRE --}}
             <div class="bg-white dark:bg-gray-900 rounded-2xl shadow-xs border border-gray-200/80 dark:border-gray-800 p-6">
                 <h2 class="text-xs font-bold uppercase tracking-wider text-gray-400 dark:text-gray-500 mb-4">
-                    Destinataire
+                    {{ i18n.t('messages.notification_history_recipient') }}
                 </h2>
 
                 <div class="flex items-center gap-3.5">
@@ -233,10 +233,10 @@
 
                     <div class="min-w-0 flex-1">
                         <p class="text-sm font-bold text-gray-900 dark:text-white truncate">
-                            {{ history.user?.username || 'Utilisateur inconnu' }}
+                            {{ history.user?.username || i18n.t('messages.notification_history_unknown_user') }}
                         </p>
                         <p class="text-xs text-gray-500 dark:text-gray-400 truncate mt-0.5">
-                            {{ history.user?.email || 'Adresse e-mail non disponible' }}
+                            {{ history.user?.email || i18n.t('messages.notification_history_email_unavailable') }}
                         </p>
                     </div>
                 </div>
@@ -246,7 +246,7 @@
             <div class="bg-white dark:bg-gray-900 rounded-2xl shadow-xs border border-gray-200/80 dark:border-gray-800 p-6">
                 
                 <h2 class="text-xs font-bold uppercase tracking-wider text-gray-400 dark:text-gray-500 mb-5">
-                    Traçabilité
+                    {{ i18n.t('messages.notification_history_traceability') }}
                 </h2>
 
                 <div class="space-y-5">
@@ -262,10 +262,10 @@
 
                         <div>
                             <p class="text-xs font-medium text-gray-500 dark:text-gray-400">
-                                Date d'enregistrement
+                                {{ i18n.t('messages.notification_history_created_at') }}
                             </p>
                             <p class="mt-0.5 text-sm font-semibold text-gray-900 dark:text-white">
-                                {{ history.createdAt.toFormat('dd/MM/yyyy à HH:mm:ss') }}
+                                {{ history.createdAt.toFormat('dd/MM/yyyy HH:mm:ss') }}
                             </p>
                         </div>
 
@@ -283,10 +283,10 @@
                             <div>
 
                                 <p class="text-xs font-medium text-gray-500 dark:text-gray-400">
-                                    Date d'envoi effectif
+                                    {{ i18n.t('messages.notification_history_sent_at') }}
                                 </p>
                                 <p class="mt-0.5 text-sm font-semibold text-gray-900 dark:text-white">
-                                    {{ history.sentAt ? history.sentAt.toFormat('dd/MM/yyyy à HH:mm:ss') : 'Non disponible' }}
+                                    {{ history.sentAt ? history.sentAt.toFormat('dd/MM/yyyy HH:mm:ss') : i18n.t('messages.notification_history_unavailable') }}
                                 </p>
                             </div>
 
@@ -294,7 +294,7 @@
 
                         <div class="border-t border-gray-100 dark:border-gray-800 pt-4">
                             <p class="text-xs font-medium text-gray-500 dark:text-gray-400 mb-1.5">
-                                Notification liée
+                                {{ i18n.t('messages.notification_history_linked_notification') }}
                             </p>
                             @if(history.notificationId)
                                 <span class="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-mono font-medium bg-indigo-50 text-indigo-700 dark:bg-indigo-500/10 dark:text-indigo-300 border border-indigo-200/60 dark:border-indigo-500/20">
@@ -302,7 +302,7 @@
                                 </span>
                             @else
                                 <span class="text-xs italic text-gray-400 dark:text-gray-500">
-                                    Aucune notification associée
+                                    {{ i18n.t('messages.notification_history_no_notification_associated') }}
                                 </span>
                             @endif
                         </div>

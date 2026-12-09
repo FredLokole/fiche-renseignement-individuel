@@ -45,15 +45,17 @@ border-gray-200 dark:border-gray-700 flex flex-col -translate-x-full lg:translat
 
         <!-- Ton contenu actuel de sidebar ici -->
 
-        <p class="sidebar-title px-3 text-xs font-semibold uppercase tracking-wider text-gray-400 dark:text-gray-500 sidebar-text
+        <p class="sidebar-title px-3 text-xs font-semibold uppercase tracking-wider text-gray-400 dark:text-gray-500 
+        sidebar-text
          mb-2">
-            Principal
+            {{ i18n.t('messages.principal') }}
         </p>
 
-        <a href="{{ route('dashboard') }}" data-title="Tableau de bord" class="sidebar-link active flex items-center gap-3 px-3 
-        py-2.5 rounded-lg bg-brand-50 dark:bg-brand-900/30 text-brand-600 dark:text-brand-400 font-medium transition-colors">
+        <a href="{{ route('dashboard') }}" data-title="{{ i18n.t('messages.dashboard') }}" class="sidebar-link active flex 
+        items-center gap-3 px-3  py-2.5 rounded-lg bg-brand-50 dark:bg-brand-900/30 text-brand-600 dark:text-brand-400 
+        font-medium transition-colors">
             <img src="/images/pie-chart.png" alt="Logo Tableau de bord" class="w-5 h-5 text-center"> 
-            <span class="truncate sidebar-text dark:text-gray-300">Tableau de bord</span>
+            <span class="truncate sidebar-text dark:text-gray-300">	{{ i18n.t('messages.dashboard') }}</span>
         </a>
 
         <!-- autres liens... -->
@@ -61,232 +63,232 @@ border-gray-200 dark:border-gray-700 flex flex-col -translate-x-full lg:translat
 
         <p class="sidebar-title px-3 text-xs font-semibold uppercase tracking-wider text-gray-400 dark:text-gray-500 sidebar-text 
         mt-6 mb-2">
-            Identité & Situation familiale
+            {{ i18n.t('messages.family_identity') }}
         </p>
 
-        <a href="{{ route('show.agent') }}" data-title="Agents" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-600 
+        <a href="{{ route('show.agent') }}" data-title="{{ i18n.t('messages.agents') }}" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-600 
         dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700/50 font-medium transition-colors">
             <img src="/images/multiple-users.png" alt="Logo Agents" class="w-5 h-5 text-center menu-icon"> 
-            <span class="truncate sidebar-text">Agents</span>
+            <span class="truncate sidebar-text">{{ i18n.t('messages.agents') }}</span>
         </a>
 
-        <a href="{{ route('show.parent') }}" data-title="Parents" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-600 
+        <a href="{{ route('show.parent') }}" data-title="{{ i18n.t('messages.parents') }}" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-600 
         dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700/50 font-medium transition-colors">
             <img src="/images/couple.png" alt="Logo Parents" class="w-5 h-5 text-center menu-icon"> 
-            <span class="truncate sidebar-text">Parents</span>
+            <span class="truncate sidebar-text">{{ i18n.t('messages.parents') }}</span>
         </a>
                    
-        <a href="{{ route('show.spouse') }}" data-title="Conjoints" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-600 
+        <a href="{{ route('show.spouse') }}" data-title="{{ i18n.t('messages.spouses') }}" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-600 
         dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700/50 font-medium transition-colors">
             <img src="/images/couple (1).png" alt="Logo Conjoints" class="w-6 h-6 text-center menu-icon"> 
-            <span class="truncate sidebar-text">Conjoints</span>
+            <span class="truncate sidebar-text">	{{ i18n.t('messages.spouses') }}</span>
         </a>
 
-        <a href="{{ route('show.child') }}" data-title="Enfants" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-600 
+        <a href="{{ route('show.child') }}" data-title="{{ i18n.t('messages.children') }}" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-600 
         dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700/50 font-medium transition-colors">
             <img src="/images/sister-and-brother.png" alt="Logo Enfants" class="w-5 h-5 text-center menu-icon"> 
-            <span class="truncate sidebar-text">Enfants</span>
+            <span class="truncate sidebar-text">{{ i18n.t('messages.children') }}</span>
         </a>
 
         <div class="sidebar-divider"></div>
 
         <p class="px-3 text-xs font-semibold uppercase tracking-wider text-gray-400 dark:text-gray-500 sidebar-text mt-6 mb-2">
-            Parcours & Carrière
+            {{ i18n.t('messages.career') }}
         </p>
 
-        <a href="{{ route('show.study') }}" data-title="Études" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-600 
+        <a href="{{ route('show.study') }}" data-title="{{ i18n.t('messages.studies') }}" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-600 
         dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700/50 font-medium transition-colors">
             <img src="/images/student.png" alt="Logo Etudes" class="w-5 h-5 text-center menu-icon"> 
-            <span class="truncate sidebar-text">Études</span>
+            <span class="truncate sidebar-text">{{ i18n.t('messages.studies') }}</span>
         </a>
 
-        <a href="{{ route('show.training') }}" data-title="Formations continues" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg 
+        <a href="{{ route('show.training') }}" data-title="{{ i18n.t('messages.continuing_training') }}" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg 
         text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700/50 font-medium transition-colors">
             <img src="/images/graduation.png" alt="Logo Formations" class="w-6 h-6 text-center menu-icon"> 
-            <span class="truncate sidebar-text">Formations continues</span>
+            <span class="truncate sidebar-text">{{ i18n.t('messages.continuing_training') }}</span>
         </a>
 
-        <a href="{{ route('show.agent.training') }}" data-title="Suivre" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-600 
+        <a href="{{ route('show.agent.training') }}" data-title="{{ i18n.t('messages.completed_training') }}" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-600 
         dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700/50 font-medium transition-colors">
             <img src="/images/graduation.png" alt="Logo Suivre" class="w-6 h-6 text-center menu-icon"> 
-            <span class="truncate sidebar-text">Formations suivies</span>
+            <span class="truncate sidebar-text">{{ i18n.t('messages.completed_training') }}</span>
         </a>
 
-        <a href="{{ route('show.experience') }}" data-title="Expériences professionnelles" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg 
+        <a href="{{ route('show.experience') }}" data-title="{{ i18n.t('messages.professional_experience') }}" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg 
         text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700/50 font-medium transition-colors">
             <img src="/images/briefcase.png" alt="Logo Expériences" class="w-5 h-5 text-center menu-icon"> 
-            <span class="truncate sidebar-text">Expériences pro.</span>
+            <span class="truncate sidebar-text">{{ i18n.t('messages.professional_experience') }}</span>
         </a>
 
         <div class="sidebar-divider"></div>
 
         <p class="px-3 text-xs font-semibold uppercase tracking-wider text-gray-400 dark:text-gray-500 sidebar-text mt-6 mb-2">
-            Organisation & Admin
+            {{ i18n.t('messages.organization_admin') }}
         </p>
 
-        <a href="{{ route('show.structure') }}" data-title="Structures" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-600 
+        <a href="{{ route('show.structure') }}" data-title="{{ i18n.t('messages.structures') }}" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-600 
         dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700/50 font-medium transition-colors">
             <img src="/images/hierarchical-structure.png" alt="Logo Structures" class="w-5 h-5 text-center menu-icon"> 
-            <span class="truncate sidebar-text">Structures</span>
+            <span class="truncate sidebar-text">{{ i18n.t('messages.structures') }}</span>
         </a>
 
-        <a href="{{ route('show.situation') }}" data-title="Situations administratives" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg 
+        <a href="{{ route('show.situation') }}" data-title="{{ i18n.t('messages.situations') }}" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg 
         text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700/50 font-medium transition-colors">
             <img src="/images/id-card.png" alt="Logo Situations admin." class="w-5 h-5 text-center menu-icon">
-            <span class="truncate sidebar-text">Situations admin.</span>
+            <span class="truncate sidebar-text">{{ i18n.t('messages.situations') }}</span>
         </a>
 
-        <a href="{{ route('show.function') }}" data-title="Fonctions" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-600 
+        <a href="{{ route('show.function') }}" data-title="{{ i18n.t('messages.functions') }}" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-600 
         dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700/50 font-medium transition-colors">
             <img src="/images/employee.png" alt="Logo Fonctions" class="w-5 h-5 text-center menu-icon">
-            <span class="truncate sidebar-text">Fonctions</span>
+            <span class="truncate sidebar-text">{{ i18n.t('messages.functions') }}</span>
         </a>
 
-        <a href="{{ route('show.grade') }}" data-title="Grades" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-600 
+        <a href="{{ route('show.grade') }}" data-title="{{ i18n.t('messages.grades') }}" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-600 
         dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700/50 font-medium transition-colors">
             <img src="/images/ranking.png" alt="Logo Grades" class="w-5 h-5 text-center menu-icon">
-            <span class="truncate sidebar-text">Grades</span>
+            <span class="truncate sidebar-text">{{ i18n.t('messages.grades') }}</span>
         </a>
 
-        <a href="{{ route('show.supervisor') }}" data-title="Supérieurs hierarchiques" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg 
+        <a href="{{ route('show.supervisor') }}" data-title="{{ i18n.t('messages.supervisors') }}" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg 
         text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700/50 font-medium transition-colors">
             <img src="/images/manager.png" alt="Logo Superieur hierarchique" class="w-5 h-5 text-center menu-icon">
-            <span class="truncate sidebar-text">Supérieurs hierarchiques</span>
+            <span class="truncate sidebar-text">{{ i18n.t('messages.supervisors') }}</span>
         </a>
 
-        <a href="{{ route('show.disciplinary') }}" data-title="Dossiers disciplinaires" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg 
+        <a href="{{ route('show.disciplinary') }}" data-title="{{ i18n.t('messages.disciplinary_files') }}" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg 
         text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700/50 font-medium transition-colors">
             <img src="/images/regulation.png" alt="Logo Dossiers disciplinaires" class="w-5 h-5 text-center menu-icon">
-            <span class="truncate sidebar-text">Dossiers disciplinaires</span>
+            <span class="truncate sidebar-text">{{ i18n.t('messages.disciplinary_files') }}</span>
         </a>
 
         <div class="sidebar-divider"></div>
 
         <p class="px-3 text-xs font-semibold uppercase tracking-wider text-gray-400 dark:text-gray-500 sidebar-text mt-6 mb-2">
-            Évaluations & Missions
+            {{ i18n.t('messages.evaluation_missions') }}
         </p>
 
-        <a href="{{ route('show.period') }}" data-title="Périodes" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-600 
+        <a href="{{ route('show.period') }}" data-title="{{ i18n.t('messages.periods') }}" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-600 
         dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700/50 font-medium transition-colors">
             <img src="/images/calendar.png" alt="Logo Périodes" class="w-5 h-5 text-center menu-icon"> 
-            <span class="truncate sidebar-text">Périodes</span>
+            <span class="truncate sidebar-text">{{ i18n.t('messages.periods') }}</span>
         </a>
 
-        <a href="{{ route('show.letter') }}" data-title="Lettres de mission" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg 
+        <a href="{{ route('show.letter') }}" data-title="{{ i18n.t('messages.mission_letters') }}" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg 
         text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700/50 font-medium transition-colors">
             <img src="/images/paper.png" alt="Logo Lettres de mission" class="w-5 h-5 text-center menu-icon"> 
-            <span class="truncate sidebar-text">Lettres de mission</span>
+            <span class="truncate sidebar-text">{{ i18n.t('messages.mission_letters') }}</span>
         </a>
 
-        <a href="{{ route('show.evaluation') }}" data-title="Évaluations" class="sidebar-link flex items-center gap-3 px-3
+        <a href="{{ route('show.evaluation') }}" data-title="{{ i18n.t('messages.evaluations') }}" class="sidebar-link flex items-center gap-3 px-3
          py-2.5 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700/50 font-medium 
          transition-colors">
             <img src="/images/evaluation.png" alt="Logo Evaluations" class="w-5 h-5 text-center menu-icon">
-            <span class="truncate sidebar-text">Évaluations</span>
+            <span class="truncate sidebar-text">{{ i18n.t('messages.evaluations') }}</span>
         </a>
 
-        <a href="{{ route('show.criterion') }}" data-title="Critères d'évaluation" class="sidebar-link flex items-center 
+        <a href="{{ route('show.criterion') }}" data-title="{{ i18n.t('messages.evaluation_criteria') }}" class="sidebar-link flex items-center 
         gap-3 px-3 py-2.5 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700/50 
         font-medium transition-colors">
             <img src="/images/check-list.png" alt="Logo Critères d'évaluation" class="w-5 h-5 text-center menu-icon">
-            <span class="truncate sidebar-text">Critères d'évaluation</span>
+            <span class="truncate sidebar-text">{{ i18n.t('messages.evaluation_criteria') }}</span>
         </a>
 
-        <a href="{{ route('show.score') }}" data-title="Notes d'évaluation" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg 
+        <a href="{{ route('show.score') }}" data-title="{{ i18n.t('messages.evaluation_scores') }}" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg 
         text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700/50 font-medium transition-colors">
             <img src="/images/star.png" alt="Logo Notes d'évaluation" class="w-5 h-5 text-center menu-icon">
-            <span class="truncate sidebar-text">Notes d'évaluation</span>
+            <span class="truncate sidebar-text">{{ i18n.t('messages.evaluation_scores') }}</span>
         </a>
 
         <div class="sidebar-divider"></div>
 
         <p class="px-3 text-xs font-semibold uppercase tracking-wider text-gray-400 dark:text-gray-500 sidebar-text mt-6 mb-2">
-            Compétences & Langues
+            {{ i18n.t('messages.skills_languages') }}
         </p>
 
-        <a href="{{ route('show.domain') }}" data-title="Domaines d'expertise" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg 
+        <a href="{{ route('show.domain') }}" data-title="{{ i18n.t('messages.expertise_domains') }}" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg 
         text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700/50 font-medium transition-colors">
             <img src="/images/brain.png" alt="Logo Domaines d'expertise" class="w-5 h-5 text-center menu-icon">
-            <span class="truncate sidebar-text">Domaines d'expertise</span>
+            <span class="truncate sidebar-text">{{ i18n.t('messages.expertise_domains') }}</span>
         </a>
 
-        <a href="{{ route('show.agent.expertise') }}" data-title="Maîtrises" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-600 
+        <a href="{{ route('show.agent.expertise') }}" data-title="{{ i18n.t('messages.agent_expertise') }}" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-600 
         dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700/50 font-medium transition-colors">
             <img src="/images/expertise-1.png" alt="Logo Maîtrises" class="w-5 h-5 text-center menu-icon">
-            <span class="truncate sidebar-text">Expertises des agents</span>
+            <span class="truncate sidebar-text">{{ i18n.t('messages.agent_expertise') }}</span>
         </a>
 
-        <a href="{{ route('show.language') }}" data-title="Langues" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-600 
+        <a href="{{ route('show.language') }}" data-title="{{ i18n.t('messages.languages') }}" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-600 
         dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700/50 font-medium transition-colors">
             <img src="/images/language.png" alt="Logo Langues" class="w-5 h-5 text-center menu-icon">
-            <span class="truncate sidebar-text">Langues</span>
+            <span class="truncate sidebar-text">{{ i18n.t('messages.languages') }}</span>
         </a>
 
-        <a href="{{ route('show.agent.language') }}" data-title="Parler" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-600 
+        <a href="{{ route('show.agent.language') }}" data-title="{{ i18n.t('messages.spoken_languages') }}" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-600 
         dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700/50 font-medium transition-colors">
             <img src="/images/speak.png" alt="Logo Parler" class="w-5 h-5 text-center menu-icon">
-            <span class="truncate sidebar-text">Langues parlées</span>
+            <span class="truncate sidebar-text">{{ i18n.t('messages.spoken_languages') }}</span>
         </a>
 
         <div class="sidebar-divider"></div>
 
         <p class="px-3 text-xs font-semibold uppercase tracking-wider text-gray-400 dark:text-gray-500 sidebar-text mt-6 mb-2">
-            Missions & Géographie
+            {{ i18n.t('messages.missions_geography') }}
         </p>
 
-        <a href="{{ route('show.province') }}" data-title="Provinces" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-600 
+        <a href="{{ route('show.province') }}" data-title="{{ i18n.t('messages.provinces') }}" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-600 
         dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700/50 font-medium transition-colors">
             <img src="/images/provinces.png" alt="Logo Provinces" class="w-5 h-5 text-center menu-icon">
-            <span class="truncate sidebar-text">Provinces</span>
+            <span class="truncate sidebar-text">{{ i18n.t('messages.provinces') }}</span>
         </a>
 
-        <a href="{{ route('show.territory') }}" data-title="Territoires" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-600 
+        <a href="{{ route('show.territory') }}" data-title="{{ i18n.t('messages.territories') }}" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-600 
         dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700/50 font-medium transition-colors">
             <img src="/images/territories.png" alt="Logo Territoires" class="w-6 h-6 text-center menu-icon">
-            <span class="truncate sidebar-text">Territoires</span>
+            <span class="truncate sidebar-text">{{ i18n.t('messages.territories') }}</span>
         </a>
 
-        <a href="{{ route('show.sector') }}" data-title="Secteurs" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-600 
+        <a href="{{ route('show.sector') }}" data-title="{{ i18n.t('messages.sectors') }}" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-600 
         dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700/50 font-medium transition-colors">
             <img src="/images/district.png" alt="Logo Secteurs" class="w-6 h-6 text-center menu-icon">
-            <span class="truncate sidebar-text">Secteurs</span>
+            <span class="truncate sidebar-text">{{ i18n.t('messages.sectors') }}</span>
         </a>
 
-        <a href="{{ route('show.country') }}" data-title="Pays" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-600 
+        <a href="{{ route('show.country') }}" data-title="{{ i18n.t('messages.countries') }}" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-600 
         dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700/50 font-medium transition-colors">
             <img src="/images/country.png" alt="Logo PAYS" class="w-5 h-5 text-center menu-icon">
-            <span class="truncate sidebar-text">Pays</span>
+            <span class="truncate sidebar-text">{{ i18n.t('messages.countries') }}</span>
         </a>
 
-        <a href="{{ route('show.agent.country') }}" data-title="Visites" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-600 
+        <a href="{{ route('show.agent.country') }}" data-title="{{ i18n.t('messages.visited_countries') }}" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-600 
         dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700/50 font-medium transition-colors">
             <img src="/images/visitor.png" alt="Logo Visites" class="w-5 h-5 text-center menu-icon">
-            <span class="truncate sidebar-text">Pays visités</span>
+            <span class="truncate sidebar-text">{{ i18n.t('messages.visited_countries') }}</span>
         </a>
 
-        <a href="{{ route('show.continent') }}" data-title="Continents" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-600 
+        <a href="{{ route('show.continent') }}" data-title="{{ i18n.t('messages.continents') }}" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-600 
         dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700/50 font-medium transition-colors">
             <img src="/images/earth-with-continents.png" alt="Logo Continents" class="w-5 h-5 text-center menu-icon">
-            <span class="truncate sidebar-text">Continents</span>
+            <span class="truncate sidebar-text">{{ i18n.t('messages.continents') }}</span>
         </a>
 
-        <a href="{{ route('show.nationality') }}" data-title="Nationalités" class="sidebar-link flex items-center gap-3 px-3 
+        <a href="{{ route('show.nationality') }}" data-title="{{ i18n.t('messages.nationalities') }}" class="sidebar-link flex items-center gap-3 px-3 
         py-2.5 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700/50 font-medium 
         transition-colors">
             <img src="/images/citizenship.png" alt="Logo Nationalités" class="w-5 h-5 text-center menu-icon">
-            <span class="truncate sidebar-text">Nationalités</span>
+            <span class="truncate sidebar-text">{{ i18n.t('messages.nationalities') }}</span>
         </a> 
 
         <div class="sidebar-divider"></div>
 
         <p class="px-3 text-xs font-semibold uppercase tracking-wider text-gray-400 dark:text-gray-500 sidebar-text mt-6 mb-2">
-            Système
+            {{ i18n.t('messages.system') }}
         </p>
 
-        <a href="{{ route('settings.users') }}" data-title="Études" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-600 4
+        <a href="{{ route('settings.users') }}" data-title="{{ i18n.t('messages.users') }}" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-600 4
         dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700/50 font-medium transition-colors">
-            <img src="/images/user-1.png" alt="Logo Etudes" class="w-4 h-4 text-center menu-icon"> 
-            <span class="truncate sidebar-text">Utilisateurs</span>
+            <img src="/images/user-1.png" alt="Logo Utilisateurs" class="w-4 h-4 text-center menu-icon"> 
+            <span class="truncate sidebar-text">{{ i18n.t('messages.users') }}</span>
         </a>  
 
     </div>

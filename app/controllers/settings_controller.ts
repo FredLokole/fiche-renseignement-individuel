@@ -16,6 +16,8 @@ import NotificationPreference from '#models/notification_preference'
 import NotificationDeliveryLog from '#models/notification_delivery_log'
 import ExcelJS from 'exceljs'
 import PDFDocument from 'pdfkit'
+import UserPreference from '#models/user_preference'
+import { userPreferenceValidator } from '#validators/user_preference'
 
 
 export default class SettingsController 
@@ -1648,6 +1650,145 @@ export default class SettingsController
         // Afficher la page des détails.
         return view.render('pages/dashboard/settings/notification_history_show',{
             history,
+        })
+    }
+
+    // =====================================================
+    // PAGE DE GESTION DES PRÉFÉRENCES
+    // =====================================================
+    async preferences({ view, auth }: HttpContext) 
+    {
+        // Récupérer l'utilisateur connecté
+        const user = auth.user!
+
+        // Charger les informations de son profil
+        await user.load('profil')
+
+        // Charger son rôle
+        await user.load('role')
+
+        // Récupérer les préférences personnelles de l'utilisateur
+        let preferences = await UserPreference.query().where('userId', user.id).first()
+
+        // Créer une configuration par défaut si elle n'existe pas
+        if (!preferences) 
+        {
+            preferences = await UserPreference.create({
+                userId: user.id,
+                theme: 'system',
+                language: 'fr',
+                itemsPerPage: 10,
+                dateFormat: 'DD/MM/YYYY',
+                timezone: 'Africa/Kinshasa',
+                dashboardPage: 'dashboard',
+            })
+        }
+
+        // Afficher la page des préférences
+        return view.render('pages/dashboard/settings/preferences', {
+            preferences,
+        })
+    }
+
+    // =====================================================
+    // ENREGISTRER LES PRÉFÉRENCES DE L'UTILISATEUR
+    // =====================================================
+    async updatePreferences({ request, auth, response, session }: HttpContext) 
+    {
+        // Récupérer l'utilisateur connecté
+        const user = auth.user!
+
+        // Valider les données envoyées par le formulaire
+        const data = await request.validateUsing(userPreferenceValidator)
+
+        // Rechercher les préférences de cet utilisateur
+        let preferences = await UserPreference.query().where('userId', user.id).first()
+
+        // Préparer les données à enregistrer
+        const preferenceData = {
+            theme: data.theme,
+            language: data.language,
+            itemsPerPage: Number(data.items_per_page),
+            dateFormat: data.date_format,
+            timezone: data.timezone,
+            dashboardPage: data.dashboard_page,
+        }
+
+        // Si les préférences existent, les mettre à jour
+        if (preferences) 
+        {
+            preferences.merge(preferenceData)
+            await preferences.save()
+        }
+
+        // Sinon, créer une nouvelle configuration
+        else {
+            preferences = await UserPreference.create({
+                userId: user.id,
+                ...preferenceData,
+            })
+        }
+
+        // Afficher un message de confirmation
+        session.flash('success', 'Vos préférences ont été enregistrées avec succès.')
+
+        // Retourner vers la page des préférences
+        return response.redirect().back()
+    }
+
+    // =====================================================
+    // MODIFIER UNIQUEMENT LE THÈME DE L'UTILISATEUR
+    // =====================================================
+    async updateTheme({ request, auth, response }: HttpContext)
+    {
+        // Récupérer l'utilisateur connecté
+        const user = auth.user!
+
+        // Récupérer le thème transmis par JavaScript
+        const theme = request.input('theme')
+
+        // Vérifier que le thème est autorisé
+        const allowedThemes = ['light', 'dark', 'system']
+
+        if (!allowedThemes.includes(theme))
+        {
+            return response.badRequest({
+                success: false,
+                message: 'Le thème sélectionné est invalide.',
+            })
+        }
+
+        // Rechercher les préférences de l'utilisateur
+        let preferences = await UserPreference.query()
+            .where('userId', user.id)
+            .first()
+
+        // Si les préférences existent, modifier uniquement le thème
+        if (preferences)
+        {
+            preferences.theme = theme
+            await preferences.save()
+        }
+
+        // Sinon, créer les préférences avec les valeurs par défaut
+        else
+        {
+            await UserPreference.create({
+                userId: user.id,
+                theme,
+                language: 'fr',
+                itemsPerPage: 10,
+                dateFormat: 'DD/MM/YYYY',
+                timezone: 'Africa/Kinshasa',
+                dashboardPage: 'dashboard',
+            })
+        }
+
+        // Retourner une réponse JSON
+        return response.ok({
+            success: true,
+            message: 'Thème enregistré avec succès.',
+            theme,
         })
     }
 

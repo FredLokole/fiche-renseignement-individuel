@@ -17,16 +17,17 @@
             <div>
                 <div class="flex items-center gap-3">
                     <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
-                        Centre de notifications
+                        {{ i18n.t('messages.notification_center_title') }}
                     </h1>
                     @if(unreadNotifications > 0)
                         <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-100 text-indigo-700 dark:bg-indigo-500/20 dark:text-indigo-300">
-                            {{ unreadNotifications }} nouvelle{{ unreadNotifications > 1 ? 's' : '' }}
+                            {{ unreadNotifications }}
+                            {{ i18n.t(unreadNotifications === 1 ? 'messages.notification_unread_singular' : 'messages.notification_unread_plural') }}
                         </span>
                     @endif
                 </div>
                 <p class="text-sm text-slate-500 dark:text-slate-400 mt-1.5">
-                    Restez informé de l'activité de votre compte et de vos mises à jour récentes.
+                    {{ i18n.t('messages.notification_center_description') }}
                 </p>
             </div>
         </div>
@@ -43,20 +44,20 @@
                             <svg class="w-4 h-4 text-indigo-600 dark:text-indigo-400" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
                             </svg>
-                            Tout marquer comme lu
+                            {{ i18n.t('messages.notification_mark_all_read') }}
                         </button>
                     </form>
                 @endif
 
                 {{-- Tout supprimer --}}
                 <form method="POST" action="{{ route('notification.destroyAll') }}"
-                onsubmit="return confirm('Attention ! Voulez-vous vraiment supprimer définitivement toutes vos notifications ? Cette action est irréversible.')">
+                onsubmit="return confirm('{{ i18n.t('messages.notification_delete_all_confirm') }}')">
                     {{ csrfField() }}
                     <button type="submit" class="inline-flex items-center justify-center gap-2 px-4 py-2 text-sm font-medium text-rose-600 dark:text-rose-400 bg-rose-50/70 dark:bg-rose-500/10 hover:bg-rose-100 dark:hover:bg-rose-500/20 border border-rose-200/80 dark:border-rose-500/20 rounded-xl transition-all duration-200 cursor-pointer">
                         <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0" />
                         </svg>
-                        Tout effacer
+                        {{ i18n.t('messages.notification_clear_all') }}
                     </button>
                 </form>
 
@@ -69,7 +70,7 @@
      BARRE DE FILTRES (ONGLETS SEGMENTÉS)
     ====================================================== --}}
     <div class="mb-6 flex items-center justify-between border-b border-slate-200/80 dark:border-slate-800 pb-4">
-        <nav class="inline-flex p-1 space-x-1 bg-slate-100/80 dark:bg-slate-800/80 rounded-xl border border-slate-200/60 dark:border-slate-700/60" aria-label="Filtres">
+        <nav class="inline-flex p-1 space-x-1 bg-slate-100/80 dark:bg-slate-800/80 rounded-xl border border-slate-200/60 dark:border-slate-700/60" aria-label="{{ i18n.t('messages.notification_filters_aria') }}">
 
             {{-- Toutes --}}
             <a href="/notifications?filter=all" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-sm font-medium transition-all duration-200
@@ -77,7 +78,7 @@
                     ? 'bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-xs'
                     : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
                 }}">
-                Toutes
+                {{ i18n.t('messages.notification_filter_all') }}
                 <span class="px-1.5 py-0.5 text-xs rounded-md {{ activeFilter === 'all' ? 'bg-indigo-50 text-indigo-600 dark:bg-indigo-500/20 dark:text-indigo-300' : 'bg-slate-200/70 dark:bg-slate-700 text-slate-600 dark:text-slate-400' }}">
                     {{ totalNotifications }}
                 </span>
@@ -89,7 +90,7 @@
                     ? 'bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-xs'
                     : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
                 }}">
-                Non lues
+                {{ i18n.t('messages.notification_filter_unread') }}
                 <span class="px-1.5 py-0.5 text-xs rounded-md {{ activeFilter === 'unread' ? 'bg-indigo-50 text-indigo-600 dark:bg-indigo-500/20 dark:text-indigo-300' : 'bg-slate-200/70 dark:bg-slate-700 text-slate-600 dark:text-slate-400' }}">
                     {{ unreadNotifications }}
                 </span>
@@ -101,7 +102,7 @@
                     ? 'bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-xs'
                     : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
                 }}">
-                Lues
+                {{ i18n.t('messages.notification_filter_read') }}
                 <span class="px-1.5 py-0.5 text-xs rounded-md {{ activeFilter === 'read' ? 'bg-indigo-50 text-indigo-600 dark:bg-indigo-500/20 dark:text-indigo-300' : 'bg-slate-200/70 dark:bg-slate-700 text-slate-600 dark:text-slate-400' }}">
                     {{ readNotifications }}
                 </span>
@@ -153,7 +154,7 @@
                                 </h3>
                                 @if(!notification.isRead)
                                     <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-medium bg-indigo-50 text-indigo-700 dark:bg-indigo-500/20 dark:text-indigo-300">
-                                        Nouveau
+                                        {{ i18n.t('messages.notification_new_badge') }}
                                     </span>
                                 @endif
                             </div>
@@ -166,7 +167,7 @@
                                 <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
                                 </svg>
-                                <time>{{ notification.createdAt.toFormat('dd/MM/yyyy à HH:mm') }}</time>
+                                <time>{{ notification.createdAt.toFormat(i18n.t('messages.notification_datetime_format')) }}</time>
                             </div>
                         </div>
                     </div>
@@ -177,11 +178,11 @@
                         @if(!notification.isRead)
                             <form method="POST" action="{{ route('notification.read', { id: notification.id }) }}">
                                 {{ csrfField() }}
-                                <button type="submit" title="Marquer comme lue" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-indigo-700 dark:text-indigo-300 bg-indigo-50 hover:bg-indigo-100 dark:bg-indigo-500/15 dark:hover:bg-indigo-500/25 rounded-lg transition-colors cursor-pointer">
+                                <button type="submit" title="{{ i18n.t('messages.notification_mark_read') }}" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-indigo-700 dark:text-indigo-300 bg-indigo-50 hover:bg-indigo-100 dark:bg-indigo-500/15 dark:hover:bg-indigo-500/25 rounded-lg transition-colors cursor-pointer">
                                     <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                                         <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
                                     </svg>
-                                    Marquer comme lue
+                                    {{ i18n.t('messages.notification_mark_read') }}
                                 </button>
                             </form>
                         @else
@@ -189,16 +190,16 @@
                                 <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                                 </svg>
-                                Lue
+                                {{ i18n.t('messages.notification_read_badge') }}
                             </span>
                         @endif
 
                         {{-- Supprimer --}}
                         <form method="POST" action="{{ route('notification.destroy', { id: notification.id }) }}"
-                        onsubmit="return confirm('Voulez-vous vraiment supprimer cette notification ?')">
+                        onsubmit="return confirm('{{ i18n.t('messages.notification_delete_confirm') }}')">
                             {{ csrfField() }}
-                            <button type="submit" title="Supprimer la notification" class="inline-flex items-center justify-center p-2 text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-500/10 rounded-lg transition-colors cursor-pointer">
-                                <span class="sr-only">Supprimer</span>
+                            <button type="submit" title="{{ i18n.t('messages.notification_delete_title') }}" class="inline-flex items-center justify-center p-2 text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-500/10 rounded-lg transition-colors cursor-pointer">
+                                <span class="sr-only">{{ i18n.t('messages.delete') }}</span>
                                 <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0" />
                                 </svg>
@@ -221,14 +222,14 @@
                     </svg>
                 </div>
                 <h3 class="text-base font-semibold text-slate-900 dark:text-white">
-                    Aucune notification à afficher
+                    {{ i18n.t('messages.notification_empty_title') }}
                 </h3>
                 <p class="text-sm text-slate-500 dark:text-slate-400 max-w-sm mt-1">
-                    Vous êtes à jour ! Dès qu'un événement important surviendra, il apparaîtra ici.
+                    {{ i18n.t('messages.notification_empty_description') }}
                 </p>
                 @if(activeFilter !== 'all')
                     <a href="/notifications?filter=all" class="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 dark:hover:text-indigo-300">
-                        Voir toutes les notifications
+                        {{ i18n.t('messages.notification_view_all') }}
                         <span aria-hidden="true">→</span>
                     </a>
                 @endif
@@ -246,17 +247,18 @@
         <div class="mt-8 pt-6 border-t border-slate-200/80 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4">
 
             <p class="text-sm text-slate-500 dark:text-slate-400">
-                Page <span class="font-semibold text-slate-900 dark:text-white">{{ currentPage }}</span>
-                sur <span class="font-semibold text-slate-900 dark:text-white">{{ totalPages }}</span>
+                {{ i18n.t('messages.notification_page_label') }} <span class="font-semibold text-slate-900 dark:text-white">{{ currentPage }}</span>
+                {{ i18n.t('messages.notification_page_of') }} <span class="font-semibold text-slate-900 dark:text-white">{{ totalPages }}</span>
                 <span class="mx-1.5 text-slate-300 dark:text-slate-600">•</span>
-                <span class="font-semibold text-slate-900 dark:text-white">{{ totalFilteredNotifications }}</span> résultat{{ totalFilteredNotifications > 1 ? 's' : '' }}
+                <span class="font-semibold text-slate-900 dark:text-white">{{ totalFilteredNotifications }}</span>
+                {{ i18n.t(totalFilteredNotifications === 1 ? 'messages.notification_result_singular' : 'messages.notification_result_plural') }}
             </p>
 
-            <nav class="inline-flex items-center gap-1.5" aria-label="Pagination">
+            <nav class="inline-flex items-center gap-1.5" aria-label="{{ i18n.t('messages.pagination') }}">
 
                 {{-- Page précédente --}}
                 @if(currentPage > 1)
-                    <a href="/notifications?filter={{ activeFilter }}&page={{ currentPage - 1 }}" class="inline-flex items-center justify-center w-9 h-9 text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors" title="Page précédente">
+                    <a href="/notifications?filter={{ activeFilter }}&page={{ currentPage - 1 }}" class="inline-flex items-center justify-center w-9 h-9 text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors" title="{{ i18n.t('messages.notification_previous_page') }}">
                         <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
                         </svg>
@@ -288,7 +290,7 @@
 
                 {{-- Page suivante --}}
                 @if(currentPage < totalPages)
-                    <a href="/notifications?filter={{ activeFilter }}&page={{ currentPage + 1 }}" class="inline-flex items-center justify-center w-9 h-9 text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors" title="Page suivante">
+                    <a href="/notifications?filter={{ activeFilter }}&page={{ currentPage + 1 }}" class="inline-flex items-center justify-center w-9 h-9 text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors" title="{{ i18n.t('messages.notification_next_page') }}">
                         <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
                         </svg>

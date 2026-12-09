@@ -16,12 +16,12 @@
                         </svg>
                     </span>
                     <h1 class="text-2xl font-bold tracking-tight text-gray-900 dark:text-white">
-                        Configuration des notifications
+                        {{ i18n.t('messages.notifications_page_title') }}
                     </h1>
                 </div>
 
                 <p class="text-sm text-gray-500 dark:text-gray-400 mt-1.5 max-w-2xl">
-                    Contrôlez les alertes automatiques, les canaux de diffusion et vos préférences de réception sur <span class="font-medium text-gray-700 dark:text-gray-300">SIGRI</span>.
+                    {{ i18n.t('messages.notifications_page_description') }} <span class="font-medium text-gray-700 dark:text-gray-300">SIGRI</span>.
                 </p>
 
             </div>
@@ -34,7 +34,7 @@
                     <svg class="w-4 h-4 text-gray-400 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 2m6-2a9 9 0 11-18 0 9 9 0 0118 0z" />
                     </svg>
-                    Historique des envois
+                    {{ i18n.t('messages.notifications_history') }}
                 </a>
 
             </div>
@@ -54,10 +54,10 @@
                 </div>
                 <div>
                     <h2 class="text-sm font-semibold text-gray-900 dark:text-white">
-                        Centre de contrôle centralisé
+                        {{ i18n.t('messages.notifications_control_center') }}
                     </h2>
                     <p class="text-sm text-gray-600 dark:text-gray-400 mt-0.5 leading-relaxed">
-                        Les paramètres système s'appliquent à l'ensemble de la plateforme. Vos préférences personnelles permettent ensuite de filtrer les canaux sur lesquels vous souhaitez être joint.
+                        {{ i18n.t('messages.notifications_control_center_description') }}
                     </p>
                 </div>
 
@@ -73,15 +73,15 @@
             <div class="px-6 py-5 border-b border-gray-100 dark:border-gray-800 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
                 <div>
                     <h2 class="text-base font-semibold text-gray-900 dark:text-white">
-                        Paramètres globaux du système
+                        {{ i18n.t('messages.notifications_global_settings') }}
                     </h2>
                     <p class="text-sm text-gray-500 dark:text-gray-400 mt-0.5">
-                        Activez ou suspendez les moteurs d'envoi de notifications à l'échelle de l'application.
+                        {{ i18n.t('messages.notifications_global_description') }}
                     </p>
                 </div>
                 <span class="inline-flex items-center gap-1.5 self-start sm:self-center text-xs font-medium px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 dark:bg-indigo-950/80 dark:text-indigo-300 ring-1 ring-inset ring-indigo-600/20">
                     <span class="w-1.5 h-1.5 rounded-full bg-indigo-600 dark:bg-indigo-400"></span>
-                    Administration
+                    {{ i18n.t('messages.notifications_administration') }}
                 </span>
             </div>
 
@@ -104,10 +104,10 @@
 
                             <div>
                                 <p class="text-sm font-semibold text-gray-900 dark:text-white">
-                                    Activer le système de notifications
+                                    {{ i18n.t('messages.notifications_enable_system') }}
                                 </p>
                                 <p class="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mt-0.5">
-                                    Interrupteur principal permettant d'autoriser ou de couper toutes les notifications sortantes.
+                                    {{ i18n.t('messages.notifications_enable_system_description') }}
                                 </p>
                             </div>
 
@@ -134,10 +134,10 @@
 
                             <div>
                                 <p class="text-sm font-medium text-gray-900 dark:text-gray-100">
-                                    Notifications dans l'application (In-App)
+                                    {{ i18n.t('messages.notifications_in_app') }}
                                 </p>
                                 <p class="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mt-0.5">
-                                    Afficher les alertes en temps réel dans la cloche de l'espace personnel des utilisateurs.
+                                    {{ i18n.t('messages.notifications_in_app_description') }}
                                 </p>
                             </div>
 
@@ -164,10 +164,10 @@
 
                             <div>
                                 <p class="text-sm font-medium text-gray-900 dark:text-gray-100">
-                                    Notifications par courrier électronique (E-mail)
+                                    {{ i18n.t('messages.notifications_email') }}
                                 </p>
                                 <p class="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mt-0.5">
-                                    Autoriser l'envoi des récapitulatifs et alertes critiques via serveur SMTP.
+                                    {{ i18n.t('messages.notifications_email_description') }}
                                 </p>
                             </div>
 
@@ -194,10 +194,10 @@
 
                             <div>
                                 <p class="text-sm font-medium text-gray-900 dark:text-gray-100">
-                                    Notifications par SMS
+                                    {{ i18n.t('messages.notifications_sms') }}
                                 </p>
                                 <p class="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mt-0.5">
-                                    Autoriser l'acheminement de messages courts sur mobile pour les urgences.
+                                    {{ i18n.t('messages.notifications_sms_description') }}
                                 </p>
                             </div>
 
@@ -219,7 +219,7 @@
                         <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
                         </svg>
-                        Enregistrer les paramètres globaux
+                        {{ i18n.t('messages.notifications_save_global') }}
                     </button>
                 </div>
 
@@ -234,10 +234,10 @@
             
             <div class="px-6 py-5 border-b border-gray-100 dark:border-gray-800">
                 <h2 class="text-base font-semibold text-gray-900 dark:text-white">
-                    Déclencheurs par module métier
+                    {{ i18n.t('messages.notifications_modules_title') }}
                 </h2>
                 <p class="text-sm text-gray-500 dark:text-gray-400 mt-0.5">
-                    Sélectionnez les modules autorisés à générer automatiquement des événements de notification.
+                    {{ i18n.t('messages.notifications_modules_description') }}
                 </p>
             </div>
 
@@ -260,10 +260,10 @@
 
                             <div>
                                 <h3 class="text-sm font-semibold text-gray-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
-                                    Gestion des agents
+                                    {{ i18n.t('messages.notifications_agents_title') }}
                                 </h3>
                                 <p class="text-xs text-gray-500 dark:text-gray-400 mt-1 leading-relaxed">
-                                    Enregistrement, mise à jour de dossier et archivage des agents.
+                                    {{ i18n.t('messages.notifications_agents_description') }}
                                 </p>
                             </div>
 
@@ -290,10 +290,10 @@
                             
                             <div>
                                 <h3 class="text-sm font-semibold text-gray-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
-                                    Comptes utilisateurs
+                                    {{ i18n.t('messages.notifications_users_title') }}
                                 </h3>
                                 <p class="text-xs text-gray-500 dark:text-gray-400 mt-1 leading-relaxed">
-                                    Création d'accès, réinitialisation et gestion des rôles.
+                                    {{ i18n.t('messages.notifications_users_description') }}
                                 </p>
                             </div>
 
@@ -320,10 +320,10 @@
 
                             <div>
                                 <h3 class="text-sm font-semibold text-gray-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
-                                    Évaluations & Performances
+                                    {{ i18n.t('messages.notifications_evaluations_title') }}
                                 </h3>
                                 <p class="text-xs text-gray-500 dark:text-gray-400 mt-1 leading-relaxed">
-                                    Ouverture de campagnes, soumissions et validations des fiches.
+                                    {{ i18n.t('messages.notifications_evaluations_description') }}
                                 </p>
                             </div>
 
@@ -350,10 +350,10 @@
 
                             <div>
                                 <h3 class="text-sm font-semibold text-gray-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
-                                    Discipline & Suivi
+                                    {{ i18n.t('messages.notifications_discipline_title') }}
                                 </h3>
                                 <p class="text-xs text-gray-500 dark:text-gray-400 mt-1 leading-relaxed">
-                                    Ouverture de dossiers disciplinaires, sanctions et clôtures.
+                                    {{ i18n.t('messages.notifications_discipline_description') }}
                                 </p>
                             </div>
 
@@ -374,7 +374,7 @@
                         <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
                         </svg>
-                        Enregistrer les modules
+                        {{ i18n.t('messages.notifications_save_modules') }}
                     </button>
                 </div>
 
@@ -390,15 +390,15 @@
                 
                 <div>
                     <h2 class="text-base font-semibold text-gray-900 dark:text-white">
-                        Mes préférences de réception
+                        {{ i18n.t('messages.notifications_preferences_title') }}
                     </h2>
                     <p class="text-sm text-gray-500 dark:text-gray-400 mt-0.5">
-                        Personnalisez les canaux sur lesquels vous souhaitez recevoir vos propres alertes.
+                        {{ i18n.t('messages.notifications_preferences_description') }}
                     </p>
                 </div>
 
                 <span class="inline-flex items-center gap-1.5 self-start sm:self-center text-xs font-medium px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 dark:bg-emerald-950/80 dark:text-emerald-300 ring-1 ring-inset ring-emerald-600/20">
-                    Compte personnel
+                    {{ i18n.t('messages.notifications_personal_account') }}
                 </span>
 
             </div>
@@ -414,10 +414,10 @@
                         
                         <div>
                             <p class="text-sm font-medium text-gray-900 dark:text-gray-100">
-                                Dans l'application
+                                {{ i18n.t('messages.notifications_preference_in_app') }}
                             </p>
                             <p class="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mt-0.5">
-                                Recevoir les notifications directement dans mon tableau de bord.
+                                {{ i18n.t('messages.notifications_preference_in_app_description') }}
                             </p>
                         </div>
 
@@ -434,10 +434,10 @@
                         
                         <div>
                             <p class="text-sm font-medium text-gray-900 dark:text-gray-100">
-                                Par e-mail
+                                {{ i18n.t('messages.notifications_preference_email') }}
                             </p>
                             <p class="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mt-0.5">
-                                Recevoir les alertes sur mon adresse électronique enregistrée.
+                                {{ i18n.t('messages.notifications_preference_email_description') }}
                             </p>
                         </div>
 
@@ -454,10 +454,10 @@
                         
                         <div>
                             <p class="text-sm font-medium text-gray-900 dark:text-gray-100">
-                                Par SMS
+                                {{ i18n.t('messages.notifications_preference_sms') }}
                             </p>
                             <p class="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mt-0.5">
-                                Recevoir les notifications importantes sur mon téléphone mobile.
+                                {{ i18n.t('messages.notifications_preference_sms_description') }}
                             </p>
                         </div>
 
@@ -476,7 +476,7 @@
                         <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
                         </svg>
-                        Enregistrer mes préférences
+                        {{ i18n.t('messages.notifications_save_preferences') }}
                     </button>
                 </div>
 

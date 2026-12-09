@@ -362,53 +362,130 @@ document.addEventListener('DOMContentLoaded', () => {
 
     });
 
+
     // =====================================================
-    // MODE SOMBRE
+    // GESTION DU THÈME : CLAIR, SOMBRE ET SYSTÈME
     // =====================================================
 
-    // Fonction qui applique le thème clair ou sombre
-    function applyTheme(isDark) {
+    // Récupère la préférence enregistrée dans le layout
+    let preferredTheme = document.documentElement.dataset.theme || 'system';
 
-        // Ajoute ou retire la classe "dark" sur la balise <html>
+    // Détecte le thème du système d'exploitation
+    const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
+
+    // Fonction qui applique le thème
+    function applyTheme(theme) 
+    {
+        // Détermine si le mode sombre doit être activé
+        const isDark = theme === 'dark' || (theme === 'system' && systemTheme.matches);
+
+        // Applique ou retire la classe dark
         document.documentElement.classList.toggle('dark', isDark);
 
-        // Ajoute ou retire la classe "light"
+        // Applique ou retire la classe light
         document.documentElement.classList.toggle('light', !isDark);
 
-        // Met à jour l'état du bouton (switch)
-        if (themeToggle) 
+        // Met à jour le bouton de changement de thème
+        if (themeToggle)
         {
             themeToggle.checked = isDark;
         }
 
-        // Enregistre le thème choisi dans le navigateur
-        localStorage.setItem('theme', isDark ? 'dark' : 'light');
-
+        // Conserve le choix dans le navigateur
+        localStorage.setItem('theme', theme);
     }
 
-    // Récupère le thème enregistré dans le navigateur (si l'utilisateur a déjà choisi un thème)
-    const savedTheme = localStorage.getItem('theme');
+    // Applique la préférence enregistrée dans la base de données
+    applyTheme(preferredTheme);
 
-    // Vérifie si le système d'exploitation est en mode sombre
-    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    // Écoute les changements du système d'exploitation
+    systemTheme.addEventListener('change', () => {
 
-    // Applique le thème
-    applyTheme(
-        // Si un thème est enregistré, on l'utilise
-        savedTheme
-            // Vérifie s'il est "dark"
-            ? savedTheme === 'dark'
-            // Sinon utilise le thème du système
-            : prefersDark
-    );
-
-    // Lorsque l'utilisateur change le switch
-    themeToggle?.addEventListener('change', (e) => {
-
-        // Applique immédiatement le thème sélectionné
-        applyTheme(e.target.checked);
+        // Actualise le thème uniquement si le mode système est sélectionné
+        if (preferredTheme === 'system') 
+        {
+            applyTheme('system');
+        }
 
     });
+
+    // =====================================================
+    // ENREGISTRER LE THÈME DANS LA BASE DE DONNÉES
+    // =====================================================
+
+    // Fonction qui sauvegarde le thème de l'utilisateur
+    async function saveThemePreference(theme) 
+    {
+        // Récupérer le jeton CSRF depuis le layout
+        const csrfToken = document.querySelector('meta[name="csrf-token"]')?.content;
+
+        // Vérifier la présence du jeton
+        if (!csrfToken) 
+        {
+            console.error('Jeton CSRF introuvable.')
+            return;
+        }
+
+        try 
+        {
+            // Envoyer le nouveau thème au serveur
+            const result = await fetch('/dashboard/parametres/preferences/theme', {
+
+                method: 'POST',
+
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                    'Accept': 'application/json',
+                },
+
+                credentials: 'same-origin',
+
+                body: new URLSearchParams({
+                    theme: theme,
+                    _csrf: csrfToken,
+                }),
+
+            });
+
+            // Vérifier la réponse du serveur
+            if (!result.ok) 
+            {
+                throw new Error(`Erreur HTTP : ${result.status}`);
+            }
+
+            const data = await result.json();
+
+            if (!data.success) 
+            {
+                throw new Error(data.message || 'Enregistrement impossible.');
+            }
+
+            console.log('Thème enregistré dans la base de données :', data.theme);
+
+        } 
+        catch (error) 
+        {
+            console.error('Erreur lors de l’enregistrement du thème :', error);
+        }
+    }
+
+    // Gestion du bouton de changement de thème
+    themeToggle?.addEventListener('change', async (e) => {
+
+        // Déterminer le nouveau thème choisi
+        const newTheme = e.target.checked ? 'dark' : 'light';
+
+        // Mettre à jour la préférence active
+        preferredTheme = newTheme;
+
+        // Appliquer immédiatement le nouveau thème
+        applyTheme(newTheme);
+
+        // Enregistrer le nouveau thème dans PostgreSQL
+        await saveThemePreference(newTheme);
+
+    });
+    
 
     // =====================================================
     // TOOLTIP SIDEBAR
@@ -548,6 +625,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const isDark = document.documentElement.classList.contains('dark');
         const themeMode = isDark ? 'dark' : 'light';
+        const chartMessages = document.getElementById('dashboard-chart-translations')?.dataset || {};
+        const numberLocale = document.documentElement.lang === 'en' ? 'en-US' : 'fr-FR';
+        const formatChartCount = (value, singular, plural) => {
+            const count = Number(value);
+            return `${count.toLocaleString(numberLocale)} ${count === 1 ? singular : plural}`;
+        };
 
         const chartCommon = {
             chart: {
@@ -583,7 +666,7 @@ document.addEventListener('DOMContentLoaded', () => {
             // Valeurs réelles provenant de PostgreSQL
             series: [totalMen, totalWomen, totalUnknownGender],
             // Noms des catégories
-            labels: ['Hommes', 'Femmes', 'Autres / non renseignés'],
+            labels: [chartMessages.genderMen, chartMessages.genderWomen, chartMessages.genderUnknown],
             // Couleurs des catégories
             colors: ['#007FFF', '#f43f5e', '#9CA3AF'],
             // Légende
@@ -613,11 +696,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
                                 total: {
                                 show: true,
-                                label: 'Total',
+                                label: chartMessages.total,
 
                                 formatter: function (w) {
                                     const total = w.globals.seriesTotals.reduce((sum, value) => sum + value, 0)
-                                    return total.toLocaleString('fr-FR')
+                                    return total.toLocaleString(numberLocale)
                                 }
                             }
                         }
@@ -628,7 +711,7 @@ document.addEventListener('DOMContentLoaded', () => {
             // Supprime les bordures entre les segments
             stroke: {width: 0},
             // Message lorsque les données sont absentes
-            noData: {text: 'Aucune donnée disponible'}
+            noData: {text: chartMessages.noData}
 
         })
 
@@ -667,7 +750,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             series: [
                 {
-                    name: "Nombre d'agents",
+                    name: chartMessages.agentSeries,
                     data: structures.map((structure) => structure.total),
                 },
             ],
@@ -699,7 +782,7 @@ document.addEventListener('DOMContentLoaded', () => {
             },
 
             noData: {
-                text: 'Aucune donnée disponible',
+                text: chartMessages.noData,
             },
         })
 
@@ -744,7 +827,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             series: [
                 {
-                    name: "Nombre d'agents",
+                    name: chartMessages.agentSeries,
                     data: provinceTotals,
                 },
             ],
@@ -793,13 +876,13 @@ document.addEventListener('DOMContentLoaded', () => {
             },
 
             noData: {
-                text: 'Aucune donnée disponible',
+                text: chartMessages.noData,
             },
 
             tooltip: {
                 y: {
                     formatter: function (value) {
-                        return value.toLocaleString('fr-FR') + ' agent(s)'
+                        return formatChartCount(value, chartMessages.agentSingular, chartMessages.agentPlural)
                     },
                 },
             },
@@ -852,7 +935,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             series: [
                 {
-                    name: "Nombre d'évaluations",
+                    name: chartMessages.evaluationSeries,
                     data: evaluationTotals,
                 },
             ],
@@ -911,13 +994,13 @@ document.addEventListener('DOMContentLoaded', () => {
             tooltip: {
                 y: {
                     formatter: function (value) {
-                        return value.toLocaleString('fr-FR') + ' évaluation(s)'
+                        return formatChartCount(value, chartMessages.evaluationSingular, chartMessages.evaluationPlural)
                     },
                 },
             },
 
             noData: {
-                text: 'Aucune donnée disponible',
+                text: chartMessages.noData,
             },
         })
 
@@ -991,7 +1074,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
                             total: {
                                 show: true,
-                                label: 'Total agents',
+                                label: chartMessages.totalAgents,
                                 formatter: function (w) {
                                     return w.globals.seriesTotals
                                         .reduce((a, b) => a + b, 0)
@@ -1007,7 +1090,7 @@ document.addEventListener('DOMContentLoaded', () => {
             },
 
             noData: {
-                text: 'Aucune donnée disponible'
+                text: chartMessages.noData
             }
         })
 
@@ -1047,7 +1130,7 @@ document.addEventListener('DOMContentLoaded', () => {
             },
 
             series: [{
-                name: "Nombre d'agents",
+                name: chartMessages.expertiseAgentSeries,
                 data: expertiseTotals
             }],
 
@@ -1096,13 +1179,13 @@ document.addEventListener('DOMContentLoaded', () => {
             tooltip: {
                 y: {
                     formatter: function (value) {
-                        return value.toLocaleString('fr-FR') + ' agent(s)'
+                        return formatChartCount(value, chartMessages.agentSingular, chartMessages.agentPlural)
                     }
                 }
             },
 
             noData: {
-                text: 'Aucune donnée disponible'
+                text: chartMessages.noData
             }
 
         })
@@ -1142,7 +1225,7 @@ document.addEventListener('DOMContentLoaded', () => {
             },
 
             series: [{
-                name: "Nombre d'agents",
+                name: chartMessages.agentSeries,
                 data: languageTotals
             }],
 
@@ -1190,13 +1273,13 @@ document.addEventListener('DOMContentLoaded', () => {
             tooltip: {
                 y: {
                     formatter: function (value) {
-                        return value.toLocaleString('fr-FR') + ' agent(s)'
+                        return formatChartCount(value, chartMessages.agentSingular, chartMessages.agentPlural)
                     }
                 }
             },
 
             noData: {
-                text: 'Aucune donnée disponible'
+                text: chartMessages.noData
             }
 
         })
@@ -1237,7 +1320,7 @@ document.addEventListener('DOMContentLoaded', () => {
             },
 
             series: [{
-                name: 'Nombre de voyages',
+                name: chartMessages.travelSeries,
                 data: countryTotals
             }],
 
@@ -1285,13 +1368,13 @@ document.addEventListener('DOMContentLoaded', () => {
             tooltip: {
                 y: {
                     formatter: function (value) {
-                        return value.toLocaleString('fr-FR') + ' voyage(s)'
+                        return formatChartCount(value, chartMessages.travelSingular, chartMessages.travelPlural)
                     }
                 }
             },
 
             noData: {
-                text: 'Aucune donnée disponible'
+                text: chartMessages.noData
             }
 
         })
@@ -1336,7 +1419,7 @@ document.addEventListener('DOMContentLoaded', () => {
             },
 
             series: [{
-                name: 'Participations',
+                name: chartMessages.trainingSeries,
                 data: trainingTotals
             }],
 
@@ -1394,13 +1477,13 @@ document.addEventListener('DOMContentLoaded', () => {
             tooltip: {
                 y: {
                     formatter: function (value) {
-                        return value.toLocaleString('fr-FR') + ' participation(s)'
+                        return formatChartCount(value, chartMessages.trainingSingular, chartMessages.trainingPlural)
                     }
                 }
             },
 
             noData: {
-                text: 'Aucune donnée disponible'
+                text: chartMessages.noData
             }
 
             })
@@ -1412,17 +1495,46 @@ document.addEventListener('DOMContentLoaded', () => {
    
 }
 
-    // Synchronisation du thème sombre avec ApexCharts
-    themeToggle?.addEventListener('change', (e) => {
-        const isDark = e.target.checked;
-        chartInstances.forEach(chart => {
-            try {
+    
+    // =====================================================
+    // SYNCHRONISATION DU THÈME AVEC APEXCHARTS
+    // =====================================================
+    function updateChartsTheme(isDark) 
+    {
+
+        chartInstances.forEach(chart => 
+        {
+            try 
+            {
                 chart.updateOptions({
-                    theme: { mode: isDark ? 'dark' : 'light' },
-                    grid: { borderColor: isDark ? '#374151' : '#f1f5f9' }
+                    theme: {
+                        mode: isDark ? 'dark' : 'light'
+                    },
+                    grid: {
+                        borderColor: isDark ? '#374151' : '#f1f5f9'
+                    }
                 });
-            } catch (_) {}
+            } 
+            catch (error) 
+            {
+                console.error('Erreur de mise à jour du thème du graphique :', error);
+            }
         });
+
+    }
+
+    // Synchronisation lorsque l'utilisateur utilise le bouton
+    themeToggle?.addEventListener('change', (e) => {
+        updateChartsTheme(e.target.checked);
+    });
+
+    // Synchronisation lorsque le thème du système change
+    systemTheme.addEventListener('change', (e) => {
+
+        if (preferredTheme === 'system') {
+            updateChartsTheme(e.matches);
+        }
+
     });
 
     // Lancement de l'initialisation des graphiques
@@ -1474,8 +1586,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 iconNormal?.classList.toggle('hidden', !shouldHide)
 
-                // Modifier le texte du bouton
-                text.textContent = shouldHide ? 'Mode normal' : 'Mode consultation'
+                // Modifier le texte du bouton avec la langue active
+                const normalLabel = toggleView.dataset.normalLabel || 'Mode normal'
+                const consultationLabel = toggleView.dataset.consultationLabel || 'Mode consultation'
+                text.textContent = shouldHide ? normalLabel : consultationLabel
 
                 // Actualiser l'état du bouton
                 toggleView.setAttribute('aria-pressed', String(shouldHide))

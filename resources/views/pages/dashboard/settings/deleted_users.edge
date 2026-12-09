@@ -9,17 +9,17 @@
 
         <div>
             <h1 class="text-2xl font-extrabold text-slate-800 dark:text-white">
-                Utilisateurs supprimés
+                {{ i18n.t('messages.deleted_users_title') }}
             </h1>
 
             <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">
-                Consultez et restaurez les comptes supprimés.
+                {{ i18n.t('messages.deleted_users_description') }}
             </p>
         </div>
 
         <a href="{{ route('settings.users') }}"  class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl 
         bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold transition">
-            Retour aux utilisateurs
+            {{ i18n.t('messages.deleted_users_back') }}
         </a>
 
     </div>
@@ -47,11 +47,11 @@
 
                 <div>
                     <h2 class="text-base font-bold text-slate-800 dark:text-white">
-                        Répertoire des comptes supprimés
+                        {{ i18n.t('messages.deleted_users_directory') }}
                     </h2>
 
                     <p class="text-xs text-slate-400 mt-1">
-                        Les données de ces comptes sont conservées.
+                        {{ i18n.t('messages.deleted_users_retention_notice') }}
                     </p>
                 </div>
 
@@ -63,9 +63,9 @@
 
                 <div class="relative w-full sm:w-64">
 
-                    <img src="/images/search.png" alt="Recherche" class="absolute w-4 h-4 left-3.5 top-1/2 -translate-y-1/2 menu-icon">
+                    <img src="/images/search.png" alt="{{ i18n.t('messages.search') }}" class="absolute w-4 h-4 left-3.5 top-1/2 -translate-y-1/2 menu-icon">
 
-                    <input type="text" id="search" name="search" value="{{ search }}" placeholder="Rechercher un utilisateur..." 
+                    <input type="text" id="search" name="search" value="{{ search }}" placeholder="{{ i18n.t('messages.users_search_placeholder') }}"
                     autocomplete="off" class="w-full pl-10 pr-4 py-2 text-sm bg-gray-50 dark:bg-slate-900 border 
                     border-gray-200 dark:border-gray-600 rounded-xl text-gray-900 dark:text-white placeholder-gray-400
                     focus:outline-none focus:ring-2 focus:ring-blue-500 transition">
@@ -88,11 +88,11 @@
 
                     <tr class="text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
 
-                        <th class="px-6 py-5 font-bold">Utilisateur</th>
-                        <th class="px-6 py-5 font-bold">Coordonnées</th>
-                        <th class="px-6 py-5 font-bold">Rôle attribué</th>
-                        <th class="px-6 py-5 font-bold">Date de suppression</th>
-                        <th class="px-6 py-5 font-bold">Actions</th>
+                        <th class="px-6 py-5 font-bold">{{ i18n.t('messages.user') }}</th>
+                        <th class="px-6 py-5 font-bold">{{ i18n.t('messages.contact_details') }}</th>
+                        <th class="px-6 py-5 font-bold">{{ i18n.t('messages.assigned_role') }}</th>
+                        <th class="px-6 py-5 font-bold">{{ i18n.t('messages.deleted_users_deleted_at') }}</th>
+                        <th class="px-6 py-5 font-bold">{{ i18n.t('messages.actions') }}</th>
 
                     </tr>
 
@@ -115,7 +115,7 @@
 
                                         @if(user.profil?.avatar)
 
-                                            <img src="/uploads/avatars/{{ user.profil.avatar }}" alt="Photo de {{ user.username }}" 
+                                            <img src="/uploads/avatars/{{ user.profil.avatar }}" alt="{{ i18n.t('messages.user_photo_alt') }} {{ user.username }}"
                                             class="w-11 h-11 rounded-2xl object-cover shadow-md">
 
                                         @else
@@ -154,11 +154,11 @@
                                 <div class="space-y-2 min-w-[190px]">
 
                                     <p class="text-xs text-slate-700 dark:text-slate-300">
-                                        {{ user.email || 'Email non renseigné' }}
+                                        {{ user.email || i18n.t('messages.email_not_provided') }}
                                     </p>
 
                                     <p class="text-xs text-slate-500 dark:text-slate-400">
-                                        {{ user.phoneNumber || 'Téléphone non renseigné' }}
+                                        {{ user.phoneNumber || i18n.t('messages.phone_not_provided') }}
                                     </p>
 
                                 </div>
@@ -175,14 +175,14 @@
                                     <span class="inline-flex items-center px-3 py-1.5 rounded-lg bg-indigo-50 
                                     dark:bg-indigo-500/10 text-indigo-700 dark:text-indigo-400 text-xs font-bold">
 
-                                        {{ user.role.name }}
+                                        {{ user.role.name === 'Super Administrateur' ? i18n.t('messages.super_admin_role') : user.role.name }}
 
                                     </span>
 
                                 @else
 
                                     <span class="text-xs text-slate-400 italic">
-                                        Aucun rôle attribué
+                                        {{ i18n.t('messages.no_role_assigned') }}
                                     </span>
 
                                 @endif
@@ -196,7 +196,7 @@
 
                                 <span class="text-xs font-medium text-red-600 dark:text-red-400">
 
-                                    {{ user.deletedAt ? user.deletedAt.toFormat('dd/MM/yyyy HH:mm') : 'Date inconnue' }}
+                                    {{ user.deletedAt ? user.deletedAt.toFormat('dd/MM/yyyy HH:mm') : i18n.t('messages.deleted_users_unknown_date') }}
 
                                 </span>
 
@@ -216,14 +216,14 @@
                                         bg-emerald-100 text-emerald-700 hover:bg-emerald-200 dark:bg-emerald-500/10 
                                         dark:text-emerald-400 dark:hover:bg-emerald-500/20 text-sm font-semibold transition-colors">
 
-                                            <img src="/images/restore.png" alt="Restore" class="w-5 h-5">
-                                            Restaurer
+                                            <img src="/images/restore.png" alt="" class="w-5 h-5">
+                                            {{ i18n.t('messages.deleted_users_restore') }}
                                         </button>
                                     </form>
 
                                     {{-- Supprimer définitivement --}}
                                     <form action="{{ route('settings.users.permanentlyDelete', { id: user.id }) }}" method="POST"
-                                    onsubmit="return confirm('Attention ! Cette suppression est définitive et irréversible. Voulez-vous vraiment continuer ?')">
+                                    data-confirm="{{ i18n.t('messages.deleted_users_confirm_permanent_delete') }}" onsubmit="return confirm(this.dataset.confirm)">
 
                                         {{ csrfField() }}
 
@@ -232,7 +232,7 @@
                                         dark:hover:bg-rose-500/20 text-sm font-semibold transition-colors">
 
                                             <img src="/images/trash.png" alt="" class="w-4 h-4">
-                                            Supprimer définitivement
+                                            {{ i18n.t('messages.deleted_users_delete_permanently') }}
                                         </button>
 
                                     </form>
@@ -266,11 +266,11 @@
                     </div>
 
                     <h3 class="text-lg font-bold text-slate-800 dark:text-white">
-                        Aucun compte supprimé
+                        {{ i18n.t('messages.deleted_users_empty_title') }}
                     </h3>
 
                     <p class="max-w-sm text-sm text-slate-500 dark:text-slate-400 mt-2">
-                        Aucun utilisateur supprimé ne correspond à votre recherche.
+                        {{ i18n.t('messages.deleted_users_empty_description') }}
                     </p>
 
                 </div>
@@ -293,25 +293,25 @@
 
                 <p class="text-xs sm:text-sm text-gray-600 dark:text-gray-300">
 
-                    Affichage de
+                    {{ i18n.t('messages.showing') }}
 
                     <span class="font-medium text-gray-700 dark:text-gray-200">
                         {{ ((meta.currentPage - 1) * meta.perPage) + 1 }}
                     </span>
 
-                    à
+                    {{ i18n.t('messages.to') }}
 
                     <span class="font-medium text-gray-700 dark:text-gray-200">
                         {{ Math.min(meta.currentPage * meta.perPage, meta.total) }}
                     </span>
 
-                    sur
+                    {{ i18n.t('messages.of') }}
 
                     <span class="font-medium text-gray-700 dark:text-gray-200">
                         {{ meta.total }}
                     </span>
 
-                    utilisateur{{ meta.total > 1 ? 's' : '' }} supprimés.
+                    {{ meta.total > 1 ? i18n.t('messages.deleted_users_registered_plural') : i18n.t('messages.deleted_users_registered_singular') }}
 
                 </p>
 
@@ -328,7 +328,7 @@
                             class="px-3 py-1.5 rounded-lg border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-700
                             text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-600 transition">
 
-                                Précédent
+                                {{ i18n.t('messages.previous') }}
 
                             </a>
 
@@ -359,7 +359,7 @@
                             class="px-3 py-1.5 rounded-lg border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-700
                             text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-600 transition">
 
-                                Suivant
+                                {{ i18n.t('messages.next') }}
 
                             </a>
 

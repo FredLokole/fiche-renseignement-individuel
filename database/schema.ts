@@ -840,6 +840,31 @@ export class TrainingContinuousSchema extends BaseModel {
   declare updatedBy: number | null
 }
 
+export class UserPreferenceSchema extends BaseModel {
+  static $columns = ['createdAt', 'dashboardPage', 'dateFormat', 'id', 'itemsPerPage', 'language', 'theme', 'timezone', 'updatedAt', 'userId'] as const
+  $columns = UserPreferenceSchema.$columns
+  @column.dateTime({ autoCreate: true })
+  declare createdAt: DateTime | null
+  @column()
+  declare dashboardPage: string
+  @column()
+  declare dateFormat: string
+  @column({ isPrimary: true })
+  declare id: number
+  @column()
+  declare itemsPerPage: number
+  @column()
+  declare language: string
+  @column()
+  declare theme: string
+  @column()
+  declare timezone: string
+  @column.dateTime({ autoCreate: true, autoUpdate: true })
+  declare updatedAt: DateTime | null
+  @column()
+  declare userId: number
+}
+
 export class UserSchema extends BaseModel {
   static $columns = ['createdAt', 'deletedAt', 'email', 'id', 'isActive', 'isVerified', 'otpAttempts', 'otpCode', 'otpExpiresAt', 'otpLastSentAt', 'password', 'phoneNumber', 'roleId', 'updatedAt', 'username'] as const
   $columns = UserSchema.$columns

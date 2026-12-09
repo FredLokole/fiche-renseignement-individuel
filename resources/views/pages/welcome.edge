@@ -1,67 +1,126 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="{{ i18n.locale }}">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ title || 'Bienvenue' }}</title>
+    <title>{{ title || i18n.t('messages.welcome') }}</title>
+    
+    <!-- Polices modernes Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    
     <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
     <style>
-        body 
-        {
-            font-family: 'Poppins', sans-serif;
+        /* Motif géométrique subtil en arrière-plan */
+        .bg-grid-pattern {
+            background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+            background-size: 32px 32px;
         }
     </style>
-
 </head>
-<body class="bg-blue-900 opacity-75 text-white min-h-screen flex items-center justify-center p-6 md:p-20">
+<body class="relative min-h-screen bg-gradient-to-br from-slate-950 via-[#0f174a] to-indigo-950 text-white flex flex-col justify-between overflow-x-hidden selection:bg-indigo-500 selection:text-white">
 
-    <main>
-        <div class="max-w-7xl w-full flex flex-col md:flex-row items-center gap-8 md:gap-16">
+    <!-- Effets lumineux d'arrière-plan (Ambient Glow) -->
+    <div class="pointer-events-none fixed inset-0 bg-grid-pattern"></div>
+    <div class="pointer-events-none fixed -top-40 -left-40 w-96 h-96 bg-blue-600/20 rounded-full blur-3xl"></div>
+    <div class="pointer-events-none fixed -bottom-40 -right-40 w-[30rem] h-[30rem] bg-indigo-500/20 rounded-full blur-3xl"></div>
 
-            <!-- Logo -->
-            <div class="flex items-center justify-start sm:justify-center w-full">
-                <div class="w-20 h-20 sm:w-64 sm:h-64 md:w-72 md:h-72 bg-white rounded-2xl p-2 sm:p-4 shadow-lg flex 
-                items-center justify-center">
-                    <img src="/images/logo-pnrst.jpg" alt="Logo PNRST RDC" class="w-full h-full object-contain">
+    <!-- Barre de navigation supérieure -->
+    <header class="relative z-10 w-full max-w-7xl mx-auto px-6 py-6 flex items-center justify-between">
+        <!-- Petit rappel discret de marque sur mobile -->
+        <div class="flex items-center gap-2.5">
+            <span class="h-2.5 w-2.5 rounded-full bg-indigo-400 animate-pulse"></span>
+            <span class="font-display font-bold tracking-wider text-sm text-indigo-200 uppercase">PNRST • SIGRI</span>
+        </div>
+
+        <!-- Sélecteur de langue moderne -->
+        <nav class="flex items-center bg-white/5 backdrop-blur-md border border-white/10 rounded-full p-1 text-xs sm:text-sm" aria-label="Language">
+            <a href="/?lang=fr" hreflang="fr" lang="fr" 
+               class="px-3.5 py-1.5 rounded-full transition-all duration-200 {{ i18n.locale === 'fr' ? 'bg-white text-indigo-950 font-semibold shadow-sm' : 'text-slate-300 hover:text-white' }}">
+                Français
+            </a>
+            <a href="/?lang=en" hreflang="en" lang="en" 
+               class="px-3.5 py-1.5 rounded-full transition-all duration-200 {{ i18n.locale === 'en' ? 'bg-white text-indigo-950 font-semibold shadow-sm' : 'text-slate-300 hover:text-white' }}">
+                English
+            </a>
+        </nav>
+    </header>
+
+    <!-- Contenu Principal -->
+    <main class="relative z-10 flex-grow flex items-center justify-center px-6 py-12 md:py-16">
+        <div class="max-w-6xl w-full grid grid-cols-1 lg:grid-cols-12 items-center gap-12 lg:gap-16">
+
+            <!-- Colonne Gauche : Mise en valeur du Logo -->
+            <div class="lg:col-span-5 flex justify-center">
+                <div class="relative group">
+                    <!-- Halo lumineux derrière le logo -->
+                    <div class="absolute -inset-2 bg-gradient-to-tr from-blue-500 to-indigo-400 rounded-3xl blur-xl opacity-30 group-hover:opacity-50 transition duration-500"></div>
+                    
+                    <!-- Cadre Glassmorphism -->
+                    <div class="relative bg-white/10 backdrop-blur-xl border border-white/20 p-4 sm:p-6 rounded-3xl shadow-2xl">
+                        <div class="w-40 h-40 sm:w-64 sm:h-64 md:w-72 md:h-72 bg-white rounded-2xl p-5 sm:p-7 shadow-inner flex items-center justify-center overflow-hidden">
+                            <img src="/images/logo-pnrst.jpg" alt="{{ i18n.t('messages.welcome_logo_alt') }}" 
+                            class="w-full h-full object-contain transform group-hover:scale-105 transition-transform 
+                            duration-500">
+                        </div>
+                    </div>
                 </div>
             </div>
 
-            <!-- Texte -->
-            <div class="space-y-6">
+            <!-- Colonne Droite : Textes et Appels à l'action -->
+            <div class="lg:col-span-7 text-center lg:text-left space-y-6">
 
-                <!-- Badge -->
-                <div class="inline-block bg-[#6E69F4]/75 text-gray-200 text-sm px-5 py-2 rounded-2xl">
-                    <img src="/images/multiple-users-silhouette.png" alt="" class="inline w-5 h-5 mr-2">
-                    Plateforme RH Moderne
+                <!-- Badge institutionnel -->
+                <div class="inline-flex items-center gap-2.5 bg-indigo-500/20 border border-indigo-400/30 backdrop-blur-md text-indigo-200 text-xs sm:text-sm font-medium px-4 py-2 rounded-full shadow-sm">
+                    <img src="/images/multiple-users-silhouette.png" alt="" class="w-4 h-4 brightness-0 invert opacity-90">
+                    <span>{{ i18n.t('messages.welcome_badge') }}</span>
                 </div>
 
-                <!-- Titre -->
-                <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold">
-                    SIGRI
-                </h1>
-                <!-- sous-titre -->
-                <h2 class="text-2xl md:text-3xl lg:text-4xl font-bold">
-                    Gérez vos fiches de renseignements simplement et en toute sécurité.
-                </h2>
-                <p class="text-gray-200 text-base sm:text-lg max-w-3xl leading-relaxed font-light">
-                   SIGRI est une application web de système intrégé de gestion des renseignements individuels. 
-                   Elle permet de collecter, enregistrer, consulter, modifier et sécuriser les informations personnelles des utilisateurs de manière simple, rapide et centralisée. 
-                   Grâce à son interface intuitive, SIGRI facilite la gestion des données tout en garantissant leur confidentialité et leur intégrité.
+                <!-- Titre Principal & Sous-titre -->
+                <div class="space-y-3">
+                    <h1 class="font-display text-5xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight bg-gradient-to-r from-white via-blue-100 to-indigo-300 bg-clip-text text-transparent">
+                        SIGRI
+                    </h1>
+                    <h2 class="font-display text-xl sm:text-2xl lg:text-3xl font-bold text-slate-100 leading-snug">
+                        {{ i18n.t('messages.welcome_subtitle') }}
+                    </h2>
+                </div>
+
+                <!-- Description -->
+                <p class="text-slate-300 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed font-light">
+                    {{ i18n.t('messages.welcome_description') }}
                 </p>
 
-                <!-- Boutons -->
-                <div class="flex flex-col md:flex-row items-center justify-center md:justify-start gap-4">
-                    <a href="{{ route('auth.signup') }}" class="w-full md:w-56 lg:w-auto bg-white text-[#1906BE]/75 hover:bg-gray-200 transition-colors 
-                    duration-200 px-4 py-3 rounded-lg font-semibold flex items-center justify-center gap-3 shadow-md">
+                <!-- Boutons d'action -->
+                <div class="pt-4 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                    
+                    <!-- Bouton Principal : Créer un compte -->
+                    <a href="{{ route('auth.signup') }}" class="group w-full sm:w-auto bg-white text-indigo-950 hover:bg-blue-50 
+                    transition-all duration-300 px-7 py-3.5 rounded-xl font-semibold flex items-center justify-center gap-3 shadow-lg shadow-indigo-950/50 hover:shadow-xl hover:-translate-y-0.5">
                         <img src="/images/user-plus.png" alt="" class="w-5 h-5">
-                        <span>Créer un compte</span>
-                        <img src="/images/next.png" alt="" class="w-5 h-5 transition-transform duration-300 hover:translate-x-2">
+                        <span>{{ i18n.t('messages.create_account') }}</span>
+                        <img src="/images/next.png" alt="" class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1.5">
                     </a>
 
-                    <a href="{{ route('auth.login') }}" class="w-full md:w-56 lg:w-auto border border-white text-white hover:bg-white/10 transition-colors 
-                    duration-200 px-6 py-3 rounded-lg font-medium flex items-center justify-center gap-3">
-                        <img src="/images/login.png" alt="" class="w-5 h-5">
-                        <span>Se connecter</span>
+                    <!-- Bouton Secondaire : Se connecter -->
+                    <a href="{{ route('auth.login') }}" class="w-full sm:w-auto bg-white/5 hover:bg-white/15 backdrop-blur-md 
+                    border border-white/25 hover:border-white/50 text-white transition-all duration-300 px-7 py-3.5 rounded-xl 
+                    font-medium flex items-center justify-center gap-3 hover:-translate-y-0.5">
+                        <img src="/images/login.png" alt="" class="w-5 h-5 brightness-0 invert">
+                        <span>{{ i18n.t('messages.sign_in') }}</span>
                     </a>
                      
                 </div>
@@ -69,7 +128,6 @@
             </div>
 
         </div>
-
     </main>
     
 </body>

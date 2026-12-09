@@ -50,7 +50,7 @@ if (toggleContact && inputContact && labelContact && iconContact)
 
       // Change le texte du label au-dessus du champ
       // Le label devient "Téléphone"
-      labelContact.textContent = 'Téléphone'
+      labelContact.textContent = inputContact.dataset.phoneLabel
       // Change le type HTML du champ
       // Ici on utilise text car les numéros peuvent contenir le symbole +
       inputContact.type = 'text'
@@ -58,13 +58,13 @@ if (toggleContact && inputContact && labelContact && iconContact)
       // VineJS récupérera maintenant cette valeur dans phone_number
       inputContact.name = 'phone_number'
       // Change le texte d'aide affiché dans le champ
-      inputContact.placeholder = 'Numéro de téléphone'
+      inputContact.placeholder = inputContact.dataset.phonePlaceholder
       // Change l'image de l'icône
       // Elle devient l'icône téléphone
       iconContact.src = '/images/telephone.png'
       // Change le texte du lien de bascule
       // L'utilisateur pourra revenir vers l'e-mail
-      toggleContact.textContent = 'Utiliser un e-mail'
+      toggleContact.textContent = inputContact.dataset.toggleEmail
 
       // Restaure l'ancien numéro dans le champ
       inputContact.value = phoneValue
@@ -83,7 +83,7 @@ if (toggleContact && inputContact && labelContact && iconContact)
 
       // Change le texte du label
       // Le champ redevient un champ Email
-      labelContact.textContent = 'E-mail'
+      labelContact.textContent = inputContact.dataset.emailLabel
       // Change le type du champ HTML
       // Le navigateur fera une validation email automatique
       inputContact.type = 'email'
@@ -91,11 +91,11 @@ if (toggleContact && inputContact && labelContact && iconContact)
       // VineJS récupérera maintenant la valeur dans email
       inputContact.name = 'email'
       // Change le texte d'aide du champ
-      inputContact.placeholder = 'E-mail'
+      inputContact.placeholder = inputContact.dataset.emailPlaceholder
       // Change l'icône vers l'image email
       iconContact.src = '/images/email.png'
       // Change le texte du lien
-      toggleContact.textContent = 'Utiliser un téléphone'
+      toggleContact.textContent = inputContact.dataset.togglePhone
 
       // Remet l'ancien email dans le champ
       inputContact.value = emailValue

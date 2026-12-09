@@ -1,47 +1,68 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="{{ i18n.locale }}">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ title || 'Connexion' }}</title>
+    <title>{{ title || i18n.t('messages.login_title') }}</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Chargement de la police Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
     @vite('resources/js/login.js')
 
     <style>
-        body 
-        {
+        body {
             font-family: 'Poppins', sans-serif;
+        }
+        /* Style personnalisé pour l'autofill des navigateurs sur fond sombre */
+        input:-webkit-autofill,
+        input:-webkit-autofill:hover, 
+        input:-webkit-autofill:focus {
+            -webkit-text-fill-color: #ffffff;
+            -webkit-box-shadow: 0 0 0px 1000px #060638 inset;
+            transition: background-color 5000s ease-in-out 0s;
         }
     </style>
 </head>
 
-<body>
+<body class="bg-[#010126] text-white antialiased selection:bg-blue-500 selection:text-white">
+    
     {{-- ALERTE GLOBALE --}}
     @include('components/alert')
 
-    <main class="bg-[#010126] text-white flex flex-col items-center justify-center min-h-screen p-8">
+    <main class="relative flex flex-col items-center justify-center min-h-screen p-4 sm:p-8 overflow-hidden bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-[#0a0a4a] via-[#010126] to-[#000014]">
 
-        <section class="bg-[#010126] p-6 sm:p-8 rounded-2xl shadow-lg w-full max-w-md relative">
-           <!-- Bouton Fermer -->
-            <a href="{{ route('welcome') }}"  class="absolute top-4 left-4 hover:opacity-75">
-                <img src="images/close.png" alt="logo fermer" class="w-8 h-8">
+        <!-- Halos lumineux d'arrière-plan -->
+        <div class="pointer-events-none absolute -top-24 -left-24 h-96 w-96 rounded-full bg-blue-600/20 blur-3xl"></div>
+        <div class="pointer-events-none absolute -bottom-24 -right-24 h-96 w-96 rounded-full bg-indigo-600/15 blur-3xl"></div>
+
+        <!-- Carte principale (Effet Verre / Glassmorphism) -->
+        <section class="relative z-10 w-full max-w-md rounded-3xl bg-white/[0.03] backdrop-blur-xl border border-white/10 p-7 sm:p-10 shadow-[0_20px_50px_rgba(0,0,0,0.6)]">
+            
+            <!-- Bouton Fermer -->
+            <a href="{{ route('welcome') }}" title="{{ i18n.t('messages.signup_back_title') }}" class="group absolute top-5 left-5 flex h-10 w-10 items-center justify-center rounded-full bg-white/5 border border-white/10 hover:bg-white/15 hover:border-white/20 transition-all duration-200">
+                <img src="/images/close.png" alt="{{ i18n.t('messages.signup_close_alt') }}" class="w-4 h-4 opacity-75 group-hover:opacity-100 group-hover:scale-110 transition-all">
             </a>
             
-            <div class="flex justify-center mb-4">
-
-                <!-- Logo -->
-                @if(appSettings?.logo)
-                    {{-- Logo provenant de la base de données --}}
-                    <img src="/{{ appSettings.logo }}" alt="Logo {{ appSettings.appName }}" class="w-12 h-12 mb-2 rounded-lg">
-                @else
-                    {{-- Logo par défaut --}}
-                    <img src="/images/logo-pnrst.jpg" alt="Logo par défaut PNRST" class="w-12 h-12 mb-2 rounded-lg">
-                @end
-
+            <!-- En-tête : Logo + Titre -->
+            <div class="flex flex-col items-center text-center mt-2 mb-8">
+                <div class="p-1.5 rounded-2xl bg-gradient-to-b from-white/15 to-transparent border border-white/10 shadow-inner mb-4">
+                    @if(appSettings?.logo)
+                        <img src="/{{ appSettings.logo }}" alt="{{ i18n.t('messages.signup_logo_alt') }} {{ appSettings.appName }}" class="w-14 h-14 object-cover rounded-xl">
+                    @else
+                        <img src="/images/logo-pnrst.jpg" alt="{{ i18n.t('messages.signup_default_logo_alt') }}" class="w-14 h-14 object-cover rounded-xl">
+                    @end
+                </div>
             </div>
 
-            <h1 class="text-2xl sm:text-4xl font-extrabold">Connectez-vous</h1>
-            <div class="h-1 w-12 bg-blue-600 rounded-full mt-1 mb-6"></div>
+            <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight bg-gradient-to-r from-white via-white to-blue-200 
+            bg-clip-text text-transparent">
+                {{ i18n.t('messages.login_heading') }}
+            </h1>
+            <div class="h-1 w-12 bg-gradient-to-r from-blue-500 to-indigo-500 rounded-full mt-3"></div>
 
             <!-- Formulaire de connexion -->
             <form class="space-y-5" action="{{ route('auth.login.store') }}" method="POST">
@@ -49,64 +70,82 @@
                 {{ csrfField() }}
                 
                 <!-- Téléphone / Email -->
-                <div class="space-y-2">
-                    <label for="contact" class="block text-sm font-medium text-white" id="label-contact">E-mail ou téléphone</label>
-                    <div class="relative flex items-center">
-                        <img src="images/contact-us.png" alt="logo email vs phone" class="absolute left-4 w-7 h-7" 
-                        id="icone-contact">
-                        <input type="texte" name="login" id="contact" placeholder="E-mail ou numéro de téléphone" autocomplete="username" 
-                        class="w-full rounded-lg bg-transparent border border-gray-600 placeholder-gray-500 focus:ring-1 
-                        focus:outline-none text-gray-400 focus:border-blue-500 py-4 pl-14 pr-4">
+                <div class="space-y-1.5">
+                    <label for="contact" class="block text-xs font-medium uppercase tracking-wider text-gray-300 ml-1" id="label-contact">
+                        {{ i18n.t('messages.login_contact') }}
+                    </label>
+                    <div class="relative flex items-center group">
+                        <img src="/images/contact-us.png" alt="" class="absolute left-4 w-5 h-5 opacity-60 group-focus-within:opacity-100 transition-opacity pointer-events-none" id="icone-contact">
+                        <input type="text" name="login" id="contact" value="{{ old('login') || '' }}" 
+                        placeholder="{{ i18n.t('messages.login_contact_placeholder') }}" autocomplete="username" class="w-full rounded-xl 
+                        bg-white/[0.04] border border-white/10 placeholder-gray-500 text-white text-sm py-3.5 pl-12 pr-4 
+                        transition-all duration-200 hover:border-white/20 focus:bg-white/[0.07] focus:border-blue-500 
+                        focus:ring-2 focus:ring-blue-500/20 focus:outline-none">
                     </div>
 
-                    <!-- Message d'erreur vine -->
+                    <!-- Message d'erreur VineJS -->
                     @inputError('login')
                         @each(message in $messages)
-                            <p class="text-red-500 text-sm">
-                            {{ message }}</p>
+                            <p class="text-rose-400 text-xs font-medium flex items-center gap-1.5 mt-1 ml-1">
+                                <span class="inline-block w-1.5 h-1.5 rounded-full bg-rose-400"></span>
+                                {{ message }}
+                            </p>
                         @end
                     @end
-
                 </div>
 
                 <!-- Mot de passe -->
-                <div class="space-y-2">
-                    <label for="password" class="block text-sm font-medium text-white">Mot de passe</label>
-                    <div class="relative flex items-center">
-                        <img src="images/padlock.png" alt="logo password" class="absolute left-4 w-7 h-7">
-                        <input type="password" name="password" id="password" placeholder="Votre mot de passe" class="w-full 
-                        rounded-lg bg-transparent border border-gray-600 placeholder-gray-500 focus:ring-1 focus:outline-none 
-                        text-gray-400 focus:border-blue-500 py-4 pl-14 pr-4">
-                        <button type="button" id="password-visibility" class="absolute right-4 text-gray-400 hover:text-white 
-                        transition-colors">
-                            <img src="images/visible.png" alt="logo visibilité" class="w-7 h-7">
+                <div class="space-y-1.5">
+                    <div class="flex items-center justify-between ml-1">
+                        <label for="password" class="block text-xs font-medium uppercase tracking-wider text-gray-300">
+                            {{ i18n.t('messages.signup_password') }}
+                        </label>
+                        <a href="{{ route('auth.forgot') }}" class="text-xs font-medium text-blue-400 hover:text-blue-300 hover:underline transition-colors">
+                            {{ i18n.t('messages.login_forgot_password') }}
+                        </a>
+                    </div>
+
+                    <div class="relative flex items-center group">
+                        <img src="/images/padlock.png" alt="" class="absolute left-4 w-5 h-5 opacity-60 group-focus-within:opacity-100 transition-opacity pointer-events-none">
+                        <input type="password" name="password" id="password" placeholder="••••••••" 
+                        autocomplete="current-password" class="w-full rounded-xl bg-white/[0.04] border border-white/10 
+                        placeholder-gray-500 text-white text-sm py-3.5 pl-12 pr-12 transition-all duration-200 
+                        hover:border-white/20 focus:bg-white/[0.07] focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 
+                        focus:outline-none"
+                        >
+                        <button type="button" id="password-visibility" title="{{ i18n.t('messages.signup_password_visibility') }}" class="absolute right-3.5 p-1.5 rounded-lg text-gray-400 hover:text-white hover:bg-white/10 transition-all">
+                            <img src="/images/visible.png" alt="{{ i18n.t('messages.login_show_password') }}" class="w-5 h-5 opacity-75 hover:opacity-100">
                         </button>
                     </div>
 
-                    <!-- Message d'erreur vine -->
+                    <!-- Message d'erreur VineJS -->
                     @inputError('password')
                         @each(message in $messages)
-                            <p class="text-red-500 text-sm">
-                            {{ message }}</p>
+                            <p class="text-rose-400 text-xs font-medium flex items-center gap-1.5 mt-1 ml-1">
+                                <span class="inline-block w-1.5 h-1.5 rounded-full bg-rose-400"></span>
+                                {{ message }}
+                            </p>
                         @end
                     @end
-
-                    <a href="{{ route('auth.forgot') }}" class="text-sm text-blue-500 block text-right mt-2 hover:underline 
-                    transition-all">
-                        Mot de passe oublié ?</a>
                 </div>
 
-                <div class="pt-4">
-                    <button type="submit" class="w-full bg-white text-black font-semibold text-base py-3 rounded-xl 
-                    flex items-center justify-center gap-8 shadow-md hover:bg-gray-300 transition-colors duration-200">
-                        <img src="images/login-noir.png" alt="" class="w-7 h-7">
-                        <span>Se connecter</span>
+                <!-- Bouton de soumission -->
+                <div class="pt-3">
+                    <button type="submit" class="group relative w-full bg-gradient-to-r from-white to-gray-100 text-[#010126] font-semibold text-sm sm:text-base py-3.5 px-6 rounded-xl flex items-center justify-center gap-3 shadow-[0_10px_25px_rgba(255,255,255,0.15)] hover:shadow-[0_10px_30px_rgba(59,130,246,0.35)] hover:from-blue-50 hover:to-white active:scale-[0.99] transition-all duration-200">
+                        <img src="/images/login-noir.png" alt="" class="w-5 h-5 transition-transform duration-300 group-hover:translate-x-0.5">
+                        <span>{{ i18n.t('messages.sign_in') }}</span>
                     </button>
-
                 </div>
-                <p class="text-center text-sm text-gray-200">
-                    Pas de compte ? <a href="{{ route('auth.signup') }}" class="text-blue-500 hover:underline ml-1">S'inscrire</a>
-                </p>
+
+                <!-- Lien d'inscription -->
+                <div class="pt-2 border-t border-white/10 text-center">
+                    <p class="text-xs sm:text-sm text-gray-400">
+                        {{ i18n.t('messages.login_no_account') }}
+                        <a href="{{ route('auth.signup') }}" class="font-semibold text-blue-400 hover:text-blue-300 hover:underline ml-1 transition-colors">
+                            {{ i18n.t('messages.signup_submit') }}
+                        </a>
+                    </p>
+                </div>
                  
             </form>
 

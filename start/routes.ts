@@ -867,6 +867,18 @@ router
     // =====================================================
     router.get('/dashboard/parametres/preferences', [controllers.Settings, 'preferences'])
     .use(middleware.checkPermission({ permission: 'settings.view' })).as('settings.preferences')
+    
+    // =====================================================
+    // ENREGISTRER LES PRÉFÉRENCES DE L'UTILISATEUR
+    // =====================================================
+    router.post('/dashboard/parametres/preferences', [controllers.Settings, 'updatePreferences'])
+    .use(middleware.checkPermission({ permission: 'settings.view' })).as('settings.preferences.update')
+
+    // =====================================================
+    // MODIFIER LE THÈME DE L'UTILISATEUR
+    // =====================================================
+    router.post('/dashboard/parametres/preferences/theme', [controllers.Settings, 'updateTheme'])
+    .use(middleware.checkPermission({ permission: 'settings.view' })).as('settings.preferences.theme.update')
    
   })
   .use(middleware.auth())

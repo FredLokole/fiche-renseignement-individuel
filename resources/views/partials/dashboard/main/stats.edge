@@ -10,27 +10,31 @@
                 <img src="/images/ranking.png" alt="KPIs" class="w-4 h-4 menu-icon">
             </div>
             <div>
-                <h2 class="text-sm font-bold text-gray-900 dark:text-white uppercase tracking-wider">Indicateurs & Statistiques</h2>
-                <p class="text-[11px] text-gray-500 dark:text-gray-400">Vue synthétique sur l'ensemble des données</p>
+                <h2 class="text-sm font-bold text-gray-900 dark:text-white uppercase tracking-wider">
+                    {{ i18n.t('messages.indicators_statistics') }}
+                </h2>
+                <p class="text-[11px] text-gray-500 dark:text-gray-400">
+                    	{{ i18n.t('messages.data_overview') }}
+                </p>
             </div>
         </div>
 
         <!-- Filtres interactifs par catégorie -->
         <div class="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0" id="stats-category-tabs">
             <button type="button" data-filter="all" class="stats-tab active px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#007FFF] text-white transition-all shadow-sm">
-                Tous (16)
+                {{ i18n.t('messages.all_stats') }} (16)
             </button>
             <button type="button" data-filter="rh" class="stats-tab px-3 py-1.5 rounded-lg text-xs font-medium bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600 transition-all">
-                Agents & RH
+                {{ i18n.t('messages.agents_hr') }}
             </button>
             <button type="button" data-filter="carriere" class="stats-tab px-3 py-1.5 rounded-lg text-xs font-medium bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600 transition-all">
-                Carrière & Admin
+                {{ i18n.t('messages.career_admin') }}
             </button>
             <button type="button" data-filter="famille" class="stats-tab px-3 py-1.5 rounded-lg text-xs font-medium bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600 transition-all">
-                Famille & Profil
+                {{ i18n.t('messages.family_profile') }}
             </button>
             <button type="button" data-filter="geo" class="stats-tab px-3 py-1.5 rounded-lg text-xs font-medium bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600 transition-all">
-                Géographie
+                {{ i18n.t('messages.geography') }}
             </button>
         </div>
     </div>
@@ -43,9 +47,11 @@
             <div class="flex items-start justify-between">
                 <div>
                     <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 mb-1">
-                        Principal
+                        	{{ i18n.t('messages.category_principal') }}
                     </span>
-                    <h3 class="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Total Agents</h3>
+                    <h3 class="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">
+                        {{ i18n.t('messages.total_agents') }}
+                    </h3>
                     <!-- TOTAL DYNAMIQUE -->
                     <p class="text-2xl font-extrabold text-gray-900 dark:text-white mt-1">
                         {{ totalAgents.toLocaleString() }}
@@ -55,7 +61,7 @@
 
                         @if(agentsLastMonth === 0 && agentsThisMonth > 0) 
                             <!-- Aucun agent le mois précédent -->
-                            <span class="text-blue-600 dark:text-blue-400">&uarr; Nouveau</span>
+                            <span class="text-blue-600 dark:text-blue-400">&uarr; {{ i18n.t('messages.new') }}</span>
                         @elseif(agentsPercentage > 0)
                             <!-- Augmentation -->
                            <span class="text-blue-600 dark:text-blue-400">&uarr; +{{ agentsPercentage }}%</span>
@@ -67,7 +73,7 @@
                             <span class="text-gray-500 dark:text-gray-400">&rarr; 0%</span>
                         @end
                         
-                        <span class="text-gray-500 dark:text-gray-300 font-normal">Ce mois</span>
+                        <span class="text-gray-500 dark:text-gray-300 font-normal">{{ i18n.t('messages.this_month') }}</span>
 
                     </div>
                 </div>
@@ -82,15 +88,19 @@
             <div class="flex items-start justify-between">
                 <div>
                     <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-indigo-50 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400 mb-1">
-                        Système
+                        {{ i18n.t('messages.category_system') }}
                     </span>
-                    <h3 class="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Utilisateurs</h3>
+                    <h3 class="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">
+                        {{ i18n.t('messages.users_count') }}
+                    </h3>
                     <p class="text-2xl font-extrabold text-gray-900 dark:text-white mt-1">
                         {{ totalUsers.toLocaleString() }}
                     </p>
                     <div class="flex items-center gap-1.5 mt-2 text-[11px] text-indigo-600 dark:text-indigo-400 font-medium">
-                        <span> {{ verifiedUsers }} actifs</span>
-                        <span class="text-gray-500 dark:text-gray-300 font-normal">&bull; {{ totalAdmins }} Administrateurs</span>
+                        <span> {{ verifiedUsers }} {{ i18n.t('messages.active') }}</span>
+                        <span class="text-gray-500 dark:text-gray-300 font-normal">&bull; 
+                            {{ totalAdmins }} {{ i18n.t('messages.administrators') }}
+                        </span>
                     </div>
                 </div>
                 <div class="w-11 h-11 bg-indigo-50 dark:bg-indigo-900/40 text-indigo-600 rounded-xl flex items-center justify-center shrink-0">
@@ -104,17 +114,19 @@
             <div class="flex items-start justify-between">
                 <div>
                     <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-violet-50 dark:bg-violet-900/30 text-violet-600 dark:text-violet-400 mb-1">
-                        Organisation
+                        {{ i18n.t('messages.category_organization') }}
                     </span>
-                    <h3 class="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Structures</h3>
+                    <h3 class="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">
+                        {{ i18n.t('messages.structures') }}
+                    </h3>
                     <p class="text-2xl font-extrabold text-gray-900 dark:text-white mt-1">
                         {{ totalStructures.toLocaleString() }}
                     </p>
                     <div class="flex items-center gap-1.5 mt-2 text-[11px] text-violet-600 dark:text-violet-400 font-medium">
                         <span>
-                            {{ totalDirections }} Directions
+                            {{ totalDirections }} {{ i18n.t('messages.directions') }}
                             &bull;
-                            {{ totalServices }} Services
+                            {{ totalServices }} {{ i18n.t('messages.services') }}
                         </span>
                     </div>
                 </div>
@@ -129,15 +141,17 @@
             <div class="flex items-start justify-between">
                 <div>
                     <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-50 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400 mb-1">
-                        Compétences
+                        {{ i18n.t('messages.category_skills') }}
                     </span>
-                    <h3 class="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Formations</h3>
+                    <h3 class="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">
+                        {{ i18n.t('messages.trainings') }}
+                    </h3>
                     <p class="text-2xl font-extrabold text-gray-900 dark:text-white mt-1">
                         {{ totalTrainings.toLocaleString() }}
                     </p>
                     <div class="flex items-center gap-1.5 mt-2 text-[11px] text-emerald-600 dark:text-emerald-400 font-medium">
                         <span>&uarr; +{{ trainingsThisYear }}</span>
-                        <span class="text-gray-500 dark:text-gray-300 font-normal">Cette année</span>
+                        <span class="text-gray-500 dark:text-gray-300 font-normal">{{ i18n.t('messages.this_year') }}</span>
                     </div>
                 </div>
                 <div class="w-11 h-11 bg-emerald-50 dark:bg-emerald-900/40 text-emerald-600 rounded-xl flex items-center justify-center shrink-0">
@@ -151,15 +165,17 @@
             <div class="flex items-start justify-between">
                 <div>
                     <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-teal-50 dark:bg-teal-900/30 text-teal-600 dark:text-teal-400 mb-1">
-                        Savoir-faire
+                        {{ i18n.t('messages.category_know_how') }}
                     </span>
-                    <h3 class="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Domaines d'Expertise</h3>
+                    <h3 class="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">
+                        {{ i18n.t('messages.expertise_domains') }}
+                    </h3>
                     <p class="text-2xl font-extrabold text-gray-900 dark:text-white mt-1">
                         {{ totalDomainsExpertise.toLocaleString() }}
                     </p>
                     <div class="flex items-center gap-1.5 mt-2 text-[11px] text-teal-600 dark:text-teal-400 font-medium">
                         <span>
-                            {{ totalDomainsExpertise === 1 ? 'Spécialisation' : 'Spécialisations' }}
+                            {{ totalDomainsExpertise === 1 ? i18n.t('messages.specialization') : i18n.t('messages.specializations') }}
                         </span>
                     </div>
                 </div>
@@ -174,14 +190,16 @@
             <div class="flex items-start justify-between">
                 <div>
                     <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-sky-50 dark:bg-sky-900/30 text-sky-600 dark:text-sky-400 mb-1">
-                        Missions
+                        {{ i18n.t('messages.category_missions') }}
                     </span>
-                    <h3 class="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Lettres de Mission</h3>
+                    <h3 class="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">
+                        {{ i18n.t('messages.mission_letters') }}
+                    </h3>
                     <p class="text-2xl font-extrabold text-gray-900 dark:text-white mt-1">
                         {{ totalLetters.toLocaleString() }}
                     </p>
                     <div class="flex items-center gap-1.5 mt-2 text-[11px] text-sky-600 dark:text-sky-400 font-medium">
-                        <span>Lettres enregistrées</span>
+                        <span>{{ i18n.t('messages.registered_letters') }}</span>
                     </div>
                 </div>
                 <div class="w-11 h-11 bg-sky-50 dark:bg-sky-900/40 text-sky-600 rounded-xl flex items-center justify-center shrink-0">
@@ -195,19 +213,21 @@
             <div class="flex items-start justify-between">
                 <div>
                     <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-rose-50 dark:bg-rose-900/30 text-rose-600 dark:text-rose-400 mb-1">
-                        Discipline
+                        {{ i18n.t('messages.category_discipline') }}
                     </span>
-                    <h3 class="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Dossiers Disciplinaires</h3>
+                    <h3 class="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">
+                        {{ i18n.t('messages.disciplinary_records') }}
+                    </h3>
                     <p class="text-2xl font-extrabold text-gray-900 dark:text-white mt-1"> 
                         {{ totalDisciplinaryFiles.toLocaleString() }}
                     </p>
                     <div class="flex items-center gap-1.5 mt-2 text-[11px] text-rose-600 dark:text-rose-400 font-medium">
                         <span>
-                            {{ ongoingDisciplinaryFiles }} en cours
+                            {{ ongoingDisciplinaryFiles }} {{ i18n.t('messages.ongoing') }}
                         </span>
                         <span class="text-gray-500 dark:text-gray-300 font-normal">&bull;
                             {{ resolvedDisciplinaryFiles }}
-                            {{ resolvedDisciplinaryFiles === 1 ? 'résolu' : 'résolus' }}
+                            {{ resolvedDisciplinaryFiles === 1 ? i18n.t('messages.resolved') : i18n.t('messages.resolved_plural') }}
                         </span>
                     </div>
                 </div>
@@ -222,15 +242,21 @@
             <div class="flex items-start justify-between">
                 <div>
                     <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-purple-50 dark:bg-purple-900/30 text-purple-600 dark:text-purple-400 mb-1">
-                        Performance
+                        {{ i18n.t('messages.category_performance') }}
                     </span>
-                    <h3 class="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Évaluations</h3>
+                    <h3 class="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">
+                        {{ i18n.t('messages.evaluations') }}
+                    </h3>
                     <p class="text-2xl font-extrabold text-gray-900 dark:text-white mt-1">
                         {{ totalEvaluations.toLocaleString() }}
                     </p>
                     <div class="flex items-center gap-1.5 mt-2 text-[11px] text-purple-600 dark:text-purple-400 font-medium">
-                        <span class="text-purple-600 dark:text-purple-400"> {{ evaluationsPercentage }}% complétées </span> 
-                        <span class="text-gray-500 dark:text-gray-300 font-normal"> &bull; {{ ongoingEvaluations }} en cours </span>
+                        <span class="text-purple-600 dark:text-purple-400"> 
+                            {{ evaluationsPercentage }}% {{ i18n.t('messages.completed') }} 
+                        </span> 
+                        <span class="text-gray-500 dark:text-gray-300 font-normal"> &bull; 
+                            {{ ongoingEvaluations }} {{ i18n.t('messages.ongoing') }} 
+                        </span>
                     </div>
                 </div>
                 <div class="w-11 h-11 bg-purple-50 dark:bg-purple-900/40 text-purple-600 rounded-xl flex items-center justify-center shrink-0">
@@ -244,17 +270,23 @@
             <div class="flex items-start justify-between">
                 <div>
                     <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-50 dark:bg-amber-900/30 text-amber-600 dark:text-amber-400 mb-1">
-                        Filiation
+                        {{ i18n.t('messages.category_filiation') }}
                     </span>
-                    <h3 class="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Parents Enregistrés</h3>
+                    <h3 class="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">
+                        {{ i18n.t('messages.registered_parents') }}
+                    </h3>
                     <!-- TOTAL DYNAMIQUE -->
                     <p class="text-2xl font-extrabold text-gray-900 dark:text-white mt-1">
                         {{ totalParents.toLocaleString() }}
                     </p>
                     <!-- STATUTS DYNAMIQUES -->
                     <div class="flex items-center gap-1.5 mt-2 text-[11px] text-amber-600 dark:text-amber-400 font-medium">
-                        <span class="text-amber-600 dark:text-amber-400">{{ livingParents }} Vivants</span>
-                        <span class="text-gray-500 dark:text-gray-300">{{ deceasedParents }} Décédés</span>
+                        <span class="text-amber-600 dark:text-amber-400">
+                            {{ livingParents }} {{ i18n.t('messages.living') }}
+                        </span>
+                        <span class="text-gray-500 dark:text-gray-300">
+                            {{ deceasedParents }} {{ i18n.t('messages.deceased') }}
+                        </span>
                     </div>
                 </div>
                 <div class="w-11 h-11 bg-amber-50 dark:bg-amber-900/40 text-amber-600 rounded-xl flex items-center justify-center shrink-0">
@@ -268,14 +300,16 @@
             <div class="flex items-start justify-between">
                 <div>
                     <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-red-50 dark:bg-red-900/30 text-red-600 dark:text-red-400 mb-1">
-                        État Civil
+                        {{ i18n.t('messages.category_civil_status') }}
                     </span>
-                    <h3 class="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Conjoints</h3>
+                    <h3 class="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">
+                        {{ i18n.t('messages.spouses') }}
+                    </h3>
                     <p class="text-2xl font-extrabold text-gray-900 dark:text-white mt-1">
                          {{ totalSpouses.toLocaleString() }}
                     </p>
                     <div class="flex items-center gap-1.5 mt-2 text-[11px] text-red-600 dark:text-red-400 font-medium">
-                        <span> Conjoints enregistrés</span>
+                        <span>{{ i18n.t('messages.registered_spouses') }}</span>
                     </div>
                 </div>
                 <div class="w-11 h-11 bg-red-50 dark:bg-red-900/40 text-red-600 rounded-xl flex items-center justify-center shrink-0">
@@ -289,19 +323,27 @@
             <div class="flex items-start justify-between">
                 <div>
                     <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-green-50 dark:bg-green-900/30 text-green-600 dark:text-green-400 mb-1">
-                        Linguistique
+                        {{ i18n.t('messages.category_linguistics') }}
                     </span>
-                    <h3 class="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Langues Parlées</h3>
+                    <h3 class="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">
+                        {{ i18n.t('messages.spoken_languages') }}
+                    </h3>
                     <p class="text-2xl font-extrabold text-gray-900 dark:text-white mt-1">
                         {{ totalLanguages.toLocaleString() }}
                     </p>
                     <div class="flex items-center gap-1.5 mt-2 text-[11px] text-green-600 dark:text-green-400 font-medium">
 
-                        <span class="text-blue-600 dark:text-blue-400">{{ localLanguages }} Locales</span>
+                        <span class="text-blue-600 dark:text-blue-400">
+                            {{ localLanguages }} {{ i18n.t('messages.local_languages') }}
+                        </span>
                         <span class="text-gray-500 dark:text-gray-300">&bull;</span>
-                        <span class="text-green-600 dark:text-green-400">{{ nationalLanguages }} Nationales</span>
+                        <span class="text-green-600 dark:text-green-400">
+                            {{ nationalLanguages }} {{ i18n.t('messages.national_languages') }}
+                        </span>
                         <span class="text-gray-500 dark:text-gray-300">&bull;</span>
-                        <span class="text-gray-500 dark:text-gray-300">{{ foreignLanguages }} Internationales</span>
+                        <span class="text-gray-500 dark:text-gray-300">
+                            {{ foreignLanguages }} {{ i18n.t('messages.international_languages') }}
+                        </span>
 
                     </div>
                 </div>
@@ -316,15 +358,17 @@
             <div class="flex items-start justify-between">
                 <div>
                     <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-yellow-50 dark:bg-yellow-900/30 text-yellow-600 dark:text-yellow-400 mb-1">
-                        Citoyenneté
+                        {{ i18n.t('messages.category_citizenship') }}
                     </span>
-                    <h3 class="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Nationalités</h3>
+                    <h3 class="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">
+                        {{ i18n.t('messages.nationalities') }}
+                    </h3>
                     <p class="text-2xl font-extrabold text-gray-900 dark:text-white mt-1"> 
                         {{ totalNationalities.toLocaleString() }}
                     </p>
                     <div class="flex items-center gap-1.5 mt-2 text-[11px] text-yellow-600 dark:text-yellow-400 font-medium">
                         <span>
-                            {{ totalNationalities === 1 ? 'Nationalité répertoriée' : 'Nationalités répertoriées'}}
+                            {{ totalNationalities === 1 ? i18n.t('messages.nationality_listed') : i18n.t('messages.nationalities_listed') }}
                         </span>
                     </div>
                 </div>
@@ -339,14 +383,16 @@
             <div class="flex items-start justify-between">
                 <div>
                     <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 mb-1">
-                        International
+                        {{ i18n.t('messages.category_international') }}
                     </span>
-                    <h3 class="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Pays Visités</h3>
+                    <h3 class="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">
+                        {{ i18n.t('messages.visited_countries') }}
+                    </h3>
                     <p class="text-2xl font-extrabold text-gray-900 dark:text-white mt-1">
                          {{ totalVisitedCountries.toLocaleString() }}
                     </p>
                     <div class="flex items-center gap-1.5 mt-2 text-[11px] text-blue-600 dark:text-blue-400 font-medium">
-                        <span>{{ totalVisitedCountries === 1 ? 'Pays visité' : 'Pays visités' }}</span>
+                        <span>{{ totalVisitedCountries === 1 ? i18n.t('messages.visited_country') : i18n.t('messages.visited_countries') }}</span>
                     </div>
                 </div>
                 <div class="w-11 h-11 bg-blue-50 dark:bg-blue-900/40 text-blue-600 rounded-xl flex items-center justify-center shrink-0">
@@ -360,14 +406,16 @@
             <div class="flex items-start justify-between">
                 <div>
                     <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-green-50 dark:bg-green-900/30 text-green-600 dark:text-green-400 mb-1">
-                        National
+                        {{ i18n.t('messages.category_national') }}
                     </span>
-                    <h3 class="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Provinces RDC</h3>
+                    <h3 class="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">
+                        {{ i18n.t('messages.provinces_drc') }}
+                    </h3>
                     <p class="text-2xl font-extrabold text-gray-900 dark:text-white mt-1">
                         {{ totalProvinces.toLocaleString() }}
                     </p>
                     <div class="flex items-center gap-1.5 mt-2 text-[11px] text-green-600 dark:text-green-400 font-medium">
-                        <span>{{ provincesPercentage }}% couvertes</span>
+                        <span>{{ provincesPercentage }}% {{ i18n.t('messages.covered') }}</span>
                     </div>
                 </div>
                 <div class="w-11 h-11 bg-green-50 dark:bg-green-900/40 text-green-600 rounded-xl flex items-center justify-center shrink-0">
@@ -381,15 +429,17 @@
             <div class="flex items-start justify-between">
                 <div>
                     <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-violet-50 dark:bg-violet-900/30 text-violet-600 dark:text-violet-400 mb-1">
-                        Découpage
+                        {{ i18n.t('messages.category_division') }}
                     </span>
-                    <h3 class="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Territoires</h3>
+                    <h3 class="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">
+                        {{ i18n.t('messages.territories') }}
+                    </h3>
                     <p class="text-2xl font-extrabold text-gray-900 dark:text-white mt-1"> 
                         {{ totalTerritories.toLocaleString() }}
                     </p>
                     <div class="flex items-center gap-1.5 mt-2 text-[11px] text-violet-600 dark:text-violet-400 font-medium">
                         <span>
-                            {{ totalTerritories === 1 ? 'Entité territoriale' : 'Entités territoriales'}}
+                            {{ totalTerritories === 1 ? i18n.t('messages.territorial_entity') : i18n.t('messages.territorial_entities') }}
                         </span>
                     </div>
                 </div>
@@ -404,15 +454,17 @@
             <div class="flex items-start justify-between">
                 <div>
                     <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 mb-1">
-                        Local
+                        {{ i18n.t('messages.category_local') }}
                     </span>
-                    <h3 class="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Secteurs</h3>
+                    <h3 class="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">
+                        {{ i18n.t('messages.sectors') }}
+                    </h3>
                     <p class="text-2xl font-extrabold text-gray-900 dark:text-white mt-1">
                         {{ totalSectors.toLocaleString() }}
                     </p>
                     <div class="flex items-center gap-1.5 mt-2 text-[11px] text-blue-600 dark:text-blue-400 font-medium">
                         <span>
-                            {{ totalSectors === 1 ? 'Zone administrative' : 'Zones administratives'}}
+                            {{ totalSectors === 1 ? i18n.t('messages.administrative_zone') : i18n.t('messages.administrative_zones') }}
                         </span>
                     </div>
                 </div>

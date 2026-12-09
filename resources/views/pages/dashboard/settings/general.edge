@@ -10,12 +10,12 @@
         {{-- Fil d'ariane --}}
         <nav class="flex items-center gap-2 text-xs font-medium text-slate-500 dark:text-slate-400 mb-4">
             <a href="{{ route('dashboard.settings') }}" class="hover:text-blue-600 dark:hover:text-blue-400 transition">
-                Paramètres
+                {{ i18n.t('messages.settings') }}
             </a>
             <svg class="w-3.5 h-3.5 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
             </svg>
-            <span class="text-slate-900 dark:text-white font-semibold">Informations générales</span>
+            <span class="text-slate-900 dark:text-white font-semibold">{{ i18n.t('messages.general_information') }}</span>
         </nav>
 
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
@@ -23,14 +23,14 @@
             <div>
                 <div class="flex items-center gap-3">
                     <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
-                        Informations générales
+                        {{ i18n.t('messages.general_information') }}
                     </h1>
                     <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-200/80 dark:bg-blue-900/30 dark:text-blue-300 dark:border-blue-800">
                         {{ appSettings.appName || '' }}
                     </span>
                 </div>
                 <p class="mt-1.5 text-sm text-slate-500 dark:text-slate-400 max-w-2xl">
-                    Personnalisez l'identité visuelle et les coordonnées officielles de votre plateforme. Ces éléments apparaîtront sur vos rapports et documents générés.
+                    {{ i18n.t('messages.settings_general_page_description') }}
                 </p>
             </div>
 
@@ -39,7 +39,7 @@
                 <svg class="w-4 h-4 text-slate-500 group-hover:-translate-x-0.5 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
                 </svg>
-                Retour
+                {{ i18n.t('messages.settings_back') }}
             </a>
 
         </div>
@@ -49,7 +49,7 @@
     {{-- =====================================================
          FORMULAIRE DES INFORMATIONS GÉNÉRALES
     ====================================================== --}}
-    <form id="generalSettingsForm" action="{{ route('settings.general.update') }}" method="POST" enctype="multipart/form-data" 
+    <form id="generalSettingsForm" data-logo-format-error="{{ i18n.t('messages.general_logo_format_error') }}" data-logo-size-error="{{ i18n.t('messages.general_logo_size_error') }}" action="{{ route('settings.general.update') }}" method="POST" enctype="multipart/form-data" 
     class="space-y-6">
         
         {{ csrfField() }}
@@ -67,10 +67,10 @@
                     </svg>
                 </div>
                 <h2 class="text-base font-semibold text-slate-900 dark:text-white">
-                    Identité de l'application
+                    {{ i18n.t('messages.application_identity') }}
                 </h2>
                 <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
-                    Définissez le nom public, l'acronyme et le logo officiel utilisés dans l'interface et les en-têtes de documents.
+                    {{ i18n.t('messages.application_identity_description') }}
                 </p>
             </div>
 
@@ -81,7 +81,7 @@
                 <div>
 
                     <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-3">
-                        Logo de l'application
+                        {{ i18n.t('messages.application_logo') }}
                     </label>
 
                     <div class="flex flex-col sm:flex-row items-start sm:items-center gap-5">
@@ -92,12 +92,12 @@
                         
                             @if(settings.logo)
 
-                            <img id="logoPreview" src="{{ asset(settings.logo) }}" alt="Logo actuel de l'application" 
+                            <img id="logoPreview" src="{{ asset(settings.logo) }}" alt="{{ i18n.t('messages.current_application_logo_alt') }}" 
                             class="w-full h-full object-contain transition-all duration-200">
                             
                             @else
 
-                                <img id="logoPreview" src="/images/monitor.png" alt="Logo par défaut" class="w-12 h-12 
+                                <img id="logoPreview" src="/images/monitor.png" alt="{{ i18n.t('messages.default_application_logo_alt') }}" class="w-12 h-12 
                                 object-contain transition-all duration-200">
                             
                             @end
@@ -119,7 +119,7 @@
 
                                 <div>
                                     <p class="text-sm font-medium text-slate-700 dark:text-slate-200">
-                                        <span class="text-blue-600 dark:text-blue-400 font-semibold">Cliquez pour importer</span> ou glissez un fichier
+                                        <span class="text-blue-600 dark:text-blue-400 font-semibold">{{ i18n.t('messages.logo_upload_click') }}</span> {{ i18n.t('messages.logo_upload_or_drop') }}
                                     </p>
 
                                     {{-- Nom du fichier sélectionné --}}
@@ -128,8 +128,8 @@
                                     {{-- BOUTON POUR ANNULER LA SÉLECTION --}}
                                     <button type="button" id="cancelLogoSelection" class="hidden text-xs font-semibold 
                                     text-red-500 hover:text-red-600 transition flex mt-1">
-                                        <img src="/images/close-2.png" alt="Annuler" class="w-4 h-4 mr-1">
-                                        Annuler le changement
+                                        <img src="/images/close-2.png" alt="" class="w-4 h-4 mr-1">
+                                        {{ i18n.t('messages.cancel_logo_selection') }}
                                     </button>
 
                                     {{-- Message d'erreur --}}
@@ -167,7 +167,7 @@
 
                                 <span class="text-sm text-red-600 dark:text-red-400 group-hover:text-red-700 dark:group-hover:text-red-300 
                                 transition-colors">
-                                    Supprimer le logo actuel
+                                    {{ i18n.t('messages.remove_current_logo') }}
                                 </span>
 
                             </label>
@@ -185,10 +185,10 @@
                     <div class="sm:col-span-2">
 
                         <label for="appName" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">
-                            Nom de l'application <span class="text-rose-500">*</span>
+                            {{ i18n.t('messages.application_name') }} <span class="text-rose-500">*</span>
                         </label>
                         <input type="text" id="appName" name="appName" value="{{ settings.appName || '' }}" 
-                        placeholder="Ex. SIGRI v2.0" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 
+                        placeholder="{{ i18n.t('messages.application_name_placeholder') }}" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 
                         dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-900 dark:text-white 
                         placeholder:text-slate-400 focus:ring-4 focus:ring-blue-500/15 focus:border-blue-500 outline-none 
                         transition">
@@ -207,10 +207,10 @@
                     {{-- Sigle --}}
                     <div>
                         <label for="acronym" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">
-                            Sigle <span class="text-rose-500">*</span>
+                            {{ i18n.t('messages.application_acronym') }} <span class="text-rose-500">*</span>
                         </label>
                         <input type="text" id="acronym" name="acronym" value="{{ settings.acronym || '' }}" 
-                        placeholder="Ex. SIGRI" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 
+                        placeholder="{{ i18n.t('messages.application_acronym_placeholder') }}" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 
                         dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-900 dark:text-white uppercase 
                         placeholder:normal-case placeholder:text-slate-400 focus:ring-4 focus:ring-blue-500/15 
                         focus:border-blue-500 outline-none transition">
@@ -231,10 +231,10 @@
                 {{-- Nom complet --}}
                 <div>
                     <label for="fullName" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">
-                        Intitulé complet <span class="text-rose-500">*</span>
+                        {{ i18n.t('messages.application_full_name') }} <span class="text-rose-500">*</span>
                     </label>
                     <input type="text" id="fullName" name="fullName" value="{{ settings.fullName || '' }}" 
-                    placeholder="Système Intégré de Gestion des Renseignements Individuels" class="w-full px-4 py-2.5 
+                    placeholder="{{ i18n.t('messages.application_full_name_placeholder') }}" class="w-full px-4 py-2.5 
                     rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-900 
                     dark:text-white placeholder:text-slate-400 focus:ring-4 focus:ring-blue-500/15 focus:border-blue-500 
                     outline-none transition">
@@ -254,12 +254,12 @@
                 <div>
                     <div class="flex items-center justify-between mb-1.5">
                         <label for="description" class="block text-sm font-medium text-slate-700 dark:text-slate-300">
-                            Description de l'application
+                            {{ i18n.t('messages.application_description') }}
                             
                         </label>
-                        <span class="text-xs text-slate-400">Optionnel</span>
+                        <span class="text-xs text-slate-400">{{ i18n.t('messages.optional') }}</span>
                     </div>
-                    <textarea id="description" name="description" rows="4" placeholder="Décrivez brièvement la mission et le périmètre de cette plateforme..." class="w-full px-4 py-3 rounded-xl border border-slate-300 
+                    <textarea id="description" name="description" rows="4" placeholder="{{ i18n.t('messages.application_description_placeholder') }}" class="w-full px-4 py-3 rounded-xl border border-slate-300 
                     dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-900 dark:text-white placeholder:text-slate-400 
                     focus:ring-4 focus:ring-blue-500/15 focus:border-blue-500 outline-none transition resize-none">{{ settings.description || '' }}</textarea>
 
@@ -293,10 +293,10 @@
                     </svg>
                 </div>
                 <h2 class="text-base font-semibold text-slate-900 dark:text-white">
-                    Informations institutionnelles
+                    {{ i18n.t('messages.institutional_information') }}
                 </h2>
                 <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
-                    Renseignez les coordonnées de l'organisme ou de l'établissement de tutelle pour les pieds de page officiels et les notifications.
+                    {{ i18n.t('messages.institutional_information_description') }}
                 </p>
             </div>
 
@@ -306,10 +306,10 @@
                 {{-- Nom de l'institution --}}
                 <div>
                     <label for="institutionName" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">
-                        Nom de l'institution ou organisme
+                        {{ i18n.t('messages.institution_name') }}
                     </label>
                     <input type="text" id="institutionName" name="institutionName" value="{{ settings.institutionName || '' }}"
-                    placeholder="Ex. Ministère / Direction Générale..." class="w-full px-4 py-2.5 rounded-xl border 
+                    placeholder="{{ i18n.t('messages.institution_name_placeholder') }}" class="w-full px-4 py-2.5 rounded-xl border 
                     border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-900 dark:text-white 
                     placeholder:text-slate-400 focus:ring-4 focus:ring-blue-500/15 focus:border-blue-500 outline-none 
                     transition">
@@ -328,7 +328,7 @@
                 {{-- Adresse --}}
                 <div>
                     <label for="institutionAddress" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">
-                        Adresse physique
+                        {{ i18n.t('messages.physical_address') }}
                     </label>
                     <div class="relative">
                         <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
@@ -338,7 +338,7 @@
                             </svg>
                         </span>
                         <input type="text" id="institutionAddress" name="institutionAddress" value="{{ settings.institutionAddress || '' }}"
-                        placeholder="Avenue, Numéro, Commune, Ville" class="w-full pl-10 pr-4 py-2.5 rounded-xl border 
+                        placeholder="{{ i18n.t('messages.physical_address_placeholder') }}" class="w-full pl-10 pr-4 py-2.5 rounded-xl border 
                         border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-900 dark:text-white 
                         placeholder:text-slate-400 focus:ring-4 focus:ring-blue-500/15 focus:border-blue-500 outline-none 
                         transition">
@@ -359,7 +359,7 @@
                     {{-- Adresse e-mail --}}
                     <div>
                         <label for="institutionEmail" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">
-                            E-mail officiel
+                            {{ i18n.t('messages.official_email') }}
                         </label>
                         <div class="relative">
                             <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
@@ -368,7 +368,7 @@
                                 </svg>
                             </span>
                             <input type="email" id="institutionEmail" name="institutionEmail" value="{{ settings.institutionEmail || '' }}"
-                            placeholder="contact@institution.cd" class="w-full pl-10 pr-4 py-2.5 rounded-xl border 
+                            placeholder="{{ i18n.t('messages.official_email_placeholder') }}" class="w-full pl-10 pr-4 py-2.5 rounded-xl border 
                             border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-900 
                             dark:text-white placeholder:text-slate-400 focus:ring-4 focus:ring-blue-500/15 
                             focus:border-blue-500 outline-none transition">
@@ -388,7 +388,7 @@
                     {{-- Téléphone --}}
                     <div>
                         <label for="institutionPhone" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">
-                            Téléphone
+                            {{ i18n.t('messages.institution_phone') }}
                         </label>
                         <div class="relative">
                             <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
@@ -397,7 +397,7 @@
                                 </svg>
                             </span>
                             <input type="tel" id="institutionPhone" name="institutionPhone" value="{{ settings.institutionPhone || '' }}"
-                            placeholder="+243 81 000 0000" class="w-full pl-10 pr-4 py-2.5 rounded-xl border 
+                            placeholder="{{ i18n.t('messages.institution_phone_placeholder') }}" class="w-full pl-10 pr-4 py-2.5 rounded-xl border 
                             border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-900 
                             dark:text-white placeholder:text-slate-400 focus:ring-4 focus:ring-blue-500/15 
                             focus:border-blue-500 outline-none transition">
@@ -419,7 +419,7 @@
                 {{-- Site web --}}
                 <div>
                     <label for="website" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">
-                        Site web officiel
+                        {{ i18n.t('messages.official_website') }}
                     </label>
                     <div class="relative">
                         <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
@@ -428,7 +428,7 @@
                             </svg>
                         </span>
                         <input type="text" id="website" name="website" value="{{ settings.website || '' }}"
-                        placeholder="https://www.institution.cd" class="w-full pl-10 pr-4 py-2.5 rounded-xl border 
+                        placeholder="{{ i18n.t('messages.official_website_placeholder') }}" class="w-full pl-10 pr-4 py-2.5 rounded-xl border 
                         border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-900 dark:text-white 
                         placeholder:text-slate-400 focus:ring-4 focus:ring-blue-500/15 focus:border-blue-500 outline-none 
                         transition">
@@ -457,7 +457,7 @@
             <a href="{{ route('dashboard.settings') }}" class="px-5 py-2.5 rounded-xl border border-slate-300 
             dark:border-slate-600 text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 
             dark:hover:bg-slate-700 transition">
-                Annuler
+                {{ i18n.t('messages.cancel') }}
             </a>
 
             <button type="submit" id="submitBtn" class="inline-flex items-center justify-center gap-2 px-6 py-2.5 
@@ -466,7 +466,7 @@
                 <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
                 </svg>
-                    Enregistrer les modifications
+                    {{ i18n.t('messages.save_changes') }}
             </button>
 
         </div>
@@ -558,7 +558,7 @@
 
                     if (!allowedExtensions.includes(extension)) 
                     {
-                        logoError.textContent = 'Format non autorisé. Formats acceptés : JPG, JPEG, PNG et WEBP.';
+                        logoError.textContent = form.dataset.logoFormatError;
 
                         logoError.classList.remove('hidden');
 
@@ -574,7 +574,7 @@
 
                     if (file.size > maxSize) 
                     {
-                        logoError.textContent = 'Le logo ne doit pas dépasser 2 Mo.';
+                        logoError.textContent = form.dataset.logoSizeError;
 
                         logoError.classList.remove('hidden');
 

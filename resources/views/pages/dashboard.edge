@@ -11,30 +11,49 @@
             <div class="absolute right-20 top-0 w-32 h-32 bg-blue-400/20 rounded-full blur-xl pointer-events-none"></div>
 
             <div class="relative z-10 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                
+                {{-- MESSAGE DE BIENVENUE --}}
                 <div>
                     <h1 class="text-2xl sm:text-3xl font-bold tracking-tight">
-                        Bonjour, {{ auth.user?.profil?.name || auth.user?.username }}
+                        {{ i18n.t('messages.greeting') }}, 
+                        {{ auth.user?.profil?.name || auth.user?.username }}
                     </h1>
                     <p class="text-sm text-blue-100/90 mt-1 max-w-xl">
-                        Bienvenue sur la plateforme centrale de gestion des fiches individuelles, carrières et compétences.
+                        {{ i18n.t('messages.dashboard_welcome') }}
                     </p>
                 </div>
 
+                {{-- INDICATEURS PRINCIPAUX --}}
                 <div class="flex flex-wrap items-center gap-3">
+
+                    {{-- TOTAL AGENTS --}}
                     <div class="bg-white/10 backdrop-blur-md px-4 py-2.5 rounded-xl border border-white/15 text-center">
-                        <p class="text-[11px] text-blue-200 uppercase font-semibold tracking-wider">Total Agents</p>
+                        <p class="text-[11px] text-blue-200 uppercase font-semibold tracking-wider">
+                            {{ i18n.t('messages.total_agents') }}
+                        </p>
                         <p class="text-lg font-bold text-white">{{ totalAgents.toLocaleString() }}</p>
                     </div>
+
+                    {{-- TOTAL ÉVALUATIONS --}}
                     <div class="bg-white/10 backdrop-blur-md px-4 py-2.5 rounded-xl border border-white/15 text-center">
-                        <p class="text-[11px] text-blue-200 uppercase font-semibold tracking-wider">Évaluations</p>
+                        <p class="text-[11px] text-blue-200 uppercase font-semibold tracking-wider">
+                            {{ i18n.t('messages.evaluations') }}
+                        </p>
                         <p class="text-lg font-bold text-white">{{ totalEvaluations.toLocaleString() }}</p>
                     </div>
+
+                    {{-- TOTAL STRUCTURES --}}
                     <div class="bg-white/10 backdrop-blur-md px-4 py-2.5 rounded-xl border border-white/15 text-center">
-                        <p class="text-[11px] text-blue-200 uppercase font-semibold tracking-wider">Structures</p>
+                        <p class="text-[11px] text-blue-200 uppercase font-semibold tracking-wider">
+                            {{ i18n.t('messages.structures') }}
+                        </p>
                         <p class="text-lg font-bold text-white">{{ totalStructures.toLocaleString() }}</p>
                     </div>
+
                 </div>
+
             </div>
+
         </div>
 
         {{-- BANNIÈRE DE BIENVENUE --}}

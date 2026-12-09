@@ -180,6 +180,8 @@ export type ScannedRoutes = {
     'settings.notifications.history.pdf': { paramsTuple?: []; params?: {} }
     'settings.notifications.history.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'settings.preferences': { paramsTuple?: []; params?: {} }
+    'settings.preferences.update': { paramsTuple?: []; params?: {} }
+    'settings.preferences.theme.update': { paramsTuple?: []; params?: {} }
   }
   GET: {
     'welcome': { paramsTuple?: []; params?: {} }
@@ -354,6 +356,8 @@ export type ScannedRoutes = {
     'settings.notifications.global.update': { paramsTuple?: []; params?: {} }
     'settings.notifications.preferences.update': { paramsTuple?: []; params?: {} }
     'settings.notifications.modules.update': { paramsTuple?: []; params?: {} }
+    'settings.preferences.update': { paramsTuple?: []; params?: {} }
+    'settings.preferences.theme.update': { paramsTuple?: []; params?: {} }
   }
   DELETE: {
     'auth.logout': { paramsTuple?: []; params?: {} }

@@ -45,7 +45,7 @@ router.use([
   () => import('#middleware/share_notifications_middleware'),
   // Partager les paramètres de l'application avec Edge
   () => import('#middleware/share_app_settings_middleware'),
-
+  () => import('#middleware/detect_user_locale_middleware')
 ])
 
 /**

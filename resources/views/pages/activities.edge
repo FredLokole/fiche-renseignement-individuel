@@ -8,20 +8,20 @@
         <div>
             <div class="flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400 mb-2">
                 <a href="/dashboard" class="hover:text-blue-600 transition">
-                    Tableau de bord
+                    {{ i18n.t('messages.dashboard') }}
                 </a>
 
                 <span class="text-gray-800 dark:text-gray-200">
-                    Journal des activités
+                    {{ i18n.t('messages.activity_log_title') }}
                 </span>
             </div>
 
             <h1 class="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white">
-                Journal des activités
+                {{ i18n.t('messages.activity_log_title') }}
             </h1>
 
             <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">
-                Consultez l'historique des opérations effectuées dans FRI.
+                {{ i18n.t('messages.activity_log_description') }}
             </p>
         </div>
 
@@ -31,7 +31,7 @@
             border border-gray-200 dark:border-gray-700 text-sm font-medium text-gray-700 dark:text-gray-200 
             hover:bg-gray-100 dark:hover:bg-gray-700 transition">
                 <i class="fas fa-arrow-left"></i>
-                Retour
+                {{ i18n.t('messages.activity_log_back') }}
             </a>
 
         </div>
@@ -49,11 +49,11 @@
 
                 <div>
                     <h2 class="text-lg font-bold text-gray-900 dark:text-white">
-                        Toutes les activités
+                        {{ i18n.t('messages.activity_log_all_title') }}
                     </h2>
 
                     <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">
-                        Historique des actions des utilisateurs.
+                        {{ i18n.t('messages.activity_log_card_description') }}
                     </p>
                 </div>
 
@@ -62,7 +62,8 @@
 
                     <i class="fas fa-history"></i>
 
-                    {{ activities.total }} activité(s)
+                    {{ activities.total }}
+                    {{ i18n.t(activities.total === 1 ? 'messages.activity_log_count_singular' : 'messages.activity_log_count_plural') }}
 
                 </div>
 
@@ -99,7 +100,7 @@
                                     </p>
 
                                     <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">
-                                        {{ activity.createdAt.toFormat('dd/LL/yyyy à HH:mm') }}
+                                        {{ activity.createdAt.toFormat(i18n.t('messages.activity_log_datetime_format')) }}
                                     </p>
 
                                 </div>
@@ -111,19 +112,61 @@
                             @if(activity.action === 'CREATE')
 
                                 <span class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-emerald-100 text-emerald-700 shrink-0">
-                                    Création
+                                    {{ i18n.t('messages.activity_log_action_create') }}
                                 </span>
 
                             @elseif(activity.action === 'UPDATE')
 
                                 <span class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-amber-100 text-amber-700 shrink-0">
-                                    Modification
+                                    {{ i18n.t('messages.activity_log_action_update') }}
                                 </span>
 
                             @elseif(activity.action === 'DELETE')
 
                                 <span class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-rose-100 text-rose-700 shrink-0">
-                                    Suppression
+                                    {{ i18n.t('messages.activity_log_action_delete') }}
+                                </span>
+
+                            @elseif(activity.action === 'USER_REGISTERED')
+
+                                <span class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-gray-100 text-gray-700 shrink-0">
+                                    {{ i18n.t('messages.activity_log_action_user_registered') }}
+                                </span>
+
+                            @elseif(activity.action === 'USER_ROLE_UPDATED')
+
+                                <span class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-gray-100 text-gray-700 shrink-0">
+                                    {{ i18n.t('messages.activity_log_action_user_role_updated') }}
+                                </span>
+
+                            @elseif(activity.action === 'USER_ACTIVATED')
+
+                                <span class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-gray-100 text-gray-700 shrink-0">
+                                    {{ i18n.t('messages.activity_log_action_user_activated') }}
+                                </span>
+
+                            @elseif(activity.action === 'USER_DEACTIVATED')
+
+                                <span class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-gray-100 text-gray-700 shrink-0">
+                                    {{ i18n.t('messages.activity_log_action_user_deactivated') }}
+                                </span>
+
+                            @elseif(activity.action === 'USER_DELETED')
+
+                                <span class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-gray-100 text-gray-700 shrink-0">
+                                    {{ i18n.t('messages.activity_log_action_user_deleted') }}
+                                </span>
+
+                            @elseif(activity.action === 'USER_PERMANENTLY_DELETED')
+
+                                <span class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-gray-100 text-gray-700 shrink-0">
+                                    {{ i18n.t('messages.activity_log_action_user_permanently_deleted') }}
+                                </span>
+
+                            @elseif(activity.action === 'USER_RESTORED')
+
+                                <span class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-gray-100 text-gray-700 shrink-0">
+                                    {{ i18n.t('messages.activity_log_action_user_restored') }}
                                 </span>
 
                             @else
@@ -141,26 +184,40 @@
                         <div class="flex items-center gap-2 text-sm">
 
                             <span class="text-gray-500 dark:text-gray-400">
-                                Module :
+                                {{ i18n.t('messages.activity_log_module_label') }}
                             </span>
 
                             <span class="font-medium text-gray-800 dark:text-gray-200">
                                 @if(activity.subjectType === 'Agent')
-                                    Agents
+                                    {{ i18n.t('messages.agents') }}
                                 @elseif(activity.subjectType === 'Evaluation')
-                                    Évaluations
+                                    {{ i18n.t('messages.evaluations') }}
                                 @elseif(activity.subjectType === 'TrainingContinuou')
-                                    Formations continues
+                                    {{ i18n.t('messages.continuing_training') }}
                                 @elseif(activity.subjectType === 'LetterMission')
-                                    Lettres de mission
+                                    {{ i18n.t('messages.mission_letters') }}
                                 @elseif(activity.subjectType === 'DisciplinaryFile')
-                                    Dossiers disciplinaires
+                                    {{ i18n.t('messages.disciplinary_files') }}
                                 @elseif(activity.subjectType === 'Nationalitie')
-                                    Nationalités
+                                    {{ i18n.t('messages.nationalities') }}
                                 @elseif(activity.subjectType === 'SituationAdministrative')
-                                    Situation administratives
+                                    {{ i18n.t('messages.situations') }}
                                 @elseif(activity.subjectType === 'Structure')
-                                    Structures
+                                    {{ i18n.t('messages.structures') }}
+                                @elseif(activity.subjectType === 'EvaluationScore')
+                                    {{ i18n.t('messages.evaluation_scores') }}
+                                @elseif(activity.subjectType === 'Grade')
+                                    {{ i18n.t('messages.grades') }}
+                                @elseif(activity.subjectType === 'Function')
+                                    {{ i18n.t('messages.functions') }}
+                                @elseif(activity.subjectType === 'Province')
+                                    {{ i18n.t('messages.provinces') }}
+                                @elseif(activity.subjectType === 'Territorie')
+                                    {{ i18n.t('messages.territories') }}
+                                @elseif(activity.subjectType === 'Sector')
+                                    {{ i18n.t('messages.sectors') }}
+                                @elseif(activity.subjectType === 'User')
+                                    {{ i18n.t('messages.users') }}
                                 @else
                                     {{ activity.subjectType }}
                                 @endif
@@ -173,7 +230,7 @@
                         <div class="bg-gray-50 dark:bg-gray-700/40 rounded-xl p-3">
 
                             <p class="text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400 mb-1">
-                                Description
+                                {{ i18n.t('messages.activity_log_description_label') }}
                             </p>
 
                             <p class="text-sm text-gray-700 dark:text-gray-200">
@@ -198,11 +255,11 @@
 
                         <tr>
 
-                            <th class="px-6 py-4 font-semibold">Utilisateur</th>
-                            <th class="px-6 py-4 font-semibold">Opération</th>
-                            <th class="px-6 py-4 font-semibold">Module</th>
-                            <th class="px-6 py-4 font-semibold">Description</th>
-                            <th class="px-6 py-4 font-semibold">Date et heure</th>
+                            <th class="px-6 py-4 font-semibold">{{ i18n.t('messages.user') }}</th>
+                            <th class="px-6 py-4 font-semibold">{{ i18n.t('messages.activity_log_operation_column') }}</th>
+                            <th class="px-6 py-4 font-semibold">{{ i18n.t('messages.activity_log_module_label') }}</th>
+                            <th class="px-6 py-4 font-semibold">{{ i18n.t('messages.activity_log_description_label') }}</th>
+                            <th class="px-6 py-4 font-semibold">{{ i18n.t('messages.activity_log_datetime_column') }}</th>
 
                         </tr>
 
@@ -257,21 +314,63 @@
 
                                         <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-100 
                                         text-emerald-700 text-xs font-semibold">
-                                            Création
+                                            {{ i18n.t('messages.activity_log_action_create') }}
                                         </span>
 
                                     @elseif(activity.action === 'UPDATE')
 
                                         <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-amber-100 
                                         text-amber-700 text-xs font-semibold">
-                                            Modification
+                                            {{ i18n.t('messages.activity_log_action_update') }}
                                         </span>
 
                                     @elseif(activity.action === 'DELETE')
 
                                         <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-rose-100 
                                         text-rose-700 text-xs font-semibold">
-                                            Suppression
+                                            {{ i18n.t('messages.activity_log_action_delete') }}
+                                        </span>
+
+                                    @elseif(activity.action === 'USER_REGISTERED')
+
+                                        <span class="px-2.5 py-1 rounded-lg bg-gray-100 text-gray-700 text-xs font-semibold">
+                                            {{ i18n.t('messages.activity_log_action_user_registered') }}
+                                        </span>
+
+                                    @elseif(activity.action === 'USER_ROLE_UPDATED')
+
+                                        <span class="px-2.5 py-1 rounded-lg bg-gray-100 text-gray-700 text-xs font-semibold">
+                                            {{ i18n.t('messages.activity_log_action_user_role_updated') }}
+                                        </span>
+
+                                    @elseif(activity.action === 'USER_ACTIVATED')
+
+                                        <span class="px-2.5 py-1 rounded-lg bg-gray-100 text-gray-700 text-xs font-semibold">
+                                            {{ i18n.t('messages.activity_log_action_user_activated') }}
+                                        </span>
+
+                                    @elseif(activity.action === 'USER_DEACTIVATED')
+
+                                        <span class="px-2.5 py-1 rounded-lg bg-gray-100 text-gray-700 text-xs font-semibold">
+                                            {{ i18n.t('messages.activity_log_action_user_deactivated') }}
+                                        </span>
+
+                                    @elseif(activity.action === 'USER_DELETED')
+
+                                        <span class="px-2.5 py-1 rounded-lg bg-gray-100 text-gray-700 text-xs font-semibold">
+                                            {{ i18n.t('messages.activity_log_action_user_deleted') }}
+                                        </span>
+
+                                    @elseif(activity.action === 'USER_PERMANENTLY_DELETED')
+
+                                        <span class="px-2.5 py-1 rounded-lg bg-gray-100 text-gray-700 text-xs font-semibold">
+                                            {{ i18n.t('messages.activity_log_action_user_permanently_deleted') }}
+                                        </span>
+
+                                    @elseif(activity.action === 'USER_RESTORED')
+
+                                        <span class="px-2.5 py-1 rounded-lg bg-gray-100 text-gray-700 text-xs font-semibold">
+                                            {{ i18n.t('messages.activity_log_action_user_restored') }}
                                         </span>
 
                                     @else
@@ -291,21 +390,35 @@
                                     <span class="text-gray-700 dark:text-gray-300 font-medium">
 
                                         @if(activity.subjectType === 'Agent')
-                                            Agents
+                                            {{ i18n.t('messages.agents') }}
                                         @elseif(activity.subjectType === 'Evaluation')
-                                            Évaluations
+                                            {{ i18n.t('messages.evaluations') }}
                                         @elseif(activity.subjectType === 'TrainingContinuou')
-                                            Formations continues
+                                            {{ i18n.t('messages.continuing_training') }}
                                         @elseif(activity.subjectType === 'LetterMission')
-                                            Lettres de mission
+                                            {{ i18n.t('messages.mission_letters') }}
                                         @elseif(activity.subjectType === 'DisciplinaryFile')
-                                            Dossiers disciplinaires
+                                            {{ i18n.t('messages.disciplinary_files') }}
                                         @elseif(activity.subjectType === 'Nationalitie')
-                                            Nationalités
+                                            {{ i18n.t('messages.nationalities') }}
                                         @elseif(activity.subjectType === 'SituationAdministrative')
-                                            Situation administrative
+                                            {{ i18n.t('messages.situations') }}
                                         @elseif(activity.subjectType === 'Structure')
-                                            Structures
+                                            {{ i18n.t('messages.structures') }}
+                                        @elseif(activity.subjectType === 'EvaluationScore')
+                                            {{ i18n.t('messages.evaluation_scores') }}
+                                        @elseif(activity.subjectType === 'Grade')
+                                            {{ i18n.t('messages.grades') }}
+                                        @elseif(activity.subjectType === 'Function')
+                                            {{ i18n.t('messages.functions') }}
+                                        @elseif(activity.subjectType === 'Province')
+                                            {{ i18n.t('messages.provinces') }}
+                                        @elseif(activity.subjectType === 'Territorie')
+                                            {{ i18n.t('messages.territories') }}
+                                        @elseif(activity.subjectType === 'Sector')
+                                            {{ i18n.t('messages.sectors') }}
+                                        @elseif(activity.subjectType === 'User')
+                                            {{ i18n.t('messages.users') }}
                                         @else
                                             {{ activity.subjectType }}
                                         @endif
@@ -329,7 +442,7 @@
                                 <td class="px-6 py-4 whitespace-nowrap">
 
                                     <div class="text-gray-800 dark:text-gray-200 font-medium">
-                                        {{ activity.createdAt.toFormat('dd/LL/yyyy') }}
+                                        {{ activity.createdAt.toFormat(i18n.t('messages.activity_log_date_format')) }}
                                     </div>
 
                                     <div class="text-xs text-gray-500 dark:text-gray-400 mt-1">
@@ -359,13 +472,13 @@
                         <!-- INFORMATIONS -->
                         <p class="text-sm text-gray-500 dark:text-gray-400">
 
-                            Page
+                            {{ i18n.t('messages.activity_log_page_label') }}
 
                             <span class="font-semibold text-gray-900 dark:text-white">
                                 {{ activities.currentPage }}
                             </span>
 
-                            sur
+                            {{ i18n.t('messages.activity_log_page_of') }}
 
                             <span class="font-semibold text-gray-900 dark:text-white">
                                 {{ activities.lastPage }}
@@ -377,7 +490,7 @@
                                 {{ activities.total }}
                             </span>
 
-                            activités au total.
+                            {{ i18n.t(activities.total === 1 ? 'messages.activity_log_total_singular' : 'messages.activity_log_total_plural') }}
 
                         </p>
 
@@ -392,7 +505,7 @@
                                    class="px-3 py-2 rounded-lg border border-gray-200 dark:border-gray-600 
                                    text-sm text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 transition">
 
-                                    <img src="/images/left.png" alt="Précédent" class="w-5 h-5 menu-icon">
+                                    <img src="/images/left.png" alt="{{ i18n.t('messages.previous') }}" class="w-5 h-5 menu-icon">
 
                                 </a>
 
@@ -422,7 +535,7 @@
                                 <a href="{{ activities.getNextPageUrl() }}" class="px-3 py-2 rounded-lg border 
                                 border-gray-200 dark:border-gray-600 text-sm text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 transition">
 
-                                    <img src="/images/next-1.png" alt="Suivant" class="w-5 h-5 menu-icon">
+                                    <img src="/images/next-1.png" alt="{{ i18n.t('messages.next') }}" class="w-5 h-5 menu-icon">
 
                                 </a>
 
@@ -450,11 +563,11 @@
                 </div>
 
                 <h3 class="text-lg font-semibold text-gray-800 dark:text-white">
-                    Aucune activité enregistrée
+                    {{ i18n.t('messages.activity_log_empty_title') }}
                 </h3>
 
                 <p class="text-sm text-gray-500 dark:text-gray-400 mt-2">
-                    Les opérations effectuées dans FRI apparaîtront ici.
+                    {{ i18n.t('messages.activity_log_empty_description') }}
                 </p>
 
             </div>

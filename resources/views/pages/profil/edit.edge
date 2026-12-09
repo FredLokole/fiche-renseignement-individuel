@@ -10,17 +10,17 @@
         <div class="flex items-center justify-between px-4 py-3 border-b border-gray-200 dark:border-gray-700 shrink-0">
             <div>
                 <h2 class="text-base font-semibold text-gray-900 dark:text-white">
-                    Modifier mon profil
+                    {{ i18n.t('messages.profile_edit_title') }}
                 </h2>
 
                 <p class="text-[11px] text-gray-500 dark:text-gray-400">
-                    Modifiez vos informations personnelles.
+                    {{ i18n.t('messages.profile_edit_description') }}
                 </p>
             </div>
 
             <button type="button" id="closeModal" class="p-1.5 rounded-lg text-gray-500 hover:bg-gray-100 dark:text-gray-400 
             dark:hover:bg-gray-700 transition">
-                <img src="/images/close-window.png" alt="logo fermer" class="w-5 h-5 menu-icon">
+                <img src="/images/close-window.png" alt="" class="w-5 h-5 menu-icon">
             </button>
         </div>
 
@@ -44,7 +44,7 @@
 
                             <!-- Avatar existant -->
                             @if(user.profil?.avatar)
-                                <img src="/uploads/avatars/{{ user.profil.avatar }}" alt="Photo de profil" 
+                                <img src="/uploads/avatars/{{ user.profil.avatar }}" alt="{{ i18n.t('messages.profile_photo') }}" 
                                 class="w-full h-full rounded-full object-cover">
                             @else
                                 <!-- Initiales si aucune image -->
@@ -59,7 +59,7 @@
                         <!-- Bouton caméra -->
                         <label for="avatar" class="absolute bottom-0 right-0 w-7 h-7 flex items-center justify-center 
                         rounded-full bg-blue-600 hover:bg-blue-700 text-white cursor-pointer">
-                           <img src="/images/camera-1.png" alt="logo appareil photo" class="w-5 h-5">
+                           <img src="/images/camera-1.png" alt="" class="w-5 h-5">
                         </label>
 
                         <!-- Fichier ( Sélection image )-->
@@ -81,18 +81,18 @@
                 <!-- INFORMATIONS PERSONNELLES -->
                 <div>
 
-                    <h3 class="text-xs font-semibold text-gray-900 dark:text-white mb-2">Informations personnelles</h3>
+                    <h3 class="text-xs font-semibold text-gray-900 dark:text-white mb-2">{{ i18n.t('messages.profile_personal_information') }}</h3>
 
                     <div class="space-y-2.5">
 
                         <!-- Nom -->
                         <div>
                             <label for="name" class="block text-[11px] font-medium text-gray-700 dark:text-gray-300 mb-1">
-                                Nom complet
+                                {{ i18n.t('messages.profile_full_name') }}
                             </label>
 
                             <input type="text" id="name" name="name" value="{{ user.profil?.name || user.username }}"
-                            placeholder="Votre nom complet" class="w-full h-9 px-3 text-xs rounded-md border border-gray-300 
+                            placeholder="{{ i18n.t('messages.profile_full_name_placeholder') }}" class="w-full h-9 px-3 text-xs rounded-md border border-gray-300 
                             dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white outline-none 
                             focus:ring-2 focus:ring-blue-500">
                             
@@ -108,10 +108,10 @@
                         <!-- Bio -->
                         <div>
                             <label for="bio" class="block text-[11px] font-medium text-gray-700 dark:text-gray-300 mb-1">
-                                Biographie
+                                {{ i18n.t('messages.profile_biography') }}
                             </label>
 
-                            <textarea id="bio" name="bio" rows="3" maxlength="500" placeholder="Parlez-nous un peu de vous..."
+                            <textarea id="bio" name="bio" rows="3" maxlength="500" placeholder="{{ i18n.t('messages.profile_biography_placeholder') }}"
                                 class="w-full px-3 py-2 text-xs rounded-md border border-gray-300 dark:border-gray-600 
                                 bg-white dark:bg-gray-700 text-gray-900 dark:text-white resize-none outline-none focus:ring-2 
                                 focus:ring-blue-500">{{ user.profil?.bio || '' }}</textarea>
@@ -134,7 +134,7 @@
                 <div>
 
                     <h3 class="text-xs font-semibold text-gray-900 dark:text-white mb-2">
-                        Réseaux sociaux
+                        {{ i18n.t('messages.profile_social_networks') }}
                     </h3>
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -236,13 +236,13 @@
 
             <button type="button" id="cancelBtn" class="flex-1 sm:flex-none px-4 py-2 text-xs rounded-md border border-gray-300 
             dark:border-gray-600 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 transition">
-                Fermer
+                {{ i18n.t('messages.close') }}
             </button>
 
             <button type="submit" form="editProfileForm" class="flex-1 sm:flex-none px-4 py-2 text-xs rounded-md bg-blue-600 hover:bg-blue-700 
             text-white flex items-center justify-center gap-1.5 transition">
-                <img src="/images/save.png" alt="logo save" class="w-5 h-5">
-                Enregistrer
+                <img src="/images/save.png" alt="" class="w-5 h-5">
+                {{ i18n.t('messages.save') }}
             </button>
 
         </div>

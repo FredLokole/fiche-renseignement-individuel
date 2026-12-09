@@ -10,26 +10,26 @@
             <a href="{{ route('dashboard.settings') }}" class="inline-flex items-center gap-2 text-sm font-medium text-gray-500
             dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors duration-200 mb-6 group">
 
-            <img src="/images/left-arrow.png" alt="Retour" class="w-5 h-5 transition-transform duration-200 
+            <img src="/images/left-arrow.png" alt="" class="w-5 h-5 transition-transform duration-200
             group-hover:-translate-x-1">
-                Retour aux paramètres
+                {{ i18n.t('messages.back_to_settings') }}
             </a>
 
             <div class="flex items-center gap-4">
 
                 <div class="flex items-center justify-center w-14 h-14 rounded-2xl bg-gradient-to-br from-blue-500 
                 to-indigo-600 shadow-lg shadow-blue-500/20">
-                    <img src="/images/security.png" alt="Sécurité" class="w-8 h-8 brightness-0 invert">
+                    <img src="/images/security.png" alt="" class="w-8 h-8 brightness-0 invert">
                 </div>
 
                 <div>
 
                     <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-gray-900 dark:text-white">
-                        Sécurité du compte
+                        {{ i18n.t('messages.account_security') }}
                     </h1>
 
                     <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">
-                        Protégez votre compte Super Administrateur et gérez votre mot de passe.
+                        {{ i18n.t('messages.security_page_description') }}
                     </p>
 
                 </div>
@@ -51,7 +51,7 @@
             <div class="relative flex items-start gap-4">
 
                 <div class="flex items-center justify-center shrink-0 w-12 h-12 rounded-xl bg-blue-100 dark:bg-blue-900/50">
-                    <img src="/images/security-1.png" alt="Protection" class="w-7 h-7">
+                    <img src="/images/security-1.png" alt="" class="w-7 h-7">
                 </div>
 
                 <div class="flex-1">
@@ -59,21 +59,19 @@
                     <div class="flex flex-wrap items-center gap-2">
 
                         <h2 class="text-base font-bold text-blue-950 dark:text-blue-300">
-                            Protection du compte Super Administrateur
+                            {{ i18n.t('messages.security_admin_protection') }}
                         </h2>
 
                         <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-blue-100 
                         text-blue-700 dark:bg-blue-900/60 dark:text-blue-300">
-                            Sécurité renforcée
+                            {{ i18n.t('messages.enhanced_security') }}
 
                         </span>
 
                     </div>
 
                     <p class="mt-2 text-sm leading-relaxed text-blue-800 dark:text-blue-200/90">
-                        Votre compte dispose de privilèges élevés sur l'application.
-                        Pour garantir la confidentialité de vos données, utilisez
-                        un mot de passe robuste et ne partagez jamais vos identifiants.
+                        {{ i18n.t('messages.security_admin_warning') }}
 
                     </p>
 
@@ -96,15 +94,15 @@
 
                     <div class="flex items-center justify-center shrink-0 w-12 h-12 rounded-xl bg-rose-50 
                     dark:bg-rose-900/20 border border-rose-100 dark:border-rose-900/40">
-                        <img src="/images/padlock-1.png" alt="Mot de passe" class="w-7 h-7">
+                        <img src="/images/padlock-1.png" alt="" class="w-7 h-7">
                     </div>
 
                     <div>
 
-                        <h2 class="text-lg font-bold text-gray-900 dark:text-white">Modifier le mot de passe</h2>
+                        <h2 class="text-lg font-bold text-gray-900 dark:text-white">{{ i18n.t('messages.change_password') }}</h2>
 
                         <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">
-                            Mettez à jour vos informations d'authentification.
+                            {{ i18n.t('messages.security_password_description') }}
                         </p>
 
                     </div>
@@ -128,24 +126,24 @@
                     <div>
 
                         <label for="current_password" class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">
-                            Mot de passe actuel
+                            {{ i18n.t('messages.current_password') }}
                             <span class="text-rose-500">*</span>
                         </label>
 
                         <div class="relative">
 
                             <input type="password" id="current_password" name="current_password" autocomplete="current-password"
-                            placeholder="Saisissez votre mot de passe actuel" class="w-full px-4 py-3.5 pr-14 rounded-xl border
+                            placeholder="{{ i18n.t('messages.current_password_placeholder') }}" class="w-full px-4 py-3.5 pr-14 rounded-xl border
                             border-gray-200 dark:border-gray-600 bg-gray-50 dark:bg-gray-900/70 text-gray-900 dark:text-white
                             placeholder-gray-400 dark:placeholder-gray-500 text-sm outline-none focus:bg-white dark:focus:bg-gray-900
                             focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 transition-all duration-200">
 
                             {{-- AFFICHER / MASQUER --}}
-                            <button type="button" id="password-visibility-current" aria-label="Afficher le mot de passe actuel"
+                            <button type="button" id="password-visibility-current" data-show-label="{{ i18n.t('messages.show_current_password') }}" data-hide-label="{{ i18n.t('messages.hide_current_password') }}" aria-label="{{ i18n.t('messages.show_current_password') }}"
                             aria-pressed="false" class="absolute right-4 top-1/2 -translate-y-1/2 flex items-center 
                             justify-center text-gray-400 hover:text-blue-500 transition-colors duration-200">
 
-                                <img src="/images/hide-1.png" alt="Afficher le mot de passe" class="w-6 h-6 menu-icon">
+                                <img src="/images/hide-1.png" alt="" class="w-6 h-6 menu-icon">
                             </button>
 
                         </div>
@@ -168,7 +166,7 @@
                     <div>
 
                         <label for="password" class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">
-                            Nouveau mot de passe
+                            {{ i18n.t('messages.new_password') }}
                             <span class="text-rose-500">*</span>
 
                         </label>
@@ -176,17 +174,17 @@
                         <div class="relative">
 
                             <input type="password" id="password" name="password" autocomplete="new-password" 
-                            placeholder="Saisissez votre nouveau mot de passe" class="w-full px-4 py-3.5 pr-14 rounded-xl border
+                            placeholder="{{ i18n.t('messages.new_password_placeholder') }}" class="w-full px-4 py-3.5 pr-14 rounded-xl border
                             border-gray-200 dark:border-gray-600 bg-gray-50 dark:bg-gray-900/70 text-gray-900 dark:text-white
                             placeholder-gray-400 dark:placeholder-gray-500 text-sm outline-none focus:bg-white 
                             dark:focus:bg-gray-900 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 
                             transition-all duration-200">
 
                             {{-- AFFICHER / MASQUER --}}
-                            <button type="button" id="password-visibility-new" aria-label="Afficher le nouveau mot de passe"
+                            <button type="button" id="password-visibility-new" data-show-label="{{ i18n.t('messages.show_new_password') }}" data-hide-label="{{ i18n.t('messages.hide_new_password') }}" aria-label="{{ i18n.t('messages.show_new_password') }}"
                             aria-pressed="false" class="absolute right-4 top-1/2 -translate-y-1/2 flex items-center justify-center
                             text-gray-400 hover:text-blue-500 transition-colors duration-200">
-                                <img src="/images/hide-1.png" alt="Afficher le mot de passe" class="w-6 h-6 menu-icon">
+                                <img src="/images/hide-1.png" alt="" class="w-6 h-6 menu-icon">
                             </button>
 
                         </div>
@@ -210,7 +208,7 @@
 
                         <label for="password_confirmation" class="block text-sm font-semibold text-gray-700 
                         dark:text-gray-300 mb-2">
-                            Confirmer le nouveau mot de passe
+                            {{ i18n.t('messages.confirm_new_password') }}
                             <span class="text-rose-500">*</span>
 
                         </label>
@@ -218,7 +216,7 @@
                         <div class="relative">
 
                             <input type="password" id="password_confirmation" name="password_confirmation" 
-                            autocomplete="new-password" placeholder="Confirmez votre nouveau mot de passe" class="w-full px-4 
+                            autocomplete="new-password" placeholder="{{ i18n.t('messages.confirm_new_password_placeholder') }}" class="w-full px-4
                             py-3.5 pr-14 rounded-xl border border-gray-200 dark:border-gray-600 bg-gray-50 dark:bg-gray-900/70
                             text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 text-sm outline-none
                             focus:bg-white dark:focus:bg-gray-900 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10
@@ -226,10 +224,10 @@
 
                             {{-- AFFICHER / MASQUER --}}
                             <button type="button" id="password-visibility-confirm" 
-                            aria-label="Afficher la confirmation du mot de passe" aria-pressed="false" class="absolute 
+                            data-show-label="{{ i18n.t('messages.show_password_confirmation') }}" data-hide-label="{{ i18n.t('messages.hide_password_confirmation') }}" aria-label="{{ i18n.t('messages.show_password_confirmation') }}" aria-pressed="false" class="absolute
                             right-4 top-1/2 -translate-y-1/2 flex items-center justify-center text-gray-400 hover:text-blue-500
                             transition-colors duration-200">
-                                <img src="/images/hide-1.png" alt="Afficher le mot de passe" class="w-6 h-6 menu-icon">
+                                <img src="/images/hide-1.png" alt="" class="w-6 h-6 menu-icon">
                             </button>
 
                         </div>
@@ -252,17 +250,15 @@
                     <div class="flex items-start gap-3 p-4 rounded-xl bg-gray-50 dark:bg-gray-900/60 border border-gray-100 
                     dark:border-gray-700">
 
-                        <img src="/images/security.png" alt="Conseil de sécurité" class="w-5 h-5 shrink-0 mt-0.5">
+                        <img src="/images/security.png" alt="" class="w-5 h-5 shrink-0 mt-0.5">
 
                         <p class="text-xs leading-relaxed text-gray-500 dark:text-gray-400">
 
                             <span class="font-semibold text-gray-700 dark:text-gray-300">
-                                Conseil de sécurité :
+                                {{ i18n.t('messages.security_tip') }}
                             </span>
 
-                            Évitez de réutiliser un ancien mot de passe.
-                            Ne communiquez jamais votre nouveau mot de passe
-                            à un tiers.
+                            {{ i18n.t('messages.security_tip_description') }}
 
                         </p>
                     </div>
@@ -279,8 +275,8 @@
                             bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 
                             active:scale-[0.98] text-white text-sm font-semibold shadow-lg shadow-blue-500/20
                             hover:shadow-blue-500/30 transition-all duration-200">
-                                <img src="/images/pencil-1.png" alt="Verrou" class="w-5 h-5">
-                                Modifier mon mot de passe
+                                <img src="/images/pencil-1.png" alt="" class="w-5 h-5">
+                                {{ i18n.t('messages.update_my_password') }}
                             </button>
 
                         </div>
@@ -334,13 +330,16 @@
                 // Modifier l'icône selon l'état.
                 icon.src = isPasswordHidden ? '/images/hide-1.png' : '/images/visibility-1.png'
                 
-                // Modifier le texte alternatif.
-                icon.alt = isPasswordHidden ? 'Masquer le mot de passe' : 'Afficher le mot de passe'
+                const showLabel = button.dataset.showLabel
+                const hideLabel = button.dataset.hideLabel
+
+                // Update the accessible label to match the password visibility state.
+                icon.alt = isPasswordHidden ? hideLabel : showLabel
 
                 // Mettre à jour l'accessibilité.
                 button.setAttribute('aria-pressed', isPasswordHidden)
 
-                button.setAttribute('aria-label', isPasswordHidden ? 'Masquer le mot de passe' : 'Afficher le mot de passe')
+                button.setAttribute('aria-label', isPasswordHidden ? hideLabel : showLabel)
 
             })
 

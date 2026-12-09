@@ -28,6 +28,7 @@ import AppSetting from '#models/app_setting'
 import Role from '#models/role'
 import NotificationPreference from '#models/notification_preference'
 import NotificationDeliveryLog from '#models/notification_delivery_log'
+import UserPreference from '#models/user_preference'
 
 /**
 * Classe représentant un utilisateur.
@@ -394,5 +395,18 @@ export default class User extends compose(UserSchema, withAuthFinder(hash)) {
     foreignKey: 'userId',
   })
   declare notificationDeliveryLogs: HasMany<typeof NotificationDeliveryLog>
+
+  // =====================================================
+  // RELATION AVEC LES PRÉFÉRENCES GÉNÉRALES
+  // =====================================================
+
+  /**
+  * Un utilisateur possède une seule configuration
+  * de préférences générales.
+  */
+  @hasOne(() => UserPreference, {
+    foreignKey: 'userId',
+  })
+  declare preferences: HasOne<typeof UserPreference>
 
 }

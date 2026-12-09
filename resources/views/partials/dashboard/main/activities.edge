@@ -12,16 +12,16 @@ justify-between">
 
             <div class="w-8 h-8 rounded-lg bg-blue-50 dark:bg-blue-900/40 text-blue-600 dark:text-blue-400 flex items-center 
             justify-center">
-                <img src="/images/time.png" alt="Activités" class="w-4 h-4 menu-icon">
+                <img src="/images/time.png" alt="{{ i18n.t('messages.recent_activities') }}" class="w-4 h-4 menu-icon">
             </div>
 
             <div>
                 <h3 class="text-sm font-bold text-gray-900 dark:text-white uppercase tracking-wider">
-                    Activités Récentes
+                    {{ i18n.t('messages.recent_activities') }}
                 </h3>
 
                 <p class="text-[11px] text-gray-500 dark:text-gray-400">
-                    Journal des dernières actions
+                    {{ i18n.t('messages.recent_actions_log') }}
                 </p>
             </div>
 
@@ -29,7 +29,7 @@ justify-between">
 
         <a href="{{ route('create.activities') }}" class="inline-flex items-center gap-1 text-xs font-semibold text-blue-600 
         dark:text-blue-400 hover:text-blue-700 transition">
-            Voir tout &rarr;
+            {{ i18n.t('messages.view_all') }} &rarr;
         </a>
 
     </div>
@@ -47,49 +47,49 @@ justify-between">
 
                     <div class="w-9 h-9 rounded-xl bg-blue-50 dark:bg-blue-900/30 text-blue-600 flex items-center justify-center 
                     shrink-0 group-hover:scale-105 transition-transform">
-                        <img src="/images/user-plus.png" alt="Agent" class="w-5 h-5 menu-icon">
+                        <img src="/images/user-plus.png" alt="{{ i18n.t('messages.activity_agent') }}" class="w-5 h-5 menu-icon">
                     </div>
 
                 @elseif(activity.subjectType === 'Evaluation')
 
                     <div class="w-9 h-9 rounded-xl bg-purple-50 dark:bg-purple-900/30 text-purple-600 flex items-center 
                     justify-center shrink-0 group-hover:scale-105 transition-transform">
-                        <img src="/images/evaluation-2.png" alt="Évaluation" class="w-5 h-5 menu-icon">
+                        <img src="/images/evaluation-2.png" alt="{{ i18n.t('messages.activity_evaluation') }}" class="w-5 h-5 menu-icon">
                     </div>
 
                 @elseif(activity.subjectType === 'TrainingContinuou')
 
                     <div class="w-9 h-9 rounded-xl bg-emerald-50 dark:bg-emerald-900/30 text-emerald-600 flex items-center 
                     justify-center shrink-0 group-hover:scale-105 transition-transform">
-                        <img src="/images/mortarboard-1.png" alt="Formation" class="w-5 h-5 menu-icon">
+                        <img src="/images/mortarboard-1.png" alt="{{ i18n.t('messages.activity_training') }}" class="w-5 h-5 menu-icon">
                     </div>
 
                 @elseif(activity.subjectType === 'LetterMission')
 
                     <div class="w-9 h-9 rounded-xl bg-sky-50 dark:bg-sky-900/30 text-sky-600 flex items-center justify-center 
                     shrink-0 group-hover:scale-105 transition-transform">
-                        <img src="/images/contract-2.png" alt="Mission" class="w-5 h-5 menu-icon">
+                        <img src="/images/contract-2.png" alt="{{ i18n.t('messages.activity_mission') }}" class="w-5 h-5 menu-icon">
                     </div>
 
                 @elseif(activity.subjectType === 'DisciplinaryFile')
 
                     <div class="w-9 h-9 rounded-xl bg-red-50 dark:bg-red-900/30 text-red-600 flex items-center justify-center 
                     shrink-0 group-hover:scale-105 transition-transform">
-                        <img src="/images/contract.png" alt="Discipline" class="w-5 h-5 menu-icon">
+                        <img src="/images/contract.png" alt="{{ i18n.t('messages.activity_discipline') }}" class="w-5 h-5 menu-icon">
                     </div>
 
                 @elseif(activity.subjectType === 'Nationalitie')
 
                     <div class="w-9 h-9 rounded-xl bg-amber-50 dark:bg-amber-900/30 text-amber-600 flex items-center 
                     justify-center shrink-0 group-hover:scale-105 transition-transform">
-                        <img src="/images/leadership.png" alt="Nationalité" class="w-5 h-5 menu-icon">
+                        <img src="/images/leadership.png" alt="{{ i18n.t('messages.activity_nationality') }}" class="w-5 h-5 menu-icon">
                     </div>
 
                 @else
 
                     <div class="w-9 h-9 rounded-xl bg-gray-100 dark:bg-gray-700 text-gray-600 flex items-center justify-center 
                     shrink-0">
-                        <img src="/images/time.png" alt="Activité" class="w-5 h-5 menu-icon">
+                        <img src="/images/time.png" alt="{{ i18n.t('messages.activity_generic') }}" class="w-5 h-5 menu-icon">
                     </div>
 
                 @endif
@@ -105,7 +105,9 @@ justify-between">
                         </p>
 
                         <span class="text-[10px] font-medium text-gray-400 dark:text-gray-500 shrink-0">
-                            {{ activity.createdAt.toRelative({ locale: 'fr' }) || activity.createdAt.toFormat('dd/LL/yyyy HH:mm') }}
+                            {{ activity.createdAt.setZone(userPreferences?.timezone || 'Africa/Kinshasa')
+                            .toFormat(userPreferences?.dateFormat === 'YYYY-MM-DD' ? 'yyyy-LL-dd HH:mm' : 'dd/LL/yyyy HH:mm')
+                            }}
                         </span>
 
                     </div>
@@ -123,10 +125,10 @@ justify-between">
             <!-- Aucune activité -->
             <div class="py-8 text-center">
 
-                <img src="/images/time.png" alt="Aucune activité" class="w-8 h-8 mx-auto mb-2 opacity-50">
+                <img src="/images/time.png" alt="{{ i18n.t('messages.no_activity') }}" class="w-8 h-8 mx-auto mb-2 opacity-50">
 
                 <p class="text-sm text-gray-500 dark:text-gray-400">
-                    Aucune activité enregistrée pour le moment.
+                    {{ i18n.t('messages.no_activity') }}
                 </p>
 
             </div>

@@ -3,6 +3,28 @@
 ====================================================== -->
 <section class="space-y-4">
 
+    <div id="dashboard-chart-translations" class="hidden"
+        data-no-data="{{ i18n.t('messages.chart_no_data') }}"
+        data-gender-men="{{ i18n.t('messages.chart_gender_men') }}"
+        data-gender-women="{{ i18n.t('messages.chart_gender_women') }}"
+        data-gender-unknown="{{ i18n.t('messages.chart_gender_unknown') }}"
+        data-total="{{ i18n.t('messages.total') }}"
+        data-total-agents="{{ i18n.t('messages.chart_total_agents') }}"
+        data-agent-series="{{ i18n.t('messages.chart_agent_series') }}"
+        data-expertise-agent-series="{{ i18n.t('messages.chart_expertise_agent_series') }}"
+        data-evaluation-series="{{ i18n.t('messages.chart_evaluation_series') }}"
+        data-travel-series="{{ i18n.t('messages.chart_travel_series') }}"
+        data-training-series="{{ i18n.t('messages.chart_training_series') }}"
+        data-agent-singular="{{ i18n.t('messages.chart_agent_singular') }}"
+        data-agent-plural="{{ i18n.t('messages.chart_agent_plural') }}"
+        data-evaluation-singular="{{ i18n.t('messages.chart_evaluation_singular') }}"
+        data-evaluation-plural="{{ i18n.t('messages.chart_evaluation_plural') }}"
+        data-travel-singular="{{ i18n.t('messages.chart_travel_singular') }}"
+        data-travel-plural="{{ i18n.t('messages.chart_travel_plural') }}"
+        data-training-singular="{{ i18n.t('messages.chart_training_singular') }}"
+        data-training-plural="{{ i18n.t('messages.chart_training_plural') }}">
+    </div>
+
     <!-- En-tête de section -->
     <div class="flex items-center justify-between bg-white dark:bg-gray-800 p-4 rounded-2xl border border-gray-200/80 dark:border-gray-700/80 shadow-sm">
         <div class="flex items-center gap-2.5">
@@ -10,15 +32,19 @@
                 <img src="/images/pie-chart.png" alt="Graphiques" class="w-4 h-4 menu-icon">
             </div>
             <div>
-                <h2 class="text-sm font-bold text-gray-900 dark:text-white uppercase tracking-wider">Analytique & Répartitions</h2>
-                <p class="text-[11px] text-gray-500 dark:text-gray-400">Visualisations graphiques en temps réel</p>
+                <h2 class="text-sm font-bold text-gray-900 dark:text-white uppercase tracking-wider">
+                    {{ i18n.t('messages.analytics') }}
+                </h2>
+                <p class="text-[11px] text-gray-500 dark:text-gray-400">
+                    {{ i18n.t('messages.analytics_desc') }}
+                </p>
             </div>
         </div>
 
         <div class="flex items-center gap-2">
             <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200/50 dark:border-emerald-800/40 text-emerald-600 dark:text-emerald-400 text-xs font-semibold">
                 <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
-                Interactif
+                {{ i18n.t('messages.interactive') }}
             </span>
         </div>
     </div>
@@ -32,13 +58,17 @@
             <!-- En-tête du graphique -->
             <div class="flex items-center justify-between mb-3">
                 <div>
-                    <h3 class="text-sm font-bold text-gray-900 dark:text-white">Genre & Parité</h3>
-                    <p class="text-[11px] text-gray-500 dark:text-gray-400">Répartition Homme / Femme</p>
+                    <h3 class="text-sm font-bold text-gray-900 dark:text-white">
+                        {{ i18n.t('messages.gender_parity') }}
+                    </h3>
+                    <p class="text-[11px] text-gray-500 dark:text-gray-400">
+                        {{ i18n.t('messages.gender_distribution') }}
+                    </p>
                 </div>
                 <!-- Total dynamique -->
                 <span class="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-blue-50 dark:bg-blue-900/30 text-blue-600 
                 dark:text-blue-400">
-                    Total {{ totalGenderAgents.toLocaleString('fr-FR') }}
+                    {{ i18n.t('messages.total') }} {{ totalGenderAgents.toLocaleString(userPreferences?.language === 'en' ? 'en-US' : 'fr-FR') }}
                 </span>
             </div>
             <!-- Graphique Donut --> 
@@ -54,8 +84,12 @@
         <div class="bg-white dark:bg-gray-800 p-5 rounded-2xl border border-gray-200/80 dark:border-gray-700/80 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
             <div class="flex items-center justify-between mb-3">
                 <div>
-                    <h3 class="text-sm font-bold text-gray-900 dark:text-white">Agents par Structure</h3>
-                    <p class="text-[11px] text-gray-500 dark:text-gray-400">Top 5 directions et départements</p>
+                    <h3 class="text-sm font-bold text-gray-900 dark:text-white">
+                        {{ i18n.t('messages.agents_by_structure') }}
+                    </h3>
+                    <p class="text-[11px] text-gray-500 dark:text-gray-400">
+                        {{ i18n.t('messages.top_directions') }}
+                    </p>
                 </div>
                 <span class="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-indigo-50 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400">
                     Top {{ structuresChart.length }}
@@ -70,8 +104,12 @@
         <div class="bg-white dark:bg-gray-800 p-5 rounded-2xl border border-gray-200/80 dark:border-gray-700/80 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
             <div class="flex items-center justify-between mb-3">
                 <div>
-                    <h3 class="text-sm font-bold text-gray-900 dark:text-white">Répartition Géographique</h3>
-                    <p class="text-[11px] text-gray-500 dark:text-gray-400">Effectifs par province RDC</p>
+                    <h3 class="text-sm font-bold text-gray-900 dark:text-white">
+                        {{ i18n.t('messages.geographic_distribution') }}
+                    </h3>
+                    <p class="text-[11px] text-gray-500 dark:text-gray-400">
+                        {{ i18n.t('messages.workforce_by_province') }}
+                    </p>
                 </div>
                 <span class="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-emerald-50 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400">
                     Top {{ provincesChart.length }}
@@ -89,15 +127,17 @@
             <!-- En-tête -->
             <div class="flex items-center justify-between mb-3">
                 <div>
-                    <h3 class="text-sm font-bold text-gray-900 dark:text-white">Progression des Évaluations</h3>
+                    <h3 class="text-sm font-bold text-gray-900 dark:text-white">
+                        {{ i18n.t('messages.evaluation_progress') }}
+                    </h3>
                     <p class="text-[11px] text-gray-500 dark:text-gray-400">
-                        Évolution mensuelle — {{ currentYear }}
+                        {{ i18n.t('messages.monthly_evolution') }} — {{ currentYear }}
                     </p>
                 </div>
                 <!-- Total annuel dynamique -->
                 <span class="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-purple-50 dark:bg-purple-900/30 
                 text-purple-600 dark:text-purple-400">
-                    {{ totalYearEvaluations.toLocaleString('fr-FR') }} évaluations
+                    {{ totalYearEvaluations.toLocaleString(userPreferences?.language === 'en' ? 'en-US' : 'fr-FR') }} {{ i18n.t('messages.evaluations_count') }}
                 </span>
             </div>
             <!-- Données transmises à ApexCharts -->
@@ -111,12 +151,16 @@
         hover:shadow-md transition-shadow flex flex-col justify-between">
             <div class="flex items-center justify-between mb-3">
                 <div>
-                    <h3 class="text-sm font-bold text-gray-900 dark:text-white">Répartition par Grade</h3>
-                    <p class="text-[11px] text-gray-500 dark:text-gray-400"> Répartition réelle des agents</p>
+                    <h3 class="text-sm font-bold text-gray-900 dark:text-white">
+                        {{ i18n.t('messages.grade_distribution') }}
+                    </h3>
+                    <p class="text-[11px] text-gray-500 dark:text-gray-400"> 
+                        {{ i18n.t('messages.actual_agent_distribution') }}
+                    </p>
                 </div>
                 <span class="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-amber-50 dark:bg-amber-900/30 text-amber-600 
                 dark:text-amber-400">
-                     {{ totalGrades }} Grades
+                     {{ totalGrades }} {{ i18n.t('messages.grades_count') }}
                 </span>
             </div>
             <div id="chart-grades" class="min-h-[220px] flex items-center justify-center"  
@@ -129,12 +173,16 @@
         hover:shadow-md transition-shadow flex flex-col justify-between">
             <div class="flex items-center justify-between mb-3">
                 <div>
-                    <h3 class="text-sm font-bold text-gray-900 dark:text-white">Domaines d'expertise</h3>
-                    <p class="text-[11px] text-gray-500 dark:text-gray-400">Nombre d'agents par domaine</p>
+                    <h3 class="text-sm font-bold text-gray-900 dark:text-white">
+                        {{ i18n.t('messages.expertise_domains') }}
+                    </h3>
+                    <p class="text-[11px] text-gray-500 dark:text-gray-400">
+                        {{ i18n.t('messages.agents_by_domain') }}
+                    </p>
                 </div>
                 <span class="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-teal-50 dark:bg-teal-900/30 text-teal-600 
                 dark:text-teal-400">
-                    {{ totalDomains }} Domaines
+                    {{ totalDomains }} {{ i18n.t('messages.domains_count') }}
                 </span>
             </div>
             <div id="chart-expertise" class="min-h-[220px] flex items-center justify-center" 
@@ -147,12 +195,16 @@
         hover:shadow-md transition-shadow flex flex-col justify-between">
             <div class="flex items-center justify-between mb-3">
                 <div>
-                    <h3 class="text-sm font-bold text-gray-900 dark:text-white">Langues les plus Pratiquées</h3>
-                    <p class="text-[11px] text-gray-500 dark:text-gray-400">Nationales et internationales</p>
+                    <h3 class="text-sm font-bold text-gray-900 dark:text-white">
+                        {{ i18n.t('messages.most_spoken_languages') }}
+                    </h3>
+                    <p class="text-[11px] text-gray-500 dark:text-gray-400">
+                         {{ i18n.t('messages.national_international') }}
+                    </p>
                 </div>
                 <span class="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-sky-50 dark:bg-sky-900/30 text-sky-600 
                 dark:text-sky-400">
-                    {{ totalAvailableLanguages }} Langues
+                    {{ totalAvailableLanguages }} {{ i18n.t('messages.languages_count') }}
                 </span>
             </div>
             <div id="chart-languages" class="min-h-[220px] flex items-center justify-center" 
@@ -165,12 +217,16 @@
         hover:shadow-md transition-shadow flex flex-col justify-between">
             <div class="flex items-center justify-between mb-3">
                 <div>
-                    <h3 class="text-sm font-bold text-gray-900 dark:text-white">Missions & Destinations</h3>
-                    <p class="text-[11px] text-gray-500 dark:text-gray-400">Pays les plus visités</p>
+                    <h3 class="text-sm font-bold text-gray-900 dark:text-white">
+                        {{ i18n.t('messages.missions_destinations') }}
+                    </h3>
+                    <p class="text-[11px] text-gray-500 dark:text-gray-400">
+                        {{ i18n.t('messages.most_visited_countries') }}
+                    </p>
                 </div>
                 <span class="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-rose-50 dark:bg-rose-900/30 text-rose-600 
                 dark:text-rose-400">
-                    {{ totalCountries }} Pays
+                    {{ totalCountries }} {{ i18n.t('messages.countries_count') }}
                 </span>
             </div>
             <div id="chart-travel" class="min-h-[220px] flex items-center justify-center" 
@@ -182,11 +238,15 @@
         <div class="bg-white dark:bg-gray-800 p-5 rounded-2xl border border-gray-200/80 dark:border-gray-700/80 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
             <div class="flex items-center justify-between mb-3">
                 <div>
-                    <h3 class="text-sm font-bold text-gray-900 dark:text-white">Formations Continues</h3>
-                    <p class="text-[11px] text-gray-500 dark:text-gray-400"> Évolution annuelle des participations</p>
+                    <h3 class="text-sm font-bold text-gray-900 dark:text-white">
+                         {{ i18n.t('messages.continuing_training') }}
+                    </h3>
+                    <p class="text-[11px] text-gray-500 dark:text-gray-400">
+                        {{ i18n.t('messages.annual_participation') }}
+                    </p>
                 </div>
                 <span class="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-emerald-50 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400">
-                    {{ totalTrainingParticipations }} Formations
+                    {{ totalTrainingParticipations }} {{ i18n.t('messages.trainings_count') }}
                 </span>
             </div>
             <div id="chart-trainings" class="min-h-[220px] flex items-center justify-center"
