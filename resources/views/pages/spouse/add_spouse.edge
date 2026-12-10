@@ -13,16 +13,16 @@
         <div class="flex items-center justify-between px-5 sm:px-6 py-4 border-b border-gray-200 dark:border-gray-700">
             <div>
                 <h2 id="addSpouseTitle" class="text-base sm:text-lg font-semibold text-gray-900 dark:text-white">
-                    Ajouter un conjoint
+                    {{ i18n.t('messages.spouse_add_title') }}
                 </h2>
                 <p class="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mt-0.5">
-                    Enregistrez les informations du conjoint d'un agent.
+                    {{ i18n.t('messages.spouse_add_description') }}
                 </p>
             </div>
 
-            <button type="button" id="closeSpouseModal" aria-label="Fermer" class="flex items-center justify-center w-9 h-9 rounded-lg
+            <button type="button" id="closeSpouseModal" aria-label="{{ i18n.t('messages.close') }}" class="flex items-center justify-center w-9 h-9 rounded-lg
                 text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 hover:text-gray-700 dark:hover:text-white transition">
-                <img src="/images/close-window.png" alt="Fermer" class="w-5 h-5 menu-icon">
+                <img src="/images/close-window.png" alt="{{ i18n.t('messages.close') }}" class="w-5 h-5 menu-icon">
             </button>
         </div>
 
@@ -33,9 +33,9 @@
             <!-- Nom complet -->
             <div class="mb-4">
                 <label for="full_name_spouse" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1.5">
-                    Nom complet du conjoint
+                    {{ i18n.t('messages.spouse_full_name_label') }} <span class="text-red-500">*</span>
                 </label>
-                <input type="text" id="full_name_spouse" name="full_name_spouse" placeholder="Ex: Marie Kabeya" autocomplete="off"
+                <input type="text" id="full_name_spouse" name="full_name_spouse" placeholder="{{ i18n.t('messages.spouse_full_name_placeholder') }}" autocomplete="off"
                     value="{{ flashMessages.get('full_name_spouse') || '' }}"
                     class="w-full h-10 px-3 bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg
                     text-sm text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500
@@ -51,9 +51,9 @@
             <!-- Numéro de téléphone -->
             <div class="mb-4">
                 <label for="phone_number" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1.5">
-                    Numéro de téléphone
+                    {{ i18n.t('messages.spouse_phone_label') }} <span class="text-red-500">*</span>
                 </label>
-                <input type="text" id="phone_number" name="phone_number" placeholder="Ex: 0812345678" autocomplete="off"
+                <input type="text" id="phone_number" name="phone_number" placeholder="{{ i18n.t('messages.spouse_phone_placeholder') }}" autocomplete="off"
                     value="{{ flashMessages.get('phone_number') || '' }}"
                     class="w-full h-10 px-3 bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg
                     text-sm text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500
@@ -69,12 +69,12 @@
             <!-- Agent associé -->
             <div class="mb-5">
                 <label for="agent_id" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1.5">
-                    Agent associé
+                    {{ i18n.t('messages.spouse_agent_label') }} <span class="text-red-500">*</span>
                 </label>
                 <select id="agent_id" name="agent_id" class="w-full h-10 px-3 bg-gray-50 dark:bg-gray-700 border border-gray-300
                     dark:border-gray-600 rounded-lg text-sm text-gray-900 dark:text-white focus:outline-none focus:ring-2
                     focus:ring-blue-500 focus:border-blue-500 transition">
-                    <option value="" disabled selected>-- Sélectionnez un agent --</option>
+                    <option value="" disabled selected>{{ i18n.t('messages.spouse_choose_agent') }}</option>
                     @each(agent in agents)
                         <option value="{{ agent.id }}" {{ String(flashMessages.get('agent_id')) === String(agent.id) ? 'selected' : '' }}>
                             {{ agent.lastName }} {{ agent.middleName }} {{ agent.firstName }}
@@ -94,13 +94,13 @@
                 <button type="button" id="cancelSpouseModal" class="flex-1 sm:flex-none inline-flex items-center justify-center h-10 px-4
                     rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-sm font-medium
                     text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 transition">
-                    Annuler
+                    {{ i18n.t('messages.cancel') }}
                 </button>
 
                 <button type="submit" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 h-10 px-5 rounded-lg
                     bg-[#007FFF] hover:bg-blue-700 text-white text-sm font-medium shadow-sm transition">
-                    <img src="/images/add.png" alt="Ajouter" class="w-4 h-4">
-                    <span>Enregistrer</span>
+                    <img src="/images/add.png" alt="{{ i18n.t('messages.spouse_add_button') }}" class="w-4 h-4">
+                    <span>{{ i18n.t('messages.save') }}</span>
                 </button>
             </div>
         </form>

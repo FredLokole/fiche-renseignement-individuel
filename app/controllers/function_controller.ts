@@ -86,6 +86,7 @@ export default class FunctionController
         })
 
         func.nameFunction = payload.name_function
+        
         await func.save()
 
         // Enregistre l'activité dans le journal des activités

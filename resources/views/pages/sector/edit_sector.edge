@@ -12,17 +12,17 @@ role="dialog" aria-modal="true" aria-labelledby="updateSectorTitle">
 
       <div>
         <h2 id="updateSectorTitle" class="text-base sm:text-lg font-semibold text-gray-900 dark:text-white">
-          Modifier le secteur
+          {{ i18n.t('messages.sector_edit_title') }}
         </h2>
 
         <p class="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mt-0.5">
-          Modifiez les informations du secteur.
+          {{ i18n.t('messages.sector_edit_description') }}
         </p>
       </div>
 
-      <button type="button" id="closeUpdateSectorModal" class="flex items-center justify-center w-9 h-9 rounded-lg text-gray-500
+      <button type="button" id="closeUpdateSectorModal" aria-label="{{ i18n.t('messages.close') }}" class="flex items-center justify-center w-9 h-9 rounded-lg text-gray-500
        dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 hover:text-gray-700 dark:hover:text-white transition">
-        <img src="/images/close-window.png" alt="Fermer" class="w-5 h-5 menu-icon">
+        <img src="/images/close-window.png" alt="{{ i18n.t('messages.close') }}" class="w-5 h-5 menu-icon">
       </button>
 
     </div>
@@ -39,13 +39,13 @@ role="dialog" aria-modal="true" aria-labelledby="updateSectorTitle">
       ====================================================== -->
       <div class="mb-5">
         <label for="updateSectorName" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-2">
-          Nom du secteur
+          {{ i18n.t('messages.sector_name_label') }}
         </label>
 
         <select id="updateSectorName" name="name_sector" class="w-full h-11 px-4 bg-gray-50 dark:bg-gray-700 border 
         border-gray-300 dark:border-gray-600 rounded-lg text-sm text-gray-900 dark:text-white focus:outline-none focus:ring-2 
         focus:ring-blue-500 focus:border-blue-500 transition">
-            <option value="" disabled>-- Sélectionnez un secteur --</option>
+            <option value="" disabled>{{ i18n.t('messages.sector_name_placeholder') }}</option>
             @each(sector in apiSectors)
                 <option value="{{ sector.name_local }}" data-territory-name="{{ sector.parent_name_local || '' }}"
                 data-territory-api-id="{{ sector.parent_id || '' }}">
@@ -70,12 +70,12 @@ role="dialog" aria-modal="true" aria-labelledby="updateSectorTitle">
       <div class="mb-5">
 
         <label for="updateTerritoryDisplay" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-2">
-          Territoire
+          {{ i18n.t('messages.sector_territory_label') }}
         </label>
 
         <select id="updateTerritoryDisplay" disabled class="w-full h-11 px-4 bg-gray-100 dark:bg-gray-700 border border-gray-300
          dark:border-gray-600 rounded-lg text-sm text-gray-700 dark:text-gray-300 cursor-not-allowed">
-          <option value="">-- Sélectionnez d'abord un secteur --</option>
+          <option value="">{{ i18n.t('messages.sector_territory_first_placeholder') }}</option>
           @each(territorie in territories)
             <option value="{{ territorie.id }}">
               {{ territorie.nameTerritory }}
@@ -99,13 +99,13 @@ role="dialog" aria-modal="true" aria-labelledby="updateSectorTitle">
       <div class="flex flex-row items-center justify-end gap-2 pt-2">
 
         <button type="button" id="cancelUpdateSectorModal" class="flex-1 sm:flex-none inline-flex items-center justify-center h-10 px-4 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-sm font-medium text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 transition">
-          Annuler
+          {{ i18n.t('messages.cancel') }}
         </button>
 
         <button type="submit" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 h-10 px-5 rounded-lg 
         bg-[#007FFF] hover:bg-blue-700 text-white text-sm font-medium shadow-sm transition">
-          <img src="/images/pencil-1.png" alt="Modifier" class="w-4 h-4">
-          <span>Modifier</span>
+          <img src="/images/pencil-1.png" alt="{{ i18n.t('messages.edit_action') }}" class="w-4 h-4">
+          <span>{{ i18n.t('messages.edit_action') }}</span>
         </button>
 
       </div>

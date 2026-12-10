@@ -13,16 +13,16 @@
         <div class="flex items-center justify-between px-5 sm:px-6 py-4 border-b border-gray-200 dark:border-gray-700 shrink-0">
             <div>
                 <h2 id="addAgentLanguageTitle" class="text-base sm:text-lg font-semibold text-gray-900 dark:text-white">
-                    Ajouter une langue parlée
+                    {{ i18n.t('messages.agent_language_add_title') }}
                 </h2>
                 <p class="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mt-0.5">
-                    Renseignez l’agent, la langue et son niveau de maîtrise.
+                    {{ i18n.t('messages.agent_language_add_description') }}
                 </p>
             </div>
 
-            <button type="button" id="closeAgentLanguageModal" aria-label="Fermer" class="flex items-center justify-center w-9 h-9 rounded-lg
+            <button type="button" id="closeAgentLanguageModal" aria-label="{{ i18n.t('messages.close') }}" class="flex items-center justify-center w-9 h-9 rounded-lg
                 text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 hover:text-gray-700 dark:hover:text-white transition">
-                <img src="/images/close-window.png" alt="Fermer" class="w-5 h-5 menu-icon">
+                <img src="/images/close-window.png" alt="{{ i18n.t('messages.close') }}" class="w-5 h-5 menu-icon">
             </button>
         </div>
 
@@ -33,12 +33,12 @@
             <!-- Agent associé -->
             <div>
                 <label for="agent_id" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1.5">
-                    Agent associé <span class="text-red-500">*</span>
+                    {{ i18n.t('messages.agent_language_agent_label') }} <span class="text-red-500">*</span>
                 </label>
                 <select id="agent_id" name="agent_id" class="w-full h-10 px-3 bg-gray-50 dark:bg-gray-700 border border-gray-300
                     dark:border-gray-600 rounded-lg text-sm text-gray-900 dark:text-white focus:outline-none focus:ring-2
                     focus:ring-blue-500 focus:border-blue-500 transition">
-                    <option value="" disabled selected>-- Sélectionnez un agent --</option>
+                    <option value="" disabled selected>{{ i18n.t('messages.agent_language_choose_agent') }}</option>
                     @each(agent in agents)
                         <option value="{{ agent.id }}" {{ String(flashMessages.get('agent_id')) === String(agent.id) ? 'selected' : '' }}>
                             {{ agent.lastName }} {{ agent.firstName }}
@@ -56,12 +56,12 @@
             <!-- Langue -->
             <div>
                 <label for="language_id" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1.5">
-                    Langue <span class="text-red-500">*</span>
+                    {{ i18n.t('messages.language_singular') }} <span class="text-red-500">*</span>
                 </label>
                 <select id="language_id" name="language_id" class="w-full h-10 px-3 bg-gray-50 dark:bg-gray-700 border border-gray-300
                     dark:border-gray-600 rounded-lg text-sm text-gray-900 dark:text-white focus:outline-none focus:ring-2
                     focus:ring-blue-500 focus:border-blue-500 transition">
-                    <option value="" disabled selected>-- Sélectionnez une langue --</option>
+                    <option value="" disabled selected>{{ i18n.t('messages.agent_language_choose_language') }}</option>
                     @each(language in languages)
                         <option value="{{ language.id }}" {{ String(flashMessages.get('language_id')) === String(language.id) ? 'selected' : '' }}>
                             {{ language.nameLanguage }}
@@ -79,14 +79,34 @@
             <!-- Niveau de langue -->
             <div>
                 <label for="level_language" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1.5">
-                    Niveau de langue <span class="text-red-500">*</span>
+                    {{ i18n.t('messages.agent_language_level_label') }} <span class="text-red-500">*</span>
                 </label>
                 <select id="level_language" name="level_language" class="w-full h-10 px-3 bg-gray-50 dark:bg-gray-700 border border-gray-300
                     dark:border-gray-600 rounded-lg text-sm text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500
                     focus:border-blue-500 transition">
-                    <option value="" disabled selected>-- Sélectionnez un niveau --</option>
+                    <option value="" disabled selected>{{ i18n.t('messages.agent_language_choose_level') }}</option>
                     @each(level in ['Maternel', 'Courant', 'Débutant(e)', 'Élémentaire', 'Intermédiaire', 'Avancé', 'Bilingue', 'Professionnel'])
-                        <option value="{{ level }}" {{ flashMessages.get('level_language') === level ? 'selected' : '' }}>{{ level }}</option>
+                        <option value="{{ level }}" {{ flashMessages.get('level_language') === level ? 'selected' : '' }}>
+                            @if(level === 'Maternel')
+                                {{ i18n.t('messages.agent_language_level_native') }}
+                            @elseif(level === 'Courant')
+                                {{ i18n.t('messages.agent_language_level_fluent') }}
+                            @elseif(level === 'Débutant(e)')
+                                {{ i18n.t('messages.agent_language_level_beginner') }}
+                            @elseif(level === 'Élémentaire')
+                                {{ i18n.t('messages.agent_language_level_elementary') }}
+                            @elseif(level === 'Intermédiaire')
+                                {{ i18n.t('messages.agent_language_level_intermediate') }}
+                            @elseif(level === 'Avancé')
+                                {{ i18n.t('messages.agent_language_level_advanced') }}
+                            @elseif(level === 'Bilingue')
+                                {{ i18n.t('messages.agent_language_level_bilingual') }}
+                            @elseif(level === 'Professionnel')
+                                {{ i18n.t('messages.agent_language_level_professional') }}
+                            @else
+                                {{ level }}
+                            @end
+                        </option>
                     @end
                 </select>
 
@@ -102,13 +122,13 @@
                 <button type="button" id="cancelAgentLanguageModal" class="flex-1 sm:flex-none inline-flex items-center justify-center h-10 px-4
                     rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-sm font-medium
                     text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 transition">
-                    Annuler
+                    {{ i18n.t('messages.cancel') }}
                 </button>
 
                 <button type="submit" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 h-10 px-5 rounded-lg
                     bg-[#007FFF] hover:bg-blue-700 text-white text-sm font-medium shadow-sm transition">
-                    <img src="/images/add.png" alt="Ajouter" class="w-4 h-4">
-                    <span>Enregistrer</span>
+                    <img src="/images/add.png" alt="" class="w-4 h-4">
+                    <span>{{ i18n.t('messages.save') }}</span>
                 </button>
             </div>
         </form>

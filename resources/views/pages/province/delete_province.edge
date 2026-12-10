@@ -13,14 +13,14 @@ role="dialog" aria-modal="true"aria-labelledby="deleteProvinceTitle">
         <div class="flex items-center justify-between px-5 sm:px-6 py-4 border-b border-gray-100 dark:border-gray-700">
 
             <h2 id="deleteProvinceTitle" class="text-base sm:text-lg font-semibold text-gray-900 dark:text-white">
-                Supprimer une province
+                {{ i18n.t('messages.province_delete_title') }}
             </h2>
 
             <!-- Bouton fermer -->
-            <button type="button" id="closeDeleteProvinceModal" class="flex items-center justify-center w-9 h-9 rounded-lg 
+            <button type="button" id="closeDeleteProvinceModal" aria-label="{{ i18n.t('messages.close') }}" class="flex items-center justify-center w-9 h-9 rounded-lg 
             text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 hover:text-gray-700 dark:hover:text-white 
             transition">
-                <img src="/images/close-window.png" alt="logo fermer" class="w-5 h-5 menu-icon">
+                <img src="/images/close-window.png" alt="{{ i18n.t('messages.close') }}" class="w-5 h-5 menu-icon">
             </button>
 
         </div>
@@ -33,17 +33,17 @@ role="dialog" aria-modal="true"aria-labelledby="deleteProvinceTitle">
             <!-- Message -->
             
             <h3 class="text-base sm:text-lg font-semibold text-gray-900 dark:text-white">
-                Voulez-vous supprimer cette province ?
+                {{ i18n.t('messages.province_delete_question') }}
             </h3>
 
             <p class="mt-2 text-sm text-gray-500 dark:text-gray-400 leading-relaxed">
-                    Cette action est définitive. La province sélectionnée sera supprimée de la base de données.
+                    {{ i18n.t('messages.province_delete_warning') }}
             </p>
 
             <!-- Nom de la nationalité -->
             <div class="mt-4 px-4 py-3 bg-gray-50 dark:bg-gray-700/50 rounded-lg">
 
-                <p class="text-xs text-gray-500 dark:text-gray-400 mb-1">Province sélectionnée</p>
+                <p class="text-xs text-gray-500 dark:text-gray-400 mb-1">{{ i18n.t('messages.province_delete_selected') }}</p>
 
                 <p id="deleteProvinceName" class="font-semibold text-gray-800 dark:text-gray-200 truncate"></p>
 
@@ -62,7 +62,7 @@ role="dialog" aria-modal="true"aria-labelledby="deleteProvinceTitle">
             <button type="button" id="cancelDeleteProvinceModal" class="h-10 px-4 rounded-lg text-sm font-medium 
             text-gray-700 dark:text-gray-200 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 
             hover:bg-gray-100 dark:hover:bg-gray-600 transition">
-                Annuler
+                {{ i18n.t('messages.cancel') }}
             </button>
 
             <!-- Confirmer -->
@@ -75,7 +75,7 @@ role="dialog" aria-modal="true"aria-labelledby="deleteProvinceTitle">
 
                 <button type="submit" class="h-10 px-4 rounded-lg text-sm font-medium text-white 
                 bg-red-600 hover:bg-red-700 focus:ring-4 focus:ring-red-200 dark:focus:ring-red-900/40 transition">
-                    Oui, supprimer
+                    {{ i18n.t('messages.province_delete_confirm') }}
                 </button>
 
             </form>

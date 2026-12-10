@@ -13,16 +13,16 @@
         <div class="flex items-center justify-between px-5 sm:px-6 py-4 border-b border-gray-200 dark:border-gray-700">
             <div>
                 <h2 id="addParentTitle" class="text-base sm:text-lg font-semibold text-gray-900 dark:text-white">
-                    Ajouter un parent
+                    {{ i18n.t('messages.parent_add_title') }}
                 </h2>
                 <p class="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mt-0.5">
-                    Enregistrez les informations du parent d'un agent.
+                    {{ i18n.t('messages.parent_add_description') }}
                 </p>
             </div>
 
-            <button type="button" id="closeParentModal" aria-label="Fermer" class="flex items-center justify-center w-9 h-9 rounded-lg
+            <button type="button" id="closeParentModal" aria-label="{{ i18n.t('messages.close') }}" class="flex items-center justify-center w-9 h-9 rounded-lg
                 text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 hover:text-gray-700 dark:hover:text-white transition">
-                <img src="/images/close-window.png" alt="Fermer" class="w-5 h-5 menu-icon">
+                <img src="/images/close-window.png" alt="{{ i18n.t('messages.close') }}" class="w-5 h-5 menu-icon">
             </button>
         </div>
 
@@ -33,9 +33,9 @@
             <!-- Nom complet -->
             <div class="mb-5">
                 <label for="full_name_parent" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-2">
-                    Nom complet du parent
+                    {{ i18n.t('messages.parent_full_name_label') }} <span class="text-red-500">*</span>
                 </label>
-                <input type="text" id="full_name_parent" name="full_name_parent" placeholder="Nom complet" autocomplete="off"
+                <input type="text" id="full_name_parent" name="full_name_parent" placeholder="{{ i18n.t('messages.parent_full_name_placeholder') }}" autocomplete="off"
                     class="w-full h-11 px-4 bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg
                     text-sm text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500
                     focus:border-blue-500 transition">
@@ -50,14 +50,14 @@
             <!-- Type du parent -->
             <div class="mb-5">
                 <label for="type_parent" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-2">
-                    Type de parent
+                    {{ i18n.t('messages.parent_type_label') }} <span class="text-red-500">*</span>
                 </label>
                 <select id="type_parent" name="type_parent" class="w-full h-11 px-3 bg-gray-50 dark:bg-gray-700 border border-gray-300
                     dark:border-gray-600 rounded-lg text-sm text-gray-900 dark:text-white focus:outline-none focus:ring-2
                     focus:ring-blue-500 focus:border-blue-500 transition">
-                    <option value="" disabled selected>-- Sélectionnez le type --</option>
-                    <option value="Père">Père</option>
-                    <option value="Mère">Mère</option>
+                    <option value="" disabled selected>{{ i18n.t('messages.parent_choose_type') }}</option>
+                    <option value="Père">{{ i18n.t('messages.parent_type_father') }}</option>
+                    <option value="Mère">{{ i18n.t('messages.parent_type_mother') }}</option>
                     
                 </select>
 
@@ -71,14 +71,14 @@
             <!-- Statut -->
             <div class="mb-5">
                 <label for="status_parent" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-2">
-                    Statut du parent
+                    {{ i18n.t('messages.parent_status_label') }} <span class="text-red-500">*</span>
                 </label>
                 <select id="status_parent" name="status_parent" class="w-full h-11 px-3 bg-gray-50 dark:bg-gray-700 border border-gray-300
                     dark:border-gray-600 rounded-lg text-sm text-gray-900 dark:text-white focus:outline-none focus:ring-2
                     focus:ring-blue-500 focus:border-blue-500 transition">
-                    <option value="" disabled selected>-- Sélectionnez le statut --</option>
-                    <option value="Vivant">Vivant</option>
-                    <option value="Décédé">Décédé</option>
+                    <option value="" disabled selected>{{ i18n.t('messages.parent_choose_status') }}</option>
+                    <option value="Vivant">{{ i18n.t('messages.parent_status_alive') }}</option>
+                    <option value="Décédé">{{ i18n.t('messages.parent_status_deceased') }}</option>
                 </select>
 
                 @inputError('status_parent')
@@ -91,12 +91,12 @@
             <!-- Agent associé -->
             <div class="mb-5">
                 <label for="agent_id" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-2">
-                    Agent associé
+                    {{ i18n.t('messages.parent_agent_label') }} <span class="text-red-500">*</span>
                 </label>
                 <select id="agent_id" name="agent_id" class="w-full h-11 px-3 bg-gray-50 dark:bg-gray-700 border border-gray-300
                     dark:border-gray-600 rounded-lg text-sm text-gray-900 dark:text-white focus:outline-none focus:ring-2
                     focus:ring-blue-500 focus:border-blue-500 transition">
-                    <option value="" disabled selected>-- Sélectionnez un agent --</option>
+                    <option value="" disabled selected>{{ i18n.t('messages.parent_choose_agent') }}</option>
                     @each(agent in agents)
                         <option value="{{ agent.id }}">{{ agent.lastName }} {{ agent.middleName }} {{ agent.firstName }}</option>
                     @end
@@ -114,13 +114,13 @@
                 <button type="button" id="cancelParentModal" class="flex-1 sm:flex-none inline-flex items-center justify-center h-10 px-4
                     rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-sm font-medium
                     text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 transition">
-                    Annuler
+                    {{ i18n.t('messages.cancel') }}
                 </button>
 
                 <button type="submit" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 h-10 px-5 rounded-lg
                     bg-[#007FFF] hover:bg-blue-700 text-white text-sm font-medium shadow-sm transition">
-                    <img src="/images/add.png" alt="Ajouter" class="w-4 h-4">
-                    <span>Enregistrer</span>
+                    <img src="/images/add.png" alt="{{ i18n.t('messages.parent_add_button') }}" class="w-4 h-4">
+                    <span>{{ i18n.t('messages.save') }}</span>
                 </button>
             </div>
         </form>

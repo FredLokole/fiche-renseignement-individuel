@@ -13,16 +13,16 @@
         <div class="flex items-center justify-between px-5 sm:px-6 py-4 border-b border-gray-200 dark:border-gray-700 shrink-0">
             <div>
                 <h2 id="addPeriodTitle" class="text-base sm:text-lg font-semibold text-gray-900 dark:text-white">
-                    Ajouter une période
+                    {{ i18n.t('messages.period_add_title') }}
                 </h2>
                 <p class="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mt-0.5">
-                    Enregistrez une nouvelle période d'évaluation ou de mission.
+                    {{ i18n.t('messages.period_add_description') }}
                 </p>
             </div>
 
-            <button type="button" id="closePeriodModal" aria-label="Fermer" class="flex items-center justify-center w-9 h-9 rounded-lg
+            <button type="button" id="closePeriodModal" aria-label="{{ i18n.t('messages.close') }}" class="flex items-center justify-center w-9 h-9 rounded-lg
                 text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 hover:text-gray-700 dark:hover:text-white transition">
-                <img src="/images/close-window.png" alt="Fermer" class="w-5 h-5 menu-icon">
+                <img src="/images/close-window.png" alt="{{ i18n.t('messages.close') }}" class="w-5 h-5 menu-icon">
             </button>
         </div>
 
@@ -33,9 +33,9 @@
             <!-- Nom de la période -->
             <div>
                 <label for="name_period" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1.5">
-                    Nom de la période <span class="text-red-500">*</span>
+                    {{ i18n.t('messages.period_name_label') }} <span class="text-red-500">*</span>
                 </label>
-                <input type="text" id="name_period" name="name_period" placeholder="Ex: Année 2025, Semestre 1 2025..." 
+                <input type="text" id="name_period" name="name_period" placeholder="{{ i18n.t('messages.period_name_placeholder') }}"
                 autocomplete="off" value="{{ flashMessages.get('name_period') || '' }}" class="w-full h-10 px-3 bg-gray-50 
                 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg text-sm text-gray-900 dark:text-white 
                 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition">
@@ -50,15 +50,15 @@
             <!-- Type de période -->
             <div>
                 <label for="type_period" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1.5">
-                    Type de période <span class="text-red-500">*</span>
+                    {{ i18n.t('messages.period_type_label') }} <span class="text-red-500">*</span>
                 </label>
                 <select id="type_period" name="type_period" value="{{ flashMessages.get('type_period') || '' }}" 
                 class="w-full h-10 px-3 bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg 
                 text-sm text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500
                 focus:border-blue-500 transition">
-                    <option value="" disabled selected>-- Sélectionnez un type --</option>
+                    <option value="" disabled selected>{{ i18n.t('messages.period_type_placeholder') }}</option>
                     @each(period in ['Annuelle', 'Semestrielle', 'Trimestrielle', 'Mensuelle'])
-                        <option value="{{ period }}" {{ flashMessages.get('type_period') === period ? 'selected' : '' }}>{{ period }}</option>
+                        <option value="{{ period }}" {{ flashMessages.get('type_period') === period ? 'selected' : '' }}>{{ period === 'Annuelle' ? i18n.t('messages.period_type_annual') : period === 'Semestrielle' ? i18n.t('messages.period_type_semester') : period === 'Trimestrielle' ? i18n.t('messages.period_type_quarterly') : i18n.t('messages.period_type_monthly') }}</option>
                     @end
                 </select>
 
@@ -73,7 +73,7 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                     <label for="start_date" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1.5">
-                        Date de début <span class="text-red-500">*</span>
+                        {{ i18n.t('messages.period_start_date_label') }} <span class="text-red-500">*</span>
                     </label>
                     <input type="date" id="start_date" name="start_date" value="{{ flashMessages.get('start_date') || '' }}"
                     class="w-full h-10 px-3 bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg
@@ -89,7 +89,7 @@
 
                 <div>
                     <label for="end_date" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1.5">
-                        Date de fin <span class="text-xs text-gray-400 font-normal">(facultative)</span>
+                        {{ i18n.t('messages.period_end_date_label') }} <span class="text-xs text-gray-400 font-normal">{{ i18n.t('messages.period_end_optional') }}</span>
                     </label>
                     <input type="date" id="end_date" name="end_date" value="{{ flashMessages.get('end_date') || '' }}"
                     class="w-full h-10 px-3 bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg
@@ -109,13 +109,13 @@
                 <button type="button" id="cancelPeriodModal" class="flex-1 sm:flex-none inline-flex items-center justify-center h-10 px-4
                     rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-sm font-medium
                     text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 transition">
-                    Annuler
+                    {{ i18n.t('messages.cancel') }}
                 </button>
 
                 <button type="submit" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 h-10 px-5 rounded-lg
                     bg-[#007FFF] hover:bg-blue-700 text-white text-sm font-medium shadow-sm transition">
-                    <img src="/images/add.png" alt="Ajouter" class="w-4 h-4">
-                    <span>Enregistrer</span>
+                    <img src="/images/add.png" alt="{{ i18n.t('messages.period_add_button') }}" class="w-4 h-4">
+                    <span>{{ i18n.t('messages.save') }}</span>
                 </button>
             </div>
         </form>

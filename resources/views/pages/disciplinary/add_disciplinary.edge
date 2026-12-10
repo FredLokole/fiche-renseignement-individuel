@@ -13,16 +13,16 @@
         <div class="flex items-center justify-between px-5 sm:px-6 py-4 border-b border-gray-200 dark:border-gray-700 shrink-0">
             <div>
                 <h2 id="addDisciplinaryTitle" class="text-base sm:text-lg font-semibold text-gray-900 dark:text-white">
-                    Nouveau dossier disciplinaire
+                    {{ i18n.t('messages.disciplinary_add_title') }}
                 </h2>
                 <p class="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mt-0.5">
-                    Enregistrez les informations relatives à un dossier disciplinaire.
+                    {{ i18n.t('messages.disciplinary_add_description') }}
                 </p>
             </div>
 
-            <button type="button" id="closeDisciplinaryModal" aria-label="Fermer" class="flex items-center justify-center w-9 h-9 rounded-lg
+            <button type="button" id="closeDisciplinaryModal" aria-label="{{ i18n.t('messages.close') }}" class="flex items-center justify-center w-9 h-9 rounded-lg
                 text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 hover:text-gray-700 dark:hover:text-white transition">
-                <img src="/images/close-window.png" alt="Fermer" class="w-5 h-5 menu-icon">
+                <img src="/images/close-window.png" alt="{{ i18n.t('messages.close') }}" class="w-5 h-5 menu-icon">
             </button>
         </div>
 
@@ -33,7 +33,7 @@
             <!-- Date d'ouverture -->
             <div>
                 <label for="opening_date" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1.5">
-                    Date d'ouverture <span class="text-red-500">*</span>
+                    {{ i18n.t('messages.disciplinary_opening_date_label') }} <span class="text-red-500">*</span>
                 </label>
                 <input type="date" id="opening_date" name="opening_date"
                     value="{{ flashMessages.get('opening_date') || '' }}"
@@ -51,9 +51,9 @@
             <!-- Grief / Accusation portée -->
             <div>
                 <label for="charge_against" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1.5">
-                    Grief / Accusation portée contre l'agent <span class="text-red-500">*</span>
+                    {{ i18n.t('messages.disciplinary_charge_label') }} <span class="text-red-500">*</span>
                 </label>
-                <input type="text" id="charge_against" name="charge_against" placeholder="Ex: Absence non justifiée, Manquement aux devoirs..." autocomplete="off"
+                <input type="text" id="charge_against" name="charge_against" placeholder="{{ i18n.t('messages.disciplinary_charge_placeholder') }}" autocomplete="off"
                     value="{{ flashMessages.get('charge_against') || '' }}"
                     class="w-full h-10 px-3 bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg
                     text-sm text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500
@@ -70,7 +70,7 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                     <label for="closing_date" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1.5">
-                        Date de clôture
+                        {{ i18n.t('messages.disciplinary_closing_date_label') }} <span class="text-xs text-gray-400 font-normal">{{ i18n.t('messages.disciplinary_optional_closing') }}</span>
                     </label>
                     <input type="date" id="closing_date" name="closing_date"
                         value="{{ flashMessages.get('closing_date') || '' }}"
@@ -87,9 +87,9 @@
 
                  <div>
                     <label for="upheld_charges" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1.5">
-                        Griefs retenus
+                        {{ i18n.t('messages.disciplinary_upheld_charges_label') }} <span class="text-xs text-gray-400 font-normal">{{ i18n.t('messages.disciplinary_optional_upheld') }}</span>
                     </label>
-                    <input type="text" id="upheld_charges" name="upheld_charges" placeholder="Ex: Abandon temporaire de poste" autocomplete="off"
+                    <input type="text" id="upheld_charges" name="upheld_charges" placeholder="{{ i18n.t('messages.disciplinary_upheld_charges_placeholder') }}" autocomplete="off"
                         value="{{ flashMessages.get('upheld_charges') || '' }}"
                         class="w-full h-10 px-3 bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg
                         text-sm text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500
@@ -108,9 +108,9 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                <div>
                     <label for="penalty_imposed" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1.5">
-                        Peine infligée / Sanction
+                        {{ i18n.t('messages.disciplinary_penalty_label') }} <span class="text-xs text-gray-400 font-normal">{{ i18n.t('messages.disciplinary_optional_penalty') }}</span>
                     </label>
-                    <input type="text" id="penalty_imposed" name="penalty_imposed" placeholder="Ex: Blâme, Mise à pied 15 jours..." autocomplete="off"
+                    <input type="text" id="penalty_imposed" name="penalty_imposed" placeholder="{{ i18n.t('messages.disciplinary_penalty_placeholder') }}" autocomplete="off"
                         value="{{ flashMessages.get('penalty_imposed') || '' }}"
                         class="w-full h-10 px-3 bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg
                         text-sm text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500
@@ -125,9 +125,9 @@
 
                 <div>
                     <label for="decision" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1.5">
-                        Décision finale
+                        {{ i18n.t('messages.disciplinary_decision_label') }} <span class="text-xs text-gray-400 font-normal">{{ i18n.t('messages.disciplinary_optional_decision') }}</span>
                     </label>
-                    <input type="text" id="decision" name="decision" placeholder="Ex: Sanctionné, Classé sans suite..." autocomplete="off"
+                    <input type="text" id="decision" name="decision" placeholder="{{ i18n.t('messages.disciplinary_decision_placeholder') }}" autocomplete="off"
                         value="{{ flashMessages.get('decision') || '' }}"
                         class="w-full h-10 px-3 bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg
                         text-sm text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500
@@ -145,12 +145,12 @@
             <!-- Agent associé -->
             <div>
                 <label for="agent_id" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1.5">
-                    Agent concerné <span class="text-red-500">*</span>
+                    {{ i18n.t('messages.disciplinary_agent_label') }} <span class="text-red-500">*</span>
                 </label>
                 <select id="agent_id" name="agent_id" class="w-full h-10 px-3 bg-gray-50 dark:bg-gray-700 border border-gray-300
                     dark:border-gray-600 rounded-lg text-sm text-gray-900 dark:text-white focus:outline-none focus:ring-2
                     focus:ring-blue-500 focus:border-blue-500 transition">
-                    <option value="">-- Sélectionnez un agent --</option>
+                    <option value="">{{ i18n.t('messages.disciplinary_agent_placeholder') }}</option>
                     @each(agent in agents)
                         <option value="{{ agent.id }}" {{ String(flashMessages.get('agent_id')) === String(agent.id) ? 'selected' : '' }}>
                             {{ agent.lastName }} {{ agent.middleName }} {{ agent.firstName }}
@@ -170,13 +170,13 @@
                 <button type="button" id="cancelDisciplinaryModal" class="flex-1 sm:flex-none inline-flex items-center justify-center h-10 px-4
                     rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-sm font-medium
                     text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 transition">
-                    Annuler
+                    {{ i18n.t('messages.cancel') }}
                 </button>
 
                 <button type="submit" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 h-10 px-5 rounded-lg
                     bg-[#007FFF] hover:bg-blue-700 text-white text-sm font-medium shadow-sm transition">
-                    <img src="/images/add.png" alt="Ajouter" class="w-4 h-4">
-                    <span>Enregistrer</span>
+                    <img src="/images/add.png" alt="{{ i18n.t('messages.disciplinary_add_button') }}" class="w-4 h-4">
+                    <span>{{ i18n.t('messages.save') }}</span>
                 </button>
             </div>
         </form>

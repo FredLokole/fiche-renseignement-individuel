@@ -12,16 +12,16 @@
 		<div class="flex items-center justify-between px-5 sm:px-6 py-4 border-b border-gray-200 dark:border-gray-700 shrink-0">
 			<div>
 				<h2 id="updateExperienceTitle" class="text-base sm:text-lg font-semibold text-gray-900 dark:text-white">
-					Modifier l'expérience
+					{{ i18n.t('messages.experience_edit_title') }}
 				</h2>
 				<p class="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mt-0.5">
-					Modifiez les détails de l'expérience professionnelle.
+					{{ i18n.t('messages.experience_edit_description') }}
 				</p>
 			</div>
 
-			<button type="button" id="closeUpdateExperienceModal" aria-label="Fermer" class="flex items-center justify-center w-9 h-9 rounded-lg
+			<button type="button" id="closeUpdateExperienceModal" aria-label="{{ i18n.t('messages.close') }}" class="flex items-center justify-center w-9 h-9 rounded-lg
 				text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 hover:text-gray-700 dark:hover:text-white transition">
-				<img src="/images/close-window.png" alt="Fermer" class="w-5 h-5 menu-icon">
+				<img src="/images/close-window.png" alt="{{ i18n.t('messages.close') }}" class="w-5 h-5 menu-icon">
 			</button>
 		</div>
 
@@ -34,7 +34,7 @@
 			<!-- Institution précédente -->
 			<div>
 				<label for="updateExperienceInstitution" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1.5">
-					Institution / Entreprise précédente
+					{{ i18n.t('messages.experience_institution_label') }}
 				</label>
 				<input type="text" id="updateExperienceInstitution" name="institution_previous" autocomplete="off"
 					class="w-full h-10 px-3 bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg
@@ -52,7 +52,7 @@
 			<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
 				<div>
 					<label for="updateExperiencePosition" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1.5">
-						Fonction / Poste occupé
+						{{ i18n.t('messages.experience_position_label') }}
 					</label>
 					<input type="text" id="updateExperiencePosition" name="position_held" autocomplete="off"
 						class="w-full h-10 px-3 bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg
@@ -68,7 +68,7 @@
 
 				<div>
 					<label for="updateExperienceLocalization" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1.5">
-						Localisation / Ville
+						{{ i18n.t('messages.experience_location_label') }}
 					</label>
 					<input type="text" id="updateExperienceLocalization" name="localization_previous" autocomplete="off"
 						class="w-full h-10 px-3 bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg
@@ -87,7 +87,7 @@
 			<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
 				<div>
 					<label for="updateExperienceStartDate" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1.5">
-						Date de début
+						{{ i18n.t('messages.experience_start_date_label') }}
 					</label>
 					<input type="date" id="updateExperienceStartDate" name="start_date"
 						class="w-full h-10 px-3 bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg
@@ -103,7 +103,7 @@
 
 				<div>
 					<label for="updateExperienceEndDate" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1.5">
-						Date de fin
+						{{ i18n.t('messages.experience_end_date_label') }}
 					</label>
 					<input type="date" id="updateExperienceEndDate" name="end_date"
 						class="w-full h-10 px-3 bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg
@@ -121,7 +121,7 @@
 			<!-- Motif de départ -->
 			<div>
 				<label for="updateExperienceReason" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1.5">
-					Motif de départ
+					{{ i18n.t('messages.experience_reason_label') }}
 				</label>
 				<input type="text" id="updateExperienceReason" name="reason_for_leaving" autocomplete="off"
 					class="w-full h-10 px-3 bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg
@@ -138,12 +138,12 @@
 			<!-- Agent associé -->
 			<div>
 				<label for="updateExperienceAgent" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1.5">
-					Agent associé
+					{{ i18n.t('messages.experience_agent_label') }}
 				</label>
 				<select id="updateExperienceAgent" name="agent_id" class="w-full h-10 px-3 bg-gray-50 dark:bg-gray-700 border border-gray-300
 					dark:border-gray-600 rounded-lg text-sm text-gray-900 dark:text-white focus:outline-none focus:ring-2
 					focus:ring-blue-500 focus:border-blue-500 transition">
-					<option value="">-- Sélectionnez un agent --</option>
+					<option value="">{{ i18n.t('messages.experience_agent_placeholder') }}</option>
 					@each(agent in agents)
 						<option value="{{ agent.id }}">{{ agent.lastName }} {{ agent.middleName }} {{ agent.firstName }}</option>
 					@end
@@ -161,12 +161,12 @@
 				<button type="button" id="cancelUpdateExperienceModal" class="flex-1 sm:flex-none inline-flex items-center justify-center h-10 px-4
 					rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-sm font-medium
 					text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 transition">
-					Annuler
+					{{ i18n.t('messages.cancel') }}
 				</button>
 				<button type="submit" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 h-10 px-5 rounded-lg
 					bg-[#007FFF] hover:bg-blue-700 text-white text-sm font-medium shadow-sm transition">
-					<img src="/images/pencil-1.png" alt="Modifier" class="w-4 h-4">
-					<span>Modifier</span>
+					<img src="/images/pencil-1.png" alt="{{ i18n.t('messages.edit_action') }}" class="w-4 h-4">
+					<span>{{ i18n.t('messages.edit_action') }}</span>
 				</button>
 			</div>
 		</form>

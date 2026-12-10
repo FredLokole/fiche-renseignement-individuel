@@ -12,16 +12,16 @@
 		<div class="flex items-center justify-between px-5 sm:px-6 py-4 border-b border-gray-200 dark:border-gray-700 shrink-0">
 			<div>
 				<h2 id="updateDisciplinaryTitle" class="text-base sm:text-lg font-semibold text-gray-900 dark:text-white">
-					Modifier le dossier disciplinaire
+					{{ i18n.t('messages.disciplinary_edit_title') }}
 				</h2>
 				<p class="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mt-0.5">
-					Modifiez les détails du dossier disciplinaire de l'agent.
+					{{ i18n.t('messages.disciplinary_edit_description') }}
 				</p>
 			</div>
 
-			<button type="button" id="closeUpdateDisciplinaryModal" aria-label="Fermer" class="flex items-center justify-center w-9 h-9 rounded-lg
+			<button type="button" id="closeUpdateDisciplinaryModal" aria-label="{{ i18n.t('messages.close') }}" class="flex items-center justify-center w-9 h-9 rounded-lg
 				text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 hover:text-gray-700 dark:hover:text-white transition">
-				<img src="/images/close-window.png" alt="Fermer" class="w-5 h-5 menu-icon">
+				<img src="/images/close-window.png" alt="{{ i18n.t('messages.close') }}" class="w-5 h-5 menu-icon">
 			</button>
 		</div>
 
@@ -34,7 +34,7 @@
 			<!-- Date d'ouverture -->
 			<div>
 				<label for="updateDisciplinaryOpeningDate" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1.5">
-					Date d'ouverture <span class="text-red-500">*</span>
+					{{ i18n.t('messages.disciplinary_opening_date_label') }} <span class="text-red-500">*</span>
 				</label>
 				<input type="date" id="updateDisciplinaryOpeningDate" name="opening_date"
 					class="w-full h-10 px-3 bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg
@@ -51,7 +51,7 @@
 			<!-- Grief / Accusation portée -->
 			<div>
 				<label for="updateDisciplinaryCharge" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1.5">
-					Grief / Accusation portée <span class="text-red-500">*</span>
+					{{ i18n.t('messages.disciplinary_charge_label') }} <span class="text-red-500">*</span>
 				</label>
 				<input type="text" id="updateDisciplinaryCharge" name="charge_against" autocomplete="off"
 					class="w-full h-10 px-3 bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg
@@ -69,7 +69,7 @@
 			<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
 				<div>
 					<label for="updateDisciplinaryClosingDate" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1.5">
-						Date de clôture
+						{{ i18n.t('messages.disciplinary_closing_date_label') }}
 					</label>
 					<input type="date" id="updateDisciplinaryClosingDate" name="closing_date"
 						class="w-full h-10 px-3 bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg
@@ -85,7 +85,7 @@
 
 				<div>
 					<label for="updateDisciplinaryUpheld" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1.5">
-						Griefs retenus
+						{{ i18n.t('messages.disciplinary_upheld_charges_label') }}
 					</label>
 					<input type="text" id="updateDisciplinaryUpheld" name="upheld_charges" autocomplete="off"
 						class="w-full h-10 px-3 bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg
@@ -105,7 +105,7 @@
 			<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
 				<div>
 					<label for="updateDisciplinaryPenalty" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1.5">
-						Peine infligée / Sanction
+						{{ i18n.t('messages.disciplinary_penalty_label') }}
 					</label>
 					<input type="text" id="updateDisciplinaryPenalty" name="penalty_imposed" autocomplete="off"
 						class="w-full h-10 px-3 bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg
@@ -121,7 +121,7 @@
 
 				<div>
 					<label for="updateDisciplinaryDecision" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1.5">
-						Décision finale
+						{{ i18n.t('messages.disciplinary_decision_label') }}
 					</label>
 					<input type="text" id="updateDisciplinaryDecision" name="decision" autocomplete="off"
 						class="w-full h-10 px-3 bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg
@@ -140,12 +140,12 @@
 			<!-- Agent associé -->
 			<div>
 				<label for="updateDisciplinaryAgent" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1.5">
-					Agent concerné <span class="text-red-500">*</span>
+					{{ i18n.t('messages.disciplinary_agent_label') }} <span class="text-red-500">*</span>
 				</label>
 				<select id="updateDisciplinaryAgent" name="agent_id" class="w-full h-10 px-3 bg-gray-50 dark:bg-gray-700 border border-gray-300
 					dark:border-gray-600 rounded-lg text-sm text-gray-900 dark:text-white focus:outline-none focus:ring-2
 					focus:ring-blue-500 focus:border-blue-500 transition">
-					<option value="">-- Sélectionnez un agent --</option>
+					<option value="">{{ i18n.t('messages.disciplinary_agent_placeholder') }}</option>
 					@each(agent in agents)
 						<option value="{{ agent.id }}">{{ agent.lastName }} {{ agent.middleName }} {{ agent.firstName }}</option>
 					@end
@@ -163,12 +163,12 @@
 				<button type="button" id="cancelUpdateDisciplinaryModal" class="flex-1 sm:flex-none inline-flex items-center justify-center h-10 px-4
 					rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-sm font-medium
 					text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 transition">
-					Annuler
+					{{ i18n.t('messages.cancel') }}
 				</button>
 				<button type="submit" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 h-10 px-5 rounded-lg
 					bg-[#007FFF] hover:bg-blue-700 text-white text-sm font-medium shadow-sm transition">
-					<img src="/images/pencil-1.png" alt="Modifier" class="w-4 h-4">
-					<span>Modifier</span>
+					<img src="/images/pencil-1.png" alt="{{ i18n.t('messages.edit_action') }}" class="w-4 h-4">
+					<span>{{ i18n.t('messages.edit_action') }}</span>
 				</button>
 			</div>
 		</form>

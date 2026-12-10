@@ -13,16 +13,16 @@
         <div class="flex items-center justify-between px-5 sm:px-6 py-4 border-b border-gray-200 dark:border-gray-700 shrink-0">
             <div>
                 <h2 id="addAgentTrainingTitle" class="text-base sm:text-lg font-semibold text-gray-900 dark:text-white">
-                    Ajouter une formation suivie
+                    {{ i18n.t('messages.agent_training_add_title') }}
                 </h2>
                 <p class="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mt-0.5">
-                    Associez une formation continue suivie à un agent.
+                    {{ i18n.t('messages.agent_training_add_description') }}
                 </p>
             </div>
 
-            <button type="button" id="closeAgentTrainingModal" aria-label="Fermer" class="flex items-center justify-center w-9 h-9 rounded-lg
+            <button type="button" id="closeAgentTrainingModal" aria-label="{{ i18n.t('messages.close') }}" class="flex items-center justify-center w-9 h-9 rounded-lg
                 text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 hover:text-gray-700 dark:hover:text-white transition">
-                <img src="/images/close-window.png" alt="Fermer" class="w-5 h-5 menu-icon">
+                <img src="/images/close-window.png" alt="{{ i18n.t('messages.close') }}" class="w-5 h-5 menu-icon">
             </button>
         </div>
 
@@ -33,12 +33,12 @@
             <!-- Agent associé -->
             <div>
                 <label for="agent_id" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1.5">
-                    Agent associé <span class="text-red-500">*</span>
+                    {{ i18n.t('messages.agent_training_agent_label') }} <span class="text-red-500">*</span>
                 </label>
                 <select id="agent_id" name="agent_id" class="w-full h-10 px-3 bg-gray-50 dark:bg-gray-700 border border-gray-300
                     dark:border-gray-600 rounded-lg text-sm text-gray-900 dark:text-white focus:outline-none focus:ring-2
                     focus:ring-blue-500 focus:border-blue-500 transition">
-                    <option value="" disabled selected>-- Sélectionnez un agent --</option>
+                    <option value="" disabled selected>{{ i18n.t('messages.agent_training_choose_agent') }}</option>
                     @each(agent in agents)
                         <option value="{{ agent.id }}" {{ String(flashMessages.get('agent_id')) === String(agent.id) ? 'selected' : '' }}>
                             {{ agent.lastName }} {{ agent.firstName }}
@@ -56,12 +56,12 @@
             <!-- Formation continue -->
             <div>
                 <label for="training_id" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1.5">
-                    Formation continue <span class="text-red-500">*</span>
+                    {{ i18n.t('messages.agent_training_training_label') }} <span class="text-red-500">*</span>
                 </label>
                 <select id="training_id" name="training_id" class="w-full h-10 px-3 bg-gray-50 dark:bg-gray-700 border border-gray-300
                     dark:border-gray-600 rounded-lg text-sm text-gray-900 dark:text-white focus:outline-none focus:ring-2
                     focus:ring-blue-500 focus:border-blue-500 transition">
-                    <option value="" disabled selected>-- Sélectionnez une formation --</option>
+                    <option value="" disabled selected>{{ i18n.t('messages.agent_training_choose_training') }}</option>
                     @each(tr in trainings)
                         <option value="{{ tr.id }}" {{ String(flashMessages.get('training_id')) === String(tr.id) ? 'selected' : '' }}>
                             {{ tr.title }} ({{ tr.typeTraining }} - {{ tr.organization }})
@@ -80,9 +80,9 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                     <label for="year_training" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1.5">
-                        Année de la formation <span class="text-red-500">*</span>
+                        {{ i18n.t('messages.agent_training_year_label') }} <span class="text-red-500">*</span>
                     </label>
-                    <input type="number" id="year_training" name="year_training" placeholder="Ex: 2024" min="1950" max="{{ new Date().getFullYear() + 1 }}"
+                    <input type="number" id="year_training" name="year_training" placeholder="{{ i18n.t('messages.agent_training_year_placeholder') }}" min="1950" max="{{ new Date().getFullYear() + 1 }}"
                         value="{{ flashMessages.get('year_training') || '' }}"
                         class="w-full h-10 px-3 bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg
                         text-sm text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500
@@ -97,13 +97,13 @@
 
                 <div>
                     <label for="certificate_obtained" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1.5">
-                        Certificat / Attestation
+                        {{ i18n.t('messages.agent_training_certificate_label') }}
                     </label>
                     <select id="certificate_obtained" name="certificate_obtained" class="w-full h-10 px-3 bg-gray-50 dark:bg-gray-700 border border-gray-300
                         dark:border-gray-600 rounded-lg text-sm text-gray-900 dark:text-white focus:outline-none focus:ring-2
                         focus:ring-blue-500 focus:border-blue-500 transition">
-                        <option value="0" {{ String(flashMessages.get('certificate_obtained')) === '0' ? 'selected' : '' }}>Non obtenu</option>
-                        <option value="1" {{ String(flashMessages.get('certificate_obtained')) === '1' ? 'selected' : '' }}>Oui, obtenu</option>
+                        <option value="0" {{ String(flashMessages.get('certificate_obtained')) === '0' ? 'selected' : '' }}>{{ i18n.t('messages.agent_training_certificate_not_obtained') }}</option>
+                        <option value="1" {{ String(flashMessages.get('certificate_obtained')) === '1' ? 'selected' : '' }}>{{ i18n.t('messages.agent_training_certificate_yes') }}</option>
                     </select>
 
                     @inputError('certificate_obtained')
@@ -119,13 +119,13 @@
                 <button type="button" id="cancelAgentTrainingModal" class="flex-1 sm:flex-none inline-flex items-center justify-center h-10 px-4
                     rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-sm font-medium
                     text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 transition">
-                    Annuler
+                    {{ i18n.t('messages.cancel') }}
                 </button>
 
                 <button type="submit" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 h-10 px-5 rounded-lg
                     bg-[#007FFF] hover:bg-blue-700 text-white text-sm font-medium shadow-sm transition">
-                    <img src="/images/add.png" alt="Ajouter" class="w-4 h-4">
-                    <span>Enregistrer</span>
+                    <img src="/images/add.png" alt="{{ i18n.t('messages.agent_training_add_button') }}" class="w-4 h-4">
+                    <span>{{ i18n.t('messages.save') }}</span>
                 </button>
             </div>
         </form>

@@ -12,16 +12,16 @@
 		<div class="flex items-center justify-between px-5 sm:px-6 py-4 border-b border-gray-200 dark:border-gray-700 shrink-0">
 			<div>
 				<h2 id="updatePeriodTitle" class="text-base sm:text-lg font-semibold text-gray-900 dark:text-white">
-					Modifier la période
+					{{ i18n.t('messages.period_edit_title') }}
 				</h2>
 				<p class="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mt-0.5">
-					Modifiez les informations de la période sélectionnée.
+					{{ i18n.t('messages.period_edit_description') }}
 				</p>
 			</div>
 
-			<button type="button" id="closeUpdatePeriodModal" aria-label="Fermer" class="flex items-center justify-center w-9 h-9 rounded-lg
+			<button type="button" id="closeUpdatePeriodModal" aria-label="{{ i18n.t('messages.close') }}" class="flex items-center justify-center w-9 h-9 rounded-lg
 				text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 hover:text-gray-700 dark:hover:text-white transition">
-				<img src="/images/close-window.png" alt="Fermer" class="w-5 h-5 menu-icon">
+				<img src="/images/close-window.png" alt="{{ i18n.t('messages.close') }}" class="w-5 h-5 menu-icon">
 			</button>
 		</div>
 
@@ -34,7 +34,7 @@
 			<!-- Nom de la période -->
 			<div>
 				<label for="updatePeriodName" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1.5">
-					Nom de la période <span class="text-red-500">*</span>
+					{{ i18n.t('messages.period_name_label') }} <span class="text-red-500">*</span>
 				</label>
 				<input type="text" id="updatePeriodName" name="name_period" autocomplete="off" class="w-full h-10 px-3 
 				bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg text-sm text-gray-900 
@@ -51,14 +51,14 @@
 			<!-- Type de période -->
 			<div>
 				<label for="updatePeriodType" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1.5">
-					Type de période <span class="text-red-500">*</span>
+					{{ i18n.t('messages.period_type_label') }} <span class="text-red-500">*</span>
 				</label>
 				<select id="updatePeriodType" name="type_period" class="w-full h-10 px-3 bg-gray-50 dark:bg-gray-700 
 				border border-gray-300 dark:border-gray-600 rounded-lg text-sm text-gray-900 dark:text-white focus:outline-none 
 				focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition">
-					<option value="">-- Sélectionnez un type --</option>
+					<option value="">{{ i18n.t('messages.period_type_placeholder') }}</option>
 					@each(period in ['Annuelle', 'Semestrielle', 'Trimestrielle', 'Mensuelle'])
-                        <option value="{{ period }}">{{ period }}</option>
+                        <option value="{{ period }}">{{ period === 'Annuelle' ? i18n.t('messages.period_type_annual') : period === 'Semestrielle' ? i18n.t('messages.period_type_semester') : period === 'Trimestrielle' ? i18n.t('messages.period_type_quarterly') : i18n.t('messages.period_type_monthly') }}</option>
                     @end
 				</select>
 
@@ -73,7 +73,7 @@
 			<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
 				<div>
 					<label for="updatePeriodStartDate" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1.5">
-						Date de début <span class="text-red-500">*</span>
+						{{ i18n.t('messages.period_start_date_label') }} <span class="text-red-500">*</span>
 					</label>
 					<input type="date" id="updatePeriodStartDate" name="start_date"
 						class="w-full h-10 px-3 bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg
@@ -89,7 +89,7 @@
 
 				<div>
 					<label for="updatePeriodEndDate" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1.5">
-						Date de fin <span class="text-xs text-gray-400 font-normal">(facultative)</span>
+						{{ i18n.t('messages.period_end_date_label') }} <span class="text-xs text-gray-400 font-normal">{{ i18n.t('messages.period_end_optional') }}</span>
 					</label>
 					<input type="date" id="updatePeriodEndDate" name="end_date"
 						class="w-full h-10 px-3 bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg
@@ -109,12 +109,12 @@
 				<button type="button" id="cancelUpdatePeriodModal" class="flex-1 sm:flex-none inline-flex items-center justify-center h-10 px-4
 					rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-sm font-medium
 					text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 transition">
-					Annuler
+					{{ i18n.t('messages.cancel') }}
 				</button>
 				<button type="submit" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 h-10 px-5 rounded-lg
 					bg-[#007FFF] hover:bg-blue-700 text-white text-sm font-medium shadow-sm transition">
-					<img src="/images/pencil-1.png" alt="Modifier" class="w-4 h-4">
-					<span>Modifier</span>
+					<img src="/images/pencil-1.png" alt="{{ i18n.t('messages.edit_action') }}" class="w-4 h-4">
+					<span>{{ i18n.t('messages.edit_action') }}</span>
 				</button>
 			</div>
 		</form>

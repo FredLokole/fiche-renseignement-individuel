@@ -13,16 +13,16 @@
         <div class="flex items-center justify-between px-5 sm:px-6 py-4 border-b border-gray-200 dark:border-gray-700 shrink-0">
             <div>
                 <h2 id="addScoreTitle" class="text-base sm:text-lg font-semibold text-gray-900 dark:text-white">
-                    Attribuer une note d'évaluation
+                    {{ i18n.t('messages.score_add_title') }}
                 </h2>
                 <p class="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mt-0.5">
-                    Enregistrez la note obtenue par un agent pour un critère donné.
+                    {{ i18n.t('messages.score_add_description') }}
                 </p>
             </div>
 
-            <button type="button" id="closeScoreModal" aria-label="Fermer" class="flex items-center justify-center w-9 h-9 rounded-lg
+            <button type="button" id="closeScoreModal" aria-label="{{ i18n.t('messages.close') }}" class="flex items-center justify-center w-9 h-9 rounded-lg
                 text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 hover:text-gray-700 dark:hover:text-white transition">
-                <img src="/images/close-window.png" alt="Fermer" class="w-5 h-5 menu-icon">
+                <img src="/images/close-window.png" alt="{{ i18n.t('messages.close') }}" class="w-5 h-5 menu-icon">
             </button>
         </div>
 
@@ -35,18 +35,18 @@
                 <!-- Évaluation concernée -->
                 <div>
                     <label for="evaluation_id" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1.5">
-                        Évaluation concernée <span class="text-red-500">*</span>
+                        {{ i18n.t('messages.score_evaluation_label') }} <span class="text-red-500">*</span>
                     </label>
                     <select id="evaluation_id" name="evaluation_id" class="w-full h-10 px-3 bg-gray-50 dark:bg-gray-700 border border-gray-300
                         dark:border-gray-600 rounded-lg text-sm text-gray-900 dark:text-white focus:outline-none focus:ring-2
                         focus:ring-blue-500 focus:border-blue-500 transition">
-                        <option value="" disabled selected>-- Sélectionnez une évaluation --</option>
+                        <option value="" disabled selected>{{ i18n.t('messages.score_evaluation_placeholder') }}</option>
                         @each(eval in evaluations)
                             <option value="{{ eval.id }}" {{ String(flashMessages.get('evaluation_id')) === String(eval.id) ? 'selected' : '' }}>
                                 @if(eval.letterMission && eval.letterMission.agent)
-                                    {{ eval.letterMission.agent.lastName }} {{ eval.letterMission.agent.firstName }} (Réf: {{ eval.letterMission.reference }})
+                                    {{ eval.letterMission.agent.lastName }} {{ eval.letterMission.agent.firstName }} ({{ i18n.t('messages.score_reference_prefix') }} {{ eval.letterMission.reference }})
                                 @else
-                                    Évaluation #{{ eval.id }}
+                                    {{ i18n.t('messages.score_evaluation_fallback') }}{{ eval.id }}
                                 @end
                             </option>
                         @end
@@ -62,15 +62,15 @@
                 <!-- Critère d'évaluation -->
                 <div>
                     <label for="criterion_id" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1.5">
-                        Critère d'évaluation <span class="text-red-500">*</span>
+                        {{ i18n.t('messages.score_criterion_label') }} <span class="text-red-500">*</span>
                     </label>
                     <select id="criterion_id" name="criterion_id" class="w-full h-10 px-3 bg-gray-50 dark:bg-gray-700 border border-gray-300
                         dark:border-gray-600 rounded-lg text-sm text-gray-900 dark:text-white focus:outline-none focus:ring-2
                         focus:ring-blue-500 focus:border-blue-500 transition">
-                        <option value="" disabled selected>-- Sélectionnez un critère --</option>
+                        <option value="" disabled selected>{{ i18n.t('messages.score_criterion_placeholder') }}</option>
                         @each(crit in criteria)
                             <option value="{{ crit.id }}" {{ String(flashMessages.get('criterion_id')) === String(crit.id) ? 'selected' : '' }}>
-                                {{ crit.labelCriterion }} (Max: {{ crit.maximumScore }}, Poids: {{ crit.weighting }}%)
+                                {{ crit.labelCriterion }} ({{ i18n.t('messages.score_max_prefix') }} {{ crit.maximumScore }}, {{ i18n.t('messages.score_weight_prefix') }} {{ crit.weighting }}%)
                             </option>
                         @end
                     </select>
@@ -85,10 +85,10 @@
                 <!-- Note attribuée -->
                 <div>
                     <label for="value" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1.5">
-                        Note attribuée <span class="text-red-500">*</span>
+                        {{ i18n.t('messages.score_value_label') }} <span class="text-red-500">*</span>
                     </label>
                     <input type="number" step="0.01" min="0" max="999.99" id="value" name="value"
-                        placeholder="Ex: 18.5"
+                        placeholder="{{ i18n.t('messages.score_value_placeholder') }}"
                         value="{{ flashMessages.get('value') || '' }}"
                         class="w-full h-10 px-3 bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg
                         text-sm text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500
@@ -107,13 +107,13 @@
                 <button type="button" id="cancelScoreModal" class="flex-1 sm:flex-none inline-flex items-center justify-center h-10 px-4
                     rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-sm font-medium
                     text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 transition">
-                    Annuler
+                    {{ i18n.t('messages.cancel') }}
                 </button>
 
                 <button type="submit" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 h-10 px-5 rounded-lg
                     bg-[#007FFF] hover:bg-blue-700 text-white text-sm font-medium shadow-sm transition">
-                    <img src="/images/add.png" alt="Ajouter" class="w-4 h-4">
-                    <span>Enregistrer</span>
+                    <img src="/images/add.png" alt="{{ i18n.t('messages.score_add_button') }}" class="w-4 h-4">
+                    <span>{{ i18n.t('messages.save') }}</span>
                 </button>
             </div>
         </form>

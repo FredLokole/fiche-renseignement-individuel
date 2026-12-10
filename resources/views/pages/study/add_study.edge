@@ -13,16 +13,16 @@
         <div class="flex items-center justify-between px-5 sm:px-6 py-4 border-b border-gray-200 dark:border-gray-700 shrink-0">
             <div>
                 <h2 id="addStudyTitle" class="text-base sm:text-lg font-semibold text-gray-900 dark:text-white">
-                    Ajouter une étude
+                    {{ i18n.t('messages.study_add_title') }}
                 </h2>
                 <p class="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mt-0.5">
-                    Enregistrez les détails d'une étude ou formation suivie par un agent.
+                    {{ i18n.t('messages.study_add_description') }}
                 </p>
             </div>
 
-            <button type="button" id="closeStudyModal" aria-label="Fermer" class="flex items-center justify-center w-9 h-9 rounded-lg
+            <button type="button" id="closeStudyModal" aria-label="{{ i18n.t('messages.close') }}" class="flex items-center justify-center w-9 h-9 rounded-lg
                 text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 hover:text-gray-700 dark:hover:text-white transition">
-                <img src="/images/close-window.png" alt="Fermer" class="w-5 h-5 menu-icon">
+                <img src="/images/close-window.png" alt="{{ i18n.t('messages.close') }}" class="w-5 h-5 menu-icon">
             </button>
         </div>
 
@@ -34,9 +34,9 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                     <label for="field_of_study" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1.5">
-                        Domaine d'études
+                        {{ i18n.t('messages.study_field_label') }} <span class="text-red-500">*</span>
                     </label>
-                    <input type="text" id="field_of_study" name="field_of_study" placeholder="Ex: Informatique de gestion" autocomplete="off"
+                    <input type="text" id="field_of_study" name="field_of_study" placeholder="{{ i18n.t('messages.study_field_placeholder') }}" autocomplete="off"
                         value="{{ flashMessages.get('field_of_study') || '' }}"
                         class="w-full h-10 px-3 bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg
                         text-sm text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500
@@ -51,44 +51,44 @@
 
                 <div>
                     <label for="level" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1.5">
-                        Niveau d'études
+                        {{ i18n.t('messages.study_level_label') }} <span class="text-red-500">*</span>
                     </label>
                     <select id="level" name="level" class="w-full h-10 px-3 bg-gray-50 dark:bg-gray-700 border 
                     border-gray-300 dark:border-gray-600 rounded-lg text-sm text-gray-900 dark:text-white focus:outline-none 
                     focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition">
 
-                        <option value="">Sélectionner un niveau</option>
+                        <option value="">{{ i18n.t('messages.study_level_placeholder') }}</option>
 
                         <option value="Primaire" {{ flashMessages.get('level') === 'Primaire' ? 'selected' : '' }}>
-                            Primaire
+                            {{ i18n.t('messages.study_level_primary') }}
                         </option>
 
                         <option value="Secondaire" {{ flashMessages.get('level') === 'Secondaire' ? 'selected' : '' }}>
-                            Secondaire
+                            {{ i18n.t('messages.study_level_secondary') }}
                         </option>
 
                         <option value="Humanités" {{ flashMessages.get('level') === 'Humanités' ? 'selected' : '' }}>
-                            Humanités
+                            {{ i18n.t('messages.study_level_humanities') }}
                         </option>
 
                         <option value="Graduat" {{ flashMessages.get('level') === 'Graduat' ? 'selected' : '' }}>
-                            Graduat
+                            {{ i18n.t('messages.study_level_graduat') }}
                         </option>
 
                         <option value="Licence" {{ flashMessages.get('level') === 'Licence' ? 'selected' : '' }}>
-                            Licence
+                            {{ i18n.t('messages.study_level_bachelor') }}
                         </option>
 
                         <option value="Master" {{ flashMessages.get('level') === 'Master' ? 'selected' : '' }}>
-                            Master
+                            {{ i18n.t('messages.study_level_master') }}
                         </option>
 
                         <option value="Doctorat" {{ flashMessages.get('level') === 'Doctorat' ? 'selected' : '' }}>
-                            Doctorat
+                            {{ i18n.t('messages.study_level_doctorate') }}
                         </option>
 
                         <option value="Autres" {{ flashMessages.get('level') === 'Autres' ? 'selected' : '' }}>
-                            Autres
+                            {{ i18n.t('messages.study_level_other') }}
                         </option>
 
                     </select>
@@ -104,9 +104,9 @@
             <!-- Établissement -->
             <div>
                 <label for="institution_name" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1.5">
-                    Établissement / Université / Institut
+                    {{ i18n.t('messages.study_institution_label') }} <span class="text-red-500">*</span>
                 </label>
-                <input type="text" id="institution_name" name="institution_name" placeholder="Ex: Université de Kinshasa" autocomplete="off"
+                <input type="text" id="institution_name" name="institution_name" placeholder="{{ i18n.t('messages.study_institution_placeholder') }}" autocomplete="off"
                     value="{{ flashMessages.get('institution_name') || '' }}"
                     class="w-full h-10 px-3 bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg
                     text-sm text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500
@@ -123,9 +123,9 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                     <label for="location_study" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1.5">
-                        Localisation / Ville
+                        {{ i18n.t('messages.study_location_label') }} <span class="text-red-500">*</span>
                     </label>
-                    <input type="text" id="location_study" name="location_study" placeholder="Ex: Kinshasa" autocomplete="off"
+                    <input type="text" id="location_study" name="location_study" placeholder="{{ i18n.t('messages.study_location_placeholder') }}" autocomplete="off"
                         value="{{ flashMessages.get('location_study') || '' }}"
                         class="w-full h-10 px-3 bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg
                         text-sm text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500
@@ -140,12 +140,12 @@
 
                 <div>
                     <label for="year_study" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1.5">
-                        Année d'obtention
+                        {{ i18n.t('messages.study_year_label') }} <span class="text-red-500">*</span>
                     </label>
                     <select id="year_study" name="year_study" class="w-full h-10 px-3 bg-gray-50 dark:bg-gray-700 border border-gray-300 
                     dark:border-gray-600 rounded-lg text-sm text-gray-900 dark:text-white focus:outline-none focus:ring-2 
                     focus:ring-blue-500 focus:border-blue-500 transition">
-                        <option value="">Sélectionner une année</option>
+                        <option value="">{{ i18n.t('messages.study_year_placeholder') }}</option>
                         @each(year in years)
                             <option value="{{ year }}">{{ year }}</option>
                         @end
@@ -163,9 +163,9 @@
             <!-- Titre ou diplôme obtenu -->
             <div>
                 <label for="title_obtained" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1.5">
-                    Titre ou diplôme obtenu
+                    {{ i18n.t('messages.study_title_obtained_label') }} <span class="text-red-500">*</span>
                 </label>
-                <input type="text" id="title_obtained" name="title_obtained" placeholder="Ex: Licencié en Informatique, Diplôme d'État..." autocomplete="off"
+                <input type="text" id="title_obtained" name="title_obtained" placeholder="{{ i18n.t('messages.study_title_obtained_placeholder') }}" autocomplete="off"
                     value="{{ flashMessages.get('title_obtained') || '' }}"
                     class="w-full h-10 px-3 bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg
                     text-sm text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500
@@ -181,12 +181,12 @@
             <!-- Agent associé -->
             <div>
                 <label for="agent_id" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1.5">
-                    Agent associé
+                    {{ i18n.t('messages.study_agent_label') }} <span class="text-red-500">*</span>
                 </label>
                 <select id="agent_id" name="agent_id" class="w-full h-10 px-3 bg-gray-50 dark:bg-gray-700 border border-gray-300
                     dark:border-gray-600 rounded-lg text-sm text-gray-900 dark:text-white focus:outline-none focus:ring-2
                     focus:ring-blue-500 focus:border-blue-500 transition">
-                    <option value="" disabled selected>-- Sélectionnez un agent --</option>
+                    <option value="" disabled selected>{{ i18n.t('messages.study_agent_placeholder') }}</option>
                     @each(agent in agents)
                         <option value="{{ agent.id }}" {{ String(flashMessages.get('agent_id')) === String(agent.id) ? 'selected' : '' }}>
                             {{ agent.lastName }} {{ agent.middleName }} {{ agent.firstName }}
@@ -206,13 +206,13 @@
                 <button type="button" id="cancelStudyModal" class="flex-1 sm:flex-none inline-flex items-center justify-center h-10 px-4
                     rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-sm font-medium
                     text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 transition">
-                    Annuler
+                    {{ i18n.t('messages.cancel') }}
                 </button>
 
                 <button type="submit" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 h-10 px-5 rounded-lg
                     bg-[#007FFF] hover:bg-blue-700 text-white text-sm font-medium shadow-sm transition">
-                    <img src="/images/add.png" alt="Ajouter" class="w-4 h-4">
-                    <span>Enregistrer</span>
+                    <img src="/images/add.png" alt="{{ i18n.t('messages.study_add_button') }}" class="w-4 h-4">
+                    <span>{{ i18n.t('messages.save') }}</span>
                 </button>
             </div>
         </form>

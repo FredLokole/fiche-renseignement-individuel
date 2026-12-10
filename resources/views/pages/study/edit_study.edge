@@ -12,16 +12,16 @@
 		<div class="flex items-center justify-between px-5 sm:px-6 py-4 border-b border-gray-200 dark:border-gray-700 shrink-0">
 			<div>
 				<h2 id="updateStudyTitle" class="text-base sm:text-lg font-semibold text-gray-900 dark:text-white">
-					Modifier l'étude
+					{{ i18n.t('messages.study_edit_title') }}
 				</h2>
 				<p class="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mt-0.5">
-					Modifiez les détails de l'étude ou formation.
+					{{ i18n.t('messages.study_edit_description') }}
 				</p>
 			</div>
 
-			<button type="button" id="closeUpdateStudyModal" aria-label="Fermer" class="flex items-center justify-center w-9 h-9 rounded-lg
+			<button type="button" id="closeUpdateStudyModal" aria-label="{{ i18n.t('messages.close') }}" class="flex items-center justify-center w-9 h-9 rounded-lg
 				text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 hover:text-gray-700 dark:hover:text-white transition">
-				<img src="/images/close-window.png" alt="Fermer" class="w-5 h-5 menu-icon">
+				<img src="/images/close-window.png" alt="{{ i18n.t('messages.close') }}" class="w-5 h-5 menu-icon">
 			</button>
 		</div>
 
@@ -35,7 +35,7 @@
 			<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
 				<div>
 					<label for="updateStudyField" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1.5">
-						Domaine d'études
+						{{ i18n.t('messages.study_field_label') }}
 					</label>
 					<input type="text" id="updateStudyField" name="field_of_study" autocomplete="off"
 						class="w-full h-10 px-3 bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg
@@ -51,20 +51,20 @@
 
 				<div>
 					<label for="updateStudyLevel" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1.5">
-						Niveau d'études
+						{{ i18n.t('messages.study_level_label') }}
 					</label>
 					<select id="updateStudyLevel" name="level" class="w-full h-10 px-3 bg-gray-50 dark:bg-gray-700 border 
 					border-gray-300 dark:border-gray-600 rounded-lg text-sm text-gray-900 dark:text-white placeholder-gray-400 
 					focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition">
-						<option value="">Sélectionner un niveau</option>
-                    	<option value="Primaire"> Primaire</option>
-                    	<option value="Secondaire">Secondaire</option>
-						<option value="Humanités">Humanités</option>
-                    	<option value="Graduat">Graduat</option>
-                    	<option value="Licence">Licence</option>
-                    	<option value="Master">Master</option>
-                    	<option value="Doctorat">Doctorat</option>
-						<option value="Autres">Autres</option>
+						<option value="">{{ i18n.t('messages.study_level_placeholder') }}</option>
+                    	<option value="Primaire">{{ i18n.t('messages.study_level_primary') }}</option>
+                    	<option value="Secondaire">{{ i18n.t('messages.study_level_secondary') }}</option>
+						<option value="Humanités">{{ i18n.t('messages.study_level_humanities') }}</option>
+                    	<option value="Graduat">{{ i18n.t('messages.study_level_graduat') }}</option>
+                    	<option value="Licence">{{ i18n.t('messages.study_level_bachelor') }}</option>
+                    	<option value="Master">{{ i18n.t('messages.study_level_master') }}</option>
+                    	<option value="Doctorat">{{ i18n.t('messages.study_level_doctorate') }}</option>
+						<option value="Autres">{{ i18n.t('messages.study_level_other') }}</option>
 					</select>
 
 					@inputError('level')
@@ -78,7 +78,7 @@
 			<!-- Établissement -->
 			<div>
 				<label for="updateStudyInstitution" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1.5">
-					Établissement / Université / Institut
+					{{ i18n.t('messages.study_institution_label') }}
 				</label>
 				<input type="text" id="updateStudyInstitution" name="institution_name" autocomplete="off"
 					class="w-full h-10 px-3 bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg
@@ -96,7 +96,7 @@
 			<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
 				<div>
 					<label for="updateStudyLocation" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1.5">
-						Localisation / Ville
+						{{ i18n.t('messages.study_location_label') }}
 					</label>
 					<input type="text" id="updateStudyLocation" name="location_study" autocomplete="off"
 						class="w-full h-10 px-3 bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg
@@ -112,12 +112,12 @@
 
 				<div>
 					<label for="updateStudyYear" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1.5">
-						Année d'obtention
+						{{ i18n.t('messages.study_year_label') }}
 					</label>
 					<select id="updateStudyYear" name="year_study" class="w-full h-10 px-3 bg-gray-50 dark:bg-gray-700 border 
 					border-gray-300 dark:border-gray-600 rounded-lg text-sm text-gray-900 dark:text-white focus:outline-none 
 					focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition">
-						<option value="">Sélectionner une année</option>
+						<option value="">{{ i18n.t('messages.study_year_placeholder') }}</option>
                         @each(year in years)
                             <option value="{{ year }}">{{ year }}</option>
                         @end
@@ -134,7 +134,7 @@
 			<!-- Titre ou diplôme obtenu -->
 			<div>
 				<label for="updateStudyTitleObtained" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1.5">
-					Titre ou diplôme obtenu
+					{{ i18n.t('messages.study_title_obtained_label') }}
 				</label>
 				<input type="text" id="updateStudyTitleObtained" name="title_obtained" autocomplete="off"
 					class="w-full h-10 px-3 bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg
@@ -151,12 +151,12 @@
 			<!-- Agent associé -->
 			<div>
 				<label for="updateStudyAgent" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1.5">
-					Agent associé
+					{{ i18n.t('messages.study_agent_label') }}
 				</label>
 				<select id="updateStudyAgent" name="agent_id" class="w-full h-10 px-3 bg-gray-50 dark:bg-gray-700 border border-gray-300
 					dark:border-gray-600 rounded-lg text-sm text-gray-900 dark:text-white focus:outline-none focus:ring-2
 					focus:ring-blue-500 focus:border-blue-500 transition">
-					<option value="">-- Sélectionnez un agent --</option>
+					<option value="">{{ i18n.t('messages.study_agent_placeholder') }}</option>
 					@each(agent in agents)
 						<option value="{{ agent.id }}">{{ agent.lastName }} {{ agent.middleName }} {{ agent.firstName }}</option>
 					@end
@@ -174,12 +174,12 @@
 				<button type="button" id="cancelUpdateStudyModal" class="flex-1 sm:flex-none inline-flex items-center justify-center h-10 px-4
 					rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-sm font-medium
 					text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 transition">
-					Annuler
+					{{ i18n.t('messages.cancel') }}
 				</button>
 				<button type="submit" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 h-10 px-5 rounded-lg
 					bg-[#007FFF] hover:bg-blue-700 text-white text-sm font-medium shadow-sm transition">
-					<img src="/images/pencil-1.png" alt="Modifier" class="w-4 h-4">
-					<span>Modifier</span>
+					<img src="/images/pencil-1.png" alt="{{ i18n.t('messages.edit_action') }}" class="w-4 h-4">
+					<span>{{ i18n.t('messages.edit_action') }}</span>
 				</button>
 			</div>
 		</form>

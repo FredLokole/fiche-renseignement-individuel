@@ -12,16 +12,16 @@
 		<div class="flex items-center justify-between px-5 sm:px-6 py-4 border-b border-gray-200 dark:border-gray-700 shrink-0">
 			<div>
 				<h2 id="updateEvaluationTitle" class="text-base sm:text-lg font-semibold text-gray-900 dark:text-white">
-					Modifier l'évaluation
+					{{ i18n.t('messages.evaluation_edit_title') }}
 				</h2>
 				<p class="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mt-0.5">
-					Modifiez les informations relatives à l'évaluation sélectionnée.
+					{{ i18n.t('messages.evaluation_edit_description') }}
 				</p>
 			</div>
 
-			<button type="button" id="closeUpdateEvaluationModal" aria-label="Fermer" class="flex items-center justify-center w-9 h-9 rounded-lg
+			<button type="button" id="closeUpdateEvaluationModal" aria-label="{{ i18n.t('messages.close') }}" class="flex items-center justify-center w-9 h-9 rounded-lg
 				text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 hover:text-gray-700 dark:hover:text-white transition">
-				<img src="/images/close-window.png" alt="Fermer" class="w-5 h-5 menu-icon">
+				<img src="/images/close-window.png" alt="{{ i18n.t('messages.close') }}" class="w-5 h-5 menu-icon">
 			</button>
 		</div>
 
@@ -36,15 +36,15 @@
 				<!-- Lettre de mission associée -->
 				<div>
 					<label for="updateEvaluationLetterId" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1.5">
-						Lettre de mission concernée <span class="text-red-500">*</span>
+						{{ i18n.t('messages.evaluation_letter_label') }} <span class="text-red-500">*</span>
 					</label>
 					<select id="updateEvaluationLetterId" name="letter_id" class="w-full h-10 px-3 bg-gray-50 dark:bg-gray-700 border border-gray-300
 						dark:border-gray-600 rounded-lg text-sm text-gray-900 dark:text-white focus:outline-none focus:ring-2
 						focus:ring-blue-500 focus:border-blue-500 transition">
-						<option value="" disabled selected>-- Sélectionnez une lettre de mission --</option>
+						<option value="" disabled selected>{{ i18n.t('messages.evaluation_letter_placeholder') }}</option>
 						@each(letter in letters)
 							<option value="{{ letter.id }}">
-								{{ letter.reference }} — {{ letter.agent ? (letter.agent.lastName + ' ' + letter.agent.firstName) : 'Agent N/A' }} {{ letter.period ? ('(' + letter.period.namePeriod + ')') : '' }}
+								{{ letter.reference }} — {{ letter.agent ? (letter.agent.lastName + ' ' + letter.agent.firstName) : i18n.t('messages.not_available') }} {{ letter.period ? ('(' + letter.period.namePeriod + ')') : '' }}
 							</option>
 						@end
 					</select>
@@ -59,7 +59,7 @@
 				<!-- Date d'évaluation -->
 				<div>
 					<label for="updateEvaluationDate" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1.5">
-						Date de l'évaluation <span class="text-red-500">*</span>
+						{{ i18n.t('messages.evaluation_date_label') }} <span class="text-red-500">*</span>
 					</label>
 					<input type="date" id="updateEvaluationDate" name="evaluation_date" class="w-full h-10 px-3 bg-gray-50 
 					dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg text-sm text-gray-900 
@@ -76,9 +76,9 @@
 				<!-- Résultats obtenus -->
 				<div>
 					<label for="updateEvaluationResultsObtained" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1.5">
-						Résultats obtenus <span class="text-xs text-gray-400 font-normal">(facultatif)</span>
+						{{ i18n.t('messages.evaluation_results_label') }} <span class="text-xs text-gray-400 font-normal">{{ i18n.t('messages.evaluation_optional') }}</span>
 					</label>
-					<textarea id="updateEvaluationResultsObtained" name="results_obtained" rows="3" placeholder="Bilan ou synthèse des résultats réels atteints..."
+					<textarea id="updateEvaluationResultsObtained" name="results_obtained" rows="3" placeholder="{{ i18n.t('messages.evaluation_results_placeholder') }}"
 						class="w-full p-3 bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg
 						text-sm text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500
 						focus:border-blue-500 transition"></textarea>
@@ -93,9 +93,9 @@
 				<!-- Observation -->
 				<div>
 					<label for="updateEvaluationObservation" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1.5">
-						Observations <span class="text-xs text-gray-400 font-normal">(facultatif)</span>
+						{{ i18n.t('messages.evaluation_observation_label') }} <span class="text-xs text-gray-400 font-normal">{{ i18n.t('messages.evaluation_optional') }}</span>
 					</label>
-					<textarea id="updateEvaluationObservation" name="observation" rows="3" placeholder="Points forts, axes d'amélioration ou observations..."
+					<textarea id="updateEvaluationObservation" name="observation" rows="3" placeholder="{{ i18n.t('messages.evaluation_observation_placeholder') }}"
 						class="w-full p-3 bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg
 						text-sm text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500
 						focus:border-blue-500 transition"></textarea>
@@ -113,12 +113,12 @@
 				<button type="button" id="cancelUpdateEvaluationModal" class="flex-1 sm:flex-none inline-flex items-center justify-center h-10 px-4
 					rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-sm font-medium
 					text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 transition">
-					Annuler
+					{{ i18n.t('messages.cancel') }}
 				</button>
 				<button type="submit" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 h-10 px-5 rounded-lg
 					bg-[#007FFF] hover:bg-blue-700 text-white text-sm font-medium shadow-sm transition">
-					<img src="/images/pencil-1.png" alt="Modifier" class="w-4 h-4">
-					<span>Modifier</span>
+					<img src="/images/pencil-1.png" alt="{{ i18n.t('messages.edit_action') }}" class="w-4 h-4">
+					<span>{{ i18n.t('messages.edit_action') }}</span>
 				</button>
 			</div>
 		</form>

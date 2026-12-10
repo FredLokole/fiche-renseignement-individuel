@@ -17,19 +17,19 @@ role="dialog" aria-modal="true" aria-labelledby="addCountryTitle">
 
             <div>
                 <h2 id="addCountryTitle" class="text-base sm:text-lg font-semibold text-gray-900 dark:text-white">
-                    Ajouter un pays
+                    {{ i18n.t('messages.country_add_title') }}
                 </h2>
 
                 <p class="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mt-0.5">
-                    Enregistrez un pays et son continent.
+                    {{ i18n.t('messages.country_add_description') }}
                 </p>
             </div>
 
             <!-- Bouton fermer -->
-            <button type="button" id="closeCountryModal" class="flex items-center justify-center w-9 h-9 rounded-lg
+            <button type="button" id="closeCountryModal" aria-label="{{ i18n.t('messages.close') }}" class="flex items-center justify-center w-9 h-9 rounded-lg
             text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 hover:text-gray-700 dark:hover:text-white
             transition">
-                <img src="/images/close-window.png" alt="logo fermer" class="w-5 h-5 menu-icon">
+                <img src="/images/close-window.png" alt="{{ i18n.t('messages.close') }}" class="w-5 h-5 menu-icon">
             </button>
 
         </div>
@@ -46,14 +46,14 @@ role="dialog" aria-modal="true" aria-labelledby="addCountryTitle">
             <div class="mb-5">
 
                 <label for="name_country" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-2">
-                    Nom du pays
+                    {{ i18n.t('messages.country_name_label') }}
                 </label>
 
                 <select id="name_country" name="name_country" class="w-full h-11 px-4 bg-gray-50 dark:bg-gray-700 border 
                 border-gray-300 dark:border-gray-600 rounded-lg text-sm text-gray-900 dark:text-white focus:outline-none 
                 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition">
 
-                    <option value="" disabled selected>-- Sélectionnez un pays --</option>
+                    <option value="" disabled selected>{{ i18n.t('messages.country_choose_country') }}</option>
 
                     @each(country in apiCountries)
                         @if(country && country.name)
@@ -78,12 +78,12 @@ role="dialog" aria-modal="true" aria-labelledby="addCountryTitle">
             <div class="mb-5">
 
                 <label for="continent_id" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-2">
-                    Continent
+                    {{ i18n.t('messages.country_continent_label') }}
                 </label>
 
                 <select id="continent_id" name="continent_id" class="w-full h-11 px-3 bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600
                 rounded-lg text-sm text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition">
-                    <option value="" disabled selected>-- Sélectionnez un continent --</option>
+                    <option value="" disabled selected>{{ i18n.t('messages.country_choose_continent') }}</option>
 
                     @each(continent in continents)
                         <option value="{{ continent.id }}" data-continent-name="{{ continent.nameContinent }}">
@@ -110,14 +110,14 @@ role="dialog" aria-modal="true" aria-labelledby="addCountryTitle">
                 <button type="button" id="cancelCountryModal" class="flex-1 sm:flex-none inline-flex items-center
                 justify-center h-10 px-4 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800
                 text-sm font-medium text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 transition">
-                    Annuler
+                    {{ i18n.t('messages.cancel') }}
                 </button>
 
                 <!-- Enregistrer -->
                 <button type="submit" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 h-10 px-5
                 rounded-lg bg-[#007FFF] hover:bg-blue-700 text-white text-sm font-medium shadow-sm transition">
                     <img src="/images/add.png" alt="" class="w-4 h-4">
-                    <span>Enregistrer</span>
+                    <span>{{ i18n.t('messages.save') }}</span>
                 </button>
 
             </div>

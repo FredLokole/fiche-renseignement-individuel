@@ -19,12 +19,12 @@
         <div class="flex items-center justify-between px-5 sm:px-6 py-4 border-b border-gray-100 dark:border-gray-700">
 
             <h2 id="deleteCountryTitle" class="text-base sm:text-lg font-semibold text-gray-900 dark:text-white">
-                Supprimer un pays
+                {{ i18n.t('messages.country_delete_title') }}
             </h2>
 
             <!-- Bouton fermer -->
-            <button type="button" id="closeDeleteCountryModal" class="flex items-center justify-center w-9 h-9 rounded-lg text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 hover:text-gray-700 dark:hover:text-white transition">
-                <img src="/images/close-window.png" alt="logo fermer" class="w-5 h-5 menu-icon">
+            <button type="button" id="closeDeleteCountryModal" aria-label="{{ i18n.t('messages.close') }}" class="flex items-center justify-center w-9 h-9 rounded-lg text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 hover:text-gray-700 dark:hover:text-white transition">
+                <img src="/images/close-window.png" alt="{{ i18n.t('messages.close') }}" class="w-5 h-5 menu-icon">
             </button>
 
         </div>
@@ -37,16 +37,16 @@
         <div class="px-5 sm:px-6 py-6">
 
             <h3 class="text-base sm:text-lg font-semibold text-gray-900 dark:text-white">
-                Voulez-vous supprimer ce pays ?
+                {{ i18n.t('messages.country_delete_question') }}
             </h3>
 
             <p class="mt-2 text-sm text-gray-500 dark:text-gray-400 leading-relaxed">
-                Cette action est définitive. Le pays sélectionné sera supprimé de la base de données.
+                {{ i18n.t('messages.country_delete_warning') }}
             </p>
 
             <!-- Nom du pays -->
             <div class="mt-4 px-4 py-3 bg-gray-50 dark:bg-gray-700/50 rounded-lg">
-                <p class="text-xs text-gray-500 dark:text-gray-400 mb-1">Pays sélectionné</p>
+                <p class="text-xs text-gray-500 dark:text-gray-400 mb-1">{{ i18n.t('messages.country_delete_selected') }}</p>
                 <p id="deleteCountryName" class="font-semibold text-gray-800 dark:text-gray-200 truncate"></p>
             </div>
 
@@ -61,7 +61,7 @@
 
             <!-- Annuler -->
             <button type="button" id="cancelDeleteCountryModal" class="h-10 px-4 rounded-lg text-sm font-medium text-gray-700 dark:text-gray-200 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-600 transition">
-                Annuler
+                {{ i18n.t('messages.cancel') }}
             </button>
 
             <!-- Confirmer -->
@@ -71,7 +71,7 @@
                 <input type="hidden" name="_method" value="DELETE">
 
                 <button type="submit" class="h-10 px-4 rounded-lg text-sm font-medium text-white bg-red-600 hover:bg-red-700 focus:ring-4 focus:ring-red-200 dark:focus:ring-red-900/40 transition">
-                    Oui, supprimer
+                    {{ i18n.t('messages.country_delete_confirm') }}
                 </button>
             </form>
 

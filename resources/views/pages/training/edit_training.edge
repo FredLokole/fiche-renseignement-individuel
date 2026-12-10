@@ -12,16 +12,16 @@
 		<div class="flex items-center justify-between px-5 sm:px-6 py-4 border-b border-gray-200 dark:border-gray-700 shrink-0">
 			<div>
 				<h2 id="updateTrainingTitle" class="text-base sm:text-lg font-semibold text-gray-900 dark:text-white">
-					Modifier la formation continue
+					{{ i18n.t('messages.training_edit_title') }}
 				</h2>
 				<p class="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mt-0.5">
-					Modifiez les informations de la formation continue.
+					{{ i18n.t('messages.training_edit_description') }}
 				</p>
 			</div>
 
-			<button type="button" id="closeUpdateTrainingModal" aria-label="Fermer" class="flex items-center justify-center w-9 h-9 rounded-lg
+			<button type="button" id="closeUpdateTrainingModal" aria-label="{{ i18n.t('messages.close') }}" class="flex items-center justify-center w-9 h-9 rounded-lg
 				text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 hover:text-gray-700 dark:hover:text-white transition">
-				<img src="/images/close-window.png" alt="Fermer" class="w-5 h-5 menu-icon">
+				<img src="/images/close-window.png" alt="{{ i18n.t('messages.close') }}" class="w-5 h-5 menu-icon">
 			</button>
 		</div>
 
@@ -35,9 +35,9 @@
 			<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
 				<div>
 					<label for="updateTrainingCategory" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1.5">
-						Catégorie <span class="text-red-500">*</span>
+						{{ i18n.t('messages.training_category_label') }} <span class="text-red-500">*</span>
 					</label>
-					<input type="text" id="updateTrainingCategory" name="category" placeholder="Ex: Informatique, Management..." autocomplete="off"
+					<input type="text" id="updateTrainingCategory" name="category" placeholder="{{ i18n.t('messages.training_category_placeholder') }}" autocomplete="off"
 						class="w-full h-10 px-3 bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg
 						text-sm text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500
 						focus:border-blue-500 transition">
@@ -51,9 +51,9 @@
 
 				<div>
 					<label for="updateTrainingType" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1.5">
-						Type de formation <span class="text-red-500">*</span>
+						{{ i18n.t('messages.training_type_label') }} <span class="text-red-500">*</span>
 					</label>
-					<input type="text" id="updateTrainingType" name="type_training" placeholder="Ex: Séminaire, Atelier..." autocomplete="off"
+					<input type="text" id="updateTrainingType" name="type_training" placeholder="{{ i18n.t('messages.training_type_placeholder') }}" autocomplete="off"
 						class="w-full h-10 px-3 bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg
 						text-sm text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500
 						focus:border-blue-500 transition">
@@ -69,9 +69,9 @@
 			<!-- Intitulé de la formation -->
 			<div>
 				<label for="updateTrainingTitleInput" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1.5">
-					Intitulé de la formation <span class="text-red-500">*</span>
+					{{ i18n.t('messages.training_title_label') }} <span class="text-red-500">*</span>
 				</label>
-				<input type="text" id="updateTrainingTitleInput" name="title" placeholder="Ex: Gestion de projet et Leadership" autocomplete="off"
+				<input type="text" id="updateTrainingTitleInput" name="title" placeholder="{{ i18n.t('messages.training_title_placeholder') }}" autocomplete="off"
 					class="w-full h-10 px-3 bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg
 					text-sm text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500
 					focus:border-blue-500 transition">
@@ -86,9 +86,9 @@
 			<!-- Thème abordé -->
 			<div>
 				<label for="updateTrainingTheme" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1.5">
-					Thème abordé <span class="text-xs text-gray-400 font-normal">(facultatif)</span>
+					{{ i18n.t('messages.training_theme_label') }} <span class="text-xs text-gray-400 font-normal">{{ i18n.t('messages.training_theme_optional') }}</span>
 				</label>
-				<input type="text" id="updateTrainingTheme" name="theme" placeholder="Ex: Méthodologie Agile Scrum" autocomplete="off"
+				<input type="text" id="updateTrainingTheme" name="theme" placeholder="{{ i18n.t('messages.training_theme_placeholder') }}" autocomplete="off"
 					class="w-full h-10 px-3 bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg
 					text-sm text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500
 					focus:border-blue-500 transition">
@@ -104,9 +104,9 @@
 			<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
 				<div>
 					<label for="updateTrainingOrganization" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1.5">
-						Organisme <span class="text-red-500">*</span>
+						{{ i18n.t('messages.training_organization_label') }} <span class="text-red-500">*</span>
 					</label>
-					<input type="text" id="updateTrainingOrganization" name="organization" placeholder="Ex: Cabinet Excellence, ENA..." autocomplete="off"
+					<input type="text" id="updateTrainingOrganization" name="organization" placeholder="{{ i18n.t('messages.training_organization_placeholder') }}" autocomplete="off"
 						class="w-full h-10 px-3 bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg
 						text-sm text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500
 						focus:border-blue-500 transition">
@@ -120,9 +120,9 @@
 
 				<div>
 					<label for="updateTrainingLocalization" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1.5">
-						Lieu de formation <span class="text-red-500">*</span>
+						{{ i18n.t('messages.training_location_label') }} <span class="text-red-500">*</span>
 					</label>
-					<input type="text" id="updateTrainingLocalization" name="localization_training" placeholder="Ex: Kinshasa, En ligne..." autocomplete="off"
+					<input type="text" id="updateTrainingLocalization" name="localization_training" placeholder="{{ i18n.t('messages.training_location_placeholder') }}" autocomplete="off"
 						class="w-full h-10 px-3 bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg
 						text-sm text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500
 						focus:border-blue-500 transition">
@@ -140,12 +140,12 @@
 				<button type="button" id="cancelUpdateTrainingModal" class="flex-1 sm:flex-none inline-flex items-center justify-center h-10 px-4
 					rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-sm font-medium
 					text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 transition">
-					Annuler
+					{{ i18n.t('messages.cancel') }}
 				</button>
 				<button type="submit" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 h-10 px-5 rounded-lg
 					bg-[#007FFF] hover:bg-blue-700 text-white text-sm font-medium shadow-sm transition">
-					<img src="/images/pencil-1.png" alt="Modifier" class="w-4 h-4">
-					<span>Modifier</span>
+					<img src="/images/pencil-1.png" alt="{{ i18n.t('messages.edit_action') }}" class="w-4 h-4">
+					<span>{{ i18n.t('messages.edit_action') }}</span>
 				</button>
 			</div>
 		</form>

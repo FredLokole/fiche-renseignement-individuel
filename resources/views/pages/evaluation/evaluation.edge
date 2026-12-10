@@ -4,9 +4,9 @@
 
 		<!-- En-tête -->
 		<div class="mb-6">
-			<h1 class="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white">Évaluations des agents</h1>
+			<h1 class="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white">{{ i18n.t('messages.evaluation_page_title') }}</h1>
 			<p class="text-sm text-gray-500 dark:text-gray-400 mt-1">
-				La liste des évaluations des agents basées sur leurs lettres de mission enregistrées.
+				{{ i18n.t('messages.evaluation_page_description') }}
 			</p>
 		</div>
 
@@ -15,9 +15,9 @@
 			<div class="relative w-full sm:max-w-sm">
 				<form action="{{ route('show.evaluation') }}" method="get">
 					{{ csrfField() }}
-					<img src="/images/search.png" alt="Rechercher" class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 menu-icon">
+					<img src="/images/search.png" alt="{{ i18n.t('messages.search') }}" class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 menu-icon">
 					<input type="text" name="search" value="{{ request.input('search', '') }}" autocomplete="off" 
-						placeholder="Rechercher une évaluation..." class="w-full h-10 pl-9 pr-4 py-2 bg-gray-100 dark:bg-gray-700 
+						placeholder="{{ i18n.t('messages.evaluation_search_placeholder') }}" class="w-full h-10 pl-9 pr-4 py-2 bg-gray-100 dark:bg-gray-700 
 						border-none rounded-lg text-sm text-gray-800 dark:text-white placeholder-gray-400 focus:outline-none 
 						focus:ring-2 focus:ring-blue-500">
 				</form>
@@ -26,8 +26,8 @@
 			<button onclick="openEvaluationModal()" type="button" class="w-full sm:w-auto inline-flex items-center justify-center 
 				gap-2 h-10 px-4 bg-[#007FFF] hover:bg-blue-700 text-white text-sm font-medium rounded-lg shadow-sm transition 
 				duration-200">
-				<img src="/images/add.png" alt="Ajouter" class="w-5 h-5">
-				<span>Ajouter une évaluation</span>
+				<img src="/images/add.png" alt="{{ i18n.t('messages.evaluation_add_button') }}" class="w-5 h-5">
+				<span>{{ i18n.t('messages.evaluation_add_button') }}</span>
 			</button>
 		</div>
 
@@ -38,15 +38,15 @@
 					<thead class="bg-[#007FFF] uppercase">
 						<tr>
 							<th class="px-4 sm:px-6 py-3 text-left font-semibold text-white">#</th>
-							<th class="px-4 sm:px-6 py-3 text-left font-semibold text-white">Lettre/Réf.</th>
-							<th class="px-4 sm:px-6 py-3 text-left font-semibold text-white">Agent</th>
-							<th class="px-4 sm:px-6 py-3 text-left font-semibold text-white">Période</th>
-							<th class="px-4 sm:px-6 py-3 text-left font-semibold text-white">Date éval.</th>
-							<th class="px-4 sm:px-6 py-3 text-left font-semibold text-white">Moyenne/100</th>
-							<th class="px-4 sm:px-6 py-3 text-left font-semibold text-white">Mention</th>
-							<th class="px-4 sm:px-6 py-3 text-left font-semibold text-white">Résultats obtenus</th>
-							<th class="px-4 sm:px-6 py-3 text-left font-semibold text-white">Observation</th>
-							<th class="px-4 sm:px-6 py-3 text-right font-semibold text-white">Actions</th>
+							<th class="px-4 sm:px-6 py-3 text-left font-semibold text-white">{{ i18n.t('messages.evaluation_letter_column') }}</th>
+							<th class="px-4 sm:px-6 py-3 text-left font-semibold text-white">{{ i18n.t('messages.evaluation_agent_column') }}</th>
+							<th class="px-4 sm:px-6 py-3 text-left font-semibold text-white">{{ i18n.t('messages.evaluation_period_column') }}</th>
+							<th class="px-4 sm:px-6 py-3 text-left font-semibold text-white">{{ i18n.t('messages.evaluation_date_column') }}</th>
+							<th class="px-4 sm:px-6 py-3 text-left font-semibold text-white">{{ i18n.t('messages.evaluation_average_column') }}</th>
+							<th class="px-4 sm:px-6 py-3 text-left font-semibold text-white">{{ i18n.t('messages.evaluation_rating_column') }}</th>
+							<th class="px-4 sm:px-6 py-3 text-left font-semibold text-white">{{ i18n.t('messages.evaluation_results_column') }}</th>
+							<th class="px-4 sm:px-6 py-3 text-left font-semibold text-white">{{ i18n.t('messages.evaluation_observation_column') }}</th>
+							<th class="px-4 sm:px-6 py-3 text-right font-semibold text-white">{{ i18n.t('messages.actions') }}</th>
 						</tr>
 					</thead>
 
@@ -56,24 +56,24 @@
 								<td class="px-4 sm:px-6 py-4 text-gray-500 dark:text-gray-400">{{ eval.id }}</td>
 
 								<td class="px-4 sm:px-6 py-4 font-mono text-xs font-semibold text-[#007FFF]">
-									{{ eval.letterMission ? eval.letterMission.reference : 'N/A' }}
+									{{ eval.letterMission ? eval.letterMission.reference : i18n.t('messages.not_available') }}
 								</td>
 
 								<td class="px-4 sm:px-6 py-4 font-medium text-gray-700 dark:text-gray-200">
 									@if(eval.letterMission && eval.letterMission.agent)
 										{{ eval.letterMission.agent.lastName }} {{ eval.letterMission.agent.middleName ? eval.letterMission.agent.middleName + ' ' : '' }}{{ eval.letterMission.agent.firstName }}
 									@else
-										<span class="text-xs text-gray-400">N/A</span>
+										<span class="text-xs text-gray-400">{{ i18n.t('messages.not_available') }}</span>
 									@end
 								</td>
 
 								<td class="px-4 sm:px-6 py-4 text-gray-700 dark:text-gray-200">
 									@if(eval.letterMission && eval.letterMission.period)
 										<span class="inline-flex items-center px-2.5 py-0.5 text-xs font-medium">
-											{{ eval.letterMission.period.namePeriod }} ({{ eval.letterMission.period.typePeriod }})
+											{{ eval.letterMission.period.namePeriod }} ({{ eval.letterMission.period.typePeriod === 'Annuelle' ? i18n.t('messages.period_type_annual') : eval.letterMission.period.typePeriod === 'Semestrielle' ? i18n.t('messages.period_type_semester') : eval.letterMission.period.typePeriod === 'Trimestrielle' ? i18n.t('messages.period_type_quarterly') : eval.letterMission.period.typePeriod === 'Mensuelle' ? i18n.t('messages.period_type_monthly') : eval.letterMission.period.typePeriod }})
 										</span>
 									@else
-										<span class="text-xs text-gray-400">N/A</span>
+										<span class="text-xs text-gray-400">{{ i18n.t('messages.not_available') }}</span>
 									@end
 								</td>
 
@@ -89,7 +89,7 @@
 									@else
     									<span class="inline-flex items-center px-2 py-1 rounded-md text-xs font-medium 
 										bg-amber-100 text-amber-800 dark:bg-amber-900/30 dark:text-amber-300">
-        									Notes en attente
+        									{{ i18n.t('messages.evaluation_scores_pending') }}
     									</span>
 									@end
 								</td>
@@ -102,7 +102,7 @@
         								</span>
     								@else
         								<span class="text-xs text-gray-400 italic">
-            								En attente
+            								{{ i18n.t('messages.evaluation_rating_pending') }}
         								</span>
    			 						@end
 								</td>
@@ -117,7 +117,7 @@
 
 								<td class="px-4 sm:px-6 py-4">
 									<div class="flex items-center justify-end gap-2">
-										<button type="button" title="Modifier" data-id="{{ eval.id }}"
+										<button type="button" title="{{ i18n.t('messages.edit_action') }}" data-id="{{ eval.id }}"
 											data-letter-id="{{ eval.letterId }}"
 											data-evaluation-date="{{ eval.evaluationDate ? (typeof eval.evaluationDate.toISODate === 'function' ? eval.evaluationDate.toISODate() : eval.evaluationDate) : '' }}"
 											data-results-obtained="{{ eval.resultsObtained || '' }}"
@@ -125,15 +125,15 @@
 											onclick="openUpdateEvaluationModal(this.dataset.id, this.dataset.letterId, this.dataset.evaluationDate, this.dataset.resultsObtained, this.dataset.observation)"
 											class="inline-flex items-center justify-center w-9 h-9 rounded-lg text-blue-600 dark:text-blue-400
 											bg-blue-50 dark:bg-blue-900/30 hover:bg-blue-100 dark:hover:bg-blue-900/50 transition">
-											<img src="/images/edit.png" alt="Modifier" class="w-5 h-5">
+											<img src="/images/edit.png" alt="{{ i18n.t('messages.edit_action') }}" class="w-5 h-5">
 										</button>
 
-										<button type="button" title="Supprimer" data-id="{{ eval.id }}"
-											data-name="{{ eval.letterMission ? eval.letterMission.reference : ('Évaluation #' + eval.id) }}{{ (eval.letterMission && eval.letterMission.agent) ? ' - ' + eval.letterMission.agent.lastName + ' ' + eval.letterMission.agent.firstName : '' }}"
+										<button type="button" title="{{ i18n.t('messages.delete_action') }}" data-id="{{ eval.id }}"
+											data-name="{{ eval.letterMission ? eval.letterMission.reference : (i18n.t('messages.evaluation_number_prefix') + eval.id) }}{{ (eval.letterMission && eval.letterMission.agent) ? ' - ' + eval.letterMission.agent.lastName + ' ' + eval.letterMission.agent.firstName : '' }}"
 											onclick="openDeleteEvaluationModal(this.dataset.id, this.dataset.name)"
 											class="inline-flex items-center justify-center w-9 h-9 rounded-lg text-red-600 dark:text-red-400
 											bg-red-50 dark:bg-red-900/30 hover:bg-red-100 dark:hover:bg-red-900/50 transition">
-											<img src="/images/delete-1.png" alt="Supprimer" class="w-5 h-5">
+											<img src="/images/delete-1.png" alt="{{ i18n.t('messages.delete_action') }}" class="w-5 h-5">
 										</button>
 									</div>
 								</td>
@@ -151,21 +151,21 @@
 		@if(meta.total > 0)
 			<div class="flex flex-col sm:flex-row items-center justify-between gap-3 px-4 sm:px-6 py-4">
 				<p class="text-xs sm:text-sm text-gray-600 dark:text-gray-300">
-					Affichage de <span class="font-medium">{{ ((meta.currentPage - 1) * meta.perPage) + 1 }}</span>
-					à <span class="font-medium">{{ Math.min(meta.currentPage * meta.perPage, meta.total) }}</span>
-					sur <span class="font-medium">{{ meta.total }}</span> évaluation{{ meta.total > 1 ? 's' : '' }}
+					{{ i18n.t('messages.agent_list_showing') }} <span class="font-medium">{{ ((meta.currentPage - 1) * meta.perPage) + 1 }}</span>
+					{{ i18n.t('messages.agent_list_to') }} <span class="font-medium">{{ Math.min(meta.currentPage * meta.perPage, meta.total) }}</span>
+					{{ i18n.t('messages.agent_list_of') }} <span class="font-medium">{{ meta.total }}</span> {{ meta.total > 1 ? i18n.t('messages.evaluation_entry_plural') : i18n.t('messages.evaluation_entry_singular') }}
 				</p>
 
 				@if(meta.lastPage > 1)
 					<div class="flex items-center gap-1">
 						@if(meta.currentPage > 1)
-							<a href="/evaluation?page={{ meta.currentPage - 1 }}&search={{ search }}" aria-label="Page précédente"
+							<a href="/evaluation?page={{ meta.currentPage - 1 }}&search={{ search }}" aria-label="{{ i18n.t('messages.previous_page') }}"
 								class="w-9 h-9 flex items-center justify-center rounded-lg border border-gray-300 dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-700 transition">
-								<img src="/images/left.png" alt="Précédent" class="w-4 h-4 menu-icon">
+								<img src="/images/left.png" alt="{{ i18n.t('messages.previous_page') }}" class="w-4 h-4 menu-icon">
 							</a>
 						@else
 							<span class="w-9 h-9 flex items-center justify-center rounded-lg border border-gray-300 dark:border-gray-600 opacity-50">
-								<img src="/images/left.png" alt="Précédent" class="w-4 h-4 menu-icon">
+								<img src="/images/left.png" alt="{{ i18n.t('messages.previous_page') }}" class="w-4 h-4 menu-icon">
 							</span>
 						@end
 
@@ -177,13 +177,13 @@
 						@end
 
 						@if(meta.currentPage < meta.lastPage)
-							<a href="/evaluation?page={{ meta.currentPage + 1 }}&search={{ search }}" aria-label="Page suivante"
+							<a href="/evaluation?page={{ meta.currentPage + 1 }}&search={{ search }}" aria-label="{{ i18n.t('messages.next_page') }}"
 								class="w-9 h-9 flex items-center justify-center rounded-lg border border-gray-300 dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-700 transition">
-								<img src="/images/next-1.png" alt="Suivant" class="w-4 h-4 menu-icon">
+								<img src="/images/next-1.png" alt="{{ i18n.t('messages.next_page') }}" class="w-4 h-4 menu-icon">
 							</a>
 						@else
 							<span class="w-9 h-9 flex items-center justify-center rounded-lg border border-gray-300 dark:border-gray-600 opacity-50">
-								<img src="/images/next-1.png" alt="Suivant" class="w-4 h-4 menu-icon">
+								<img src="/images/next-1.png" alt="{{ i18n.t('messages.next_page') }}" class="w-4 h-4 menu-icon">
 							</span>
 						@end
 					</div>
@@ -191,7 +191,7 @@
 			</div>
 		@else
 			<div class="px-6 py-8 text-center text-sm text-gray-500 dark:text-gray-400">
-				Aucune évaluation trouvée.
+				{{ i18n.t('messages.evaluation_empty') }}
 			</div>
 		@end
 	</div>

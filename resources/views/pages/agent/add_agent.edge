@@ -25,12 +25,12 @@ role="dialog" aria-modal="true" aria-labelledby="addAgentTitle">
         <div class="flex items-center justify-between px-5 sm:px-6 py-4 border-b border-gray-200 dark:border-gray-700 shrink-0">
 
             <div>
-                <p class="text-[13px] font-semibold uppercase tracking-[0.18em] text-[#007FFF]">Nouvel enregistrement</p>
+                <p class="text-[13px] font-semibold uppercase tracking-[0.18em] text-[#007FFF]">{{ i18n.t('messages.agent_form_new_record') }}</p>
                 <h2 id="addAgentTitle" class="mt-1 text-base font-semibold text-gray-900 dark:text-white">
-                    Ajouter un agent
+                    {{ i18n.t('messages.agent_form_add_title') }}
                 </h2>
                 <p class="ext-[12px] text-gray-500 dark:text-gray-400 mt-1">
-                    Renseignez les informations professionnelles et personnelles de l'agent.
+                    {{ i18n.t('messages.agent_form_add_description') }}
                 </p>
             </div>
 
@@ -38,7 +38,7 @@ role="dialog" aria-modal="true" aria-labelledby="addAgentTitle">
             <button type="button" id="closeAgentModal" class="flex items-center justify-center w-9 h-9 rounded-lg 
             text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 hover:text-gray-700 
             dark:hover:text-white transition">
-                <img src="/images/close-window.png" alt="Fermer" class="w-5 h-5 menu-icon">
+                <img src="/images/close-window.png" alt="{{ i18n.t('messages.close') }}" class="w-5 h-5 menu-icon">
             </button>
 
         </div>
@@ -67,7 +67,7 @@ role="dialog" aria-modal="true" aria-labelledby="addAgentTitle">
                 -->
                 <div class="mb-6">
 
-                    <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-4">Identité de l'agent</h3>
+                    <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-4">{{ i18n.t('messages.agent_form_identity_title') }}</h3>
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
 
@@ -75,10 +75,10 @@ role="dialog" aria-modal="true" aria-labelledby="addAgentTitle">
                         <div>
 
                             <label for="last_name" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-2">
-                                Nom
+                                {{ i18n.t('messages.agent_form_last_name') }} <span class="text-red-500">*</span>
                             </label>
 
-                            <input type="text" id="last_name" name="last_name" placeholder="Nom" autocomplete="off" 
+                            <input type="text" id="last_name" name="last_name" placeholder="{{ i18n.t('messages.agent_form_last_name') }}" autocomplete="off" 
                             class="w-full h-11 px-4 bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600
                             rounded-lg text-sm text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2
                             focus:ring-blue-500 focus:border-blue-500 transition" value="{{ old('last_name') || '' }}">
@@ -98,10 +98,10 @@ role="dialog" aria-modal="true" aria-labelledby="addAgentTitle">
                         <div>
 
                             <label for="middle_name" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-2">
-                                Post-nom
+                                {{ i18n.t('messages.agent_form_middle_name') }} <span class="text-red-500">*</span>
                             </label>
 
-                            <input type="text" id="middle_name" name="middle_name" placeholder="Post-nom" autocomplete="off"
+                            <input type="text" id="middle_name" name="middle_name" placeholder="{{ i18n.t('messages.agent_form_middle_name') }}" autocomplete="off"
                             class="w-full h-11 px-4 bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600
                             rounded-lg text-sm text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2
                             focus:ring-blue-500 focus:border-blue-500 transition" value="{{ old('middle_name') || '' }}">
@@ -120,10 +120,10 @@ role="dialog" aria-modal="true" aria-labelledby="addAgentTitle">
                         <div>
 
                             <label for="first_name" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-2">
-                                Prénom
+                                {{ i18n.t('messages.agent_form_first_name') }} <span class="text-red-500">*</span>
                             </label>
 
-                            <input type="text" id="first_name" name="first_name" placeholder="Prénom" autocomplete="off"
+                            <input type="text" id="first_name" name="first_name" placeholder="{{ i18n.t('messages.agent_form_first_name') }}" autocomplete="off"
                             class="w-full h-11 px-4 bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600
                             rounded-lg text-sm text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2
                             focus:ring-blue-500 focus:border-blue-500 transition" value="{{ old('first_name') || '' }}">
@@ -142,7 +142,8 @@ role="dialog" aria-modal="true" aria-labelledby="addAgentTitle">
                         <div>
 
                             <label for="photo" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-2">
-                                Photo
+                                {{ i18n.t('messages.agent_form_photo') }}
+                                <span class="text-xs text-slate-400">{{ i18n.t('messages.optional') }}</span>
                             </label>
 
                             <input type="file" id="photo" name="photo" accept="image/jpeg, image/png, image/webp, image/jpg" 
@@ -178,10 +179,10 @@ role="dialog" aria-modal="true" aria-labelledby="addAgentTitle">
                         <div>
 
                             <label for="place_of_birth" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-2">
-                                Lieu de naissance
+                                {{ i18n.t('messages.agent_form_place_of_birth') }} <span class="text-red-500">*</span>
                             </label>
 
-                            <input type="text" id="place_of_birth" name="place_of_birth" placeholder="Lieu de naissance"
+                            <input type="text" id="place_of_birth" name="place_of_birth" placeholder="{{ i18n.t('messages.agent_form_place_of_birth') }}"
                             autocomplete="off" class="w-full h-11 px-4 bg-gray-50 dark:bg-gray-700 border border-gray-300 
                             dark:border-gray-600 rounded-lg text-sm text-gray-900 dark:text-white placeholder-gray-400
                             focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition" 
@@ -201,7 +202,7 @@ role="dialog" aria-modal="true" aria-labelledby="addAgentTitle">
                         <div>
 
                             <label for="date_of_birth" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-2">
-                                Date de naissance
+                                {{ i18n.t('messages.agent_form_date_of_birth') }} <span class="text-red-500">*</span>
                             </label>
 
                             <input type="date" id="date_of_birth" name="date_of_birth" class="w-full h-11 px-4
@@ -223,16 +224,16 @@ role="dialog" aria-modal="true" aria-labelledby="addAgentTitle">
                         <div>
 
                             <label for="gender" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-2">
-                                Sexe
+                                {{ i18n.t('messages.agent_form_gender') }} <span class="text-red-500">*</span>
                             </label>
 
                             <select id="gender" name="gender" class="w-full h-11 px-3 bg-gray-50 dark:bg-gray-700
                             border border-gray-300 dark:border-gray-600 rounded-lg text-sm text-gray-900 dark:text-white
                             focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition">
 
-                                <option value="">-- Choisir le sexe --</option>
-                                <option value="Masculin">Masculin</option>
-                                <option value="Féminin">Féminin</option>
+                                <option value="">{{ i18n.t('messages.agent_form_choose_gender') }}</option>
+                                <option value="Masculin">{{ i18n.t('messages.agent_form_gender_male') }}</option>
+                                <option value="Féminin">{{ i18n.t('messages.agent_form_gender_female') }}</option>
 
                             </select>
 
@@ -250,18 +251,18 @@ role="dialog" aria-modal="true" aria-labelledby="addAgentTitle">
                         <div>
 
                             <label for="marital_status" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-2">
-                                État civil
+                                {{ i18n.t('messages.agent_form_marital_status') }} <span class="text-red-500">*</span>
                             </label>
 
                             <select id="marital_status" name="marital_status" class="w-full h-11 px-3 bg-gray-50 dark:bg-gray-700
                             border border-gray-300 dark:border-gray-600 rounded-lg text-sm text-gray-900 dark:text-white
                             focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition">
 
-                                <option value="">-- Choisir l'état civil --</option>
-                                <option value="Célibataire">Célibataire</option>
-                                <option value="Marié(e)">Marié(e)</option>
-                                <option value="Divorcé(e)">Divorcé(e)</option>
-                                <option value="Veuf(ve)">Veuf(ve)</option>
+                                <option value="">{{ i18n.t('messages.agent_form_choose_marital_status') }}</option>
+                                <option value="Célibataire">{{ i18n.t('messages.agent_form_single') }}</option>
+                                <option value="Marié(e)">{{ i18n.t('messages.agent_form_married') }}</option>
+                                <option value="Divorcé(e)">{{ i18n.t('messages.agent_form_divorced') }}</option>
+                                <option value="Veuf(ve)">{{ i18n.t('messages.agent_form_widowed') }}</option>
 
                             </select>
 
@@ -287,7 +288,7 @@ role="dialog" aria-modal="true" aria-labelledby="addAgentTitle">
                 -->
                 <div class="mb-6">
 
-                    <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-4">Coordonnées</h3>
+                    <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-4">{{ i18n.t('messages.agent_form_contact_title') }}</h3>
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
 
@@ -295,7 +296,8 @@ role="dialog" aria-modal="true" aria-labelledby="addAgentTitle">
                         <div>
 
                             <label for="phone_number" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-2">
-                                Numéro de téléphone
+                                {{ i18n.t('messages.agent_form_phone_number') }} 
+                                <span class="text-xs text-slate-400">{{ i18n.t('messages.optional') }}</span>
                             </label>
 
                             <input type="tel" id="phone_number" name="phone_number" placeholder="+243 ..." autocomplete="off"
@@ -318,7 +320,8 @@ role="dialog" aria-modal="true" aria-labelledby="addAgentTitle">
                         <div>
 
                             <label for="email" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-2">
-                                Adresse e-mail
+                                {{ i18n.t('messages.agent_form_email') }}
+                                <span class="text-xs text-slate-400">{{ i18n.t('messages.optional') }}</span>
                             </label>
 
                             <input type="email" id="email" name="email" placeholder="agent@example.com" autocomplete="off"
@@ -340,10 +343,10 @@ role="dialog" aria-modal="true" aria-labelledby="addAgentTitle">
                         <div class="sm:col-span-2">
 
                             <label for="address" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-2">
-                                Adresse complète
+                                {{ i18n.t('messages.agent_form_full_address') }} <span class="text-red-500">*</span>
                             </label>
 
-                            <input type="text" id="address" name="address" placeholder="Adresse complète" autocomplete="off"
+                            <input type="text" id="address" name="address" placeholder="{{ i18n.t('messages.agent_form_full_address') }}" autocomplete="off"
                             class="w-full h-11 px-4 bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600
                             rounded-lg text-sm text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2
                             focus:ring-blue-500 focus:border-blue-500 transition" value="{{ old('address') || '' }}">
@@ -375,14 +378,15 @@ role="dialog" aria-modal="true" aria-labelledby="addAgentTitle">
                         <div>
 
                             <label for="supervisor_id" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-2">
-                                Superviseur hiérarchique
+                                {{ i18n.t('messages.agent_form_supervisor') }}
+                                <span class="text-xs text-slate-400">{{ i18n.t('messages.optional') }}</span>
                             </label>
 
                             <select id="supervisor_id" name="supervisor_id" class="w-full h-11 px-3 bg-gray-50 dark:bg-gray-700
                             border border-gray-300 dark:border-gray-600 rounded-lg text-sm text-gray-900 dark:text-white
                             focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition">
 
-                                <option value="">-- Sélectionnez un superviseur --</option>
+                                <option value="">{{ i18n.t('messages.agent_form_choose_supervisor') }}</option>
 
                                 @each(supervisor in supervisors)
                                     <option value="{{ supervisor.id }}">
@@ -407,14 +411,14 @@ role="dialog" aria-modal="true" aria-labelledby="addAgentTitle">
                         <div>
 
                             <label for="sector_id" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-2">
-                                Secteur
+                                {{ i18n.t('messages.agent_form_sector') }} <span class="text-red-500">*</span>
                             </label>
 
                             <select id="sector_id" name="sector_id" class="w-full h-11 px-3 bg-gray-50 dark:bg-gray-700 border 
                             border-gray-300 dark:border-gray-600 rounded-lg text-sm text-gray-900 dark:text-white 
                             focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition">
 
-                                <option value="">-- Sélectionnez un secteur --</option>
+                                <option value="">{{ i18n.t('messages.agent_form_choose_sector') }}</option>
 
                                 @each(sector in sectors)
                                     <option value="{{ sector.id }}">
@@ -438,14 +442,14 @@ role="dialog" aria-modal="true" aria-labelledby="addAgentTitle">
                         <div class="sm:col-span-2">
 
                             <label for="nationality_id" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-2">
-                                Nationalité
+                                {{ i18n.t('messages.agent_form_nationality') }} <span class="text-red-500">*</span>
                             </label>
 
                             <select id="nationality_id" name="nationality_id" class="w-full h-11 px-3 bg-gray-50 dark:bg-gray-700
                             border border-gray-300 dark:border-gray-600 rounded-lg text-sm text-gray-900 dark:text-white
                             focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition">
 
-                                <option value="">-- Sélectionnez une nationalité --</option>
+                                <option value="">{{ i18n.t('messages.agent_form_choose_nationality') }}</option>
 
                                 @each(nationality in nationalities)
                                     <option value="{{ nationality.id }}">
@@ -486,14 +490,14 @@ role="dialog" aria-modal="true" aria-labelledby="addAgentTitle">
                 <button type="button" id="cancelAgentModal" class="flex-1 sm:flex-none inline-flex items-center justify-center
                 h-10 px-4 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-sm font-medium
                 text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 transition">
-                    Annuler
+                    {{ i18n.t('messages.cancel') }}
                 </button>
 
                 <!-- Enregistrer -->
                 <button type="submit" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 h-10 px-5
                 rounded-lg bg-[#007FFF] hover:bg-blue-700 text-white text-sm font-medium shadow-sm transition">
-                    <img src="/images/add.png" alt="logo add" class="w-4 h-4">
-                    <span>Enregistrer</span>
+                    <img src="/images/add.png" alt="" class="w-4 h-4">
+                    <span>{{ i18n.t('messages.save') }}</span>
                 </button>
 
             </div>

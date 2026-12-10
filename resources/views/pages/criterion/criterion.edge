@@ -4,9 +4,9 @@
 
 		<!-- En-tête -->
 		<div class="mb-6">
-			<h1 class="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white">Critères d'évaluation</h1>
+			<h1 class="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white">{{ i18n.t('messages.criterion_page_title') }}</h1>
 			<p class="text-sm text-gray-500 dark:text-gray-400 mt-1">
-				La liste des critères d'évaluation des performances et compétences des agents.
+				{{ i18n.t('messages.criterion_page_description') }}
 			</p>
 		</div>
 
@@ -15,9 +15,9 @@
 			<div class="relative w-full sm:max-w-sm">
 				<form action="{{ route('show.criterion') }}" method="get">
 					{{ csrfField() }}
-					<img src="/images/search.png" alt="Rechercher" class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 menu-icon">
+					<img src="/images/search.png" alt="{{ i18n.t('messages.search') }}" class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 menu-icon">
 					<input type="text" name="search" value="{{ request.input('search', '') }}" autocomplete="off" 
-						placeholder="Rechercher un critère..." class="w-full h-10 pl-9 pr-4 py-2 bg-gray-100 dark:bg-gray-700 
+						placeholder="{{ i18n.t('messages.criterion_search_placeholder') }}" class="w-full h-10 pl-9 pr-4 py-2 bg-gray-100 dark:bg-gray-700 
 						border-none rounded-lg text-sm text-gray-800 dark:text-white placeholder-gray-400 focus:outline-none 
 						focus:ring-2 focus:ring-blue-500">
 				</form>
@@ -26,8 +26,8 @@
 			<button onclick="openAddCriterionModal()" type="button" class="w-full sm:w-auto inline-flex items-center justify-center 
 				gap-2 h-10 px-4 bg-[#007FFF] hover:bg-blue-700 text-white text-sm font-medium rounded-lg shadow-sm transition 
 				duration-200">
-				<img src="/images/add.png" alt="Ajouter" class="w-5 h-5">
-				<span>Ajouter un critère</span>
+				<img src="/images/add.png" alt="{{ i18n.t('messages.criterion_add_button') }}" class="w-5 h-5">
+				<span>{{ i18n.t('messages.criterion_add_button') }}</span>
 			</button>
 		</div>
 
@@ -38,11 +38,11 @@
 					<thead class="bg-[#007FFF] uppercase">
 						<tr>
 							<th class="px-4 sm:px-6 py-3 text-left font-semibold text-white">#</th>
-							<th class="px-4 sm:px-6 py-3 text-left font-semibold text-white">Libellé du critère</th>
-							<th class="px-4 sm:px-6 py-3 text-left font-semibold text-white">Note max.</th>
-							<th class="px-4 sm:px-6 py-3 text-left font-semibold text-white">Pondération (%)</th>
-							<th class="px-4 sm:px-6 py-3 text-left font-semibold text-white">Description</th>
-							<th class="px-4 sm:px-6 py-3 text-right font-semibold text-white">Actions</th>
+							<th class="px-4 sm:px-6 py-3 text-left font-semibold text-white">{{ i18n.t('messages.criterion_label_column') }}</th>
+							<th class="px-4 sm:px-6 py-3 text-left font-semibold text-white">{{ i18n.t('messages.criterion_maximum_column') }}</th>
+							<th class="px-4 sm:px-6 py-3 text-left font-semibold text-white">{{ i18n.t('messages.criterion_weighting_column') }}</th>
+							<th class="px-4 sm:px-6 py-3 text-left font-semibold text-white">{{ i18n.t('messages.criterion_description_column') }}</th>
+							<th class="px-4 sm:px-6 py-3 text-right font-semibold text-white">{{ i18n.t('messages.actions') }}</th>
 						</tr>
 					</thead>
 
@@ -73,7 +73,7 @@
 
 								<td class="px-4 sm:px-6 py-4">
 									<div class="flex items-center justify-end gap-2">
-										<button type="button" title="Modifier" data-id="{{ criterion.id }}"
+										<button type="button" title="{{ i18n.t('messages.edit_action') }}" data-id="{{ criterion.id }}"
 											data-label="{{ criterion.labelCriterion }}"
 											data-max-score="{{ criterion.maximumScore }}"
 											data-weighting="{{ criterion.weighting }}"
@@ -81,15 +81,15 @@
 											onclick="openUpdateCriterionModal(this.dataset.id, this.dataset.label, this.dataset.maxScore, this.dataset.weighting, this.dataset.description)"
 											class="inline-flex items-center justify-center w-9 h-9 rounded-lg text-blue-600 dark:text-blue-400
 											bg-blue-50 dark:bg-blue-900/30 hover:bg-blue-100 dark:hover:bg-blue-900/50 transition">
-											<img src="/images/edit.png" alt="Modifier" class="w-5 h-5">
+											<img src="/images/edit.png" alt="{{ i18n.t('messages.edit_action') }}" class="w-5 h-5">
 										</button>
 
-										<button type="button" title="Supprimer" data-id="{{ criterion.id }}"
+										<button type="button" title="{{ i18n.t('messages.delete_action') }}" data-id="{{ criterion.id }}"
 											data-name="{{ criterion.labelCriterion }}"
 											onclick="openDeleteCriterionModal(this.dataset.id, this.dataset.name)"
 											class="inline-flex items-center justify-center w-9 h-9 rounded-lg text-red-600 dark:text-red-400
 											bg-red-50 dark:bg-red-900/30 hover:bg-red-100 dark:hover:bg-red-900/50 transition">
-											<img src="/images/delete-1.png" alt="Supprimer" class="w-5 h-5">
+											<img src="/images/delete-1.png" alt="{{ i18n.t('messages.delete_action') }}" class="w-5 h-5">
 										</button>
 									</div>
 								</td>
@@ -107,21 +107,21 @@
 		@if(meta.total > 0)
 			<div class="flex flex-col sm:flex-row items-center justify-between gap-3 px-4 sm:px-6 py-4">
 				<p class="text-xs sm:text-sm text-gray-600 dark:text-gray-300">
-					Affichage de <span class="font-medium">{{ ((meta.currentPage - 1) * meta.perPage) + 1 }}</span>
-					à <span class="font-medium">{{ Math.min(meta.currentPage * meta.perPage, meta.total) }}</span>
-					sur <span class="font-medium">{{ meta.total }}</span> critère{{ meta.total > 1 ? 's' : '' }}
+					{{ i18n.t('messages.agent_list_showing') }} <span class="font-medium">{{ ((meta.currentPage - 1) * meta.perPage) + 1 }}</span>
+					{{ i18n.t('messages.agent_list_to') }} <span class="font-medium">{{ Math.min(meta.currentPage * meta.perPage, meta.total) }}</span>
+					{{ i18n.t('messages.agent_list_of') }} <span class="font-medium">{{ meta.total }}</span> {{ meta.total > 1 ? i18n.t('messages.criterion_entry_plural') : i18n.t('messages.criterion_entry_singular') }}
 				</p>
 
 				@if(meta.lastPage > 1)
 					<div class="flex items-center gap-1">
 						@if(meta.currentPage > 1)
-							<a href="/criterion?page={{ meta.currentPage - 1 }}&search={{ search }}" aria-label="Page précédente"
+							<a href="/criterion?page={{ meta.currentPage - 1 }}&search={{ search }}" aria-label="{{ i18n.t('messages.previous_page') }}"
 								class="w-9 h-9 flex items-center justify-center rounded-lg border border-gray-300 dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-700 transition">
-								<img src="/images/left.png" alt="Précédent" class="w-4 h-4 menu-icon">
+								<img src="/images/left.png" alt="{{ i18n.t('messages.previous_page') }}" class="w-4 h-4 menu-icon">
 							</a>
 						@else
 							<span class="w-9 h-9 flex items-center justify-center rounded-lg border border-gray-300 dark:border-gray-600 opacity-50">
-								<img src="/images/left.png" alt="Précédent" class="w-4 h-4 menu-icon">
+								<img src="/images/left.png" alt="{{ i18n.t('messages.previous_page') }}" class="w-4 h-4 menu-icon">
 							</span>
 						@end
 
@@ -133,13 +133,13 @@
 						@end
 
 						@if(meta.currentPage < meta.lastPage)
-							<a href="/criterion?page={{ meta.currentPage + 1 }}&search={{ search }}" aria-label="Page suivante"
+							<a href="/criterion?page={{ meta.currentPage + 1 }}&search={{ search }}" aria-label="{{ i18n.t('messages.next_page') }}"
 								class="w-9 h-9 flex items-center justify-center rounded-lg border border-gray-300 dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-700 transition">
-								<img src="/images/next-1.png" alt="Suivant" class="w-4 h-4 menu-icon">
+								<img src="/images/next-1.png" alt="{{ i18n.t('messages.next_page') }}" class="w-4 h-4 menu-icon">
 							</a>
 						@else
 							<span class="w-9 h-9 flex items-center justify-center rounded-lg border border-gray-300 dark:border-gray-600 opacity-50">
-								<img src="/images/next-1.png" alt="Suivant" class="w-4 h-4 menu-icon">
+								<img src="/images/next-1.png" alt="{{ i18n.t('messages.next_page') }}" class="w-4 h-4 menu-icon">
 							</span>
 						@end
 					</div>
@@ -147,7 +147,7 @@
 			</div>
 		@else
 			<div class="px-6 py-8 text-center text-sm text-gray-500 dark:text-gray-400">
-				Aucun critère d'évaluation trouvé.
+				{{ i18n.t('messages.criterion_empty') }}
 			</div>
 		@end
 	</div>

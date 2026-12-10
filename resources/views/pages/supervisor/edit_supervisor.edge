@@ -16,20 +16,20 @@ role="dialog" aria-modal="true" aria-labelledby="updateSupervisorTitle">
 
             <div>
                 <h2 id="updateSupervisorTitle" class="text-base sm:text-lg font-semibold text-gray-900 dark:text-white">
-                    Modifier le superviseur
+                    {{ i18n.t('messages.supervisor_edit_title') }}
                 </h2>
 
                 <p class="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mt-0.5">
-                    Modifiez les informations du superviseur.
+                    {{ i18n.t('messages.supervisor_edit_description') }}
                 </p>
             </div>
             
 
             <!-- Bouton fermer -->
-            <button type="button" id="closeUpdateSupervisorModal" class="flex items-center justify-center w-9 h-9 rounded-lg
+            <button type="button" id="closeUpdateSupervisorModal" aria-label="{{ i18n.t('messages.close') }}" class="flex items-center justify-center w-9 h-9 rounded-lg
             text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 hover:text-gray-700 dark:hover:text-white 
             transition">
-                <img src="/images/close-window.png" alt="logo fermer" class="w-5 h-5 menu-icon">
+                <img src="/images/close-window.png" alt="{{ i18n.t('messages.close') }}" class="w-5 h-5 menu-icon">
             </button>
 
         </div>
@@ -59,7 +59,7 @@ role="dialog" aria-modal="true" aria-labelledby="updateSupervisorTitle">
             <div class="mb-5">
 
                 <label for="updateSupervisorFullName" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-2">
-                    Nom complet
+                    {{ i18n.t('messages.supervisor_full_name_label') }}
                 </label>
                 <input type="text" id="updateSupervisorFullName" name="full_name" autocomplete="off" class="w-full h-11 px-4 
                 bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg text-sm text-gray-900 
@@ -83,7 +83,7 @@ role="dialog" aria-modal="true" aria-labelledby="updateSupervisorTitle">
             <div class="mb-5">
 
                 <label for="updateSupervisorJobTitle" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-2">
-                    Intitulé du poste
+                    {{ i18n.t('messages.supervisor_job_title_label') }}
                 </label>
                 <input type="text" id="updateSupervisorJobTitle" name="job_title" autocomplete="off" class="w-full h-11 px-4
                 bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg text-sm text-gray-900 
@@ -110,14 +110,14 @@ role="dialog" aria-modal="true" aria-labelledby="updateSupervisorTitle">
                 <button type="button" id="cancelUpdateSupervisorModal" class="flex-1 sm:flex-none inline-flex items-center
                 justify-center h-10 px-4 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800
                 text-sm font-medium text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 transition">
-                    Annuler
+                    {{ i18n.t('messages.cancel') }}
                 </button>
 
                 <!-- Modifier -->
                 <button type="submit" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 h-10 px-5 
                 rounded-lg bg-[#007FFF] hover:bg-blue-700 text-white text-sm font-medium shadow-sm transition">
-                    <img src="/images/pencil-1.png" alt="logo pencil" class="w-4 h-4">
-                    <span>Modifier</span>
+                    <img src="/images/pencil-1.png" alt="{{ i18n.t('messages.edit_action') }}" class="w-4 h-4">
+                    <span>{{ i18n.t('messages.edit_action') }}</span>
                 </button>
 
             </div>

@@ -4,9 +4,9 @@
 
 		<!-- En-tête -->
 		<div class="mb-6">
-			<h1 class="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white">Langues parlées par les agents</h1>
+			<h1 class="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white">{{ i18n.t('messages.agent_language_page_title') }}</h1>
 			<p class="text-sm text-gray-500 dark:text-gray-400 mt-1">
-				La liste des langues associées aux agents et leur niveau de maîtrise.
+				{{ i18n.t('messages.agent_language_page_description') }}
 			</p>
 		</div>
 
@@ -15,9 +15,9 @@
 			<div class="relative w-full sm:max-w-sm">
 				<form action="{{ route('show.agent.language') }}" method="get">
 					{{ csrfField() }}
-					<img src="/images/search.png" alt="Rechercher" class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 menu-icon">
+					<img src="/images/search.png" alt="" class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 menu-icon">
 					<input type="text" name="search" value="{{ request.input('search', '') }}" autocomplete="off" 
-						placeholder="Rechercher un agent, une langue ou un niveau..." class="w-full h-10 pl-9 pr-4 py-2 bg-gray-100 dark:bg-gray-700 
+						placeholder="{{ i18n.t('messages.agent_language_search_placeholder') }}" class="w-full h-10 pl-9 pr-4 py-2 bg-gray-100 dark:bg-gray-700 
 						border-none rounded-lg text-sm text-gray-800 dark:text-white placeholder-gray-400 focus:outline-none 
 						focus:ring-2 focus:ring-blue-500">
 				</form>
@@ -26,8 +26,8 @@
 			<button onclick="openAgentLanguageModal()" type="button" class="w-full sm:w-auto inline-flex items-center justify-center 
 				gap-2 h-10 px-4 bg-[#007FFF] hover:bg-blue-700 text-white text-sm font-medium rounded-lg shadow-sm transition 
 				duration-200">
-				<img src="/images/add.png" alt="Ajouter" class="w-5 h-5">
-				<span>Ajouter une langue parlée</span>
+				<img src="/images/add.png" alt="" class="w-5 h-5">
+				<span>{{ i18n.t('messages.agent_language_add_button') }}</span>
 			</button>
 		</div>
 
@@ -38,10 +38,10 @@
 					<thead class="bg-[#007FFF] uppercase">
 						<tr>
 							<th class="px-4 sm:px-6 py-3 text-left font-semibold text-white">#</th>
-							<th class="px-4 sm:px-6 py-3 text-left font-semibold text-white">Agent</th>
-							<th class="px-4 sm:px-6 py-3 text-left font-semibold text-white">Langue</th>
-							<th class="px-4 sm:px-6 py-3 text-left font-semibold text-white">Niveau de langue</th>
-							<th class="px-4 sm:px-6 py-3 text-right font-semibold text-white">Actions</th>
+							<th class="px-4 sm:px-6 py-3 text-left font-semibold text-white">{{ i18n.t('messages.agent_list_agent') }}</th>
+							<th class="px-4 sm:px-6 py-3 text-left font-semibold text-white">{{ i18n.t('messages.language_singular') }}</th>
+							<th class="px-4 sm:px-6 py-3 text-left font-semibold text-white">{{ i18n.t('messages.agent_language_level_column') }}</th>
+							<th class="px-4 sm:px-6 py-3 text-right font-semibold text-white">{{ i18n.t('messages.actions') }}</th>
 						</tr>
 					</thead>
 
@@ -59,27 +59,45 @@
 								</td>
 
 								<td class="px-4 sm:px-6 py-4 text-gray-600 dark:text-gray-300 text-xs">
-									{{ item.levelLanguage }}
+									@if(item.levelLanguage === 'Maternel')
+										{{ i18n.t('messages.agent_language_level_native') }}
+									@elseif(item.levelLanguage === 'Courant')
+										{{ i18n.t('messages.agent_language_level_fluent') }}
+									@elseif(item.levelLanguage === 'Débutant(e)')
+										{{ i18n.t('messages.agent_language_level_beginner') }}
+									@elseif(item.levelLanguage === 'Élémentaire')
+										{{ i18n.t('messages.agent_language_level_elementary') }}
+									@elseif(item.levelLanguage === 'Intermédiaire')
+										{{ i18n.t('messages.agent_language_level_intermediate') }}
+									@elseif(item.levelLanguage === 'Avancé')
+										{{ i18n.t('messages.agent_language_level_advanced') }}
+									@elseif(item.levelLanguage === 'Bilingue')
+										{{ i18n.t('messages.agent_language_level_bilingual') }}
+									@elseif(item.levelLanguage === 'Professionnel')
+										{{ i18n.t('messages.agent_language_level_professional') }}
+									@else
+										{{ item.levelLanguage }}
+									@end
 								</td>
 
 								<td class="px-4 sm:px-6 py-4">
 									<div class="flex items-center justify-end gap-2">
-										<button type="button" title="Modifier" data-id="{{ item.id }}"
+										<button type="button" title="{{ i18n.t('messages.edit_action') }}" data-id="{{ item.id }}"
 											data-agent-id="{{ item.agentId }}"
 											data-language-id="{{ item.languageId }}"
 											data-level-language="{{ item.levelLanguage }}"
 											onclick="openUpdateAgentLanguageModal(this.dataset.id, this.dataset.agentId, this.dataset.languageId, this.dataset.levelLanguage)"
 											class="inline-flex items-center justify-center w-9 h-9 rounded-lg text-blue-600 dark:text-blue-400
 											bg-blue-50 dark:bg-blue-900/30 hover:bg-blue-100 dark:hover:bg-blue-900/50 transition">
-											<img src="/images/edit.png" alt="Modifier" class="w-5 h-5">
+											<img src="/images/edit.png" alt="{{ i18n.t('messages.edit_action') }}" class="w-5 h-5">
 										</button>
 
-										<button type="button" title="Supprimer" data-id="{{ item.id }}"
-											data-name="{{ (item.agent ? item.agent.lastName + ' ' + item.agent.firstName : 'Agent') + ' - ' + (item.language ? item.language.nameLanguage : 'Langue') }}"
+										<button type="button" title="{{ i18n.t('messages.delete') }}" data-id="{{ item.id }}"
+											data-name="{{ (item.agent ? item.agent.lastName + ' ' + item.agent.firstName : i18n.t('messages.agent_list_agent')) + ' - ' + (item.language ? item.language.nameLanguage : i18n.t('messages.language_singular')) }}"
 											onclick="openDeleteAgentLanguageModal(this.dataset.id, this.dataset.name)"
 											class="inline-flex items-center justify-center w-9 h-9 rounded-lg text-red-600 dark:text-red-400
 											bg-red-50 dark:bg-red-900/30 hover:bg-red-100 dark:hover:bg-red-900/50 transition">
-											<img src="/images/delete-1.png" alt="Supprimer" class="w-5 h-5">
+											<img src="/images/delete-1.png" alt="{{ i18n.t('messages.delete') }}" class="w-5 h-5">
 										</button>
 									</div>
 								</td>
@@ -97,21 +115,22 @@
 		@if(meta.total > 0)
 			<div class="flex flex-col sm:flex-row items-center justify-between gap-3 px-4 sm:px-6 py-4">
 				<p class="text-xs sm:text-sm text-gray-600 dark:text-gray-300">
-					Affichage de <span class="font-medium">{{ ((meta.currentPage - 1) * meta.perPage) + 1 }}</span>
-					à <span class="font-medium">{{ Math.min(meta.currentPage * meta.perPage, meta.total) }}</span>
-					 sur <span class="font-medium">{{ meta.total }}</span> langue{{ meta.total > 1 ? 's' : '' }} parlée{{ meta.total > 1 ? 's' : '' }}
+					{{ i18n.t('messages.agent_list_showing') }} <span class="font-medium">{{ ((meta.currentPage - 1) * meta.perPage) + 1 }}</span>
+					{{ i18n.t('messages.agent_list_to') }} <span class="font-medium">{{ Math.min(meta.currentPage * meta.perPage, meta.total) }}</span>
+					{{ i18n.t('messages.agent_list_of') }} <span class="font-medium">{{ meta.total }}</span>
+					{{ meta.total > 1 ? i18n.t('messages.agent_language_entry_plural') : i18n.t('messages.agent_language_entry_singular') }}
 				</p>
 
 				@if(meta.lastPage > 1)
 					<div class="flex items-center gap-1">
 						@if(meta.currentPage > 1)
-							<a href="/agent_language?page={{ meta.currentPage - 1 }}&search={{ search }}" aria-label="Page précédente"
+							<a href="/agent_language?page={{ meta.currentPage - 1 }}&search={{ search }}" aria-label="{{ i18n.t('messages.previous_page') }}"
 								class="w-9 h-9 flex items-center justify-center rounded-lg border border-gray-300 dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-700 transition">
-								<img src="/images/left.png" alt="Précédent" class="w-4 h-4 menu-icon">
+								<img src="/images/left.png" alt="{{ i18n.t('messages.previous') }}" class="w-4 h-4 menu-icon">
 							</a>
 						@else
 							<span class="w-9 h-9 flex items-center justify-center rounded-lg border border-gray-300 dark:border-gray-600 opacity-50">
-								<img src="/images/left.png" alt="Précédent" class="w-4 h-4 menu-icon">
+								<img src="/images/left.png" alt="{{ i18n.t('messages.previous') }}" class="w-4 h-4 menu-icon">
 							</span>
 						@end
 
@@ -123,13 +142,13 @@
 						@end
 
 						@if(meta.currentPage < meta.lastPage)
-							<a href="/agent_language?page={{ meta.currentPage + 1 }}&search={{ search }}" aria-label="Page suivante"
+							<a href="/agent_language?page={{ meta.currentPage + 1 }}&search={{ search }}" aria-label="{{ i18n.t('messages.next_page') }}"
 								class="w-9 h-9 flex items-center justify-center rounded-lg border border-gray-300 dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-700 transition">
-								<img src="/images/next-1.png" alt="Suivant" class="w-4 h-4 menu-icon">
+								<img src="/images/next-1.png" alt="{{ i18n.t('messages.next') }}" class="w-4 h-4 menu-icon">
 							</a>
 						@else
 							<span class="w-9 h-9 flex items-center justify-center rounded-lg border border-gray-300 dark:border-gray-600 opacity-50">
-								<img src="/images/next-1.png" alt="Suivant" class="w-4 h-4 menu-icon">
+								<img src="/images/next-1.png" alt="{{ i18n.t('messages.next') }}" class="w-4 h-4 menu-icon">
 							</span>
 						@end
 					</div>
@@ -137,7 +156,7 @@
 			</div>
 		@else
 			<div class="px-6 py-8 text-center text-sm text-gray-500 dark:text-gray-400">
-				Aucune langue parlée trouvée.
+				{{ i18n.t('messages.agent_language_empty') }}
 			</div>
 		@end
 	</div>

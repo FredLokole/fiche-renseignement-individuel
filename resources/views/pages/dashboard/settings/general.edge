@@ -185,7 +185,7 @@
                     <div class="sm:col-span-2">
 
                         <label for="appName" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">
-                            {{ i18n.t('messages.application_name') }} <span class="text-rose-500">*</span>
+                            {{ i18n.t('messages.application_name') }} <span class="text-red-500">*</span>
                         </label>
                         <input type="text" id="appName" name="appName" value="{{ settings.appName || '' }}" 
                         placeholder="{{ i18n.t('messages.application_name_placeholder') }}" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 
@@ -207,7 +207,7 @@
                     {{-- Sigle --}}
                     <div>
                         <label for="acronym" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">
-                            {{ i18n.t('messages.application_acronym') }} <span class="text-rose-500">*</span>
+                            {{ i18n.t('messages.application_acronym') }} <span class="text-red-500">*</span>
                         </label>
                         <input type="text" id="acronym" name="acronym" value="{{ settings.acronym || '' }}" 
                         placeholder="{{ i18n.t('messages.application_acronym_placeholder') }}" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 
@@ -231,7 +231,7 @@
                 {{-- Nom complet --}}
                 <div>
                     <label for="fullName" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">
-                        {{ i18n.t('messages.application_full_name') }} <span class="text-rose-500">*</span>
+                        {{ i18n.t('messages.application_full_name') }} <span class="text-red-500">*</span>
                     </label>
                     <input type="text" id="fullName" name="fullName" value="{{ settings.fullName || '' }}" 
                     placeholder="{{ i18n.t('messages.application_full_name_placeholder') }}" class="w-full px-4 py-2.5 

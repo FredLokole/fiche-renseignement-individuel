@@ -6,8 +6,8 @@
             EN-TÊTE
         ====================================================== -->
         <div class="mb-6">
-            <h1 class="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white">Agents</h1>
-            <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">La liste des agents enregistrés dans la BDD.</p>
+            <h1 class="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white">{{ i18n.t('messages.agents') }}</h1>
+            <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">{{ i18n.t('messages.agent_list_description') }}</p>
         </div>
 
         <!-- =====================================================
@@ -25,11 +25,11 @@
                         <input type="hidden" name="alert" value="{{ alert }}">
                     @end
 
-                    <img src="/images/search.png" alt="Logo recherche" class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 
+                    <img src="/images/search.png" alt="" class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 
                     text-gray-400 menu-icon">
                     {{-- Champ de recherche. --}}
                     <input type="text" name="search" value="{{ request.input('search', '') }}" autocomplete="off"
-                    placeholder="Rechercher un agent..." class="w-full h-10 pl-9 pr-4 py-2 bg-gray-100 dark:bg-gray-700
+                    placeholder="{{ i18n.t('messages.agent_list_search_placeholder') }}" class="w-full h-10 pl-9 pr-4 py-2 bg-gray-100 dark:bg-gray-700
                     border-none rounded-lg text-sm focus:ring-2 focus:ring-brand-500 text-gray-800 dark:text-white
                     placeholder-gray-400 focus:outline-none focus:border-blue-500">
 
@@ -40,8 +40,8 @@
             <button onclick="openAgentModal()" type="button" class="w-full sm:w-auto inline-flex items-center justify-center 
             gap-2 h-10 px-4 bg-[#007FFF] hover:bg-blue-700 text-white text-sm font-medium rounded-lg shadow-sm transition 
             duration-200">
-                <img src="/images/add.png" alt="logo plus" class="w-5 h-5">
-                <span>Ajouter un agent</span>
+                <img src="/images/add.png" alt="" class="w-5 h-5">
+                <span>{{ i18n.t('messages.agent_list_add_button') }}</span>
             </button>
 
         </div>
@@ -60,23 +60,23 @@
                     <p class="text-sm font-semibold text-blue-800 dark:text-blue-300">
 
                         @if(alert === 'without_photo')
-                            Agents sans photo
+                            {{ i18n.t('messages.agent_list_alert_without_photo') }}
 
                         @elseif(alert === 'without_evaluation')
-                            Agents sans évaluation pendant la période actuelle
+                            {{ i18n.t('messages.agent_list_alert_without_evaluation') }}
 
                         @elseif(alert === 'without_supervisor')
-                            Agents sans supérieur hiérarchique
+                            {{ i18n.t('messages.agent_list_alert_without_supervisor') }}
 
                         @elseif(alert === 'without_phone')
-                            Agents sans numéro de téléphone
+                            {{ i18n.t('messages.agent_list_alert_without_phone') }}
 
                         @end
 
                     </p>
 
                     <p class="text-xs text-blue-600 dark:text-blue-400 mt-1">
-                        La liste affiche uniquement les agents correspondant à cette alerte.
+                        {{ i18n.t('messages.agent_list_alert_description') }}
                     </p>
 
                 </div>
@@ -84,7 +84,7 @@
                 {{-- Bouton pour supprimer le filtre. --}}
                 <a href="{{ route('show.agent') }}" class="inline-flex items-center justify-center px-4 py-2 text-xs 
                 font-semibold rounded-lg bg-blue-600 hover:bg-blue-700 text-white transition">
-                    Voir tous les agents
+                    {{ i18n.t('messages.agent_list_view_all') }}
                 </a>
 
             </div>
@@ -104,13 +104,13 @@
                     <thead class="bg-[#007FFF] uppercase">
                         <tr>
                             <th class="px-4 sm:px-6 py-3 text-left font-semibold text-white">#</th>
-                            <th class="px-4 sm:px-6 py-3 text-left font-semibold text-white">Agent</th>
-                            <th class="px-4 sm:px-6 py-3 text-left font-semibold text-white">Sexe / État Civil</th>
-                            <th class="px-4 sm:px-6 py-3 text-left font-semibold text-white">Contact</th>
-                            <th class="px-4 sm:px-6 py-3 text-left font-semibold text-white">Secteur</th>
-                            <th class="px-4 sm:px-6 py-3 text-left font-semibold text-white">Supérieur Hiérarchique</th>
-                            <th class="px-4 sm:px-6 py-3 text-left font-semibold text-white">Nationalité</th>
-                            <th class="px-4 sm:px-6 py-3 text-right font-semibold text-white">Actions</th>
+                            <th class="px-4 sm:px-6 py-3 text-left font-semibold text-white">{{ i18n.t('messages.agent_list_agent') }}</th>
+                            <th class="px-4 sm:px-6 py-3 text-left font-semibold text-white">{{ i18n.t('messages.agent_list_gender_marital_status') }}</th>
+                            <th class="px-4 sm:px-6 py-3 text-left font-semibold text-white">{{ i18n.t('messages.agent_list_contact') }}</th>
+                            <th class="px-4 sm:px-6 py-3 text-left font-semibold text-white">{{ i18n.t('messages.agent_list_sector') }}</th>
+                            <th class="px-4 sm:px-6 py-3 text-left font-semibold text-white">{{ i18n.t('messages.agent_list_supervisor') }}</th>
+                            <th class="px-4 sm:px-6 py-3 text-left font-semibold text-white">{{ i18n.t('messages.agent_list_nationality') }}</th>
+                            <th class="px-4 sm:px-6 py-3 text-right font-semibold text-white">{{ i18n.t('messages.actions') }}</th>
                         </tr>
                     </thead>
 
@@ -130,7 +130,7 @@
                                 <td class="px-4 sm:px-6 py-4">
                                     <div class="flex items-center gap-3">
                                         @if(agent.photo)
-                                            <img src="/uploads/agents/{{ agent.photo }}" alt="Photo de {{ agent.firstName }}" class="w-10 h-10 rounded-full object-cover ring-2 ring-blue-500/20 shadow-sm shrink-0">
+                                            <img src="/uploads/agents/{{ agent.photo }}" alt="{{ i18n.t('messages.agent_list_photo_alt') }} {{ agent.firstName }}" class="w-10 h-10 rounded-full object-cover ring-2 ring-blue-500/20 shadow-sm shrink-0">
                                         @else
                                             <div class="w-10 h-10 rounded-full bg-blue-100 dark:bg-blue-900/40 text-[#007FFF] dark:text-blue-400 flex items-center justify-center font-bold text-xs uppercase ring-2 ring-blue-500/20 shrink-0">
                                                 {{ (agent.lastName ? agent.lastName.charAt(0) : '') + (agent.firstName ? agent.firstName.charAt(0) : '') }}
@@ -149,15 +149,25 @@
                                     <div class="flex flex-col gap-1">
                                         @if(agent.gender === 'Féminin' || agent.gender === 'F')
                                             <span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-medium bg-pink-50 dark:bg-pink-900/30 text-pink-700 dark:text-pink-300 w-fit">
-                                                Féminin
+                                                {{ i18n.t('messages.agent_form_gender_female') }}
                                             </span>
                                         @else
                                             <span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-medium bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 w-fit">
-                                                Masculin
+                                                {{ i18n.t('messages.agent_form_gender_male') }}
                                             </span>
                                         @end
                                         <span class="text-xs text-gray-500 dark:text-gray-400">
-                                            {{ agent.maritalStatus || 'Non précisé' }}
+                                            @if(agent.maritalStatus === 'Célibataire')
+                                                {{ i18n.t('messages.agent_form_single') }}
+                                            @elseif(agent.maritalStatus === 'Marié(e)')
+                                                {{ i18n.t('messages.agent_form_married') }}
+                                            @elseif(agent.maritalStatus === 'Divorcé(e)')
+                                                {{ i18n.t('messages.agent_form_divorced') }}
+                                            @elseif(agent.maritalStatus === 'Veuf(ve)')
+                                                {{ i18n.t('messages.agent_form_widowed') }}
+                                            @else
+                                                {{ agent.maritalStatus || i18n.t('messages.not_specified') }}
+                                            @end
                                         </span>
                                     </div>
                                 </td>
@@ -170,7 +180,7 @@
                                                 {{ agent.phoneNumber }}
                                             </p>
                                         @else
-                                            <span class="text-gray-400 italic">Pas de tél.</span>
+                                            <span class="text-gray-400 italic">{{ i18n.t('messages.agent_list_no_phone') }}</span>
                                         @end
 
                                         @if(agent.email)
@@ -201,7 +211,7 @@
                                             <span class="font-medium truncate max-w-[140px]">{{ agent.supervisor.fullName }}</span>
                                         </div>
                                     @else
-                                        <span class="text-gray-400 italic">Non assigné</span>
+                                        <span class="text-gray-400 italic">{{ i18n.t('messages.agent_list_unassigned') }}</span>
                                     @end
                                 </td>
 
@@ -215,15 +225,15 @@
                                     <div class="flex items-center justify-end gap-1.5">
 
                                         <!-- Bouton Voir Détails -->
-                                        <a href="{{ route('details.agent', { id: agent.id }) }}" title="Voir les détails complets"
+                                        <a href="{{ route('details.agent', { id: agent.id }) }}" title="{{ i18n.t('messages.agent_list_view_details') }}"
                                         class="inline-flex items-center justify-center w-9 h-9 rounded-lg text-emerald-600
                                         dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-900/30 hover:bg-emerald-100
                                         dark:hover:bg-emerald-900/50 transition shadow-sm">
-                                            <img src="/images/view.png" alt="Voir" class="w-4 h-4">
+                                            <img src="/images/view.png" alt="{{ i18n.t('messages.agent_list_view_alt') }}" class="w-4 h-4">
                                         </a>
 
                                         <!-- Bouton Modifier -->
-                                        <button type="button" title="Modifier l'agent"
+                                        <button type="button" title="{{ i18n.t('messages.agent_list_edit') }}"
                                         data-id="{{ agent.id }}"
                                         data-last-name="{{ agent.lastName }}"
                                         data-middle-name="{{ agent.middleName }}"
@@ -247,18 +257,18 @@
                                         class="inline-flex items-center justify-center w-9 h-9 rounded-lg text-blue-600
                                         dark:text-blue-400 bg-blue-50 dark:bg-blue-900/30 hover:bg-blue-100
                                         dark:hover:bg-blue-900/50 transition shadow-sm">
-                                            <img src="/images/edit.png" alt="Modifier" class="w-4 h-4">
+                                            <img src="/images/edit.png" alt="{{ i18n.t('messages.agent_list_edit_alt') }}" class="w-4 h-4">
                                         </button>
 
                                         <!-- Bouton Supprimer -->
-                                        <button type="button" title="Supprimer l'agent" class="inline-flex items-center justify-center w-9 h-9
+                                        <button type="button" title="{{ i18n.t('messages.agent_list_delete') }}" class="inline-flex items-center justify-center w-9 h-9
                                         rounded-lg text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-900/30 hover:bg-red-100
                                         dark:hover:bg-red-900/50 transition shadow-sm" data-id="{{ agent.id }}"
                                         data-last-name="{{ agent.lastName }}"
                                         data-middle-name="{{ agent.middleName }}"
                                         data-first-name="{{ agent.firstName }}"
                                         onclick="openDeleteAgentModal(this.dataset.id, this.dataset.lastName, this.dataset.middleName, this.dataset.firstName)">
-                                            <img src="/images/delete-1.png" alt="Supprimer" class="w-4 h-4">
+                                            <img src="/images/delete-1.png" alt="{{ i18n.t('messages.agent_list_delete_alt') }}" class="w-4 h-4">
                                         </button>
 
                                     </div>
@@ -288,19 +298,19 @@
 
                 <!-- Informations sur les résultats -->
                 <p class="text-xs sm:text-sm text-gray-600 dark:text-gray-300">
-                    Affichage de
+                    {{ i18n.t('messages.agent_list_showing') }}
                     <span class="font-medium text-gray-700 dark:text-gray-200">
                         {{ ((meta.currentPage - 1) * meta.perPage) + 1 }}
                     </span>
-                    à
+                    {{ i18n.t('messages.agent_list_to') }}
                     <span class="font-medium text-gray-700 dark:text-gray-200">
                         {{ Math.min(meta.currentPage * meta.perPage, meta.total) }}
                     </span>
-                    sur
+                    {{ i18n.t('messages.agent_list_of') }}
                     <span class="font-medium text-gray-700 dark:text-gray-200">
                         {{ meta.total }}
                     </span>
-                    agent{{ meta.total > 1 ? 's' : '' }}
+                    {{ meta.total > 1 ? i18n.t('messages.agent_list_agent_plural') : i18n.t('messages.agent_list_agent_singular') }}
                 </p>
 
                 <!-- Boutons de pagination -->
@@ -311,14 +321,14 @@
                         <!-- BOUTON PRÉCÉDENT -->
                         @if(meta.currentPage > 1)
                             <a href="{{ route('show.agent') }}?page={{ meta.currentPage - 1 }}&search={{ search }}&alert={{ alert }}" 
-                            aria-label="Page précédente" class="w-9 h-9 flex items-center justify-center rounded-lg border 
+                            aria-label="{{ i18n.t('messages.agent_list_previous_page') }}" class="w-9 h-9 flex items-center justify-center rounded-lg border 
                             border-gray-300 dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-700 transition">
-                                <img src="/images/left.png" alt="Précédent" class="w-4 h-4 menu-icon">
+                                <img src="/images/left.png" alt="{{ i18n.t('messages.previous') }}" class="w-4 h-4 menu-icon">
                             </a>
                         @else
                             <span class="w-9 h-9 flex items-center justify-center rounded-lg border border-gray-300
                                 dark:border-gray-600 opacity-50 cursor-not-allowed" aria-disabled="true">
-                                <img src="/images/left.png" alt="Précédent" class="w-4 h-4 menu-icon">
+                                <img src="/images/left.png" alt="{{ i18n.t('messages.previous') }}" class="w-4 h-4 menu-icon">
                             </span>
                         @end
 
@@ -335,14 +345,14 @@
                         <!-- BOUTON SUIVANT -->
                         @if(meta.currentPage < meta.lastPage)
                             <a href="{{ route('show.agent') }}?page={{ meta.currentPage + 1 }}&search={{ search }}&alert={{ alert }}" 
-                            aria-label="Page suivante" class="w-9 h-9 flex items-center justify-center rounded-lg border 
+                            aria-label="{{ i18n.t('messages.agent_list_next_page') }}" class="w-9 h-9 flex items-center justify-center rounded-lg border 
                             border-gray-300 dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-700 transition">
-                                <img src="/images/next-1.png" alt="Suivant" class="w-4 h-4 menu-icon">
+                                <img src="/images/next-1.png" alt="{{ i18n.t('messages.next') }}" class="w-4 h-4 menu-icon">
                             </a>
                         @else
                             <span class="w-9 h-9 flex items-center justify-center rounded-lg border border-gray-300
                             dark:border-gray-600 opacity-50 cursor-not-allowed" aria-disabled="true">
-                                <img src="/images/next-1.png" alt="Suivant" class="w-4 h-4 menu-icon">
+                                <img src="/images/next-1.png" alt="{{ i18n.t('messages.next') }}" class="w-4 h-4 menu-icon">
                             </span>
                         @end
 
@@ -355,36 +365,36 @@
 
             <!-- Aucun résultat -->
             <div class="px-6 py-12 text-center text-sm text-gray-500 dark:text-gray-400">
-                <img src="/images/multiple-users.png" alt="Aucun agent" class="w-12 h-12 mx-auto mb-3 opacity-70 menu-icon">
+                <img src="/images/multiple-users.png" alt="{{ i18n.t('messages.agent_list_empty_photo_alt') }}" class="w-12 h-12 mx-auto mb-3 opacity-70 menu-icon">
 
                 @if(alert === 'without_photo')
 
                     <p class="font-medium text-gray-700 dark:text-gray-300">
-                    Aucun agent sans photo trouvé.
+                    {{ i18n.t('messages.agent_list_empty_without_photo') }}
                     </p>
 
                 @elseif(alert === 'without_evaluation')
 
                     <p class="font-medium text-gray-700 dark:text-gray-300">
-                        Aucun agent sans évaluation trouvé pour la période actuelle.
+                        {{ i18n.t('messages.agent_list_empty_without_evaluation') }}
                     </p>
 
                 @elseif(alert === 'without_supervisor')
 
                     <p class="font-medium text-gray-700 dark:text-gray-300">
-                        Aucun agent sans supérieur hiérarchique trouvé.
+                        {{ i18n.t('messages.agent_list_empty_without_supervisor') }}
                     </p>
 
                 @elseif(alert === 'without_phone')
 
                     <p class="font-medium text-gray-700 dark:text-gray-300">
-                        Aucun agent sans numéro de téléphone trouvé.
+                        {{ i18n.t('messages.agent_list_empty_without_phone') }}
                     </p>
 
                 @else
 
                     <p class="font-medium text-gray-700 dark:text-gray-300">
-                        Aucun agent trouvé.
+                        {{ i18n.t('messages.agent_list_empty_default') }}
                     </p>
 
                 @end

@@ -560,9 +560,6 @@ export default class AgentsController
             // Conserve le nom de la photo avant de supprimer l'enregistrement.
             const photoFileName = agent.photo
 
-            // Supprime l'agent de la base de données.
-            await agent.delete()
-
             // Enregistre l'activité dans le journal des activités.
             await ActivityLogService.log({
                 userId: auth.user!.id,
@@ -572,6 +569,9 @@ export default class AgentsController
                 subjectId: agent.id,
                 description: 'A supprimé un agent',
             })
+
+            // Supprime l'agent de la base de données.
+            await agent.delete()
 
             // Envoie une notification à tous les utilisateurs.
             await ActivityNotificationService.sendToUsersWithPermission('agents.view', {

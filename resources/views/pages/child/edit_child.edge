@@ -12,16 +12,16 @@
 		<div class="flex items-center justify-between px-5 sm:px-6 py-4 border-b border-gray-200 dark:border-gray-700">
 			<div>
 				<h2 id="updateChildTitle" class="text-base sm:text-lg font-semibold text-gray-900 dark:text-white">
-					Modifier l'enfant
+					{{ i18n.t('messages.child_edit_title') }}
 				</h2>
 				<p class="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mt-0.5">
-					Modifiez les informations de l'enfant.
+					{{ i18n.t('messages.child_edit_description') }}
 				</p>
 			</div>
 
-			<button type="button" id="closeUpdateChildModal" aria-label="Fermer" class="flex items-center justify-center w-9 h-9 rounded-lg
+			<button type="button" id="closeUpdateChildModal" aria-label="{{ i18n.t('messages.close') }}" class="flex items-center justify-center w-9 h-9 rounded-lg
 				text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 hover:text-gray-700 dark:hover:text-white transition">
-				<img src="/images/close-window.png" alt="Fermer" class="w-5 h-5 menu-icon">
+				<img src="/images/close-window.png" alt="{{ i18n.t('messages.close') }}" class="w-5 h-5 menu-icon">
 			</button>
 		</div>
 
@@ -34,7 +34,7 @@
 			<!-- Nom complet -->
 			<div class="mb-4">
 				<label for="updateChildFullName" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1.5">
-					Nom complet de l'enfant
+					{{ i18n.t('messages.child_full_name_label') }}
 				</label>
 				<input type="text" id="updateChildFullName" name="full_name_child" autocomplete="off"
 					class="w-full h-10 px-3 bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg
@@ -51,7 +51,7 @@
 			<!-- Date de naissance -->
 			<div class="mb-4">
 				<label for="updateChildDateBirth" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1.5">
-					Date de naissance
+					{{ i18n.t('messages.child_birth_date_label') }}
 				</label>
 				<input type="date" id="updateChildDateBirth" name="date_birth_child"
 					class="w-full h-10 px-3 bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg
@@ -68,17 +68,17 @@
 			<!-- Statut -->
 			<div class="mb-4">
 				<label for="updateChildStatus" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1.5">
-					Statut de l'enfant
+					{{ i18n.t('messages.child_status_label') }}
 				</label>
 				<select id="updateChildStatus" name="status_child" class="w-full h-10 px-3 bg-gray-50 dark:bg-gray-700 border border-gray-300
 					dark:border-gray-600 rounded-lg text-sm text-gray-900 dark:text-white focus:outline-none focus:ring-2
 					focus:ring-blue-500 focus:border-blue-500 transition">
-					<option value="">-- Sélectionnez le statut --</option>
-					<option value="Légitime">Légitime</option>
-					<option value="Naturel(le)">Naturel(le)</option>
-					<option value="Adopté(e)">Adopté(e)</option>
-					<option value="Reconnu(e)">Reconnu(e)</option>
-					<option value="Sous tutelle">Sous tutelle</option>
+					<option value="">{{ i18n.t('messages.child_choose_status') }}</option>
+					<option value="Légitime">{{ i18n.t('messages.child_status_legitimate') }}</option>
+					<option value="Naturel(le)">{{ i18n.t('messages.child_status_natural') }}</option>
+					<option value="Adopté(e)">{{ i18n.t('messages.child_status_adopted') }}</option>
+					<option value="Reconnu(e)">{{ i18n.t('messages.child_status_recognized') }}</option>
+					<option value="Sous tutelle">{{ i18n.t('messages.child_status_guardianship') }}</option>
 				</select>
 
 				@inputError('status_child')
@@ -91,12 +91,12 @@
 			<!-- Agent associé -->
 			<div class="mb-4">
 				<label for="updateChildAgent" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1.5">
-					Agent associé
+					{{ i18n.t('messages.child_agent_label') }}
 				</label>
 				<select id="updateChildAgent" name="agent_id" class="w-full h-10 px-3 bg-gray-50 dark:bg-gray-700 border border-gray-300
 					dark:border-gray-600 rounded-lg text-sm text-gray-900 dark:text-white focus:outline-none focus:ring-2
 					focus:ring-blue-500 focus:border-blue-500 transition">
-					<option value="">-- Sélectionnez un agent --</option>
+					<option value="">{{ i18n.t('messages.child_choose_agent') }}</option>
 					@each(agent in agents)
 						<option value="{{ agent.id }}">{{ agent.lastName }} {{ agent.middleName }} {{ agent.firstName }}</option>
 					@end
@@ -112,9 +112,9 @@
 			<!-- Observation -->
 			<div class="mb-5">
 				<label for="updateChildObservation" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1.5">
-					Observation <span class="text-xs text-gray-400 font-normal">(facultatif)</span>
+					{{ i18n.t('messages.child_observation_label') }} <span class="text-xs text-gray-400 font-normal">({{ i18n.t('messages.child_optional') }})</span>
 				</label>
-				<input type="text" id="updateChildObservation" name="observation_child" placeholder="Remarques ou observations" autocomplete="off"
+				<input type="text" id="updateChildObservation" name="observation_child" placeholder="{{ i18n.t('messages.child_observation_placeholder') }}" autocomplete="off"
 					class="w-full h-10 px-3 bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg
 					text-sm text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500
 					focus:border-blue-500 transition">
@@ -131,12 +131,12 @@
 				<button type="button" id="cancelUpdateChildModal" class="flex-1 sm:flex-none inline-flex items-center justify-center h-10 px-4
 					rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-sm font-medium
 					text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 transition">
-					Annuler
+					{{ i18n.t('messages.cancel') }}
 				</button>
 				<button type="submit" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 h-10 px-5 rounded-lg
 					bg-[#007FFF] hover:bg-blue-700 text-white text-sm font-medium shadow-sm transition">
-					<img src="/images/pencil-1.png" alt="Modifier" class="w-4 h-4">
-					<span>Modifier</span>
+					<img src="/images/pencil-1.png" alt="{{ i18n.t('messages.edit_action') }}" class="w-4 h-4">
+					<span>{{ i18n.t('messages.edit_action') }}</span>
 				</button>
 			</div>
 		</form>

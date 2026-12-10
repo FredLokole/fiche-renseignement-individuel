@@ -13,16 +13,16 @@
         <div class="flex items-center justify-between px-5 sm:px-6 py-4 border-b border-gray-200 dark:border-gray-700 shrink-0">
             <div>
                 <h2 id="addCriterionTitle" class="text-base sm:text-lg font-semibold text-gray-900 dark:text-white">
-                    Ajouter un critère d'évaluation
+                    {{ i18n.t('messages.criterion_add_title') }}
                 </h2>
                 <p class="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mt-0.5">
-                    Définissez un nouveau critère avec sa note maximale et sa pondération.
+                    {{ i18n.t('messages.criterion_add_description') }}
                 </p>
             </div>
 
-            <button type="button" id="closeCriterionModal" aria-label="Fermer" class="flex items-center justify-center w-9 h-9 rounded-lg
+            <button type="button" id="closeCriterionModal" aria-label="{{ i18n.t('messages.close') }}" class="flex items-center justify-center w-9 h-9 rounded-lg
                 text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 hover:text-gray-700 dark:hover:text-white transition">
-                <img src="/images/close-window.png" alt="Fermer" class="w-5 h-5 menu-icon">
+                <img src="/images/close-window.png" alt="{{ i18n.t('messages.close') }}" class="w-5 h-5 menu-icon">
             </button>
         </div>
 
@@ -35,9 +35,9 @@
                 <!-- Libellé du critère -->
                 <div>
                     <label for="label_criterion" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1.5">
-                        Libellé du critère <span class="text-red-500">*</span>
+                        {{ i18n.t('messages.criterion_label_label') }} <span class="text-red-500">*</span>
                     </label>
-                    <input type="text" id="label_criterion" name="label_criterion" placeholder="Ex: Qualité du travail, Ponctualité..." autocomplete="off"
+                    <input type="text" id="label_criterion" name="label_criterion" placeholder="{{ i18n.t('messages.criterion_label_placeholder') }}" autocomplete="off"
                         value="{{ flashMessages.get('label_criterion') || '' }}"
                         class="w-full h-10 px-3 bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg
                         text-sm text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500
@@ -54,10 +54,10 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                         <label for="maximum_score" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1.5">
-                            Note maximale <span class="text-red-500">*</span>
+                            {{ i18n.t('messages.criterion_maximum_label') }} <span class="text-red-500">*</span>
                         </label>
                         <input type="number" step="0.01" min="0.01" max="999.99" id="maximum_score" name="maximum_score"
-                            placeholder="Ex: 20"
+                            placeholder="{{ i18n.t('messages.criterion_maximum_placeholder') }}"
                             value="{{ flashMessages.get('maximum_score') || '' }}"
                             class="w-full h-10 px-3 bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg
                             text-sm text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500
@@ -72,9 +72,9 @@
 
                     <div>
                         <label for="weighting" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1.5">
-                            Pondération (%) <span class="text-red-500">*</span>
+                            {{ i18n.t('messages.criterion_weighting_label') }} <span class="text-red-500">*</span>
                         </label>
-                        <input type="number" step="0.01" min="0" max="100" id="weighting" name="weighting" placeholder="Ex: 25" autocomplete="off"
+                        <input type="number" step="0.01" min="0" max="100" id="weighting" name="weighting" placeholder="{{ i18n.t('messages.criterion_weighting_placeholder') }}" autocomplete="off"
                             value="{{ flashMessages.get('weighting') || '' }}"
                             class="w-full h-10 px-3 bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg
                             text-sm text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500
@@ -91,9 +91,9 @@
                 <!-- Description -->
                 <div>
                     <label for="description" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1.5">
-                        Description <span class="text-xs text-gray-400 font-normal">(facultatif)</span>
+                        {{ i18n.t('messages.criterion_description_label') }} <span class="text-xs text-gray-400 font-normal">{{ i18n.t('messages.criterion_optional') }}</span>
                     </label>
-                    <textarea id="description" name="description" rows="3" placeholder="Précisez les attentes et indicateurs d'évaluation..."
+                    <textarea id="description" name="description" rows="3" placeholder="{{ i18n.t('messages.criterion_description_placeholder') }}"
                         class="w-full p-3 bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg
                         text-sm text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500
                         focus:border-blue-500 transition">{{ flashMessages.get('description') || '' }}</textarea>
@@ -111,13 +111,13 @@
                 <button type="button" id="cancelCriterionModal" class="flex-1 sm:flex-none inline-flex items-center justify-center h-10 px-4
                     rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-sm font-medium
                     text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 transition">
-                    Annuler
+                    {{ i18n.t('messages.cancel') }}
                 </button>
 
                 <button type="submit" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 h-10 px-5 rounded-lg
                     bg-[#007FFF] hover:bg-blue-700 text-white text-sm font-medium shadow-sm transition">
-                    <img src="/images/add.png" alt="Ajouter" class="w-4 h-4">
-                    <span>Enregistrer</span>
+                    <img src="/images/add.png" alt="{{ i18n.t('messages.criterion_add_button') }}" class="w-4 h-4">
+                    <span>{{ i18n.t('messages.save') }}</span>
                 </button>
             </div>
         </form>

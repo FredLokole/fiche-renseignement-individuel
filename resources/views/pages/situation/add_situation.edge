@@ -13,16 +13,16 @@
         <div class="flex items-center justify-between px-5 sm:px-6 py-4 border-b border-gray-200 dark:border-gray-700 shrink-0">
             <div>
                 <h2 id="addSituationTitle" class="text-base sm:text-lg font-semibold text-gray-900 dark:text-white">
-                    Ajouter une situation administrative
+                    {{ i18n.t('messages.situation_add_title') }}
                 </h2>
                 <p class="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mt-0.5">
-                    Enregistrez les informations relatives à la situation administrative de l'agent.
+                    {{ i18n.t('messages.situation_add_description') }}
                 </p>
             </div>
 
-            <button type="button" id="closeSituationModal" aria-label="Fermer" class="flex items-center justify-center w-9 h-9 rounded-lg
+            <button type="button" id="closeSituationModal" aria-label="{{ i18n.t('messages.close') }}" class="flex items-center justify-center w-9 h-9 rounded-lg
                 text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 hover:text-gray-700 dark:hover:text-white transition">
-                <img src="/images/close-window.png" alt="Fermer" class="w-5 h-5 menu-icon">
+                <img src="/images/close-window.png" alt="{{ i18n.t('messages.close') }}" class="w-5 h-5 menu-icon">
             </button>
         </div>
 
@@ -33,12 +33,12 @@
             <!-- Agent associé -->
             <div>
                 <label for="agent_id" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1.5">
-                    Agent associé <span class="text-red-500">*</span>
+                    {{ i18n.t('messages.situation_agent_label') }} <span class="text-red-500">*</span>
                 </label>
                 <select id="agent_id" name="agent_id" class="w-full h-10 px-3 bg-gray-50 dark:bg-gray-700 border border-gray-300
                     dark:border-gray-600 rounded-lg text-sm text-gray-900 dark:text-white focus:outline-none focus:ring-2
                     focus:ring-blue-500 focus:border-blue-500 transition">
-                    <option value="" disabled selected>-- Sélectionnez un agent --</option>
+                    <option value="" disabled selected>{{ i18n.t('messages.situation_agent_placeholder') }}</option>
                     @each(agent in agents)
                         <option value="{{ agent.id }}" {{ String(flashMessages.get('agent_id')) === String(agent.id) ? 'selected' : '' }}>
                             {{ agent.lastName }} {{ agent.firstName }}
@@ -57,9 +57,9 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                     <label for="type_situation" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1.5">
-                        Type de situation <span class="text-red-500">*</span>
+                        {{ i18n.t('messages.situation_type_label') }} <span class="text-red-500">*</span>
                     </label>
-                    <input type="text" id="type_situation" name="type_situation" placeholder="Ex: Affectation, Nomination..." autocomplete="off"
+                    <input type="text" id="type_situation" name="type_situation" placeholder="{{ i18n.t('messages.situation_type_placeholder') }}" autocomplete="off"
                         value="{{ flashMessages.get('type_situation') || '' }}"
                         class="w-full h-10 px-3 bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg
                         text-sm text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500
@@ -74,9 +74,9 @@
 
                 <div>
                     <label for="reference" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1.5">
-                        Référence de l'acte <span class="text-red-500">*</span>
+                        {{ i18n.t('messages.situation_reference_label') }} <span class="text-red-500">*</span>
                     </label>
-                    <input type="text" id="reference" name="reference" placeholder="Ex: Arrêté N° 045/2024" autocomplete="off"
+                    <input type="text" id="reference" name="reference" placeholder="{{ i18n.t('messages.situation_reference_placeholder') }}" autocomplete="off"
                         value="{{ flashMessages.get('reference') || '' }}"
                         class="w-full h-10 px-3 bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg
                         text-sm text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500
@@ -93,7 +93,7 @@
             <!-- Date de l'acte -->
             <div>
                 <label for="acte_date" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1.5">
-                    Date de l'acte <span class="text-red-500">*</span>
+                    {{ i18n.t('messages.situation_act_date_label') }} <span class="text-red-500">*</span>
                 </label>
                 <input type="date" id="acte_date" name="acte_date"
                     value="{{ flashMessages.get('acte_date') || '' }}"
@@ -111,12 +111,12 @@
             <!-- Structure concernée -->
             <div>
                 <label for="structure_id" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1.5">
-                    Structure <span class="text-red-500">*</span>
+                    {{ i18n.t('messages.situation_structure_label') }} <span class="text-red-500">*</span>
                 </label>
                 <select id="structure_id" name="structure_id" class="w-full h-10 px-3 bg-gray-50 dark:bg-gray-700 border border-gray-300
                     dark:border-gray-600 rounded-lg text-sm text-gray-900 dark:text-white focus:outline-none focus:ring-2
                     focus:ring-blue-500 focus:border-blue-500 transition">
-                    <option value="" disabled selected>-- Sélectionnez une structure --</option>
+                    <option value="" disabled selected>{{ i18n.t('messages.situation_structure_placeholder') }}</option>
                     @each(structure in structures)
                         <option value="{{ structure.id }}" {{ String(flashMessages.get('structure_id')) === String(structure.id) ? 'selected' : '' }}>
                             {{ structure.nameStructure }} ({{ structure.typeStructure }})
@@ -135,12 +135,12 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                     <label for="function_id" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1.5">
-                        Fonction exercée <span class="text-red-500">*</span>
+                        {{ i18n.t('messages.situation_function_label') }} <span class="text-red-500">*</span>
                     </label>
                     <select id="function_id" name="function_id" class="w-full h-10 px-3 bg-gray-50 dark:bg-gray-700 border border-gray-300
                         dark:border-gray-600 rounded-lg text-sm text-gray-900 dark:text-white focus:outline-none focus:ring-2
                         focus:ring-blue-500 focus:border-blue-500 transition">
-                        <option value="" disabled selected>-- Fonction --</option>
+                        <option value="" disabled selected>{{ i18n.t('messages.situation_function_placeholder') }}</option>
                         @each(func in functions)
                             <option value="{{ func.id }}" {{ String(flashMessages.get('function_id')) === String(func.id) ? 'selected' : '' }}>
                                 {{ func.nameFunction }}
@@ -157,12 +157,12 @@
 
                 <div>
                     <label for="grade_id" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1.5">
-                        Grade de l'agent <span class="text-red-500">*</span>
+                        {{ i18n.t('messages.situation_grade_label') }} <span class="text-red-500">*</span>
                     </label>
                     <select id="grade_id" name="grade_id" class="w-full h-10 px-3 bg-gray-50 dark:bg-gray-700 border border-gray-300
                         dark:border-gray-600 rounded-lg text-sm text-gray-900 dark:text-white focus:outline-none focus:ring-2
                         focus:ring-blue-500 focus:border-blue-500 transition">
-                        <option value="" disabled selected>-- Grade --</option>
+                        <option value="" disabled selected>{{ i18n.t('messages.situation_grade_placeholder') }}</option>
                         @each(grade in grades)
                             <option value="{{ grade.id }}" {{ String(flashMessages.get('grade_id')) === String(grade.id) ? 'selected' : '' }}>
                                 {{ grade.nameGrade }}
@@ -183,13 +183,13 @@
                 <button type="button" id="cancelSituationModal" class="flex-1 sm:flex-none inline-flex items-center justify-center h-10 px-4
                     rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-sm font-medium
                     text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 transition">
-                    Annuler
+                    {{ i18n.t('messages.cancel') }}
                 </button>
 
                 <button type="submit" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 h-10 px-5 rounded-lg
                     bg-[#007FFF] hover:bg-blue-700 text-white text-sm font-medium shadow-sm transition">
-                    <img src="/images/add.png" alt="Ajouter" class="w-4 h-4">
-                    <span>Enregistrer</span>
+                    <img src="/images/add.png" alt="{{ i18n.t('messages.situation_add_button') }}" class="w-4 h-4">
+                    <span>{{ i18n.t('messages.save') }}</span>
                 </button>
             </div>
         </form>
