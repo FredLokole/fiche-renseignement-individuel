@@ -1,6 +1,5 @@
 // On importe le service Mail d'AdonisJS.
 // C'est lui qui permet d'envoyer des emails.
-import env from '#start/env'
 import mail from '@adonisjs/mail/services/main'
 
 

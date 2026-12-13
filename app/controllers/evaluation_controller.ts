@@ -22,7 +22,7 @@ export default class EvaluationController
 
         // Paramètres de pagination et de recherche
         const page = request.input('page', 1)
-        const limit = 5
+        const limit = await user.getItemsPerPage()
         const search = request.input('search', '').trim()
 
         // Récupère les lettres de mission avec agent et période associés pour la sélection

@@ -33,7 +33,11 @@ export default class AgentLanguageController {
 			})
 		}
 
-		const agentLanguages = await query.paginate(page, 5)
+		// Récupère le nombre d'éléments par page selon les préférences de l'utilisateur.
+		const limit = await user.getItemsPerPage()
+
+		// Exécute la requête avec pagination.
+		const agentLanguages = await query.paginate(page, limit)
 
 		return view.render('pages/agent_language/agent_language', {
 			user,

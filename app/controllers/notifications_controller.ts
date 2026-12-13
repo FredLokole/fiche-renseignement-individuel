@@ -48,9 +48,9 @@ export default class NotificationsController
         const filteredCountResult = await filteredCountQuery.count('* as total')
 
         const totalFilteredNotifications = Number(filteredCountResult[0].$extras.total)
-
-        // 9. Définir le nombre de notifications par page.
-        const perPage = 10
+        
+        // 9. Définir le nombre de notifications par page selon les préférences de l'utilisateur.
+        const perPage = await user.getItemsPerPage()
 
         // 10. Récupérer le numéro de page demandé.
         const requestedPage = Number.parseInt(String(request.input('page', '1')), 10)

@@ -102,12 +102,13 @@
 								</td>
 
 								<td class="px-4 sm:px-6 py-4 text-gray-700 dark:text-gray-200 font-mono text-xs whitespace-nowrap">
-									{{ period.startDate ? (typeof period.startDate.toFormat === 'function' ? period.startDate.toFormat('dd/MM/yyyy') : period.startDate) : '-' }}
+									{{ period.startDate ? formatUserDate(period.startDate, false) : '-' }}
 								</td>
+								
 
 								<td class="px-4 sm:px-6 py-4 text-gray-700 dark:text-gray-200 font-mono text-xs whitespace-nowrap">
 									@if(period.endDate)
-										{{ typeof period.endDate.toFormat === 'function' ? period.endDate.toFormat('dd/MM/yyyy') : period.endDate }}
+										{{ formatUserDate(period.endDate, false) }}
 									@else
 										<span class="text-xs text-gray-400 italic">{{ i18n.t('messages.period_end_status') }}</span>
 									@end

@@ -21,7 +21,7 @@ export default class ScoreController
         await user.load('role')
 
         const page = request.input('page', 1)
-        const limit = 5
+        const limit = await user.getItemsPerPage()
         const search = request.input('search', '').trim()
 
         // Récupère les évaluations avec lettre de mission, agent et période pour les formulaires

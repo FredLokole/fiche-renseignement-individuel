@@ -30,7 +30,7 @@ export default class StudyController
 
         // Paramètres de pagination et de recherche
         const page = request.input('page', 1)
-        const limit = 5
+        const limit = await user.getItemsPerPage()
         const search = request.input('search', '').trim()
 
         // Récupère la liste des agents pour les formulaires modaux

@@ -20,7 +20,7 @@ export default class PeriodController
         // Récupère le numéro de la page actuelle.
         const page = request.input('page', 1)
         // Définit le nombre de périodes à afficher par page.
-        const limit = 5
+        const limit = await user.getItemsPerPage()
 
         // Récupère le texte saisi dans la barre de recherche.
         const search = request.input('search', '').trim()

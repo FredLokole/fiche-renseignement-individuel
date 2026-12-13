@@ -4,7 +4,6 @@ import type { HttpContext } from '@adonisjs/core/http'
 import app from '@adonisjs/core/services/app'
 import { mkdir, unlink } from 'node:fs/promises'
 import string from '@adonisjs/core/helpers/string'
-import path from 'node:path'
 import Role from '#models/role'
 import Permission from '#models/permission'
 import User from '#models/user'
@@ -523,8 +522,8 @@ export default class SettingsController
 
         // Récupère le numéro de la page actuelle..
         const page = request.input('page', 1)
-        // Définit le nombre d'utilisateurs à afficher par page.
-        const limit = 5
+        // Définit le nombre d'utilisateurs par page selon les préférences.
+        const limit = await user.getItemsPerPage()
 
         // Récupère le texte saisi dans le champ de recherche.
         const search = request.input('search', '').trim()
@@ -1089,13 +1088,20 @@ export default class SettingsController
     // =====================================================
     // AFFICHER LES UTILISATEURS SUPPRIMÉS
     // =====================================================
-    async deletedUsers({ view, request }: HttpContext) 
+    async deletedUsers({ view, request, auth }: HttpContext) 
     {
+        // Récupérer l'utilisateur connecté.
+        const user = auth.user!
+
+        // Charger les relations de l'utilisateur.
+        await user.load('profil')
+        await user.load('role')
+
         // Récupérer la page actuelle.
         const page = request.input('page', 1)
 
-        // Nombre d'utilisateurs par page.
-        const limit = 5
+        // Nombre d'utilisateurs par page selon les préférences.
+        const limit = await user.getItemsPerPage()
 
         // Récupérer le terme de recherche.
         const search = request.input('search', '').trim()
@@ -1331,7 +1337,10 @@ export default class SettingsController
         // =====================================================
         // 4. PAGINATION
         // =====================================================
-        const histories = await query.paginate(request.input('page', 1), 10)
+        // Nombre d'éléments par page selon les préférences de l'utilisateur.
+        const limit = await user.getItemsPerPage()
+
+        const histories = await query.paginate(request.input('page', 1), limit)
 
         // Conserver les filtres dans les liens de pagination.
         histories.baseUrl('/dashboard/parametres/notifications/historique')

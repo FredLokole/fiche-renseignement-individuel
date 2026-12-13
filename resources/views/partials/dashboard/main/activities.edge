@@ -105,9 +105,7 @@ justify-between">
                         </p>
 
                         <span class="text-[10px] font-medium text-gray-400 dark:text-gray-500 shrink-0">
-                            {{ activity.createdAt.setZone(userPreferences?.timezone || 'Africa/Kinshasa')
-                            .toFormat(userPreferences?.dateFormat === 'YYYY-MM-DD' ? 'yyyy-LL-dd HH:mm' : 'dd/LL/yyyy HH:mm')
-                            }}
+                           {{ formatUserDate(activity.createdAt) }}
                         </span>
 
                     </div>

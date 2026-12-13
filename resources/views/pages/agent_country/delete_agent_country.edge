@@ -71,7 +71,7 @@
         // Ouvre le modal et prépare l'action de suppression
         window.openDeleteAgentTrainingModal = (id, name) => {
             countryVisitName.textContent = name || ''
-            deleteForm.action = `/delete/agent_country/${id}?_method=DELETE`
+            deleteForm.action = `/delete/agent-country/${id}?_method=DELETE`
 
             modal.classList.remove('hidden')
             modal.classList.add('flex')

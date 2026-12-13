@@ -21,9 +21,8 @@ export default class SectorController
     
         // Numéro de la page actuelle
         const page = request.input('page', 1)
-    
-        // Nombre de territoires par page
-        const limit = 5
+        // Nombre de secteurs par page
+        const limit = await user.getItemsPerPage()
     
         // Récupérer le mot recherché
         const search = request.input('search', '').trim()
@@ -36,12 +35,12 @@ export default class SectorController
         const query = Sector.query().preload('territorie').orderBy('id', 'asc')
     
         // Appliquer la recherche uniquement si un mot est saisi
-        if (search) 
+        if (search)
         {
             query.whereILike('name_sector', `%${search}%`)
         }
     
-        // Pagination : 5 territoires par page
+        // Pagination selon les préférences de l'utilisateur connecté.
         const sectors = await query.paginate(page, limit)
 
         /**

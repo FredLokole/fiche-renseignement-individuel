@@ -9,6 +9,8 @@ import type { HttpContext } from '@adonisjs/core/http'
 // Importe le service hash.
 // Il permet de comparer un mot de passe saisi avec celui chiffré dans la base de données.
 import hash from '@adonisjs/core/services/hash'
+import UserPreference from '#models/user_preference'
+
 
 // Déclare le contrôleur chargé de gérer la connexion et la déconnexion.
 export default class SessionController 
@@ -92,8 +94,52 @@ export default class SessionController
     // Message de succès.
     session.flash('success', 'Vous êtes connecté !!')
 
-    // Redirige vers le tableau de bord.
-    return response.redirect().toRoute('dashboard')
+    // Récupérer les préférences de l'utilisateur connecté.
+    const preferences = await UserPreference.query().where('userId', user.id).first()
+
+    // Déterminer la page préférée.
+    const dashboardPage = preferences?.dashboardPage || 'dashboard'
+
+    // Vérifier la permission correspondant à la page préférée.
+    if (dashboardPage === 'agents' && await user.hasPermission('agents.view'))
+    {
+      return response.redirect().toRoute('show.agent')
+    }
+
+    if (dashboardPage === 'notifications' && await user.hasPermission('notifications.view'))
+    {
+      return response.redirect().toRoute('notification.index')
+    }
+
+    if (dashboardPage === 'dashboard' && await user.hasPermission('dashboard.view'))
+    {
+      return response.redirect().toRoute('dashboard')
+    }
+
+    // Si la page préférée n'est pas accessible,
+    // rechercher une autre destination autorisée.
+
+    // Priorité 1 : Tableau de bord.
+    if (await user.hasPermission('dashboard.view'))
+    {
+      return response.redirect().toRoute('dashboard')
+    }
+
+    // Priorité 2 : Liste des agents.
+    if (await user.hasPermission('agents.view'))
+    {
+      return response.redirect().toRoute('show.agent')
+    }
+
+    // Priorité 3 : Notifications.
+    if (await user.hasPermission('notifications.view'))
+    {
+      return response.redirect().toRoute('notification.index')
+    }
+
+    // Dernier recours : Profil utilisateur.
+    return response.redirect().toRoute('show.profil')
+
   }
 
   // Déconnexion

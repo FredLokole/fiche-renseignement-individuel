@@ -78,7 +78,7 @@
 								</td>
 
 								<td class="px-4 sm:px-6 py-4 text-gray-600 dark:text-gray-300 text-xs whitespace-nowrap">
-									{{ eval.evaluationDate ? (typeof eval.evaluationDate.toFormat === 'function' ? eval.evaluationDate.toFormat('dd/MM/yyyy') : eval.evaluationDate) : '-' }}
+									{{ eval.evaluationDate ? formatUserDate(eval.evaluationDate, false) : '-' }}
 								</td>
 
 								<td class="px-4 sm:px-6 py-4 text-gray-700 dark:text-gray-200">

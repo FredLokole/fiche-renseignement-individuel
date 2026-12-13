@@ -15,10 +15,10 @@ export default class ActivityLogController
         // Charge la relation "role" de l'utilisateur.
         await user.load('role')
 
-        // Récupérer le numéro de la page
+        // Récupérer le numéro de la page.
         const page = Math.max(1, Number(request.input('page', 1)) || 1)
-        // Nombre d'activités par page
-        const limit = 10
+        // Nombre d'activités par page selon les préférences de l'utilisateur.
+        const limit = await user.getItemsPerPage()
 
         // Récupérer les activités les plus récentes
         // Récupère les activités triées par date décroissante

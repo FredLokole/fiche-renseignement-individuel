@@ -60,7 +60,7 @@
 								</td>
 
 								<td class="px-4 sm:px-6 py-4 text-gray-600 dark:text-gray-300 text-xs">
-									{{ item.visitDate.toFormat(i18n.t('messages.agent_country_date_format')) }}
+									{{ formatUserDate(item.visitDate, false) }}
 								</td>
 
 								<td class="px-4 sm:px-6 py-4 text-gray-600 dark:text-gray-300 text-xs">
@@ -112,7 +112,7 @@
 				@if(meta.lastPage > 1)
 					<div class="flex items-center gap-1">
 						@if(meta.currentPage > 1)
-							<a href="/agent_country?page={{ meta.currentPage - 1 }}&search={{ search }}" aria-label="{{ i18n.t('messages.agent_list_previous_page') }}"
+							<a href="/agent-country?page={{ meta.currentPage - 1 }}&search={{ search }}" aria-label="{{ i18n.t('messages.agent_list_previous_page') }}"
 								class="w-9 h-9 flex items-center justify-center rounded-lg border border-gray-300 dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-700 transition">
 								<img src="/images/left.png" alt="{{ i18n.t('messages.previous') }}" class="w-4 h-4 menu-icon">
 							</a>
@@ -123,14 +123,14 @@
 						@end
 
 						@each(page in agentCountries.getUrlsForRange(1, meta.lastPage))
-							<a href="/agent_country?page={{ page.page }}&search={{ search }}" class="w-9 h-9 flex items-center justify-center rounded-lg text-sm font-medium
+							<a href="/agent-country?page={{ page.page }}&search={{ search }}" class="w-9 h-9 flex items-center justify-center rounded-lg text-sm font-medium
 								{{ page.isActive ? 'bg-[#007FFF] text-white' : 'border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700' }}">
 								{{ page.page }}
 							</a>
 						@end
 
 						@if(meta.currentPage < meta.lastPage)
-							<a href="/agent_country?page={{ meta.currentPage + 1 }}&search={{ search }}" aria-label="{{ i18n.t('messages.agent_list_next_page') }}"
+							<a href="/agent-country?page={{ meta.currentPage + 1 }}&search={{ search }}" aria-label="{{ i18n.t('messages.agent_list_next_page') }}"
 								class="w-9 h-9 flex items-center justify-center rounded-lg border border-gray-300 dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-700 transition">
 								<img src="/images/next-1.png" alt="{{ i18n.t('messages.next') }}" class="w-4 h-4 menu-icon">
 							</a>

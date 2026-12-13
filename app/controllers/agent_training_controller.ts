@@ -19,7 +19,7 @@ export default class AgentTrainingController
 
         // Paramètres de pagination et de recherche
         const page = request.input('page', 1)
-        const limit = 5
+        
         const search = request.input('search', '').trim()
 
         // Récupère les données associées pour les listes déroulantes des formulaires
@@ -56,7 +56,9 @@ export default class AgentTrainingController
             })
         }
 
-        // Pagination
+        // Récupère le nombre d'éléments par page selon les préférences de l'utilisateur.
+        const limit = await user.getItemsPerPage()
+        // Exécute la requête avec pagination.
         const agentTrainings = await query.paginate(page, limit)
 
         return view.render('pages/agent_training/agent_training', {

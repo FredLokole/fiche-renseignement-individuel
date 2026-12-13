@@ -145,7 +145,7 @@
 			selectCountry.value = countryId || ''
 			inputVisitDate.value = visitDate || ''
 			inputPurpose.value = purpose || ''
-			form.action = `/update/agent_country/${id}?_method=PATCH`
+			form.action = `/update/agent-country/${id}?_method=PATCH`
 
 			modal.classList.remove('hidden')
 			modal.classList.add('flex')
@@ -176,7 +176,7 @@
 			selectCountry.value = errorAtCountryId
 			inputVisitDate.value = errorAtVisitDate
 			inputPurpose.value = errorAtPurpose
-			form.action = `/update/agent_country/${errorAtId}?_method=PATCH`
+			form.action = `/update/agent-country/${errorAtId}?_method=PATCH`
 
 			modal.classList.remove('hidden')
 			modal.classList.add('flex')

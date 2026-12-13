@@ -14,10 +14,11 @@ export default class NationalitieController
         await user.load('profil')
         // Charge la relation "role" de l'utilisateur.
         await user.load('role')
+
         // Numéro de la page actuelle
         const page = request.input('page', 1)
         // Nombre de nationalités par page
-        const limit = 5
+        const limit = await user.getItemsPerPage()
         // // Récupérer le mot recherché
         const search = request.input('search', '').trim()
 
@@ -30,7 +31,7 @@ export default class NationalitieController
             query.whereILike('name_nationality',`%${search}%`)
         }
    
-        // Pagination : 5 nationalités par page
+        // Pagination selon les préférences de l'utilisateur connecté.
         const nationalities = await query.paginate(page, limit)
        
         // Affiche la vue "nationality.edge" et lui transmet les données nécessaires.

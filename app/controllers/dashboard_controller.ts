@@ -769,8 +769,8 @@ export default class DashboardController
 
     // Récupère le numéro de la page demandée.
     const page = Math.max(1, Number(request.input('page', 1)) || 1)
-    // Définit le nombre d'agents à afficher par page.
-    const limit = 5
+    // Définit le nombre d'agents à afficher par page selon les préférences.
+    const limit = await user.getItemsPerPage()
 
     // Récupère toutes les structures pour alimenter le filtre.
     const topStructuresByAgents = await Structure.query().orderBy('name_structure', 'asc')

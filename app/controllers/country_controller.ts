@@ -29,7 +29,11 @@ export default class CountryController {
 			})
 		}
 
-		const countries = await query.paginate(page, 5)
+		// Récupère le nombre d'éléments par page selon les préférences de l'utilisateur.
+		const limit = await user.getItemsPerPage()
+
+		// Exécute la requête avec pagination.
+		const countries = await query.paginate(page, limit)
        
 		// Récupère les pays depuis REST Countries.
         const apiCountries = await CountryService.getCountries()

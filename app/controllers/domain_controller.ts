@@ -18,7 +18,11 @@ export default class DomainController {
 			query.whereILike('name_domain', `%${search}%`)
 		}
 
-		const domains = await query.paginate(page, 5)
+		// Récupère le nombre d'éléments par page selon les préférences de l'utilisateur.
+		const limit = await user.getItemsPerPage()
+
+		// Exécute la requête avec pagination.
+		const domains = await query.paginate(page, limit)
 
 		return view.render('pages/domain/domain', { user, domains })
 	}

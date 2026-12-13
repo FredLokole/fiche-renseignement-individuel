@@ -19,7 +19,7 @@ export default class StructureController
 
         // Paramètres de pagination et de recherche
         const page = request.input('page', 1)
-        const limit = 5
+        const limit = await user.getItemsPerPage()
         const search = request.input('search', '').trim()
 
         // Récupère toutes les structures pour les listes déroulantes (parents possibles)

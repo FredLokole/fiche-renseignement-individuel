@@ -16,7 +16,7 @@ export default class CriterionController
         await user.load('role')
 
         const page = request.input('page', 1)
-        const limit = 5
+        const limit = await user.getItemsPerPage()
         const search = request.input('search', '').trim()
 
         const query = CriteriaEvaluation.query().orderBy('id', 'asc')

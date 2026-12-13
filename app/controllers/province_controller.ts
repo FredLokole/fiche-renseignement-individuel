@@ -15,12 +15,15 @@ export default class ProvinceController
         await user.load('profil')
         // Charge la relation "role" de l'utilisateur.
         await user.load('role')
+
         // Numéro de la page actuelle
         const page = request.input('page', 1)
-        // Nombre de nationalités par page
-        const limit = 5
+        // Nombre de provinces par page selon les préférences de l'utilisateur.
+        const limit = await user.getItemsPerPage()
+
         // Récupérer le mot recherché
         const search = request.input('search', '').trim()
+
         // Requête
         const query = Province.query().orderBy('id', 'asc')
     
@@ -30,7 +33,7 @@ export default class ProvinceController
             query.whereILike('name_province',`%${search}%`)
         }
        
-        // Pagination : 5 nationalités par page
+        // Pagination selon les préférences de l'utilisateur connecté.
         const provinces = await query.paginate(page, limit)
 
         /**

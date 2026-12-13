@@ -416,10 +416,11 @@
                                 {{-- Date --}}
                                 <td class="px-6 py-4 whitespace-nowrap tabular-nums">
                                     <div class="text-sm font-medium text-gray-900 dark:text-gray-200">
-                                        {{ history.sentAt ? history.sentAt.toFormat('dd/MM/yyyy') : i18n.t('messages.notification_history_unavailable') }}
+                                        {{ history.sentAt ? formatUserDate(history.sentAt, false) 
+                                        : i18n.t('messages.notification_history_unavailable') }}
                                     </div>
                                     <div class="text-xs text-gray-400 dark:text-gray-500 mt-0.5">
-                                        {{ history.sentAt ? history.sentAt.toFormat('HH:mm:ss') : '—' }}
+                                        {{ history.sentAt ? formatUserDate(history.sentAt).split(' ')[1] + ':00' : '—' }}
                                     </div>
                                 </td>
 

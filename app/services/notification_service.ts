@@ -74,45 +74,6 @@ export default class NotificationService
 
 
     // =====================================================
-    // ENVOYER UNE NOTIFICATION ORDINAIRE PAR E-MAIL
-    // =====================================================
-    static async sendNotificationEmail(user: User, subject: string, message: string): Promise<boolean> 
-    {
-
-        // Vérifier que le compte est actif.
-        if (!user.isActive || user.deletedAt) 
-        {
-            return false
-        }
-
-        // Vérifier la configuration globale.
-        const settings = await AppSetting.first()
-
-        if (!settings || !settings.notificationsEnabled || !settings.emailEnabled) 
-        {
-            return false
-        }
-
-        // Vérifier les préférences personnelles.
-        const preferences = await NotificationPreference.query().where('userId', user.id).first()
-
-        if (preferences && !preferences.emailEnabled) 
-        {
-            return false
-        }
-
-        // Vérifier l'adresse e-mail.
-        if (!user.email) 
-        {
-            return false
-        }
-
-        // Envoyer l'e-mail.
-        // Cette partie sera reliée à ton MailService existant.
-        return true
-    }
-
-    // =====================================================
     // ENVOYER UNE NOTIFICATION ORDINAIRE PAR EMAIL ET/OU SMS
     // =====================================================
     static async sendNotificationChannels(user: User, data: NotificationData): Promise<{ email: boolean; sms: boolean }> 

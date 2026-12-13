@@ -88,9 +88,11 @@ export default class AgentCountryController
       })
     }
 
+    // Récupère le nombre d'éléments par page selon les préférences de l'utilisateur.
+    const limit = await user.getItemsPerPage()
+
     // Exécute la requête avec pagination.
-    // 5 signifie que l'on affiche 5 visites par page.
-    const agentCountries = await query.paginate(page, 5)
+    const agentCountries = await query.paginate(page, limit)
 
     // Affiche la page Edge contenant la liste des visites.
     return view.render('pages/agent_country/agent_country', {

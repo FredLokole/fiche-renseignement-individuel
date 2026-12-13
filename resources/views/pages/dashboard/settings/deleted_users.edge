@@ -189,17 +189,12 @@
 
                             </td>
 
-
                             {{-- Date de suppression --}}
 
                             <td class="px-6 py-5">
-
                                 <span class="text-xs font-medium text-red-600 dark:text-red-400">
-
-                                    {{ user.deletedAt ? user.deletedAt.toFormat('dd/MM/yyyy HH:mm') : i18n.t('messages.deleted_users_unknown_date') }}
-
+                                    {{ user.deletedAt ? formatUserDate(user.deletedAt) : i18n.t('messages.deleted_users_unknown_date') }}
                                 </span>
-
                             </td>
 
 

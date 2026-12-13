@@ -31,7 +31,11 @@ export default class AgentExpertiseController {
 			})
 		}
 
-		const agentExpertises = await query.paginate(page, 5)
+		// Récupère le nombre d'éléments par page selon les préférences de l'utilisateur.
+		const limit = await user.getItemsPerPage()
+
+		// Exécute la requête avec pagination.
+		const agentExpertises = await query.paginate(page, limit)
 
 		return view.render('pages/agent_expertise/agent_expertise', {
 			user,

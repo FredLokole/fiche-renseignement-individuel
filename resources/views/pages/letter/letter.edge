@@ -114,7 +114,7 @@
 								</td>
 
 								<td class="px-4 sm:px-6 py-4 text-gray-600 dark:text-gray-300 text-xs whitespace-nowrap">
-									{{ letter.letterDate ? (typeof letter.letterDate.toFormat === 'function' ? letter.letterDate.toFormat('dd/MM/yyyy') : letter.letterDate) : '-' }}
+									{{ letter.letterDate ? formatUserDate(letter.letterDate, false) : '-' }}
 								</td>
 
 								<td class="px-4 sm:px-6 py-4 text-gray-600 dark:text-gray-300 text-xs " title="{{ letter.objective }}">

@@ -18,7 +18,7 @@ export default class ParentController
         // Numéro de la page actuelle.
 		const page = request.input('page', 1)
         // Nombre de parents par page.
-		const limit = 5
+		const limit = await user.getItemsPerPage()
         // Récupère le mot recherché.
 		const search = request.input('search', '').trim()
 
@@ -41,7 +41,7 @@ export default class ParentController
 			})
 		}
 
-        // Pagination : 5 parents par page.
+        // Pagination selon les préférences de l'utilisateur connecté.
 		const parents = await query.paginate(page, limit)
 
         // Affiche la vue "parent.edge" et lui transmet les données nécessaires.

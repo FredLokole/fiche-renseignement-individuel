@@ -409,4 +409,22 @@ export default class User extends compose(UserSchema, withAuthFinder(hash)) {
   })
   declare preferences: HasOne<typeof UserPreference>
 
+  /**
+  * Récupère le nombre d'éléments à afficher par page
+  * selon les préférences de l'utilisateur connecté.
+  */
+  async getItemsPerPage(): Promise<number>
+  {
+    // Récupérer les préférences de l'utilisateur.
+    const preferences = await UserPreference.query().where('userId', this.id).first()
+
+    // Récupérer le nombre d'éléments choisi.
+    const itemsPerPage = Number(preferences?.itemsPerPage ?? 10)
+
+    // Vérifier que la valeur est autorisée.
+    const allowedValues = [10, 15, 25, 50]
+
+    return allowedValues.includes(itemsPerPage) ? itemsPerPage : 10
+  }
+
 }

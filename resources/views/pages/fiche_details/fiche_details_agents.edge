@@ -84,7 +84,7 @@
 
                 <span class="document-label">FICHE DE RENSEIGNEMENT INDIVIDUEL</span>
                 <span class="document-number">N°{{ agent.id }}</span>
-                <span class="document-date">Date d'édition : {{ new Date().toLocaleDateString('fr-FR') }}</span>
+                <span class="document-date">Date d'édition : {{ formatUserDate(new Date(), false) }}</span>
 
             </div>
 
@@ -159,7 +159,7 @@
                             <span>Date de naissance</span>
                             <strong>
                                 @if(agent.dateOfBirth)
-                                    {{ agent.dateOfBirth.toFormat('dd/LL/yyyy') }}
+                                    {{ formatUserDate(agent.dateOfBirth, false) }}
                                 @else
                                     Non renseignée
                                 @endif
@@ -378,7 +378,7 @@
                                 <td>{{ child.fullNameChild }}</td>
 
                                 <td>
-                                    {{ child.dateBirthChild.toFormat('dd/LL/yyyy') }}
+                                    {{ formatUserDate(child.dateBirthChild, false) }}
                                 </td>
 
                                 <td>{{ child.statusChild }}</td>
@@ -718,7 +718,7 @@
                                 <td>{{ situation.reference }}</td>
 
                                 <td>
-                                    {{ situation.acteDate.toFormat('dd/LL/yyyy') }}
+                                    {{ formatUserDate(situation.acteDate, false) }}
                                 </td>
 
                             </tr>
@@ -832,7 +832,7 @@
                                 <th colspan="2">Date de début</th>
 
                                 <td colspan="2">
-                                    {{ experience.startDate.toFormat('dd/LL/yyyy') }}
+                                    {{ formatUserDate(experience.startDate, false) }}
                                 </td>
 
                             </tr>
@@ -842,7 +842,7 @@
                                 <th colspan="2">Date de fin</th>
 
                                 <td colspan="2">
-                                    {{ experience.endDate.toFormat('dd/LL/yyyy') }}
+                                    {{ formatUserDate(experience.endDate, false) }}
                                 </td>
 
                             </tr>
@@ -937,7 +937,7 @@
                             </strong>
 
                             <span>
-                                {{ file.openingDate.toFormat('dd/LL/yyyy') }}
+                                {{ formatUserDate(file.openingDate, false) }}
                             </span>
 
                         </div>
@@ -990,7 +990,7 @@
 
                                     <td>
                                         @if(file.closingDate)
-                                            {{ file.closingDate.toFormat('dd/LL/yyyy') }}
+                                            {{ formatUserDate(file.closingDate, false) }}
                                         @else
                                             Dossier non clôturé
                                         @endif
@@ -1102,7 +1102,7 @@
                                     <th>Date de la lettre</th>
 
                                     <td>
-                                        {{ letter.letterDate.toFormat('dd/LL/yyyy') }}
+                                       {{ formatUserDate(letter.letterDate, false) }}
                                     </td>
 
                                 </tr>
@@ -1123,7 +1123,7 @@
 
                                     <td>
                                         @if(letter.period)
-                                            {{ letter.period.startDate.toFormat('dd/LL/yyyy') }}
+                                            {{ formatUserDate(letter.period.startDate, false) }}
                                         @else
                                             Non renseignée
                                         @endif
@@ -1137,7 +1137,7 @@
 
                                     <td>
                                         @if(letter.period?.endDate)
-                                            {{ letter.period.endDate.toFormat('dd/LL/yyyy') }}
+                                            {{ formatUserDate(letter.period.endDate, false) }}
                                         @else
                                             Non renseignée
                                         @endif
@@ -1193,7 +1193,7 @@
                                         </strong>
 
                                         <span>
-                                            {{ evaluation.evaluationDate.toFormat('dd/LL/yyyy') }}
+                                            {{ formatUserDate(evaluation.evaluationDate, false) }}
                                         </span>
 
                                     </div>

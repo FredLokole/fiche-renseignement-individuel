@@ -95,7 +95,7 @@
 								<td class="px-4 sm:px-6 py-4 text-gray-500 dark:text-gray-400">{{ item.id }}</td>
 
 								<td class="px-4 sm:px-6 py-4 font-mono text-xs whitespace-nowrap text-gray-700 dark:text-gray-200">
-									{{ item.openingDate ? (typeof item.openingDate.toFormat === 'function' ? item.openingDate.toFormat('dd/MM/yyyy') : item.openingDate) : '' }}
+									{{ item.openingDate ? formatUserDate(item.openingDate, false) : '' }}
 								</td>
 
 								<td class="px-4 sm:px-6 py-4 font-medium text-gray-800 dark:text-gray-200">
@@ -103,7 +103,7 @@
 								</td>
 
 								<td class="px-4 sm:px-6 py-4 font-mono text-xs whitespace-nowrap text-gray-600 dark:text-gray-300">
-									{{ item.closingDate ? (typeof item.closingDate.toFormat === 'function' ? item.closingDate.toFormat('dd/MM/yyyy') : item.closingDate) : '-' }}
+									{{ item.closingDate ? formatUserDate(item.closingDate, false) : '-' }}
 								</td>
 
 								<td class="px-4 sm:px-6 py-4 text-gray-600 dark:text-gray-300 text-xs">

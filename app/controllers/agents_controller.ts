@@ -29,11 +29,13 @@ export default class AgentsController
         // Charge la relation "role" de l'utilisateur.
         await user.load('role')
 
-
-        // Récupère le numéro de la page actuelle..
+        // Récupère le numéro de la page actuelle.
         const page = request.input('page', 1)
-        // Définit le nombre d'agents à afficher par page.
-        const limit = 5
+
+        // Récupère le nombre d'agents à afficher
+        // selon les préférences de l'utilisateur connecté.
+        const limit = await user.getItemsPerPage()
+
         // Récupère le texte saisi dans la barre de recherche.
         const search = request.input('search', '').trim()
 

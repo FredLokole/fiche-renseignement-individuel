@@ -265,7 +265,7 @@
                                 {{ i18n.t('messages.notification_history_created_at') }}
                             </p>
                             <p class="mt-0.5 text-sm font-semibold text-gray-900 dark:text-white">
-                                {{ history.createdAt.toFormat('dd/MM/yyyy HH:mm:ss') }}
+                                {{ formatUserDate(history.createdAt) + ':00' }}
                             </p>
                         </div>
 
@@ -286,7 +286,8 @@
                                     {{ i18n.t('messages.notification_history_sent_at') }}
                                 </p>
                                 <p class="mt-0.5 text-sm font-semibold text-gray-900 dark:text-white">
-                                    {{ history.sentAt ? history.sentAt.toFormat('dd/MM/yyyy HH:mm:ss') : i18n.t('messages.notification_history_unavailable') }}
+                                    {{ history.sentAt ? formatUserDate(history.sentAt) + ':00' 
+                                    : i18n.t('messages.notification_history_unavailable') }}
                                 </p>
                             </div>
 

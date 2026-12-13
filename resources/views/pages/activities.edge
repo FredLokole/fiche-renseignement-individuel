@@ -100,7 +100,7 @@
                                     </p>
 
                                     <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">
-                                        {{ activity.createdAt.toFormat(i18n.t('messages.activity_log_datetime_format')) }}
+                                        {{ formatUserDate(activity.createdAt) }}
                                     </p>
 
                                 </div>
@@ -442,11 +442,11 @@
                                 <td class="px-6 py-4 whitespace-nowrap">
 
                                     <div class="text-gray-800 dark:text-gray-200 font-medium">
-                                        {{ activity.createdAt.toFormat(i18n.t('messages.activity_log_date_format')) }}
+                                        {{ formatUserDate(activity.createdAt, false) }}
                                     </div>
 
                                     <div class="text-xs text-gray-500 dark:text-gray-400 mt-1">
-                                        {{ activity.createdAt.toFormat('HH:mm') }}
+                                        {{ formatUserDate(activity.createdAt).split(' ')[1] }}
                                     </div>
 
                                 </td>

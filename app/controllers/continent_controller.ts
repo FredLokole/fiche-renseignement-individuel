@@ -26,7 +26,12 @@ export default class ContinentController
         // Récupérer les continents depuis l'API externe
         const apiContinents = await ContinentService.getContinents()
 
-		const continents = await query.paginate(page, 5)
+        // Récupère le nombre d'éléments par page selon les préférences de l'utilisateur.
+        const limit = await user.getItemsPerPage()
+
+        // Exécute la requête avec pagination.
+        const continents = await query.paginate(page, limit)
+
 		return view.render('pages/continent/continent', { 
             // Récupérer l'utilisateur connecté
             user,

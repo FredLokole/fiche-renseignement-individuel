@@ -57,7 +57,8 @@
 								</td>
 
 								<td class="px-4 sm:px-6 py-4 text-gray-700 dark:text-gray-200 font-mono text-xs">
-									{{ child.dateBirthChild ? (typeof child.dateBirthChild.toFormat === 'function' ? child.dateBirthChild.toFormat(i18n.t('messages.child_date_format')) : child.dateBirthChild) : i18n.t('messages.agent_details_no_birth_date') }}
+									{{ child.dateBirthChild ? formatUserDate(child.dateBirthChild, false) 
+									: i18n.t('messages.agent_details_no_birth_date') }}
 								</td>
 
 								<td class="px-4 sm:px-6 py-4">

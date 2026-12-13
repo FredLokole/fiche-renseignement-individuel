@@ -16,7 +16,7 @@ export default class HierarchicalSupervisorController
         // Numéro de la page actuelle
         const page = request.input('page', 1)
         // Nombre de superviseurs par page
-        const limit = 5
+        const limit = await user.getItemsPerPage()
 
         // Récupérer le mot recherché
         const search = request.input('search', '').trim()

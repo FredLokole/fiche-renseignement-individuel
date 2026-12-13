@@ -66,9 +66,9 @@
 								</td>
 
 								<td class="px-4 sm:px-6 py-4 text-gray-700 dark:text-gray-200 font-mono text-xs whitespace-nowrap">
-									{{ experience.startDate ? (typeof experience.startDate.toFormat === 'function' ? experience.startDate.toFormat('dd/MM/yyyy') : experience.startDate) : '' }} 
+									{{ experience.startDate ? formatUserDate(experience.startDate, false) : '' }}
 									- 
-									{{ experience.endDate ? (typeof experience.endDate.toFormat === 'function' ? experience.endDate.toFormat('dd/MM/yyyy') : experience.endDate) : '' }}
+									{{ experience.endDate ? formatUserDate(experience.endDate, false) : '' }}
 								</td>
 
 								<td class="px-4 sm:px-6 py-4 text-gray-500 dark:text-gray-400 text-xs">
