@@ -13,16 +13,12 @@ import { type HttpContext, RequestValidator } from '@adonisjs/core/http'
  * 3. Langue préférée du navigateur.
  * 4. Langue par défaut définie dans config/i18n.ts.
  */
-export default class DetectUserLocaleMiddleware 
-{
-
+export default class DetectUserLocaleMiddleware {
   /**
    * Utiliser les traductions I18n pour les messages de validation.
    */
-  static 
-  {
-    RequestValidator.messagesProvider = (ctx) => 
-    {
+  static {
+    RequestValidator.messagesProvider = (ctx) => {
       return ctx.i18n.createMessagesProvider()
     }
   }
@@ -30,19 +26,18 @@ export default class DetectUserLocaleMiddleware
   /**
    * Détecter la langue préférée du navigateur.
    */
-  protected getRequestLocale(ctx: HttpContext) 
-  {
+  protected getRequestLocale(ctx: HttpContext) {
     const userLanguages = ctx.request.languages()
 
     return i18nManager.getSupportedLocaleFor(userLanguages)
   }
 
-  async handle(ctx: HttpContext, next: NextFn) 
-  {
-
+  async handle(ctx: HttpContext, next: NextFn) {
     const requestedLocale: unknown = ctx.request.qs().lang
-    if (typeof requestedLocale === 'string' && (requestedLocale === 'fr' || requestedLocale === 'en')) 
-    {
+    if (
+      typeof requestedLocale === 'string' &&
+      (requestedLocale === 'fr' || requestedLocale === 'en')
+    ) {
       ctx.session.put('locale', requestedLocale)
     }
 
@@ -53,36 +48,24 @@ export default class DetectUserLocaleMiddleware
     // 1. PRIORITÉ À LA LANGUE DE L'UTILISATEUR CONNECTÉ
     // =====================================================
 
-    if (ctx.auth.user) 
-    {
-
+    if (ctx.auth.user) {
       // Rechercher les préférences de l'utilisateur
-      const preferences = await UserPreference.query()
-        .where('userId', ctx.auth.user.id)
-        .first()
+      const preferences = await UserPreference.query().where('userId', ctx.auth.user.id).first()
 
       // Vérifier si une langue est enregistrée
-      if (preferences?.language) 
-      {
-
+      if (preferences?.language) {
         // Vérifier que la langue est prise en charge
-        language = i18nManager.getSupportedLocaleFor([
-          preferences.language,
-        ])
-
+        language = i18nManager.getSupportedLocaleFor([preferences.language])
       }
-
     }
 
     // =====================================================
     // 2. LANGUE CHOISIE DANS LA SESSION
     // =====================================================
 
-    if (!language) 
-    {
+    if (!language) {
       const sessionLocale = ctx.session.get('locale')
-      if (typeof sessionLocale === 'string') 
-      {
+      if (typeof sessionLocale === 'string') {
         language = i18nManager.getSupportedLocaleFor([sessionLocale])
       }
     }
@@ -91,8 +74,7 @@ export default class DetectUserLocaleMiddleware
     // 3. LANGUE DU NAVIGATEUR SI AUCUNE PRÉFÉRENCE
     // =====================================================
 
-    if (!language) 
-    {
+    if (!language) {
       language = this.getRequestLocale(ctx)
     }
 
@@ -106,8 +88,7 @@ export default class DetectUserLocaleMiddleware
     ctx.containerResolver.bindValue(I18n, ctx.i18n)
 
     // Partager I18n avec les vues Edge
-    if ('view' in ctx) 
-    {
+    if ('view' in ctx) {
       ctx.view.share({ i18n: ctx.i18n })
     }
 
@@ -118,7 +99,8 @@ export default class DetectUserLocaleMiddleware
 /**
  * Déclaration de la propriété i18n dans HttpContext.
  */
-declare module '@adonisjs/core/http' 
-{
-  export interface HttpContext { i18n: I18n }
+declare module '@adonisjs/core/http' {
+  export interface HttpContext {
+    i18n: I18n
+  }
 }

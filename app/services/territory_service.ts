@@ -1,10 +1,8 @@
 // Importe Axios pour effectuer des requêtes HTTP vers l'API Open Admin Data.
 import axios from 'axios'
 
-
 // Définit la structure d'un territoire retourné par l'API.
-export interface OpenAdminTerritory 
-{
+export interface OpenAdminTerritory {
   // Identifiant unique du territoire.
   id: string
 
@@ -36,13 +34,10 @@ export interface OpenAdminTerritory
   parent_name_en?: string
 }
 
-
 // Définit la structure complète de la réponse envoyée par l'API.
-interface OpenAdminTerritoryResponse 
-{
+interface OpenAdminTerritoryResponse {
   // Contient les informations sur le pays.
   country: {
-
     // Code ISO du pays.
     // Pour la RDC : CD.
     code: string
@@ -53,7 +48,6 @@ interface OpenAdminTerritoryResponse
 
   // Contient les informations sur le niveau administratif.
   level: {
-
     // Clé permettant d'identifier le niveau administratif.
     key: string
 
@@ -72,9 +66,7 @@ interface OpenAdminTerritoryResponse
 }
 
 // Définit le service responsable de la récupération des territoires.
-export default class TerritoryService 
-{
-
+export default class TerritoryService {
   // URL de l'API Open Admin Data pour les territoires de la RDC.
   // private = accessible uniquement dans cette classe.
   // static = appartient directement à la classe.
@@ -86,27 +78,22 @@ export default class TerritoryService
    * depuis l'API Open Admin Data.
    */
   public static async getTerritories(): Promise<OpenAdminTerritory[]> {
-
     // Commence un bloc permettant de gérer les erreurs.
-    try 
-    {
+    try {
       // Effectue une requête HTTP GET vers l'API.
       // await attend la réponse de l'API.
       // OpenAdminTerritoryResponse indique à TypeScript
       // la structure attendue de la réponse.
-      const response =
-        await axios.get<OpenAdminTerritoryResponse>(
+      const response = await axios.get<OpenAdminTerritoryResponse>(
+        // Utilise l'URL définie précédemment.
+        this.API_URL,
 
-          // Utilise l'URL définie précédemment.
-          this.API_URL,
-
-          // Configuration supplémentaire de la requête Axios.
-          {
-            // Attend au maximum 10 secondes la réponse de l'API.
-            timeout: 10000,
-          }
-        )
-
+        // Configuration supplémentaire de la requête Axios.
+        {
+          // Attend au maximum 10 secondes la réponse de l'API.
+          timeout: 10000,
+        }
+      )
 
       // Affiche dans le terminal le nombre de territoires récupérés.
       console.log('Nombre de territoires Open Admin Data :', response.data.count)
@@ -115,10 +102,7 @@ export default class TerritoryService
       // response.data = réponse envoyée par l'API.
       // entities = tableau des territoires.
       return response.data.entities
-
-    } 
-    catch (error) 
-    {
+    } catch (error) {
       // Affiche l'erreur complète dans le terminal.
       console.error('Erreur Open Admin Data territoires :', error)
 

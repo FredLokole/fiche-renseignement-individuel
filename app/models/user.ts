@@ -31,21 +31,18 @@ import NotificationDeliveryLog from '#models/notification_delivery_log'
 import UserPreference from '#models/user_preference'
 
 /**
-* Classe représentant un utilisateur.
-*
-* Elle hérite :
-* - de UserSchema (les colonnes de la base de données)
-* - des fonctionnalités d'authentification grâce à withAuthFinder(hash)
-*/
+ * Classe représentant un utilisateur.
+ *
+ * Elle hérite :
+ * - de UserSchema (les colonnes de la base de données)
+ * - des fonctionnalités d'authentification grâce à withAuthFinder(hash)
+ */
 export default class User extends compose(UserSchema, withAuthFinder(hash)) {
-
   /**
    * Vérifie si un OTP est valide (HASH sécurisé)
    */
-  async verifyOtp(otp: string): Promise<boolean>
-  {
-    if (!this.otpCode) 
-    {
+  async verifyOtp(otp: string): Promise<boolean> {
+    if (!this.otpCode) {
       return false
     }
 
@@ -55,10 +52,8 @@ export default class User extends compose(UserSchema, withAuthFinder(hash)) {
   /**
    * Vérifie si l'OTP est expiré
    */
-  isOtpExpired(): boolean
-  {
-    if (!this.otpExpiresAt) 
-    {
+  isOtpExpired(): boolean {
+    if (!this.otpExpiresAt) {
       return true
     }
 
@@ -66,33 +61,29 @@ export default class User extends compose(UserSchema, withAuthFinder(hash)) {
     return this.otpExpiresAt.toMillis() < Date.now()
   }
 
-   /**
+  /**
    * Vérifie si l'utilisateur peut encore tenter un OTP
    */
-  canAttemptOtp() 
-  {
+  canAttemptOtp() {
     return this.otpAttempts < 4
   }
 
   /**
    * Réinitialise les données OTP après succès
-  */
-  clearOtp() 
-  {
+   */
+  clearOtp() {
     this.otpCode = null
     this.otpExpiresAt = null
     this.otpAttempts = 0
     this.otpLastSentAt = null
   }
 
-
   /**
    * Vérifie le compte.
    * Marque le compte comme vérifié
    * puis supprime les informations OTP.
-  */
-  verify()
-  {
+   */
+  verify() {
     this.isVerified = true
     this.clearOtp()
   }
@@ -100,13 +91,11 @@ export default class User extends compose(UserSchema, withAuthFinder(hash)) {
   /**
    * Vérifie si un nouvel OTP peut être renvoyé.
    * Il faut attendre 60 secondes entre deux envois.
-  */
-  canResendOtp(): boolean
-  {
+   */
+  canResendOtp(): boolean {
     // Aucun envoi précédent
-    if (!this.otpLastSentAt)
-    {
-        return true
+    if (!this.otpLastSentAt) {
+      return true
     }
 
     // Temps écoulé depuis le dernier envoi (en secondes)
@@ -116,26 +105,22 @@ export default class User extends compose(UserSchema, withAuthFinder(hash)) {
     return seconds >= 60 * 1000
   }
 
-
   /**
-  * Getter qui retourne les initiales de l'utilisateur.
-  *
-  * Exemples :
-  * Username : "Alain Mukolo" → AM
-  * Username : "Alain" → AL
-  * Email : "boniface@gmail.com" → BN
-  */
-  get initials() 
-  { 
+   * Getter qui retourne les initiales de l'utilisateur.
+   *
+   * Exemples :
+   * Username : "Alain Mukolo" → AM
+   * Username : "Alain" → AL
+   * Email : "boniface@gmail.com" → BN
+   */
+  get initials() {
     // Vérifie si username existe
-    if (this.username) 
-    {
+    if (this.username) {
       // Coupe le username au niveau des espaces
       // Exemple : "Alain Mukolo" devient ["Alain", "Mukolo"]
       const [first, last] = this.username.split(' ')
       // Vérifie que le prénom et le nom existent
-      if (first && last) 
-      {
+      if (first && last) {
         // Prend la première lettre du prénom
         // +
         // la première lettre du nom
@@ -149,8 +134,7 @@ export default class User extends compose(UserSchema, withAuthFinder(hash)) {
     }
 
     // Si username est vide mais que l'email existe
-    if (this.email) 
-    {
+    if (this.email) {
       // Coupe l'email au niveau du caractère "@"
       // Exemple :
       // boniface@gmail.com
@@ -162,7 +146,7 @@ export default class User extends compose(UserSchema, withAuthFinder(hash)) {
       // boniface -> BN
       return `${first.slice(0, 2)}`.toUpperCase()
     }
-    
+
     // Si username et email sont tous les deux vides,
     // retourne une chaîne vide
     return ''
@@ -347,15 +331,15 @@ export default class User extends compose(UserSchema, withAuthFinder(hash)) {
     foreignKey: 'updatedBy',
   })
   declare updatedAppSettings: HasMany<typeof AppSetting>
-  
+
   // =====================================================
   // RELATION AVEC ROLE
   // =====================================================
 
   /**
-  * Un utilisateur appartient à un seul rôle.
-  * Exemple : L'utilisateur Alain possède le rôle Administrateur.
-  */
+   * Un utilisateur appartient à un seul rôle.
+   * Exemple : L'utilisateur Alain possède le rôle Administrateur.
+   */
   @belongsTo(() => Role, {
     foreignKey: 'roleId',
   })
@@ -366,19 +350,19 @@ export default class User extends compose(UserSchema, withAuthFinder(hash)) {
   // =====================================================
 
   /**
-  * Vérifie si l'utilisateur possède une permission.
-  *
-  * Exemple :
-  * await user.hasPermission('agents.view')
-  */
-  async hasPermission(permissionName: string): Promise<boolean> 
-  {
+   * Vérifie si l'utilisateur possède une permission.
+   *
+   * Exemple :
+   * await user.hasPermission('agents.view')
+   */
+  async hasPermission(permissionName: string): Promise<boolean> {
     // Récupérer le rôle associé à l'utilisateur
-    const role = await Role.query().where('id', this.roleId)
-    .preload('permissions', (query) => {
-      query.where('name', permissionName)
-    })
-    .first()
+    const role = await Role.query()
+      .where('id', this.roleId)
+      .preload('permissions', (query) => {
+        query.where('name', permissionName)
+      })
+      .first()
 
     // Retourner true si la permission existe, sinon false
     return Boolean(role && role.permissions.length > 0)
@@ -401,20 +385,19 @@ export default class User extends compose(UserSchema, withAuthFinder(hash)) {
   // =====================================================
 
   /**
-  * Un utilisateur possède une seule configuration
-  * de préférences générales.
-  */
+   * Un utilisateur possède une seule configuration
+   * de préférences générales.
+   */
   @hasOne(() => UserPreference, {
     foreignKey: 'userId',
   })
   declare preferences: HasOne<typeof UserPreference>
 
   /**
-  * Récupère le nombre d'éléments à afficher par page
-  * selon les préférences de l'utilisateur connecté.
-  */
-  async getItemsPerPage(): Promise<number>
-  {
+   * Récupère le nombre d'éléments à afficher par page
+   * selon les préférences de l'utilisateur connecté.
+   */
+  async getItemsPerPage(): Promise<number> {
     // Récupérer les préférences de l'utilisateur.
     const preferences = await UserPreference.query().where('userId', this.id).first()
 
@@ -426,5 +409,4 @@ export default class User extends compose(UserSchema, withAuthFinder(hash)) {
 
     return allowedValues.includes(itemsPerPage) ? itemsPerPage : 10
   }
-
 }

@@ -10,8 +10,20 @@ export default class extends BaseSchema {
       table.integer('years_experience').unsigned().notNullable()
 
       // Table de liaison entre les agents et les domaines d'expertise
-      table.integer('agent_id').unsigned().notNullable().references('agents.id').onDelete('CASCADE').onUpdate('CASCADE')
-      table.integer('domain_id').unsigned().notNullable().references('domain_expertises.id').onDelete('CASCADE').onUpdate('CASCADE')
+      table
+        .integer('agent_id')
+        .unsigned()
+        .notNullable()
+        .references('agents.id')
+        .onDelete('CASCADE')
+        .onUpdate('CASCADE')
+      table
+        .integer('domain_id')
+        .unsigned()
+        .notNullable()
+        .references('domain_expertises.id')
+        .onDelete('CASCADE')
+        .onUpdate('CASCADE')
 
       // Empêche d'associer deux fois le même agent au même domaine d'expertise
       table.unique(['agent_id', 'domain_id'])

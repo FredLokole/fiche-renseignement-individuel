@@ -13,8 +13,15 @@ export default class extends BaseSchema {
       table.string('whatsapp', 255).nullable()
       table.string('github', 255).nullable()
       table.string('linkedin', 255).nullable()
-      table.integer('user_id').unsigned().notNullable().unique().references('id').inTable('users').onDelete('CASCADE').onUpdate('CASCADE')
-
+      table
+        .integer('user_id')
+        .unsigned()
+        .notNullable()
+        .unique()
+        .references('id')
+        .inTable('users')
+        .onDelete('CASCADE')
+        .onUpdate('CASCADE')
 
       table.timestamp('created_at')
       table.timestamp('updated_at')

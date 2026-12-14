@@ -5,7 +5,6 @@ export default class extends BaseSchema {
 
   async up() {
     this.schema.createTable(this.tableName, (table) => {
-
       // Identifiant du rôle
       table.increments('id')
       // Nom du rôle
@@ -16,7 +15,6 @@ export default class extends BaseSchema {
       // Dates de création et de modification
       table.timestamp('created_at')
       table.timestamp('updated_at')
-      
     })
   }
 

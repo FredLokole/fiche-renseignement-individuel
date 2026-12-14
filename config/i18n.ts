@@ -7,18 +7,17 @@ const i18nConfig = defineConfig({
   formatter: formatters.icu(),
 
   loaders: [
-    
     /**
-    * Le chargeur fs lira les traductions depuis le
-    * répertoire "resources/lang".
-    *
-    * Chaque sous-répertoire représente une langue. Par exemple :
-    *   - "resources/lang/en" (anglais)
-    *   - "resources/lang/fr" (français)
-    *   - "resources/lang/it" (italien)
-    */
+     * Le chargeur fs lira les traductions depuis le
+     * répertoire "resources/lang".
+     *
+     * Chaque sous-répertoire représente une langue. Par exemple :
+     *   - "resources/lang/en" (anglais)
+     *   - "resources/lang/fr" (français)
+     *   - "resources/lang/it" (italien)
+     */
     loaders.fs({
-      location: app.languageFilesPath()
+      location: app.languageFilesPath(),
     }),
   ],
 })

@@ -4,7 +4,22 @@ import vine, { SimpleMessagesProvider } from '@vinejs/vine'
  * Fonction de formatage pour les textes de périodes.
  */
 const formatPeriod = (value: string) => {
-  const motsMinuscules = ['de', 'des', 'du', 'd', 'd’', 'et', 'la', 'le', 'les', 'en', 'au', 'aux', 'pour', 'à']
+  const motsMinuscules = [
+    'de',
+    'des',
+    'du',
+    'd',
+    'd’',
+    'et',
+    'la',
+    'le',
+    'les',
+    'en',
+    'au',
+    'aux',
+    'pour',
+    'à',
+  ]
   return value
     .trim()
     .toLowerCase()
@@ -54,7 +69,8 @@ const periodMessages = {
 
   'end_date.date': 'La date de fin est invalide.',
   'end_date.afterOrSameAs': 'La date de fin doit être postérieure ou égale à la date de début.',
-  'end_date.date.afterOrSameAs': 'La date de fin doit être postérieure ou égale à la date de début.',
+  'end_date.date.afterOrSameAs':
+    'La date de fin doit être postérieure ou égale à la date de début.',
   'date.afterOrSameAs': 'La date de fin doit être postérieure ou égale à la date de début.',
 }
 

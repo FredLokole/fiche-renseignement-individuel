@@ -2,10 +2,8 @@ import Role from '#models/role'
 import Permission from '#models/permission'
 import { BaseSeeder } from '@adonisjs/lucid/seeders'
 
-export default class RolePermissionSeeder extends BaseSeeder 
-{
-  async run() 
-  {
+export default class RolePermissionSeeder extends BaseSeeder {
+  async run() {
     // =====================================================
     // 1. RÉCUPÉRER LE RÔLE SUPER ADMINISTRATEUR
     // =====================================================
@@ -138,7 +136,7 @@ export default class RolePermissionSeeder extends BaseSeeder
       'criteria.create',
       'criteria.edit',
       'criteria.delete',
-      
+
       // NOTES
       'scores.view',
       'scores.create',
@@ -173,12 +171,17 @@ export default class RolePermissionSeeder extends BaseSeeder
     // =====================================================
     // B. RÉCUPÉRER LES PERMISSIONS DE LA BASE DE DONNÉES
     // =====================================================
-    const gestionnairePermissions = await Permission.query().whereIn('name', gestionnairePermissionNames)
+    const gestionnairePermissions = await Permission.query().whereIn(
+      'name',
+      gestionnairePermissionNames
+    )
 
     // =====================================================
     // C. ATTRIBUER LES PERMISSIONS AU GESTIONNAIRE
     // =====================================================
-    await gestionnaireRole.related('permissions').sync(gestionnairePermissions.map((permission) => permission.id))
+    await gestionnaireRole
+      .related('permissions')
+      .sync(gestionnairePermissions.map((permission) => permission.id))
 
     // =====================================================
     // 4. RÉCUPÉRER LE RÔLE AGENT
@@ -189,7 +192,6 @@ export default class RolePermissionSeeder extends BaseSeeder
     // A. DÉFINIR LES PERMISSIONS DE L'AGENT
     // =====================================================
     const agentPermissionNames = [
-      
       // TABLEAU DE BORD
       'dashboard.view',
 
@@ -216,11 +218,10 @@ export default class RolePermissionSeeder extends BaseSeeder
 
       // NOTES
       'scores.view',
-      
+
       // NOTIFICATIONS
       'notifications.view',
       'notifications.mark_read',
-
     ]
 
     // =====================================================
@@ -242,7 +243,6 @@ export default class RolePermissionSeeder extends BaseSeeder
     // A. DÉFINIR LES PERMISSIONS DE L'UTILISATEUR
     // =====================================================
     const utilisateurPermissionNames = [
-
       // TABLEAU DE BORD
       'dashboard.view',
 
@@ -252,18 +252,21 @@ export default class RolePermissionSeeder extends BaseSeeder
       // NOTIFICATIONS
       'notifications.view',
       'notifications.mark_read',
-
     ]
 
     // =====================================================
     // B. RÉCUPÉRER LES PERMISSIONS DE LA BASE DE DONNÉES
     // =====================================================
-    const utilisateurPermissions = await Permission.query().whereIn('name', utilisateurPermissionNames)
+    const utilisateurPermissions = await Permission.query().whereIn(
+      'name',
+      utilisateurPermissionNames
+    )
 
     // =====================================================
     // C. ATTRIBUER LES PERMISSIONS À L'UTILISATEUR
     // =====================================================
-    await utilisateurRole.related('permissions').sync(utilisateurPermissions.map((permission) => permission.id))
-
+    await utilisateurRole
+      .related('permissions')
+      .sync(utilisateurPermissions.map((permission) => permission.id))
   }
 }

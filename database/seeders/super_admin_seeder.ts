@@ -3,10 +3,8 @@ import User from '#models/user'
 import Role from '#models/role'
 import Permission from '#models/permission'
 
-export default class SuperAdminSeeder extends BaseSeeder 
-{
-  async run() 
-  {
+export default class SuperAdminSeeder extends BaseSeeder {
+  async run() {
     // 1. Récupérer le rôle Super Administrateur.
     const role = await Role.findByOrFail('name', 'Super Administrateur')
 
@@ -21,8 +19,7 @@ export default class SuperAdminSeeder extends BaseSeeder
     const email = process.env.SUPER_ADMIN_EMAIL
 
     // 5. Vérifier que l'adresse e-mail est renseignée.
-    if (!email) 
-    {
+    if (!email) {
       throw new Error('Veuillez renseigner SUPER_ADMIN_EMAIL dans .env')
     }
 
@@ -30,26 +27,22 @@ export default class SuperAdminSeeder extends BaseSeeder
     const admin = await User.findBy('email', email)
 
     // 7. Si le compte existe déjà.
-    if (admin) 
-    {
+    if (admin) {
       // Vérifier qu'il possède le rôle Super Administrateur.
-      if (admin.roleId !== role.id) 
-      {
+      if (admin.roleId !== role.id) {
         throw new Error('Ce compte existe déjà avec un autre rôle.')
       }
 
       // Ne modifier aucune information du compte existant.
       console.log('Le compte Super Administrateur existe déjà. Aucune modification effectuée.')
-    }
-
-    else 
-    {
+    } else {
       // 8. Les identifiants initiaux sont obligatoires uniquement à la création.
       const password = process.env.SUPER_ADMIN_PASSWORD
 
-      if (!username || !password) 
-      {
-        throw new Error('Veuillez renseigner SUPER_ADMIN_USERNAME et SUPER_ADMIN_PASSWORD dans .env pour créer le compte.')
+      if (!username || !password) {
+        throw new Error(
+          'Veuillez renseigner SUPER_ADMIN_USERNAME et SUPER_ADMIN_PASSWORD dans .env pour créer le compte.'
+        )
       }
 
       // 9. Créer le compte uniquement s'il n'existe pas.

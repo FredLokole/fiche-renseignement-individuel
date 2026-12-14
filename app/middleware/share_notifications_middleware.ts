@@ -5,45 +5,38 @@ import Notification from '#models/notification'
 import type { HttpContext } from '@adonisjs/core/http'
 
 // Déclarer une classe appelée ShareNotificationsMiddleware
-export default class ShareNotificationsMiddleware 
-{
-    // Déclarer la méthode handle qui sera exécutée automatiquement par le middleware
-    // auth représente l'authentification et view permet de partager des données avec Edge
-    // next permet de passer à l'étape suivante du traitement de la requête
-    async handle({ auth, view }: HttpContext, next: () => Promise<void>) 
-    {
+export default class ShareNotificationsMiddleware {
+  // Déclarer la méthode handle qui sera exécutée automatiquement par le middleware
+  // auth représente l'authentification et view permet de partager des données avec Edge
+  // next permet de passer à l'étape suivante du traitement de la requête
+  async handle({ auth, view }: HttpContext, next: () => Promise<void>) {
+    // Vérifier si un utilisateur est actuellement connecté
+    if (auth.isAuthenticated) {
+      // Récupérer l'identifiant de l'utilisateur connecté
+      const userId = auth.user!.id
 
-        // Vérifier si un utilisateur est actuellement connecté
-        if (auth.isAuthenticated) {
+      // Récupérer les notifications appartenant à cet utilisateur
+      const unreadNotifications = await Notification.query()
 
-            // Récupérer l'identifiant de l'utilisateur connecté
-            const userId = auth.user!.id
+        // Sélectionner uniquement les notifications de cet utilisateur
+        .where('userId', userId)
 
-            // Récupérer les notifications appartenant à cet utilisateur
-            const unreadNotifications = await Notification.query()
+        // Garder uniquement les notifications qui ne sont pas encore lues
+        .where('isRead', false)
 
-                // Sélectionner uniquement les notifications de cet utilisateur
-                .where('userId', userId)
+        // Compter le nombre total de notifications trouvées
+        .count('* as total')
 
-                // Garder uniquement les notifications qui ne sont pas encore lues
-                .where('isRead', false)
-
-                // Compter le nombre total de notifications trouvées
-                .count('* as total')
-
-            // Partager le nombre de notifications non lues avec toutes les vues Edge
-            // Number() transforme le résultat en nombre
-            // $extras.total contient le résultat du comptage effectué dans la base de données
-            view.share({unreadNotificationsCount: Number(unreadNotifications[0].$extras.total),})
-
-        } 
-        else 
-        {
-            // Si aucun utilisateur n'est connecté, partager la valeur 0 avec les vues Edge
-            view.share({unreadNotificationsCount: 0,})
-        }
-
-        // Permettre à la requête de continuer vers le middleware ou le contrôleur suivant
-        await next()
+      // Partager le nombre de notifications non lues avec toutes les vues Edge
+      // Number() transforme le résultat en nombre
+      // $extras.total contient le résultat du comptage effectué dans la base de données
+      view.share({ unreadNotificationsCount: Number(unreadNotifications[0].$extras.total) })
+    } else {
+      // Si aucun utilisateur n'est connecté, partager la valeur 0 avec les vues Edge
+      view.share({ unreadNotificationsCount: 0 })
     }
+
+    // Permettre à la requête de continuer vers le middleware ou le contrôleur suivant
+    await next()
+  }
 }

@@ -2,21 +2,18 @@ import User from '#models/user'
 import { resetPasswordValidator } from '#validators/reset_password'
 import type { HttpContext } from '@adonisjs/core/http'
 
-export default class ResetPasswordController 
-{
+export default class ResetPasswordController {
   /**
-    * Affiche le formulaire Réinitialiser le mot de passe.
-  */
-  async create({ view, response, session }: HttpContext) 
-  {
+   * Affiche le formulaire Réinitialiser le mot de passe.
+   */
+  async create({ view, response, session }: HttpContext) {
     // Vérifier si l'OTP a été validé.
     const isVerified = session.get('password_reset_verified')
     // Récupérer la date d'expiration de l'autorisation.
     const expiresAt = session.get('password_reset_verified_expires_at')
 
     // Vérifier si l'autorisation existe et n'est pas expirée.
-    if (!isVerified || !expiresAt || Date.now() >= expiresAt)
-    {
+    if (!isVerified || !expiresAt || Date.now() >= expiresAt) {
       // Supprimer les autorisations expirées.
       session.forget('password_reset_verified')
       session.forget('password_reset_verified_expires_at')
@@ -31,16 +28,14 @@ export default class ResetPasswordController
   }
 
   // Enregistre le nouveau mot de passe.
-  async store({ request, response, session, auth }: HttpContext) 
-  {
+  async store({ request, response, session, auth }: HttpContext) {
     // Vérifier si l'OTP a été validé.
     const isVerified = session.get('password_reset_verified')
     // Récupérer la date d'expiration de l'autorisation.
     const expiresAt = session.get('password_reset_verified_expires_at')
 
     // Vérifier si l'autorisation existe et n'est pas expirée.
-    if (!isVerified || !expiresAt || Date.now() >= expiresAt)
-    {
+    if (!isVerified || !expiresAt || Date.now() >= expiresAt) {
       // Supprimer les autorisations expirées.
       session.forget('password_reset_verified')
       session.forget('password_reset_verified_expires_at')
@@ -56,9 +51,8 @@ export default class ResetPasswordController
 
     // Récupère l'utilisateur.
     const userId = session.get('password_reset_user_id')
-       
-    if (!userId)
-    {
+
+    if (!userId) {
       session.flash('error', 'Session expirée.')
 
       return response.redirect().toRoute('auth.forgot')
@@ -67,16 +61,14 @@ export default class ResetPasswordController
     // Recherche l'utilisateur.
     const user = await User.find(userId)
 
-    if (!user)
-    {
-      session.flash('error','Utilisateur introuvable.')
+    if (!user) {
+      session.flash('error', 'Utilisateur introuvable.')
 
       return response.redirect().toRoute('auth.forgot')
     }
 
     // Vérifier que le compte est actif et non supprimé.
-    if (!user.isActive || user.deletedAt) 
-    {
+    if (!user.isActive || user.deletedAt) {
       session.forget('password_reset_verified')
       session.forget('password_reset_verified_expires_at')
       session.forget('password_reset_user_id')
@@ -85,7 +77,6 @@ export default class ResetPasswordController
 
       return response.redirect().toRoute('auth.forgot')
     }
-
 
     // Met à jour le mot de passe.
     // Le hook beforeSave() du modèle User va automatiquement le hasher.
@@ -110,7 +101,5 @@ export default class ResetPasswordController
 
     // Redirige vers le tableau de bord.
     return response.redirect().toRoute('dashboard')
-    
   }
-    
 }

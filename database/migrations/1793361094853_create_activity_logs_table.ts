@@ -11,7 +11,14 @@ export default class extends BaseSchema {
       table.string('subject_type').notNullable()
       table.integer('subject_id').nullable()
       table.text('description').notNullable()
-      table.integer('user_id').unsigned().nullable().references('id').inTable('users').onDelete('SET NULL').onUpdate('CASCADE')
+      table
+        .integer('user_id')
+        .unsigned()
+        .nullable()
+        .references('id')
+        .inTable('users')
+        .onDelete('SET NULL')
+        .onUpdate('CASCADE')
 
       table.timestamp('created_at')
       table.timestamp('updated_at')

@@ -3,7 +3,6 @@ import env from '#start/env'
 
 // Crée un objet qui contient toute la configuration de Twilio
 const twilioConfig = {
-
   // Récupère l'Account SID de Twilio depuis le fichier .env
   // C'est l'identifiant unique de ton compte Twilio
   accountSid: env.get('TWILIO_ACCOUNT_SID'),

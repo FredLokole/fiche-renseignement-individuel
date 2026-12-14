@@ -9,8 +9,6 @@ export default class extends BaseSchema {
   // La méthode up() est exécutée lorsqu'on lance la migration.
   async up() {
     this.schema.createTable(this.tableName, (table) => {
-
-      
       // =========================================
       // IDENTIFIANT
       // =========================================
@@ -52,7 +50,6 @@ export default class extends BaseSchema {
       // true = vérifié
       // Valeur par défaut : false.
       table.boolean('is_verified').notNullable().defaultTo(false)
-
 
       // =========================================
       // DATES

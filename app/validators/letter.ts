@@ -9,17 +9,15 @@ const formatReference = (value: string): string => {
 
 /**
  * Met la première lettre en majuscule.
-*/
-const formatSentence = (value: string) => 
-{
-    let texte = value.toLowerCase()
-    texte = texte.charAt(0).toUpperCase() + texte.slice(1)
-    // Première lettre après ., ! ou ? en majuscule
-    texte = texte.replace(/([.!?]+[\s]+)([a-zà-ÿ])/gu,(_, ponctuation, lettre) => 
-    {
-        return ponctuation + lettre.toUpperCase()
-    })
-    return texte
+ */
+const formatSentence = (value: string) => {
+  let texte = value.toLowerCase()
+  texte = texte.charAt(0).toUpperCase() + texte.slice(1)
+  // Première lettre après ., ! ou ? en majuscule
+  texte = texte.replace(/([.!?]+[\s]+)([a-zà-ÿ])/gu, (_, ponctuation, lettre) => {
+    return ponctuation + lettre.toUpperCase()
+  })
+  return texte
 }
 
 /**
@@ -28,7 +26,11 @@ const formatSentence = (value: string) =>
  * =====================================================
  */
 const letterSchema = vine.object({
-  reference: vine.string().trim().minLength(2).maxLength(100)
+  reference: vine
+    .string()
+    .trim()
+    .minLength(2)
+    .maxLength(100)
     .unique({
       table: 'letter_missions',
       column: 'reference',
@@ -38,12 +40,27 @@ const letterSchema = vine.object({
 
   letter_date: vine.date(),
 
-  objective: vine.string().trim().minLength(3).regex(/^[\p{L}\p{N}\s\p{P}\p{S}]+$/u).transform(formatSentence),
+  objective: vine
+    .string()
+    .trim()
+    .minLength(3)
+    .regex(/^[\p{L}\p{N}\s\p{P}\p{S}]+$/u)
+    .transform(formatSentence),
 
-  description: vine.string().trim().minLength(3).regex(/^[\p{L}\p{N}\s\p{P}\p{S}]+$/u)
-  .transform(formatSentence).optional(),
+  description: vine
+    .string()
+    .trim()
+    .minLength(3)
+    .regex(/^[\p{L}\p{N}\s\p{P}\p{S}]+$/u)
+    .transform(formatSentence)
+    .optional(),
 
-  expected_result: vine.string().trim().minLength(3).regex(/^[\p{L}\p{N}\s\p{P}\p{S}]+$/u).transform(formatSentence),
+  expected_result: vine
+    .string()
+    .trim()
+    .minLength(3)
+    .regex(/^[\p{L}\p{N}\s\p{P}\p{S}]+$/u)
+    .transform(formatSentence),
 
   agent_id: vine.number().positive().exists({
     table: 'agents',
@@ -63,41 +80,58 @@ export const letterValidator = vine.create(letterSchema)
  * VALIDATEUR MODIFICATION LETTRE DE MISSION
  * =====================================================
  */
-export const updateLetterValidator = vine
-  .withMetaData<{ letterId: number }>()
-  .create(
-    vine.object({
-      reference: vine.string().trim().minLength(2).maxLength(100)
-        .unique({
-          table: 'letter_missions',
-          column: 'reference',
-          caseInsensitive: true,
-          filter: (db, _value, field) => {
-            db.whereNot('id', field.meta.letterId)
-          },
-        })
-        .transform(formatReference),
+export const updateLetterValidator = vine.withMetaData<{ letterId: number }>().create(
+  vine.object({
+    reference: vine
+      .string()
+      .trim()
+      .minLength(2)
+      .maxLength(100)
+      .unique({
+        table: 'letter_missions',
+        column: 'reference',
+        caseInsensitive: true,
+        filter: (db, _value, field) => {
+          db.whereNot('id', field.meta.letterId)
+        },
+      })
+      .transform(formatReference),
 
-      letter_date: vine.date(),
+    letter_date: vine.date(),
 
-      objective: vine.string().trim().minLength(3).regex(/^[\p{L}\p{N}\s\p{P}\p{S}]+$/u).transform(formatSentence),
+    objective: vine
+      .string()
+      .trim()
+      .minLength(3)
+      .regex(/^[\p{L}\p{N}\s\p{P}\p{S}]+$/u)
+      .transform(formatSentence),
 
-      description: vine.string().trim().minLength(3).regex(/^[\p{L}\p{N}\s\p{P}\p{S}]+$/u)
-      .transform(formatSentence).optional(),
+    description: vine
+      .string()
+      .trim()
+      .minLength(3)
+      .regex(/^[\p{L}\p{N}\s\p{P}\p{S}]+$/u)
+      .transform(formatSentence)
+      .optional(),
 
-      expected_result: vine.string().trim().minLength(3).regex(/^[\p{L}\p{N}\s\p{P}\p{S}]+$/u).transform(formatSentence),
+    expected_result: vine
+      .string()
+      .trim()
+      .minLength(3)
+      .regex(/^[\p{L}\p{N}\s\p{P}\p{S}]+$/u)
+      .transform(formatSentence),
 
-      agent_id: vine.number().positive().exists({
-        table: 'agents',
-        column: 'id',
-      }),
+    agent_id: vine.number().positive().exists({
+      table: 'agents',
+      column: 'id',
+    }),
 
-      period_id: vine.number().positive().exists({
-        table: 'periods',
-        column: 'id',
-      }),
-    })
-  )
+    period_id: vine.number().positive().exists({
+      table: 'periods',
+      column: 'id',
+    }),
+  })
+)
 
 const letterMessages = {
   'reference.required': 'La référence de la lettre de mission est obligatoire.',
@@ -110,14 +144,17 @@ const letterMessages = {
 
   'objective.required': "L'objectif de la mission est obligatoire.",
   'objective.minLength': "L'objectif doit contenir au moins 3 caractères.",
-  'objective.regex': "L'objectif ne doit contenir que des chiffres, lettres, espaces ou signes de ponctuation.",
+  'objective.regex':
+    "L'objectif ne doit contenir que des chiffres, lettres, espaces ou signes de ponctuation.",
 
   'description.minLength': 'La description doit contenir au moins 3 caractères.',
-  'description.regex': 'La description ne doit contenir que des chiffres, lettres, espaces ou signes de ponctuation.',
+  'description.regex':
+    'La description ne doit contenir que des chiffres, lettres, espaces ou signes de ponctuation.',
 
   'expected_result.required': 'Le résultat attendu est obligatoire.',
   'expected_result.minLength': 'Le résultat attendu doit contenir au moins 3 caractères.',
-  'expected_result.regex': 'Le resultat attendu ne doit contenir que des chiffres, lettres, espaces ou signes de ponctuation.',
+  'expected_result.regex':
+    'Le resultat attendu ne doit contenir que des chiffres, lettres, espaces ou signes de ponctuation.',
 
   'agent_id.required': "L'agent assigné est obligatoire.",
   'agent_id.number': "L'identifiant de l'agent est invalide.",

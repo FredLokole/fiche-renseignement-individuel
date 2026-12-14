@@ -8,19 +8,15 @@ import AgentCountry from '#models/agent_countrie'
 import Countrie from '#models/countrie'
 
 // Importe les validateurs utilisés pour créer et modifier une visite.
-import {agentCountryValidator, updateAgentCountryValidator,} from '#validators/agent_country'
+import { agentCountryValidator, updateAgentCountryValidator } from '#validators/agent_country'
 
 // Importe le type HttpContext fourni par AdonisJS.
 import type { HttpContext } from '@adonisjs/core/http'
 
 // Déclare le contrôleur qui gère les pays visités par les agents.
-export default class AgentCountryController 
-{
-
+export default class AgentCountryController {
   // Affiche la liste des visites des agents.
-  async show({ view, auth, request }: HttpContext) 
-  {
-
+  async show({ view, auth, request }: HttpContext) {
     // Récupère l'utilisateur actuellement connecté.
     const user = auth.user!
 
@@ -61,30 +57,27 @@ export default class AgentCountryController
 
     // Vérifie si l'utilisateur a effectué une recherche.
     if (search) {
-
       // Ajoute les conditions de recherche à la requête.
       query.where((builder) => {
-
         // Recherche dans les informations liées à l'agent.
-        builder.whereHas('agent', (agentQuery) => {
+        builder
+          .whereHas('agent', (agentQuery) => {
+            // Recherche le texte dans le nom de famille.
+            agentQuery
+              .whereILike('last_name', `%${search}%`)
 
-          // Recherche le texte dans le nom de famille.
-          agentQuery
-            .whereILike('last_name', `%${search}%`)
+              // Recherche également le texte dans le prénom.
+              .orWhereILike('first_name', `%${search}%`)
+          })
 
-            // Recherche également le texte dans le prénom.
-            .orWhereILike('first_name', `%${search}%`)
-        })
+          // Recherche également dans les informations liées au pays.
+          .orWhereHas('country', (countryQuery) => {
+            // Recherche le texte dans le nom du pays.
+            countryQuery.whereILike('name_country', `%${search}%`)
+          })
 
-        // Recherche également dans les informations liées au pays.
-        .orWhereHas('country', (countryQuery) => {
-
-          // Recherche le texte dans le nom du pays.
-          countryQuery.whereILike('name_country', `%${search}%`)
-        })
-
-        // Recherche également le texte dans le motif de visite.
-        .orWhereILike('purpose', `%${search}%`)
+          // Recherche également le texte dans le motif de visite.
+          .orWhereILike('purpose', `%${search}%`)
       })
     }
 
@@ -96,7 +89,6 @@ export default class AgentCountryController
 
     // Affiche la page Edge contenant la liste des visites.
     return view.render('pages/agent_country/agent_country', {
-
       // Envoie l'utilisateur connecté à la vue.
       user,
 
@@ -112,9 +104,7 @@ export default class AgentCountryController
   }
 
   // Ajoute une nouvelle visite d'un agent dans un pays.
-  async store({ request, response, session }: HttpContext) 
-  {
-
+  async store({ request, response, session }: HttpContext) {
     // Valide les données reçues du formulaire de création.
     const payload = await request.validateUsing(agentCountryValidator)
 
@@ -143,11 +133,12 @@ export default class AgentCountryController
     const agentName = `${agent.lastName} ${agent.firstName}`
 
     // Vérifie si une visite identique existe déjà.
-    if (existing) 
-    {
-
+    if (existing) {
       // Enregistre un message d'erreur dans la session.
-      session.flash('error', `Cette visite dans ce pays est déjà enregistrée pour l'agent ${agentName} à la date du ${payload.visit_date}.`)
+      session.flash(
+        'error',
+        `Cette visite dans ce pays est déjà enregistrée pour l'agent ${agentName} à la date du ${payload.visit_date}.`
+      )
 
       // Retourne au formulaire précédent.
       return response.redirect().back()
@@ -155,7 +146,6 @@ export default class AgentCountryController
 
     // Crée une nouvelle visite dans la base de données.
     await AgentCountry.create({
-
       // Enregistre l'ID de l'agent.
       agentId: payload.agent_id,
 
@@ -171,15 +161,17 @@ export default class AgentCountryController
     })
 
     // Prépare un message de succès.
-    session.flash('success', `La visite dans le pays a été ajoutée avec succès pour l'agent ${agentName}.`)
+    session.flash(
+      'success',
+      `La visite dans le pays a été ajoutée avec succès pour l'agent ${agentName}.`
+    )
 
     // Redirige vers la page contenant la liste des visites.
     return response.redirect().toRoute('show.agent.country')
   }
 
   // Modifie une visite existante.
-  async update({request, response, params, session, }: HttpContext) 
-  {
+  async update({ request, response, params, session }: HttpContext) {
     // Recherche la visite à modifier grâce à son ID.
     const agentCountry = await AgentCountry.findOrFail(params.id)
 
@@ -214,10 +206,12 @@ export default class AgentCountryController
     const agentName = `${agent.lastName} ${agent.firstName}`
 
     // Vérifie si une autre visite identique existe.
-    if (existing) 
-    {
+    if (existing) {
       // Affiche un message d'erreur.
-      session.flash('error', `Cette visite dans ce pays est déjà enregistrée pour l'agent ${agentName} à la date du ${payload.visit_date}.`)
+      session.flash(
+        'error',
+        `Cette visite dans ce pays est déjà enregistrée pour l'agent ${agentName} à la date du ${payload.visit_date}.`
+      )
 
       // Retourne au formulaire.
       return response.redirect().back()
@@ -240,15 +234,17 @@ export default class AgentCountryController
     await agentCountry.save()
 
     // Prépare un message de succès.
-    session.flash('success', `La visite dans le pays a été modifiée avec succès pour l'agent ${agentName}.`)
+    session.flash(
+      'success',
+      `La visite dans le pays a été modifiée avec succès pour l'agent ${agentName}.`
+    )
 
     // Redirige vers la liste des visites.
     return response.redirect().toRoute('show.agent.country')
   }
 
   // Supprime une visite existante.
-  async destroy({params, response, session,}: HttpContext) 
-  {
+  async destroy({ params, response, session }: HttpContext) {
     // Recherche la visite grâce à son ID.
     const agentCountry = await AgentCountry.findOrFail(params.id)
 

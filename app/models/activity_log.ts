@@ -3,11 +3,10 @@ import { belongsTo } from '@adonisjs/lucid/orm'
 import User from '#models/user'
 import type { BelongsTo } from '@adonisjs/lucid/types/relations'
 
-export default class ActivityLog extends ActivityLogSchema 
-{
-    // Relation avec Users
-    @belongsTo(() => User, {
-        foreignKey: 'userId',
-    })
-    declare user: BelongsTo<typeof User>
+export default class ActivityLog extends ActivityLogSchema {
+  // Relation avec Users
+  @belongsTo(() => User, {
+    foreignKey: 'userId',
+  })
+  declare user: BelongsTo<typeof User>
 }

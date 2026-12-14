@@ -11,7 +11,14 @@ export default class extends BaseSchema {
       table.string('type', 50).notNullable().defaultTo('info')
       table.string('link').nullable()
       table.boolean('is_read').notNullable().defaultTo(false)
-      table.integer('user_id').unsigned().notNullable().references('id').inTable('users').onDelete('CASCADE').onUpdate('CASCADE')
+      table
+        .integer('user_id')
+        .unsigned()
+        .notNullable()
+        .references('id')
+        .inTable('users')
+        .onDelete('CASCADE')
+        .onUpdate('CASCADE')
 
       table.timestamp('created_at')
       table.timestamp('updated_at')

@@ -4,7 +4,22 @@ import vine, { SimpleMessagesProvider } from '@vinejs/vine'
  * Fonction de formatage pour les noms et types de structures.
  */
 const formatStructure = (value: string) => {
-  const motsMinuscules = ['de', 'des', 'du', 'd', 'd’', 'et', 'la', 'le', 'les', 'en', 'au', 'aux', 'pour', 'à']
+  const motsMinuscules = [
+    'de',
+    'des',
+    'du',
+    'd',
+    'd’',
+    'et',
+    'la',
+    'le',
+    'les',
+    'en',
+    'au',
+    'aux',
+    'pour',
+    'à',
+  ]
   const valeur = value.trim()
 
   // Si c'est un sigle / acronyme court en majuscules (ex: DGI, DGRAD, SG, DRH, DAF, DSI)
@@ -34,15 +49,25 @@ const formatStructure = (value: string) => {
  * =====================================================
  */
 const structureSchema = vine.object({
-  name_structure: vine.string().trim().minLength(2).maxLength(150)
+  name_structure: vine
+    .string()
+    .trim()
+    .minLength(2)
+    .maxLength(150)
     .regex(/^[A-Za-zÀ-ÿ0-9]+(?:[\s'’.,()/-][A-Za-zÀ-ÿ0-9]+)*$/)
     .transform(formatStructure),
 
-  type_structure: vine.string().trim().minLength(2).maxLength(60)
+  type_structure: vine
+    .string()
+    .trim()
+    .minLength(2)
+    .maxLength(60)
     .regex(/^[A-Za-zÀ-ÿ0-9]+(?:[\s'’.,()/-][A-Za-zÀ-ÿ0-9]+)*$/)
     .transform(formatStructure),
 
-  parent_structure_id: vine.number().positive()
+  parent_structure_id: vine
+    .number()
+    .positive()
     .exists({
       table: 'structures',
       column: 'id',
@@ -75,11 +100,19 @@ structureValidator.messagesProvider = new SimpleMessagesProvider({
  * =====================================================
  */
 const updateStructureSchema = vine.object({
-  name_structure: vine.string().trim().minLength(2).maxLength(150)
+  name_structure: vine
+    .string()
+    .trim()
+    .minLength(2)
+    .maxLength(150)
     .regex(/^[A-Za-zÀ-ÿ0-9]+(?:[\s'’.,()/-][A-Za-zÀ-ÿ0-9]+)*$/)
     .transform(formatStructure),
 
-  type_structure: vine.string().trim().minLength(2).maxLength(60)
+  type_structure: vine
+    .string()
+    .trim()
+    .minLength(2)
+    .maxLength(60)
     .regex(/^[A-Za-zÀ-ÿ0-9]+(?:[\s'’.,()/-][A-Za-zÀ-ÿ0-9]+)*$/)
     .transform(formatStructure),
 
