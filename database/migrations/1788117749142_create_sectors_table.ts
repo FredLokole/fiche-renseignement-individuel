@@ -7,7 +7,14 @@ export default class extends BaseSchema {
     this.schema.createTable(this.tableName, (table) => {
       table.increments('id')
       table.string('name_sector', 50).notNullable().unique()
-      table.integer('territory_id').unsigned().notNullable().references('id').inTable('territories').onDelete('CASCADE').onUpdate('CASCADE')
+      table
+        .integer('territory_id')
+        .unsigned()
+        .notNullable()
+        .references('id')
+        .inTable('territories')
+        .onDelete('CASCADE')
+        .onUpdate('CASCADE')
 
       table.timestamp('created_at')
       table.timestamp('updated_at')

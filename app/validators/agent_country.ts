@@ -5,7 +5,7 @@ const agentCountrySchema = vine.object({
     table: 'agents',
     column: 'id',
   }),
-  
+
   country_id: vine.number().positive().exists({
     table: 'countries',
     column: 'id',
@@ -13,23 +13,27 @@ const agentCountrySchema = vine.object({
 
   visit_date: vine.date(),
 
-  purpose: vine.string().trim().minLength(3).maxLength(255).regex(/^[A-Za-zÀ-ÿ]+(?:[\s'’-][A-Za-zÀ-ÿ]+)*$/)
-  .transform((value) => {
-        // Transforme tout en minuscules
-        // Exemple : FIN DE STAGE devient fin de stage
-        const texte = value.toLowerCase()
-        // met uniquement la première lettre en majuscule
-        // Exemple : Fin de stage
-        return texte.charAt(0).toUpperCase() + texte.slice(1)
-    }).optional(),
-
+  purpose: vine
+    .string()
+    .trim()
+    .minLength(3)
+    .maxLength(255)
+    .regex(/^[A-Za-zÀ-ÿ]+(?:[\s'’-][A-Za-zÀ-ÿ]+)*$/)
+    .transform((value) => {
+      // Transforme tout en minuscules
+      // Exemple : FIN DE STAGE devient fin de stage
+      const texte = value.toLowerCase()
+      // met uniquement la première lettre en majuscule
+      // Exemple : Fin de stage
+      return texte.charAt(0).toUpperCase() + texte.slice(1)
+    })
+    .optional(),
 })
 
 export const agentCountryValidator = vine.create(agentCountrySchema)
 export const updateAgentCountryValidator = vine.create(agentCountrySchema)
 
 const agentCountryMessages = {
-
   'agent_id.required': 'L’agent est obligatoire.',
   'agent_id.number': 'L’identifiant de l’agent est invalide.',
   'agent_id.positive': 'L’identifiant de l’agent est invalide.',
@@ -43,11 +47,11 @@ const agentCountryMessages = {
   'visit_date.required': 'La date de la visite est obligatoire.',
   'visit_date.date': 'La date de la visite doit être une date valide.',
 
-  'purpose.string': "Le motif de la visite doit être une chaîne de caractères.",
-  'purpose.minLength': "Le motif de la visite doit contenir au moins 3 caractères.",
-  'purpose.maxLength': "Le motif de la visite ne peut pas dépasser 255 caractères.",
-  'purpose.regex': 'Le motif de la visite ne doit contenir que des lettres, des espaces, des tirets ou des apostrophes.'
-
+  'purpose.string': 'Le motif de la visite doit être une chaîne de caractères.',
+  'purpose.minLength': 'Le motif de la visite doit contenir au moins 3 caractères.',
+  'purpose.maxLength': 'Le motif de la visite ne peut pas dépasser 255 caractères.',
+  'purpose.regex':
+    'Le motif de la visite ne doit contenir que des lettres, des espaces, des tirets ou des apostrophes.',
 }
 
 agentCountryValidator.messagesProvider = new SimpleMessagesProvider(agentCountryMessages)

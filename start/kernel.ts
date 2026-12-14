@@ -45,7 +45,7 @@ router.use([
   () => import('#middleware/share_notifications_middleware'),
   // Partager les paramètres de l'application avec Edge
   () => import('#middleware/share_app_settings_middleware'),
-  () => import('#middleware/detect_user_locale_middleware')
+  () => import('#middleware/detect_user_locale_middleware'),
 ])
 
 /**
@@ -55,5 +55,5 @@ router.use([
 export const middleware = router.named({
   guest: () => import('#middleware/guest_middleware'),
   auth: () => import('#middleware/auth_middleware'),
-  checkPermission: () => import('#middleware/check_permission_middleware')
+  checkPermission: () => import('#middleware/check_permission_middleware'),
 })

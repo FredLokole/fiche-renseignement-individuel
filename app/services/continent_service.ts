@@ -1,8 +1,7 @@
-import { translateContinent } from "../utils/continent.ts"
+import { translateContinent } from '../utils/continent.ts'
 
 // Cette interface décrit la structure d'un continent renvoyé par OpenAlex.
-interface OpenAlexContinent 
-{
+interface OpenAlexContinent {
   /// Identifiant fourni par OpenAlex.
   // Exemple : https://openalex.org/continents/Africa
   id: string
@@ -13,24 +12,20 @@ interface OpenAlexContinent
 }
 
 // Cette interface décrit la réponse globale envoyée par OpenAlex.
-interface OpenAlexResponse 
-{
+interface OpenAlexResponse {
   // Liste des continents.
   results: OpenAlexContinent[]
 }
 
 // Service chargé de communiquer avec l'API OpenAlex.
-export default class ContinentService 
-{
+export default class ContinentService {
   //  Récupère les continents depuis OpenAlex.
-  static async getContinents() 
-  {
+  static async getContinents() {
     // Envoie une requête HTTP vers OpenAlex.
     const response = await fetch('https://api.openalex.org/continents')
 
     // Vérifie si la requête a réussi.
-    if (!response.ok) 
-    {
+    if (!response.ok) {
       throw new Error(`Erreur lors de l'appel de l'API : ${response.status}`)
     }
 
@@ -46,9 +41,7 @@ export default class ContinentService
        * Asia → Asie
        * Europe → Europe
        */
-      name: translateContinent(
-        continent.display_name
-      ),
+      name: translateContinent(continent.display_name),
     }))
   }
 }

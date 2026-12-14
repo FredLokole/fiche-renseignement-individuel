@@ -44,8 +44,7 @@ interface ApiMeta {
 }
 
 // Structure générale de la réponse REST Countries.
-interface ApiResponse 
-{
+interface ApiResponse {
   data: {
     // Liste des pays de la page actuelle.
     objects: ApiCountry[]
@@ -57,16 +56,14 @@ interface ApiResponse
 
 // Récupère tous les pays depuis REST Countries.
 // Service chargé de récupérer les pays depuis REST Countries.
-export default class CountryService 
-{
+export default class CountryService {
   /**
    * Récupère tous les pays depuis REST Countries.
    *
    * Les résultats sont récupérés par pages de 100.
    * Ensuite, toutes les pages sont regroupées dans un seul tableau.
    */
-  static async getCountries() 
-  {
+  static async getCountries() {
     // Récupère la clé API depuis le fichier .env.
     const apiKey = env.get('REST_COUNTRIES_API_KEY')
 
@@ -83,17 +80,17 @@ export default class CountryService
 
     // Tableau qui contiendra tous les pays récupérés.
     const allCountries: ApiCountry[] = []
-    
 
     // Continue tant que l'API indique qu'il existe d'autres pages.
     let hasMore = true
 
     while (hasMore) {
       // Construction de l'URL avec la pagination.
-      const url = 'https://api.restcountries.com/countries/v5' + 
-      `?response_fields=names,continents` + 
-      `&limit=${limit}` + 
-      `&offset=${offset}`
+      const url =
+        'https://api.restcountries.com/countries/v5' +
+        `?response_fields=names,continents` +
+        `&limit=${limit}` +
+        `&offset=${offset}`
 
       console.log(`REST Countries : récupération des pays ` + `(offset=${offset}, limit=${limit})`)
 
@@ -132,23 +129,23 @@ export default class CountryService
     }
 
     // Transforme les données de l'API dans le format utilisé par notre application.
-    return allCountries
-      .map((country) => ({
-        // Utilise d'abord le nom français.
-        // Si aucune traduction française n'existe,
-        // utilise le nom commun original.
-        name:
-          country.names.translations?.fra?.common ??
-          country.names.common,
+    return (
+      allCountries
+        .map((country) => ({
+          // Utilise d'abord le nom français.
+          // Si aucune traduction française n'existe,
+          // utilise le nom commun original.
+          name: country.names.translations?.fra?.common ?? country.names.common,
 
-        // Récupère le premier continent du tableau.
-        //  Traduit le continent : 
-        // Africa → Afrique 
-        // Asia → Asie
-        continent: translateContinent(country.continents[0] ?? ''),
-      }))
+          // Récupère le premier continent du tableau.
+          //  Traduit le continent :
+          // Africa → Afrique
+          // Asia → Asie
+          continent: translateContinent(country.continents[0] ?? ''),
+        }))
 
-    // Trie les pays par ordre alphabétique français en tenant compte du français.
-    .sort((a, b) =>a.name.localeCompare(b.name, 'fr'))
-  } 
+        // Trie les pays par ordre alphabétique français en tenant compte du français.
+        .sort((a, b) => a.name.localeCompare(b.name, 'fr'))
+    )
+  }
 }

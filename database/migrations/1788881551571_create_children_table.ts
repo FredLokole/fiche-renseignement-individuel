@@ -15,14 +15,35 @@ export default class extends BaseSchema {
       table.string('observation_child', 255).nullable()
 
       // Agent auquel l'enfant est rattaché.
-      table.integer('agent_id').unsigned().notNullable().references('id').inTable('agents').onDelete('RESTRICT').onUpdate('CASCADE')
+      table
+        .integer('agent_id')
+        .unsigned()
+        .notNullable()
+        .references('id')
+        .inTable('agents')
+        .onDelete('RESTRICT')
+        .onUpdate('CASCADE')
 
       // Empêche de créer deux fois le même enfant pour un même agent.
       table.unique(['agent_id', 'full_name_child', 'date_birth_child'])
 
       // Utilisateurs responsables de la création et de la modification.
-      table.integer('created_by').unsigned().nullable().references('id').inTable('users').onDelete('SET NULL').onUpdate('CASCADE')
-      table.integer('updated_by').unsigned().nullable().references('id').inTable('users').onDelete('SET NULL').onUpdate('CASCADE')
+      table
+        .integer('created_by')
+        .unsigned()
+        .nullable()
+        .references('id')
+        .inTable('users')
+        .onDelete('SET NULL')
+        .onUpdate('CASCADE')
+      table
+        .integer('updated_by')
+        .unsigned()
+        .nullable()
+        .references('id')
+        .inTable('users')
+        .onDelete('SET NULL')
+        .onUpdate('CASCADE')
 
       // Dates de traçabilité.
       table.timestamp('created_at').notNullable()

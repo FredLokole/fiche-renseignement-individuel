@@ -18,90 +18,89 @@ import DomainExpertise from '#models/domain_expertise'
 import Countrie from '#models/countrie'
 import LetterMission from '#models/letter_mission'
 
-export default class Agent extends AgentSchema 
-{
-    // LES RELATIONS
+export default class Agent extends AgentSchema {
+  // LES RELATIONS
 
-    // Un agent a une nationalité
-    @belongsTo(() => Nationalitie, {
-        foreignKey: 'nationalityId',
-    })
-    declare nationality: BelongsTo<typeof Nationalitie>
+  // Un agent a une nationalité
+  @belongsTo(() => Nationalitie, {
+    foreignKey: 'nationalityId',
+  })
+  declare nationality: BelongsTo<typeof Nationalitie>
 
-    // Un agent a un supérieur hiérarchique
-    @belongsTo(() => HierarchicalSupervisor, {
-        foreignKey: 'supervisorId',
-    })
-    declare supervisor: BelongsTo<typeof HierarchicalSupervisor>
+  // Un agent a un supérieur hiérarchique
+  @belongsTo(() => HierarchicalSupervisor, {
+    foreignKey: 'supervisorId',
+  })
+  declare supervisor: BelongsTo<typeof HierarchicalSupervisor>
 
-    // Un agent appartient à un secteur
-    @belongsTo(() => Sector, {
-        foreignKey: 'sectorId',
-    })
-    declare sector: BelongsTo<typeof Sector>
+  // Un agent appartient à un secteur
+  @belongsTo(() => Sector, {
+    foreignKey: 'sectorId',
+  })
+  declare sector: BelongsTo<typeof Sector>
 
-    // Utilisateur ayant créé l'agent
-    @belongsTo(() => User, {
-        foreignKey: 'createdBy',
-    })
-    declare creator: BelongsTo<typeof User>
+  // Utilisateur ayant créé l'agent
+  @belongsTo(() => User, {
+    foreignKey: 'createdBy',
+  })
+  declare creator: BelongsTo<typeof User>
 
-    // Utilisateur ayant modifié l'agent
-    @belongsTo(() => User, {
-        foreignKey: 'updatedBy',
-    })
-    declare updater: BelongsTo<typeof User>
+  // Utilisateur ayant modifié l'agent
+  @belongsTo(() => User, {
+    foreignKey: 'updatedBy',
+  })
+  declare updater: BelongsTo<typeof User>
 
-    // RELATION : AGENT → PARENTS
-    // Un agent peut avoir plusieurs parents, avec un seul parent par type.
-    @hasMany(() => Parent, {
-        foreignKey: 'agentId',
-    })
-    declare parents: HasMany<typeof Parent>
+  // RELATION : AGENT → PARENTS
+  // Un agent peut avoir plusieurs parents, avec un seul parent par type.
+  @hasMany(() => Parent, {
+    foreignKey: 'agentId',
+  })
+  declare parents: HasMany<typeof Parent>
 
-    // RELATION : AGENT → ENFANTS
-    // Un agent peut avoir plusieurs enfants.
-    @hasMany(() => Child, {
-        foreignKey: 'agentId',
-    })
-    declare children: HasMany<typeof Child>
+  // RELATION : AGENT → ENFANTS
+  // Un agent peut avoir plusieurs enfants.
+  @hasMany(() => Child, {
+    foreignKey: 'agentId',
+  })
+  declare children: HasMany<typeof Child>
 
-    // Un agent peut avoir zéro ou un seul conjoint.
-    @hasOne(() => Spouse, {
-        foreignKey: 'agentId',
-    })
-    declare spouse: HasOne<typeof Spouse>
+  // Un agent peut avoir zéro ou un seul conjoint.
+  @hasOne(() => Spouse, {
+    foreignKey: 'agentId',
+  })
+  declare spouse: HasOne<typeof Spouse>
 
-    // RELATION : AGENT → EXPERIENCE PROFESSIONNELLE
-    // Un agent peut exercer aucune ou plusieurs experience professionnelles.
-    @hasMany(() => ProfessionalExperience, {
-        foreignKey: 'agentId',
-    })
-    declare experiences: HasMany<typeof ProfessionalExperience>
+  // RELATION : AGENT → EXPERIENCE PROFESSIONNELLE
+  // Un agent peut exercer aucune ou plusieurs experience professionnelles.
+  @hasMany(() => ProfessionalExperience, {
+    foreignKey: 'agentId',
+  })
+  declare experiences: HasMany<typeof ProfessionalExperience>
 
-    // Un agent peut avoir plusieurs études faites.
-    @hasMany(() => Study, {
-        foreignKey: 'agentId',
-    })
-    declare studies: HasMany<typeof Study>
+  // Un agent peut avoir plusieurs études faites.
+  @hasMany(() => Study, {
+    foreignKey: 'agentId',
+  })
+  declare studies: HasMany<typeof Study>
 
-    // RELATION : AGENT → DOSSIER DISCIPLIANAIRE
-    // Un agent peut avoir plusieurs dossiers disciplinaires au cours de sa carrière.
-    @hasMany(() => DisciplinaryFile, {
-        foreignKey: 'agentId',
-    })
-    declare disciplinaryFiles: HasMany<typeof DisciplinaryFile>
+  // RELATION : AGENT → DOSSIER DISCIPLIANAIRE
+  // Un agent peut avoir plusieurs dossiers disciplinaires au cours de sa carrière.
+  @hasMany(() => DisciplinaryFile, {
+    foreignKey: 'agentId',
+  })
+  declare disciplinaryFiles: HasMany<typeof DisciplinaryFile>
 
-    // RELATION : AGENT → SITUATION ADMINISTRATIVE
-    // Un Agent possède plusieurs Situations Administratives
-    @hasMany(() => SituationAdministrative, {
-        foreignKey: 'agentId',
-    })
-    declare situationsAdministratives: HasMany<typeof SituationAdministrative>
+  // RELATION : AGENT → SITUATION ADMINISTRATIVE
+  // Un Agent possède plusieurs Situations Administratives
+  @hasMany(() => SituationAdministrative, {
+    foreignKey: 'agentId',
+  })
+  declare situationsAdministratives: HasMany<typeof SituationAdministrative>
 
-    // RELATION : AGENT → FORMATIONS CONTINUES
-    // Un agent peut suivre plusieurs formations continues.
-    @manyToMany(() => TrainingContinuou, {
+  // RELATION : AGENT → FORMATIONS CONTINUES
+  // Un agent peut suivre plusieurs formations continues.
+  @manyToMany(() => TrainingContinuou, {
     // Table intermédiaire entre agents et formations
     pivotTable: 'agent_trainings',
 
@@ -116,13 +115,12 @@ export default class Agent extends AgentSchema
 
     // La table pivot possède created_at et updated_at
     pivotTimestamps: true,
-    })
-    declare trainings: ManyToMany<typeof TrainingContinuou>
+  })
+  declare trainings: ManyToMany<typeof TrainingContinuou>
 
-
-    // RELATION : AGENT → LANGUES
-    // Un agent peut parler plusieurs langues.
-    @manyToMany(() => Language, {
+  // RELATION : AGENT → LANGUES
+  // Un agent peut parler plusieurs langues.
+  @manyToMany(() => Language, {
     // Table intermédiaire entre agents et langues
     pivotTable: 'agent_languages',
 
@@ -137,13 +135,12 @@ export default class Agent extends AgentSchema
 
     // La table pivot possède created_at et updated_at
     pivotTimestamps: true,
-    })
-    declare languages: ManyToMany<typeof Language>
+  })
+  declare languages: ManyToMany<typeof Language>
 
-
-    // RELATION : AGENT → DOMAINES D'EXPERTISE
-    // Un agent peut avoir plusieurs domaines d'expertise.
-    @manyToMany(() => DomainExpertise, {
+  // RELATION : AGENT → DOMAINES D'EXPERTISE
+  // Un agent peut avoir plusieurs domaines d'expertise.
+  @manyToMany(() => DomainExpertise, {
     // Table intermédiaire entre agents et domaines d'expertise
     pivotTable: 'agent_expertises',
 
@@ -158,12 +155,12 @@ export default class Agent extends AgentSchema
 
     // La table pivot possède created_at et updated_at
     pivotTimestamps: true,
-    })
-    declare expertises: ManyToMany<typeof DomainExpertise>
+  })
+  declare expertises: ManyToMany<typeof DomainExpertise>
 
-    // RELATION : AGENT → PAYS VISITES
-    // Un Agent peut visiter plusieurs pays.
-    @manyToMany(() => Countrie, {
+  // RELATION : AGENT → PAYS VISITES
+  // Un Agent peut visiter plusieurs pays.
+  @manyToMany(() => Countrie, {
     // Table intermédiaire entre agents et pays
     pivotTable: 'agent_countries',
 
@@ -178,14 +175,12 @@ export default class Agent extends AgentSchema
 
     // La table pivot possède created_at et updated_at
     pivotTimestamps: true,
-    })
-    declare countries: ManyToMany<typeof Countrie>
+  })
+  declare countries: ManyToMany<typeof Countrie>
 
-    // RELATION : AGENT → LETTRE DE MISSION
-    @hasMany(() => LetterMission, {
-        foreignKey: 'agentId',
-    })
-    declare lettersMissions: HasMany<typeof LetterMission>
+  // RELATION : AGENT → LETTRE DE MISSION
+  @hasMany(() => LetterMission, {
+    foreignKey: 'agentId',
+  })
+  declare lettersMissions: HasMany<typeof LetterMission>
 }
-
-

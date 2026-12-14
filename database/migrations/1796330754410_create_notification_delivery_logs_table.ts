@@ -5,13 +5,24 @@ export default class extends BaseSchema {
 
   async up() {
     this.schema.createTable(this.tableName, (table) => {
-
       table.increments('id')
       // Utilisateur destinataire
-      table.integer('user_id').unsigned().notNullable().references('users.id').onDelete('CASCADE').onUpdate('CASCADE')
+      table
+        .integer('user_id')
+        .unsigned()
+        .notNullable()
+        .references('users.id')
+        .onDelete('CASCADE')
+        .onUpdate('CASCADE')
       // Notification interne associée (facultative)
-      table.integer('notification_id').unsigned().nullable().references('notifications.id').onDelete('SET NULL').onUpdate('CASCADE')
-      
+      table
+        .integer('notification_id')
+        .unsigned()
+        .nullable()
+        .references('notifications.id')
+        .onDelete('SET NULL')
+        .onUpdate('CASCADE')
+
       // Informations de la notification
       table.string('title').notNullable()
       table.text('message').notNullable()
@@ -34,10 +45,8 @@ export default class extends BaseSchema {
       table.index(['status'])
       table.index(['created_at'])
 
-
       table.timestamp('created_at').notNullable()
       table.timestamp('updated_at').nullable()
-
     })
   }
 

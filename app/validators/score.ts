@@ -31,7 +31,7 @@ const scoreMessages = {
   'criterion_id.required': "Le critère d'évaluation est obligatoire.",
   'criterion_id.number': "L'identifiant du critère est invalide.",
   'criterion_id.positive': "L'identifiant du critère est invalide.",
-  'criterion_id.database.exists': "Le critère sélectionné est introuvable.",
+  'criterion_id.database.exists': 'Le critère sélectionné est introuvable.',
 
   'value.required': 'La note est obligatoire.',
   'value.number': 'La note doit être un nombre valide.',

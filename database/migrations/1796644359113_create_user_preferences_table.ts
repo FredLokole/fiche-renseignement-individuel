@@ -5,12 +5,18 @@ export default class extends BaseSchema {
 
   async up() {
     this.schema.createTable(this.tableName, (table) => {
-      
       // Identifiant de la préférence
       table.increments('id')
 
       // Utilisateur auquel appartiennent ces préférences
-      table.integer('user_id').unsigned().notNullable().unique().references('users.id').onDelete('CASCADE').onUpdate('CASCADE')
+      table
+        .integer('user_id')
+        .unsigned()
+        .notNullable()
+        .unique()
+        .references('users.id')
+        .onDelete('CASCADE')
+        .onUpdate('CASCADE')
 
       // =====================================================
       // APPARENCE
@@ -53,7 +59,6 @@ export default class extends BaseSchema {
       // Dates de création et de modification
       table.timestamp('created_at')
       table.timestamp('updated_at')
-      
     })
   }
 

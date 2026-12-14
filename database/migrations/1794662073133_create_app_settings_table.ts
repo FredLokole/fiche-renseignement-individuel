@@ -11,7 +11,10 @@ export default class extends BaseSchema {
       // IDENTITÉ DE L'APPLICATION
       // ============================================
       table.string('app_name', 100).notNullable().defaultTo('SIGRI v2.0')
-      table.string('full_name', 150).notNullable().defaultTo('Système Intrégé de Gestion des Renseignements Individuels')
+      table
+        .string('full_name', 150)
+        .notNullable()
+        .defaultTo('Système Intrégé de Gestion des Renseignements Individuels')
       table.string('acronym', 30).notNullable().defaultTo('SIGRI')
       table.text('description').nullable()
       table.string('logo', 255).nullable()
@@ -26,7 +29,13 @@ export default class extends BaseSchema {
       table.string('website', 150).nullable()
 
       // Utilisateur ayant modifié le parametre
-      table.integer('updated_by').unsigned().nullable().references('users.id').onDelete('SET NULL').onUpdate('CASCADE')
+      table
+        .integer('updated_by')
+        .unsigned()
+        .nullable()
+        .references('users.id')
+        .onDelete('SET NULL')
+        .onUpdate('CASCADE')
 
       table.timestamp('created_at')
       table.timestamp('updated_at')

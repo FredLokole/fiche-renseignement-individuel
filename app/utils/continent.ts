@@ -2,14 +2,13 @@
  * Traduction des noms de continents
  * de l'anglais vers le français.
  */
-export const continentTranslations: Record<string, string> = 
-{
-  Africa: 'Afrique',
-  Antarctica: 'Antarctique',
-  Asia: 'Asie',
-  Europe: 'Europe',
+export const continentTranslations: Record<string, string> = {
+  'Africa': 'Afrique',
+  'Antarctica': 'Antarctique',
+  'Asia': 'Asie',
+  'Europe': 'Europe',
   'North America': 'Amérique du Nord',
-  Oceania: 'Océanie',
+  'Oceania': 'Océanie',
   'South America': 'Amérique du Sud',
 }
 
@@ -20,7 +19,6 @@ export const continentTranslations: Record<string, string> =
  * translateContinent('Africa')
  * retourne : 'Afrique'
  */
-export function translateContinent(name: string): string 
-{
+export function translateContinent(name: string): string {
   return continentTranslations[name] ?? name
 }

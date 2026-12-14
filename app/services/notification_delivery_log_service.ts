@@ -12,9 +12,7 @@ type NotificationStatus = 'sent' | 'failed'
 // =====================================================
 // SERVICE D'HISTORIQUE DES NOTIFICATIONS
 // =====================================================
-export default class NotificationDeliveryLogService 
-{
-
+export default class NotificationDeliveryLogService {
   /**
    * Enregistre une tentative d'envoi de notification.
    */
@@ -27,9 +25,7 @@ export default class NotificationDeliveryLogService
     status: NotificationStatus
     errorMessage?: string | null
   }): Promise<void> {
-
-    try 
-    {
+    try {
       await NotificationDeliveryLog.create({
         userId: data.userId,
         notificationId: data.notificationId ?? null,
@@ -42,10 +38,7 @@ export default class NotificationDeliveryLogService
         // La date est renseignée uniquement si l'envoi réussit.
         sentAt: data.status === 'sent' ? DateTime.now() : null,
       })
-
-    } 
-    catch (error) 
-    {
+    } catch (error) {
       console.error('Erreur lors de l’enregistrement de l’historique des notifications :', error)
     }
   }

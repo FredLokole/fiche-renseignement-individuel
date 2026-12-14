@@ -57,5 +57,4 @@ export default await Env.create(new URL('../', import.meta.url), {
 
   // country API
   REST_COUNTRIES_API_KEY: Env.schema.string(),
-
 })

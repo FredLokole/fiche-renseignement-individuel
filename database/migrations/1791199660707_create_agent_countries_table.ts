@@ -10,11 +10,23 @@ export default class extends BaseSchema {
       table.date('visit_date').notNullable()
       // Motif de la visite du pays par l'agent (optionnel)
       table.string('purpose', 255).nullable()
-      
+
       // Table de liaison entre les agents et les pays visités
-      table.integer('agent_id').unsigned().notNullable().references('agents.id').onDelete('CASCADE').onUpdate('CASCADE')
+      table
+        .integer('agent_id')
+        .unsigned()
+        .notNullable()
+        .references('agents.id')
+        .onDelete('CASCADE')
+        .onUpdate('CASCADE')
       // Table de liaison entre les agents et les pays visités
-      table.integer('country_id').unsigned().notNullable().references('countries.id').onDelete('CASCADE').onUpdate('CASCADE')
+      table
+        .integer('country_id')
+        .unsigned()
+        .notNullable()
+        .references('countries.id')
+        .onDelete('CASCADE')
+        .onUpdate('CASCADE')
 
       // Empêche d'associer deux fois le même agent au même pays à la même date de visite
       table.unique(['agent_id', 'country_id', 'visit_date'])

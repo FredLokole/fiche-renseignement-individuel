@@ -3,8 +3,7 @@
 import axios from 'axios'
 
 // Définit la structure d'une province retournée par Open Admin Data.
-export interface OpenAdminProvince 
-{
+export interface OpenAdminProvince {
   // Identifiant unique de la province.
   id: string
 
@@ -27,11 +26,9 @@ export interface OpenAdminProvince
 }
 
 // Décrit la structure complète de la réponse envoyée par l'API.
-interface OpenAdminProvinceResponse 
-{
+interface OpenAdminProvinceResponse {
   // Informations concernant le pays.
   country: {
-
     // Code ISO du pays.
     // Pour la RDC, il s'agit généralement de "CD".
     code: string
@@ -42,7 +39,6 @@ interface OpenAdminProvinceResponse
 
   // Informations concernant le niveau administratif demandé.
   level: {
-
     // Identifiant du niveau administratif.
     // Exemple : province.
     key: string
@@ -65,8 +61,7 @@ interface OpenAdminProvinceResponse
 // Déclare la classe ProvinceService.
 // Cette classe contient la logique permettant de communiquer
 // avec l'API Open Admin Data pour récupérer les provinces.
-export default class ProvinceService 
-{
+export default class ProvinceService {
   // Déclare l'URL de l'API Open Admin Data.
   // "private" signifie que cette constante ne peut être utilisée
   // directement qu'à l'intérieur de cette classe.
@@ -86,19 +81,15 @@ export default class ProvinceService
   // "Promise<OpenAdminProvince[]>" signifie que la méthode
   // retournera, après son exécution, un tableau de provinces.
   public static async getProvinces(): Promise<OpenAdminProvince[]> {
-
     // Commence un bloc "try".
     // Le code à l'intérieur sera surveillé afin de détecter
     // les éventuelles erreurs.
     try {
-
-
       // Envoie une requête HTTP GET vers l'API Open Admin Data.
       // "await" attend que l'API réponde avant de continuer.
       // "<OpenAdminProvinceResponse>" indique à TypeScript
       // la structure attendue de la réponse.
       const response = await axios.get<OpenAdminProvinceResponse>(
-
         // Utilise l'URL définie précédemment.
         this.API_URL,
 
@@ -122,13 +113,9 @@ export default class ProvinceService
       // Le reste des informations de la réponse
       // (country, level, count) n'est pas retourné.
       return response.data.entities
-
-    }
-
-    // Si une erreur se produit dans le bloc try,
-    // l'exécution arrive ici.
-    catch (error) 
-    {
+    } catch (error) {
+      // Si une erreur se produit dans le bloc try,
+      // l'exécution arrive ici.
       // Affiche l'erreur complète dans le terminal.
       console.error('Erreur Open Admin Data :', error)
 

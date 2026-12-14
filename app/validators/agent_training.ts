@@ -19,7 +19,10 @@ const agentTrainingSchema = vine.object({
   }),
 
   // Année au cours de laquelle la formation a été suivie
-  year_training: vine.number().min(1950).max(new Date().getFullYear() + 1),
+  year_training: vine
+    .number()
+    .min(1950)
+    .max(new Date().getFullYear() + 1),
 
   // Attestation ou certificat obtenu
   certificate_obtained: vine.boolean().optional(),
@@ -44,7 +47,7 @@ const agentTrainingMessages = {
   'year_training.min': "L'année de formation doit être supérieure ou égale à 1950.",
   'year_training.max': "L'année de formation indiquée est invalide.",
 
-  'certificate_obtained.boolean': "La valeur pour le certificat obtenu est invalide.",
+  'certificate_obtained.boolean': 'La valeur pour le certificat obtenu est invalide.',
 }
 
 agentTrainingValidator.messagesProvider = new SimpleMessagesProvider(agentTrainingMessages)

@@ -13,12 +13,31 @@ export default class extends BaseSchema {
       table.text('observation').nullable()
 
       // Relation avec la lettre de mission
-      table.integer('letter_id').unsigned().notNullable().references('id').inTable('letter_missions').onDelete('RESTRICT').onUpdate('CASCADE')
+      table
+        .integer('letter_id')
+        .unsigned()
+        .notNullable()
+        .references('id')
+        .inTable('letter_missions')
+        .onDelete('RESTRICT')
+        .onUpdate('CASCADE')
 
-      // Utilisateur ayant créé l'évaluation 
-      table.integer('created_by').unsigned().nullable().references('users.id').onDelete('SET NULL').onUpdate('CASCADE')
-      // Utilisateur ayant modifié l'évaluation 
-      table.integer('updated_by').unsigned().nullable().references('users.id').onDelete('SET NULL').onUpdate('CASCADE')
+      // Utilisateur ayant créé l'évaluation
+      table
+        .integer('created_by')
+        .unsigned()
+        .nullable()
+        .references('users.id')
+        .onDelete('SET NULL')
+        .onUpdate('CASCADE')
+      // Utilisateur ayant modifié l'évaluation
+      table
+        .integer('updated_by')
+        .unsigned()
+        .nullable()
+        .references('users.id')
+        .onDelete('SET NULL')
+        .onUpdate('CASCADE')
 
       table.timestamp('created_at')
       table.timestamp('updated_at')

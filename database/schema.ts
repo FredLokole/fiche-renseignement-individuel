@@ -8,7 +8,17 @@ import { BaseModel, column } from '@adonisjs/lucid/orm'
 import { DateTime } from 'luxon'
 
 export class ActivityLogSchema extends BaseModel {
-  static $columns = ['action', 'actorName', 'createdAt', 'description', 'id', 'subjectId', 'subjectType', 'updatedAt', 'userId'] as const
+  static $columns = [
+    'action',
+    'actorName',
+    'createdAt',
+    'description',
+    'id',
+    'subjectId',
+    'subjectType',
+    'updatedAt',
+    'userId',
+  ] as const
   $columns = ActivityLogSchema.$columns
   @column()
   declare action: string
@@ -31,7 +41,15 @@ export class ActivityLogSchema extends BaseModel {
 }
 
 export class AgentCountrySchema extends BaseModel {
-  static $columns = ['agentId', 'countryId', 'createdAt', 'id', 'purpose', 'updatedAt', 'visitDate'] as const
+  static $columns = [
+    'agentId',
+    'countryId',
+    'createdAt',
+    'id',
+    'purpose',
+    'updatedAt',
+    'visitDate',
+  ] as const
   $columns = AgentCountrySchema.$columns
   @column()
   declare agentId: number
@@ -50,7 +68,15 @@ export class AgentCountrySchema extends BaseModel {
 }
 
 export class AgentExpertiseSchema extends BaseModel {
-  static $columns = ['agentId', 'createdAt', 'domainId', 'id', 'levelExpertise', 'updatedAt', 'yearsExperience'] as const
+  static $columns = [
+    'agentId',
+    'createdAt',
+    'domainId',
+    'id',
+    'levelExpertise',
+    'updatedAt',
+    'yearsExperience',
+  ] as const
   $columns = AgentExpertiseSchema.$columns
   @column()
   declare agentId: number
@@ -69,7 +95,14 @@ export class AgentExpertiseSchema extends BaseModel {
 }
 
 export class AgentLanguageSchema extends BaseModel {
-  static $columns = ['agentId', 'createdAt', 'id', 'languageId', 'levelLanguage', 'updatedAt'] as const
+  static $columns = [
+    'agentId',
+    'createdAt',
+    'id',
+    'languageId',
+    'levelLanguage',
+    'updatedAt',
+  ] as const
   $columns = AgentLanguageSchema.$columns
   @column()
   declare agentId: number
@@ -86,7 +119,15 @@ export class AgentLanguageSchema extends BaseModel {
 }
 
 export class AgentTrainingSchema extends BaseModel {
-  static $columns = ['agentId', 'certificateObtained', 'createdAt', 'id', 'trainingId', 'updatedAt', 'yearTraining'] as const
+  static $columns = [
+    'agentId',
+    'certificateObtained',
+    'createdAt',
+    'id',
+    'trainingId',
+    'updatedAt',
+    'yearTraining',
+  ] as const
   $columns = AgentTrainingSchema.$columns
   @column()
   declare agentId: number
@@ -105,7 +146,27 @@ export class AgentTrainingSchema extends BaseModel {
 }
 
 export class AgentSchema extends BaseModel {
-  static $columns = ['address', 'createdAt', 'createdBy', 'dateOfBirth', 'email', 'firstName', 'gender', 'id', 'lastName', 'maritalStatus', 'middleName', 'nationalityId', 'phoneNumber', 'photo', 'placeOfBirth', 'sectorId', 'supervisorId', 'updatedAt', 'updatedBy'] as const
+  static $columns = [
+    'address',
+    'createdAt',
+    'createdBy',
+    'dateOfBirth',
+    'email',
+    'firstName',
+    'gender',
+    'id',
+    'lastName',
+    'maritalStatus',
+    'middleName',
+    'nationalityId',
+    'phoneNumber',
+    'photo',
+    'placeOfBirth',
+    'sectorId',
+    'supervisorId',
+    'updatedAt',
+    'updatedBy',
+  ] as const
   $columns = AgentSchema.$columns
   @column()
   declare address: string
@@ -148,7 +209,30 @@ export class AgentSchema extends BaseModel {
 }
 
 export class AppSettingSchema extends BaseModel {
-  static $columns = ['acronym', 'agentsNotificationsEnabled', 'appName', 'createdAt', 'description', 'disciplineNotificationsEnabled', 'emailEnabled', 'evaluationsNotificationsEnabled', 'fullName', 'id', 'inAppEnabled', 'institutionAddress', 'institutionEmail', 'institutionName', 'institutionPhone', 'logo', 'notificationsEnabled', 'smsEnabled', 'updatedAt', 'updatedBy', 'usersNotificationsEnabled', 'website'] as const
+  static $columns = [
+    'acronym',
+    'agentsNotificationsEnabled',
+    'appName',
+    'createdAt',
+    'description',
+    'disciplineNotificationsEnabled',
+    'emailEnabled',
+    'evaluationsNotificationsEnabled',
+    'fullName',
+    'id',
+    'inAppEnabled',
+    'institutionAddress',
+    'institutionEmail',
+    'institutionName',
+    'institutionPhone',
+    'logo',
+    'notificationsEnabled',
+    'smsEnabled',
+    'updatedAt',
+    'updatedBy',
+    'usersNotificationsEnabled',
+    'website',
+  ] as const
   $columns = AppSettingSchema.$columns
   @column()
   declare acronym: string
@@ -197,7 +281,18 @@ export class AppSettingSchema extends BaseModel {
 }
 
 export class ChildSchema extends BaseModel {
-  static $columns = ['agentId', 'createdAt', 'createdBy', 'dateBirthChild', 'fullNameChild', 'id', 'observationChild', 'statusChild', 'updatedAt', 'updatedBy'] as const
+  static $columns = [
+    'agentId',
+    'createdAt',
+    'createdBy',
+    'dateBirthChild',
+    'fullNameChild',
+    'id',
+    'observationChild',
+    'statusChild',
+    'updatedAt',
+    'updatedBy',
+  ] as const
   $columns = ChildSchema.$columns
   @column()
   declare agentId: number
@@ -250,7 +345,15 @@ export class CountrySchema extends BaseModel {
 }
 
 export class CriteriaEvaluationSchema extends BaseModel {
-  static $columns = ['createdAt', 'description', 'id', 'labelCriterion', 'maximumScore', 'updatedAt', 'weighting'] as const
+  static $columns = [
+    'createdAt',
+    'description',
+    'id',
+    'labelCriterion',
+    'maximumScore',
+    'updatedAt',
+    'weighting',
+  ] as const
   $columns = CriteriaEvaluationSchema.$columns
   @column.dateTime({ autoCreate: true })
   declare createdAt: DateTime | null
@@ -269,7 +372,20 @@ export class CriteriaEvaluationSchema extends BaseModel {
 }
 
 export class DisciplinaryFileSchema extends BaseModel {
-  static $columns = ['agentId', 'chargeAgainst', 'closingDate', 'createdAt', 'createdBy', 'decision', 'id', 'openingDate', 'penaltyImposed', 'updatedAt', 'updatedBy', 'upheldCharges'] as const
+  static $columns = [
+    'agentId',
+    'chargeAgainst',
+    'closingDate',
+    'createdAt',
+    'createdBy',
+    'decision',
+    'id',
+    'openingDate',
+    'penaltyImposed',
+    'updatedAt',
+    'updatedBy',
+    'upheldCharges',
+  ] as const
   $columns = DisciplinaryFileSchema.$columns
   @column()
   declare agentId: number
@@ -311,7 +427,16 @@ export class DomainExpertiseSchema extends BaseModel {
 }
 
 export class EvaluationScoreSchema extends BaseModel {
-  static $columns = ['createdAt', 'createdBy', 'criterionId', 'evaluationId', 'id', 'updatedAt', 'updatedBy', 'value'] as const
+  static $columns = [
+    'createdAt',
+    'createdBy',
+    'criterionId',
+    'evaluationId',
+    'id',
+    'updatedAt',
+    'updatedBy',
+    'value',
+  ] as const
   $columns = EvaluationScoreSchema.$columns
   @column.dateTime({ autoCreate: true })
   declare createdAt: DateTime | null
@@ -332,7 +457,19 @@ export class EvaluationScoreSchema extends BaseModel {
 }
 
 export class EvaluationSchema extends BaseModel {
-  static $columns = ['averageScore', 'createdAt', 'createdBy', 'evaluationDate', 'id', 'letterId', 'observation', 'rating', 'resultsObtained', 'updatedAt', 'updatedBy'] as const
+  static $columns = [
+    'averageScore',
+    'createdAt',
+    'createdBy',
+    'evaluationDate',
+    'id',
+    'letterId',
+    'observation',
+    'rating',
+    'resultsObtained',
+    'updatedAt',
+    'updatedBy',
+  ] as const
   $columns = EvaluationSchema.$columns
   @column()
   declare averageScore: string | null
@@ -415,7 +552,20 @@ export class LanguageSchema extends BaseModel {
 }
 
 export class LetterMissionSchema extends BaseModel {
-  static $columns = ['agentId', 'createdAt', 'createdBy', 'description', 'expectedResult', 'id', 'letterDate', 'objective', 'periodId', 'reference', 'updatedAt', 'updatedBy'] as const
+  static $columns = [
+    'agentId',
+    'createdAt',
+    'createdBy',
+    'description',
+    'expectedResult',
+    'id',
+    'letterDate',
+    'objective',
+    'periodId',
+    'reference',
+    'updatedAt',
+    'updatedBy',
+  ] as const
   $columns = LetterMissionSchema.$columns
   @column()
   declare agentId: number
@@ -457,7 +607,19 @@ export class NationalitySchema extends BaseModel {
 }
 
 export class NotificationDeliveryLogSchema extends BaseModel {
-  static $columns = ['channel', 'createdAt', 'errorMessage', 'id', 'message', 'notificationId', 'sentAt', 'status', 'title', 'updatedAt', 'userId'] as const
+  static $columns = [
+    'channel',
+    'createdAt',
+    'errorMessage',
+    'id',
+    'message',
+    'notificationId',
+    'sentAt',
+    'status',
+    'title',
+    'updatedAt',
+    'userId',
+  ] as const
   $columns = NotificationDeliveryLogSchema.$columns
   @column()
   declare channel: string
@@ -484,7 +646,15 @@ export class NotificationDeliveryLogSchema extends BaseModel {
 }
 
 export class NotificationPreferenceSchema extends BaseModel {
-  static $columns = ['createdAt', 'emailEnabled', 'id', 'inAppEnabled', 'smsEnabled', 'updatedAt', 'userId'] as const
+  static $columns = [
+    'createdAt',
+    'emailEnabled',
+    'id',
+    'inAppEnabled',
+    'smsEnabled',
+    'updatedAt',
+    'userId',
+  ] as const
   $columns = NotificationPreferenceSchema.$columns
   @column.dateTime({ autoCreate: true })
   declare createdAt: DateTime
@@ -503,7 +673,17 @@ export class NotificationPreferenceSchema extends BaseModel {
 }
 
 export class NotificationSchema extends BaseModel {
-  static $columns = ['createdAt', 'id', 'isRead', 'link', 'message', 'title', 'type', 'updatedAt', 'userId'] as const
+  static $columns = [
+    'createdAt',
+    'id',
+    'isRead',
+    'link',
+    'message',
+    'title',
+    'type',
+    'updatedAt',
+    'userId',
+  ] as const
   $columns = NotificationSchema.$columns
   @column.dateTime({ autoCreate: true })
   declare createdAt: DateTime | null
@@ -526,7 +706,17 @@ export class NotificationSchema extends BaseModel {
 }
 
 export class ParentSchema extends BaseModel {
-  static $columns = ['agentId', 'createdAt', 'createdBy', 'fullNameParent', 'id', 'statusParent', 'typeParent', 'updatedAt', 'updatedBy'] as const
+  static $columns = [
+    'agentId',
+    'createdAt',
+    'createdBy',
+    'fullNameParent',
+    'id',
+    'statusParent',
+    'typeParent',
+    'updatedAt',
+    'updatedBy',
+  ] as const
   $columns = ParentSchema.$columns
   @column()
   declare agentId: number
@@ -549,7 +739,15 @@ export class ParentSchema extends BaseModel {
 }
 
 export class PeriodSchema extends BaseModel {
-  static $columns = ['createdAt', 'endDate', 'id', 'namePeriod', 'startDate', 'typePeriod', 'updatedAt'] as const
+  static $columns = [
+    'createdAt',
+    'endDate',
+    'id',
+    'namePeriod',
+    'startDate',
+    'typePeriod',
+    'updatedAt',
+  ] as const
   $columns = PeriodSchema.$columns
   @column.dateTime({ autoCreate: true })
   declare createdAt: DateTime | null
@@ -585,7 +783,20 @@ export class PermissionSchema extends BaseModel {
 }
 
 export class ProfessionalExperienceSchema extends BaseModel {
-  static $columns = ['agentId', 'createdAt', 'createdBy', 'endDate', 'id', 'institutionPrevious', 'localizationPrevious', 'positionHeld', 'reasonForLeaving', 'startDate', 'updatedAt', 'updatedBy'] as const
+  static $columns = [
+    'agentId',
+    'createdAt',
+    'createdBy',
+    'endDate',
+    'id',
+    'institutionPrevious',
+    'localizationPrevious',
+    'positionHeld',
+    'reasonForLeaving',
+    'startDate',
+    'updatedAt',
+    'updatedBy',
+  ] as const
   $columns = ProfessionalExperienceSchema.$columns
   @column()
   declare agentId: number
@@ -614,7 +825,19 @@ export class ProfessionalExperienceSchema extends BaseModel {
 }
 
 export class ProfilSchema extends BaseModel {
-  static $columns = ['avatar', 'bio', 'createdAt', 'facebook', 'github', 'id', 'linkedin', 'name', 'updatedAt', 'userId', 'whatsapp'] as const
+  static $columns = [
+    'avatar',
+    'bio',
+    'createdAt',
+    'facebook',
+    'github',
+    'id',
+    'linkedin',
+    'name',
+    'updatedAt',
+    'userId',
+    'whatsapp',
+  ] as const
   $columns = ProfilSchema.$columns
   @column()
   declare avatar: string | null
@@ -699,7 +922,20 @@ export class SectorSchema extends BaseModel {
 }
 
 export class SituationAdministrativeSchema extends BaseModel {
-  static $columns = ['acteDate', 'agentId', 'createdAt', 'createdBy', 'functionId', 'gradeId', 'id', 'reference', 'structureId', 'typeSituation', 'updatedAt', 'updatedBy'] as const
+  static $columns = [
+    'acteDate',
+    'agentId',
+    'createdAt',
+    'createdBy',
+    'functionId',
+    'gradeId',
+    'id',
+    'reference',
+    'structureId',
+    'typeSituation',
+    'updatedAt',
+    'updatedBy',
+  ] as const
   $columns = SituationAdministrativeSchema.$columns
   @column.date()
   declare acteDate: DateTime
@@ -728,7 +964,16 @@ export class SituationAdministrativeSchema extends BaseModel {
 }
 
 export class SpouseSchema extends BaseModel {
-  static $columns = ['agentId', 'createdAt', 'createdBy', 'fullNameSpouse', 'id', 'phoneNumber', 'updatedAt', 'updatedBy'] as const
+  static $columns = [
+    'agentId',
+    'createdAt',
+    'createdBy',
+    'fullNameSpouse',
+    'id',
+    'phoneNumber',
+    'updatedAt',
+    'updatedBy',
+  ] as const
   $columns = SpouseSchema.$columns
   @column()
   declare agentId: number
@@ -749,7 +994,16 @@ export class SpouseSchema extends BaseModel {
 }
 
 export class StructureSchema extends BaseModel {
-  static $columns = ['createdAt', 'createdBy', 'id', 'nameStructure', 'parentStructureId', 'typeStructure', 'updatedAt', 'updatedBy'] as const
+  static $columns = [
+    'createdAt',
+    'createdBy',
+    'id',
+    'nameStructure',
+    'parentStructureId',
+    'typeStructure',
+    'updatedAt',
+    'updatedBy',
+  ] as const
   $columns = StructureSchema.$columns
   @column.dateTime({ autoCreate: true })
   declare createdAt: DateTime | null
@@ -770,7 +1024,20 @@ export class StructureSchema extends BaseModel {
 }
 
 export class StudySchema extends BaseModel {
-  static $columns = ['agentId', 'createdAt', 'createdBy', 'fieldOfStudy', 'id', 'institutionName', 'level', 'locationStudy', 'titleObtained', 'updatedAt', 'updatedBy', 'yearStudy'] as const
+  static $columns = [
+    'agentId',
+    'createdAt',
+    'createdBy',
+    'fieldOfStudy',
+    'id',
+    'institutionName',
+    'level',
+    'locationStudy',
+    'titleObtained',
+    'updatedAt',
+    'updatedBy',
+    'yearStudy',
+  ] as const
   $columns = StudySchema.$columns
   @column()
   declare agentId: number
@@ -814,7 +1081,19 @@ export class TerritorySchema extends BaseModel {
 }
 
 export class TrainingContinuousSchema extends BaseModel {
-  static $columns = ['category', 'createdAt', 'createdBy', 'id', 'localizationTraining', 'organization', 'theme', 'title', 'typeTraining', 'updatedAt', 'updatedBy'] as const
+  static $columns = [
+    'category',
+    'createdAt',
+    'createdBy',
+    'id',
+    'localizationTraining',
+    'organization',
+    'theme',
+    'title',
+    'typeTraining',
+    'updatedAt',
+    'updatedBy',
+  ] as const
   $columns = TrainingContinuousSchema.$columns
   @column()
   declare category: string
@@ -841,7 +1120,18 @@ export class TrainingContinuousSchema extends BaseModel {
 }
 
 export class UserPreferenceSchema extends BaseModel {
-  static $columns = ['createdAt', 'dashboardPage', 'dateFormat', 'id', 'itemsPerPage', 'language', 'theme', 'timezone', 'updatedAt', 'userId'] as const
+  static $columns = [
+    'createdAt',
+    'dashboardPage',
+    'dateFormat',
+    'id',
+    'itemsPerPage',
+    'language',
+    'theme',
+    'timezone',
+    'updatedAt',
+    'userId',
+  ] as const
   $columns = UserPreferenceSchema.$columns
   @column.dateTime({ autoCreate: true })
   declare createdAt: DateTime | null
@@ -866,7 +1156,23 @@ export class UserPreferenceSchema extends BaseModel {
 }
 
 export class UserSchema extends BaseModel {
-  static $columns = ['createdAt', 'deletedAt', 'email', 'id', 'isActive', 'isVerified', 'otpAttempts', 'otpCode', 'otpExpiresAt', 'otpLastSentAt', 'password', 'phoneNumber', 'roleId', 'updatedAt', 'username'] as const
+  static $columns = [
+    'createdAt',
+    'deletedAt',
+    'email',
+    'id',
+    'isActive',
+    'isVerified',
+    'otpAttempts',
+    'otpCode',
+    'otpExpiresAt',
+    'otpLastSentAt',
+    'password',
+    'phoneNumber',
+    'roleId',
+    'updatedAt',
+    'username',
+  ] as const
   $columns = UserSchema.$columns
   @column.dateTime({ autoCreate: true })
   declare createdAt: DateTime

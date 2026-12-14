@@ -1,12 +1,9 @@
 import Permission from '#models/permission'
 import { BaseSeeder } from '@adonisjs/lucid/seeders'
 
-export default class PermissionSeeder extends BaseSeeder 
-{
-  async run() 
-  {
+export default class PermissionSeeder extends BaseSeeder {
+  async run() {
     const permissions = [
-
       // =====================================================
       // 1. TABLEAU DE BORD
       // =====================================================
@@ -169,7 +166,7 @@ export default class PermissionSeeder extends BaseSeeder
       { name: 'countries.create', label: 'Ajouter un pays' },
       { name: 'countries.edit', label: 'Modifier un pays' },
       { name: 'countries.delete', label: 'Supprimer un pays' },
-      
+
       // =====================================================
       // 21. LANGUES
       // =====================================================
@@ -215,15 +212,15 @@ export default class PermissionSeeder extends BaseSeeder
       { name: 'notifications.mark_read', label: 'Marquer une notification comme lue' },
       { name: 'notifications.delete', label: 'Supprimer une notification' },
       { name: 'notifications.delete_all', label: 'Supprimer toutes les notifications' },
-      
-      { name: 'notifications.history.view', label: 'Consulter l’historique des envois de notifications'},
 
-
+      {
+        name: 'notifications.history.view',
+        label: 'Consulter l’historique des envois de notifications',
+      },
     ]
-    
+
     // Enregistrement des permissions sans créer de doublons
-    for (const permission of permissions) 
-    {
+    for (const permission of permissions) {
       await Permission.updateOrCreate({ name: permission.name }, permission)
     }
   }

@@ -21,9 +21,23 @@ export default class extends BaseSchema {
       table.string('localization_training', 50).notNullable()
 
       // Utilisateur ayant créé la formation continue
-      table.integer('created_by').unsigned().nullable().references('id').inTable('users').onDelete('SET NULL').onUpdate('CASCADE')
+      table
+        .integer('created_by')
+        .unsigned()
+        .nullable()
+        .references('id')
+        .inTable('users')
+        .onDelete('SET NULL')
+        .onUpdate('CASCADE')
       // Utilisateur ayant effectué la dernière modification
-      table.integer('updated_by').unsigned().nullable().references('id').inTable('users').onDelete('SET NULL').onUpdate('CASCADE')
+      table
+        .integer('updated_by')
+        .unsigned()
+        .nullable()
+        .references('id')
+        .inTable('users')
+        .onDelete('SET NULL')
+        .onUpdate('CASCADE')
 
       table.timestamp('created_at')
       table.timestamp('updated_at')

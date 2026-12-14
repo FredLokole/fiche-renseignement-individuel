@@ -27,7 +27,11 @@ const formatLabel = (value: string): string => {
  * =====================================================
  */
 const criterionSchema = vine.object({
-  label_criterion: vine.string().trim().minLength(2).maxLength(100)
+  label_criterion: vine
+    .string()
+    .trim()
+    .minLength(2)
+    .maxLength(100)
     .unique({
       table: 'criteria_evaluations',
       column: 'label_criterion',
@@ -39,8 +43,13 @@ const criterionSchema = vine.object({
 
   weighting: vine.number().min(0).max(100),
 
-  description: vine.string().trim().minLength(3).optional().nullable().transform((value) => 
-    (value ? formatSentence(value) : null)),
+  description: vine
+    .string()
+    .trim()
+    .minLength(3)
+    .optional()
+    .nullable()
+    .transform((value) => (value ? formatSentence(value) : null)),
 })
 
 export const criterionValidator = vine.create(criterionSchema)
@@ -74,28 +83,35 @@ criterionValidator.messagesProvider = new SimpleMessagesProvider(criterionMessag
  * VALIDATEUR MODIFICATION CRITERE D'EVALUATION
  * =====================================================
  */
-export const updateCriterionValidator = vine
-  .withMetaData<{ criterionId: number }>()
-  .create(
-    vine.object({
-      label_criterion: vine.string().trim().minLength(2).maxLength(100)
-        .unique({
-          table: 'criteria_evaluations',
-          column: 'label_criterion',
-          caseInsensitive: true,
-          filter: (db, _value, field) => {
-            db.whereNot('id', field.meta.criterionId)
-          },
-        })
-        .transform(formatLabel),
+export const updateCriterionValidator = vine.withMetaData<{ criterionId: number }>().create(
+  vine.object({
+    label_criterion: vine
+      .string()
+      .trim()
+      .minLength(2)
+      .maxLength(100)
+      .unique({
+        table: 'criteria_evaluations',
+        column: 'label_criterion',
+        caseInsensitive: true,
+        filter: (db, _value, field) => {
+          db.whereNot('id', field.meta.criterionId)
+        },
+      })
+      .transform(formatLabel),
 
-      maximum_score: vine.number().positive().min(0.01).max(999.99),
+    maximum_score: vine.number().positive().min(0.01).max(999.99),
 
-      weighting: vine.number().min(0).max(100),
+    weighting: vine.number().min(0).max(100),
 
-      description: vine.string().trim().minLength(3).optional()
-        .nullable().transform((value) => (value ? formatSentence(value) : null)),
-    })
-  )
+    description: vine
+      .string()
+      .trim()
+      .minLength(3)
+      .optional()
+      .nullable()
+      .transform((value) => (value ? formatSentence(value) : null)),
+  })
+)
 
 updateCriterionValidator.messagesProvider = new SimpleMessagesProvider(criterionMessages)

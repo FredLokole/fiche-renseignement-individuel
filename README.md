@@ -182,7 +182,7 @@ Avant d'installer le projet, assurez-vous de disposer des éléments suivants :
 ### 1. Cloner le dépôt
 
 ```bash
-git clone https://github.com/FredLokole/fiche-renseignement-individuel.git
+git clone https://github.com/FredLokole/fiche-renseignement-individuel.git Fiche-Rens
 ```
 
 Accéder au répertoire du projet :
@@ -261,6 +261,13 @@ Le fichier `.env.example` contient les principales variables nécessaires au fon
 | `MAIL_FROM_ADDRESS` | Adresse électronique de l'expéditeur. |
 | `SMTP_HOST` | Serveur SMTP. |
 | `SMTP_PORT` | Port SMTP. |
+| `SMTP_SECURE` | Active ou désactive la connexion SMTP sécurisée. |
+| `SMTP_USERNAME` | Nom d'utilisateur du serveur SMTP. |
+| `SMTP_PASSWORD` | Mot de passe du serveur SMTP. |
+| `INFOBIP_BASE_URL` | URL de base de l'API Infobip. |
+| `INFOBIP_API_KEY` | Clé d'accès à l'API Infobip. |
+| `INFOBIP_SENDER` | Expéditeur des SMS. |
+| `REST_COUNTRIES_API_KEY` | Clé d'accès au service REST Countries. |
 
 **Important :** le fichier `.env` contient des informations sensibles. Il ne doit jamais être publié dans le dépôt Git.
 

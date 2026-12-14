@@ -14,13 +14,34 @@ export default class extends BaseSchema {
       table.string('status_parent', 12).notNullable()
 
       // Agent auquel le parent est rattaché.
-      table.integer('agent_id').unsigned().notNullable().references('id').inTable('agents').onDelete('CASCADE').onUpdate('CASCADE')
+      table
+        .integer('agent_id')
+        .unsigned()
+        .notNullable()
+        .references('id')
+        .inTable('agents')
+        .onDelete('CASCADE')
+        .onUpdate('CASCADE')
 
       // Utilisateurs responsables de la création et de la modification.
-      table.integer('created_by').unsigned().nullable().references('id').inTable('users').onDelete('SET NULL').onUpdate('CASCADE')
+      table
+        .integer('created_by')
+        .unsigned()
+        .nullable()
+        .references('id')
+        .inTable('users')
+        .onDelete('SET NULL')
+        .onUpdate('CASCADE')
 
-      table.integer('updated_by').unsigned().nullable().references('id').inTable('users').onDelete('SET NULL').onUpdate('CASCADE')
-      
+      table
+        .integer('updated_by')
+        .unsigned()
+        .nullable()
+        .references('id')
+        .inTable('users')
+        .onDelete('SET NULL')
+        .onUpdate('CASCADE')
+
       // Dates de traçabilité.
       table.timestamp('created_at').notNullable()
       table.timestamp('updated_at').nullable()
@@ -29,7 +50,6 @@ export default class extends BaseSchema {
       // Un agent ne peut avoir qu'un seul parent pour chaque type
       // (un seul Père et une seule Mère).
       table.unique(['agent_id', 'type_parent'])
-
     })
   }
 

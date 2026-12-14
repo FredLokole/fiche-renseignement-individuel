@@ -20,15 +20,43 @@ export default class extends BaseSchema {
       table.integer('year_study').notNullable()
 
       // Agent auquel l'étude est rattachée.
-      table.integer('agent_id').unsigned().notNullable().references('id').inTable('agents').onDelete('RESTRICT').onUpdate('CASCADE')
+      table
+        .integer('agent_id')
+        .unsigned()
+        .notNullable()
+        .references('id')
+        .inTable('agents')
+        .onDelete('RESTRICT')
+        .onUpdate('CASCADE')
 
       // Empêcher les doublons d'une même étude pour un même agent.
-      table.unique(['agent_id', 'field_of_study', 'level', 'institution_name', 'title_obtained', 'year_study',])
+      table.unique([
+        'agent_id',
+        'field_of_study',
+        'level',
+        'institution_name',
+        'title_obtained',
+        'year_study',
+      ])
 
       // Utilisateur responsables de la création.
-      table.integer('created_by').unsigned().nullable().references('id').inTable('users').onDelete('SET NULL').onUpdate('CASCADE')
+      table
+        .integer('created_by')
+        .unsigned()
+        .nullable()
+        .references('id')
+        .inTable('users')
+        .onDelete('SET NULL')
+        .onUpdate('CASCADE')
       // Utilisateur responsables de la modification.
-      table.integer('updated_by').unsigned().nullable().references('id').inTable('users').onDelete('SET NULL').onUpdate('CASCADE')
+      table
+        .integer('updated_by')
+        .unsigned()
+        .nullable()
+        .references('id')
+        .inTable('users')
+        .onDelete('SET NULL')
+        .onUpdate('CASCADE')
 
       table.timestamp('created_at')
       table.timestamp('updated_at')

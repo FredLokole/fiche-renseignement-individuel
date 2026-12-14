@@ -21,16 +21,37 @@ export default class extends BaseSchema {
       table.string('decision', 255).nullable()
 
       // Agent auquel le dossier est rattachée.
-      table.integer('agent_id').unsigned().notNullable().references('id').inTable('agents').onDelete('RESTRICT').onUpdate('CASCADE')
-     
+      table
+        .integer('agent_id')
+        .unsigned()
+        .notNullable()
+        .references('id')
+        .inTable('agents')
+        .onDelete('RESTRICT')
+        .onUpdate('CASCADE')
+
       // Empêcher les doublons pour un même agent
       table.unique(['agent_id', 'opening_date', 'charge_against'])
 
       // Utilisateur ayant créé le dossier
-      table.integer('created_by').unsigned().nullable().references('id').inTable('users').onDelete('SET NULL').onUpdate('CASCADE')
+      table
+        .integer('created_by')
+        .unsigned()
+        .nullable()
+        .references('id')
+        .inTable('users')
+        .onDelete('SET NULL')
+        .onUpdate('CASCADE')
       // Utilisateur ayant effectué la dernière modification du dossier
-      table.integer('updated_by').unsigned().nullable().references('id').inTable('users').onDelete('SET NULL').onUpdate('CASCADE')
-      
+      table
+        .integer('updated_by')
+        .unsigned()
+        .nullable()
+        .references('id')
+        .inTable('users')
+        .onDelete('SET NULL')
+        .onUpdate('CASCADE')
+
       table.timestamp('created_at')
       table.timestamp('updated_at')
     })

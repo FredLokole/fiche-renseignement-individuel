@@ -4,7 +4,22 @@ import vine, { SimpleMessagesProvider } from '@vinejs/vine'
  * Fonction de formatage pour le type de situation administrative.
  */
 const formatTypeSituation = (value: string) => {
-  const motsMinuscules = ['de', 'des', 'du', 'd', 'd’', 'et', 'la', 'le', 'les', 'en', 'au', 'aux', 'pour', 'à']
+  const motsMinuscules = [
+    'de',
+    'des',
+    'du',
+    'd',
+    'd’',
+    'et',
+    'la',
+    'le',
+    'les',
+    'en',
+    'au',
+    'aux',
+    'pour',
+    'à',
+  ]
   return value
     .toLowerCase()
     .replace(/(^|[\s'’(/-])([a-zà-ÿ])/g, (_, separateur, lettre) => {
@@ -29,36 +44,37 @@ const formatTypeSituation = (value: string) => {
 const situationSchema = vine.object({
   type_situation: vine.string().trim().minLength(2).maxLength(100).transform(formatTypeSituation),
 
-  reference: vine.string().trim().minLength(2).maxLength(100)
-  .regex(/^(AR|DEC|NOT)-[0-9]{3}\/[0-9]{4}$|^(arr[eê]t[eé]|d[eé]cision) [0-9]{3}$/i)
-  .unique({
+  reference: vine
+    .string()
+    .trim()
+    .minLength(2)
+    .maxLength(100)
+    .regex(/^(AR|DEC|NOT)-[0-9]{3}\/[0-9]{4}$|^(arr[eê]t[eé]|d[eé]cision) [0-9]{3}$/i)
+    .unique({
       table: 'situation_administratives',
       column: 'reference',
       caseInsensitive: true,
-  })
-  .transform((value) => {
-    // AR-001/2025, DEC-045/2025, NOT-012/2025
-    if (/^(ar|dec|not)-[0-9]{3}\/[0-9]{4}$/i.test(value)) 
-    {
-      return value.toUpperCase()
-    }
+    })
+    .transform((value) => {
+      // AR-001/2025, DEC-045/2025, NOT-012/2025
+      if (/^(ar|dec|not)-[0-9]{3}\/[0-9]{4}$/i.test(value)) {
+        return value.toUpperCase()
+      }
 
-    // Arrêté 001 / arrete 001 / arrêté 001
-    if (/^arr[eê]t[eé] [0-9]{3}$/i.test(value)) 
-    {
-      const number = value.split(' ')[1]
-      return `Arrêté ${number}`
-    }
+      // Arrêté 001 / arrete 001 / arrêté 001
+      if (/^arr[eê]t[eé] [0-9]{3}$/i.test(value)) {
+        const number = value.split(' ')[1]
+        return `Arrêté ${number}`
+      }
 
-    // Décision 045 / decision 045 / décision 045
-    if (/^d[eé]cision [0-9]{3}$/i.test(value)) 
-    {
-      const number = value.split(' ')[1]
-      return `Décision ${number}`
-    }
+      // Décision 045 / decision 045 / décision 045
+      if (/^d[eé]cision [0-9]{3}$/i.test(value)) {
+        const number = value.split(' ')[1]
+        return `Décision ${number}`
+      }
 
-    return value
-  }),
+      return value
+    }),
 
   acte_date: vine.date(),
 
@@ -90,39 +106,38 @@ export const situationValidator = vine.create(situationSchema)
  * VALIDATEUR MODIFICATION SITUATION ADMINISTRATIVE
  * =====================================================
  */
-export const updateSituationValidator = vine
-  .withMetaData<{ situationId: number }>()
-  .create(
-    vine.object({
-      type_situation: vine.string().trim().minLength(2).maxLength(100).transform(formatTypeSituation),
+export const updateSituationValidator = vine.withMetaData<{ situationId: number }>().create(
+  vine.object({
+    type_situation: vine.string().trim().minLength(2).maxLength(100).transform(formatTypeSituation),
 
-      reference: vine.string().trim().minLength(2).maxLength(100)
+    reference: vine
+      .string()
+      .trim()
+      .minLength(2)
+      .maxLength(100)
       .regex(/^(AR|DEC|NOT)-[0-9]{3}\/[0-9]{4}$|^(arr[eê]t[eé]|d[eé]cision) [0-9]{3}$/i)
-        .unique({
-          table: 'situation_administratives',
-          column: 'reference',
-          caseInsensitive: true,
-          filter: (db, _value, field) => {
-            db.whereNot('id', field.meta.situationId)
-          },
-        })
-        .transform((value) => {
+      .unique({
+        table: 'situation_administratives',
+        column: 'reference',
+        caseInsensitive: true,
+        filter: (db, _value, field) => {
+          db.whereNot('id', field.meta.situationId)
+        },
+      })
+      .transform((value) => {
         // AR-001/2025, DEC-045/2025, NOT-012/2025
-        if (/^(ar|dec|not)-[0-9]{3}\/[0-9]{4}$/i.test(value)) 
-        {
+        if (/^(ar|dec|not)-[0-9]{3}\/[0-9]{4}$/i.test(value)) {
           return value.toUpperCase()
         }
-    
+
         // Arrêté 001 / arrete 001 / arrêté 001
-        if (/^arr[eê]t[eé] [0-9]{3}$/i.test(value)) 
-        {
+        if (/^arr[eê]t[eé] [0-9]{3}$/i.test(value)) {
           const number = value.split(' ')[1]
           return `Arrêté ${number}`
         }
 
         // Décision 045 / decision 045 / décision 045
-        if (/^d[eé]cision [0-9]{3}$/i.test(value)) 
-        {
+        if (/^d[eé]cision [0-9]{3}$/i.test(value)) {
           const number = value.split(' ')[1]
           return `Décision ${number}`
         }
@@ -130,29 +145,29 @@ export const updateSituationValidator = vine
         return value
       }),
 
-      acte_date: vine.date(),
+    acte_date: vine.date(),
 
-      agent_id: vine.number().positive().exists({
-        table: 'agents',
-        column: 'id',
-      }),
+    agent_id: vine.number().positive().exists({
+      table: 'agents',
+      column: 'id',
+    }),
 
-      structure_id: vine.number().positive().exists({
-        table: 'structures',
-        column: 'id',
-      }),
+    structure_id: vine.number().positive().exists({
+      table: 'structures',
+      column: 'id',
+    }),
 
-      function_id: vine.number().positive().exists({
-        table: 'functions',
-        column: 'id',
-      }),
+    function_id: vine.number().positive().exists({
+      table: 'functions',
+      column: 'id',
+    }),
 
-      grade_id: vine.number().positive().exists({
-        table: 'grades',
-        column: 'id',
-      }),
-    })
-  )
+    grade_id: vine.number().positive().exists({
+      table: 'grades',
+      column: 'id',
+    }),
+  })
+)
 
 const situationMessages = {
   'type_situation.required': 'Le type de situation administrative est obligatoire.',
@@ -160,9 +175,10 @@ const situationMessages = {
   'type_situation.maxLength': 'Le type de situation ne peut pas dépasser 100 caractères.',
 
   'reference.required': "La référence de l'acte est obligatoire.",
-  'reference.minLength': "La référence doit contenir au moins 2 caractères.",
-  'reference.maxLength': "La référence ne peut pas dépasser 100 caractères.",
-  'reference.regex': 'Format invalide. Exemples : AR-001/2025, DEC-045/2025, NOT-012/2025, arrete 001 ou decision 045.',
+  'reference.minLength': 'La référence doit contenir au moins 2 caractères.',
+  'reference.maxLength': 'La référence ne peut pas dépasser 100 caractères.',
+  'reference.regex':
+    'Format invalide. Exemples : AR-001/2025, DEC-045/2025, NOT-012/2025, arrete 001 ou decision 045.',
   'reference.database.unique': 'Cette référence existe déjà dans la base de données.',
 
   'acte_date.required': "La date de l'acte est obligatoire.",

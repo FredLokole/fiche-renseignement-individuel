@@ -5,16 +5,15 @@ import vine, { SimpleMessagesProvider } from '@vinejs/vine'
  * =====================================================
  * VALIDATEUR AJOUT SECTEUR
  * =====================================================
-*/
+ */
 
 // Schéma de validation d'ajout pour territoire
 const sectorSchema = vine.object({
-  name_sector: vine.string().trim().minLength(3).maxLength(50)
-    .unique({
-      table: 'sectors',
-      column: 'name_sector',
-      caseInsensitive: true,
-    }),
+  name_sector: vine.string().trim().minLength(3).maxLength(50).unique({
+    table: 'sectors',
+    column: 'name_sector',
+    caseInsensitive: true,
+  }),
 
   territory_id: vine.number().positive().exists({
     table: 'territories',
@@ -26,30 +25,32 @@ const sectorSchema = vine.object({
 export const sectorValidator = vine.create(sectorSchema)
 
 // Ajoute des messages d'erreur personnalisés
-sectorValidator.messagesProvider = new SimpleMessagesProvider
-({
-    'name_sector.required': 'Le nom du secteur est obligatoire.',
-    'name_sector.minLength': 'Le nom du secteur doit contenir au moins 3 caractères.',
-    'name_sector.maxLength': 'Le nom du secteur ne peut pas dépasser 50 caractères.',
-    'name_sector.database.unique': 'Ce secteur existe déjà dans la base de données.',
+sectorValidator.messagesProvider = new SimpleMessagesProvider({
+  'name_sector.required': 'Le nom du secteur est obligatoire.',
+  'name_sector.minLength': 'Le nom du secteur doit contenir au moins 3 caractères.',
+  'name_sector.maxLength': 'Le nom du secteur ne peut pas dépasser 50 caractères.',
+  'name_sector.database.unique': 'Ce secteur existe déjà dans la base de données.',
 
-    'territory_id.required': 'Le territoire est obligatoire.',
-    'territory_id.number': 'Le territoire sélectionnée est invalide.',
-    'territory_id.positive': 'Le territoire sélectionnée est invalide.',
-    'territory_id.database.exists': 'Le territoire sélectionnée est introuvable.',
+  'territory_id.required': 'Le territoire est obligatoire.',
+  'territory_id.number': 'Le territoire sélectionnée est invalide.',
+  'territory_id.positive': 'Le territoire sélectionnée est invalide.',
+  'territory_id.database.exists': 'Le territoire sélectionnée est introuvable.',
 })
 
 /**
  * =====================================================
  * VALIDATEUR MODIFICATION SECTEUR
  * =====================================================
-*/
+ */
 
 // Schéma de validation de modification pour territoire
-export const updateSectorValidator = vine
-  .withMetaData<{ sectorId: number }>()
-  .create(vine.object({
-    name_sector: vine.string().trim().minLength(3).maxLength(50)
+export const updateSectorValidator = vine.withMetaData<{ sectorId: number }>().create(
+  vine.object({
+    name_sector: vine
+      .string()
+      .trim()
+      .minLength(3)
+      .maxLength(50)
       .unique({
         table: 'sectors',
         column: 'name_sector',
@@ -65,7 +66,8 @@ export const updateSectorValidator = vine
       table: 'territories',
       column: 'id',
     }),
-  }))
+  })
+)
 
 updateSectorValidator.messagesProvider = new SimpleMessagesProvider({
   'name_sector.required': 'Le nom du secteur est obligatoire.',
@@ -77,5 +79,4 @@ updateSectorValidator.messagesProvider = new SimpleMessagesProvider({
   'territory_id.number': 'Le territoire sélectionné est invalide.',
   'territory_id.positive': 'Le territoire sélectionné est invalide.',
   'territory_id.database.exists': 'Le territoire sélectionné est introuvable.',
-
 })

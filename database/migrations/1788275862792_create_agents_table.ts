@@ -27,19 +27,50 @@ export default class extends BaseSchema {
       // ============================================
 
       // SUPERVISEUR HIÉRARCHIQUE
-      table.integer('supervisor_id').unsigned().nullable().references('hierarchical_supervisors.id').onDelete('SET NULL')
-      .onUpdate('CASCADE')
-      
+      table
+        .integer('supervisor_id')
+        .unsigned()
+        .nullable()
+        .references('hierarchical_supervisors.id')
+        .onDelete('SET NULL')
+        .onUpdate('CASCADE')
+
       // SECTEUR D'ORIGINE
-      table.integer('sector_id').unsigned().notNullable().references('id').inTable('sectors').onDelete('RESTRICT').onUpdate('CASCADE')
+      table
+        .integer('sector_id')
+        .unsigned()
+        .notNullable()
+        .references('id')
+        .inTable('sectors')
+        .onDelete('RESTRICT')
+        .onUpdate('CASCADE')
 
       // NATIONALITÉ
-      table.integer('nationality_id').unsigned().notNullable().references('nationalities.id').onDelete('RESTRICT').onUpdate('CASCADE')
+      table
+        .integer('nationality_id')
+        .unsigned()
+        .notNullable()
+        .references('nationalities.id')
+        .onDelete('RESTRICT')
+        .onUpdate('CASCADE')
 
       // Traçabilité (Créé par / Modifié par)
-      table.integer('created_by').unsigned().nullable().references('id').inTable('users').onDelete('SET NULL').onUpdate('CASCADE')
-      table.integer('updated_by').unsigned().nullable().references('users.id').onDelete('SET NULL').onUpdate('CASCADE')
-      
+      table
+        .integer('created_by')
+        .unsigned()
+        .nullable()
+        .references('id')
+        .inTable('users')
+        .onDelete('SET NULL')
+        .onUpdate('CASCADE')
+      table
+        .integer('updated_by')
+        .unsigned()
+        .nullable()
+        .references('users.id')
+        .onDelete('SET NULL')
+        .onUpdate('CASCADE')
+
       // Dates de création et mise à jour
       table.timestamp('created_at')
       table.timestamp('updated_at')
