@@ -64,7 +64,7 @@ updateProfilValidator.messagesProvider = new SimpleMessagesProvider({
 
   // Whatsapp
   'whatsapp.url': "L'adresse Whatsapp n'est pas valide.",
-  'whatsapp.maxLength': "L'adresse GitHub est trop longue.",
+  'whatsapp.maxLength': "L'adresse WhatsApp est trop longue.",
 
   // Github
   'github.url': "L'adresse GitHub n'est pas valide.",
